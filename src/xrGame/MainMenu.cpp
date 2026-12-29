@@ -480,7 +480,7 @@ void CMainMenu::OnRenderPPUI_main	()
 	commiter_font->SetColor(color_rgba(245, 245, 220, 255));
 	commiter_font->SetOutline(true);
 	commiter_font->SetOutlineColor(color_rgba(0, 0, 0, 255 / 2));
-	commiter_font->Out(Device.TargetWidth - pCGameFont->GetHeight(), (Device.TargetHeight - pCGameFont->GetHeight()), "%s " _VER " Branch[" _BRANCH "] Hash[" _HASH "] Platform [%s]", "IX-Ray", EngineExternal().GetCurrentPlatformFullName());
+	commiter_font->Out(Device.TargetWidth - pCGameFont->GetHeight(), (Device.TargetHeight - pCGameFont->GetHeight()), "Powered by IX-Ray (default branch)");
 	
 	pCGameFont->OnRender();
 	commiter_font->OnRender();
