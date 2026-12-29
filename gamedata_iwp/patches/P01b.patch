@@ -1,0 +1,4179 @@
+diff --git a/gamedata/configs/gameplay/character_desc_bar.xml b/gamedata/configs/gameplay/character_desc_bar.xml
+index 3df503925ec103d3613789e5abbea53c9e2383ba..dcece24f3c13e8dee64627ce04c7fef8dd1a7731 100644
+--- a/gamedata/configs/gameplay/character_desc_bar.xml
++++ b/gamedata/configs/gameplay/character_desc_bar.xml
+@@ -218,7 +218,7 @@
+ 			[spawn] \n
+ 			wpn_pb \n
+ 			ammo_9x18_pmm \n
+-			wpn_saiga12, silencer \n
++			wpn_saiga12 = 1, silencer \n
+ 			ammo_12x70_buck \n
+ #include "gameplay\character_food.xml"
+ #include "gameplay\character_drugs.xml"
+diff --git a/gamedata/configs/gameplay/character_desc_general_csky.xml b/gamedata/configs/gameplay/character_desc_general_csky.xml
+index c3e1537a153754a1acd42ded08eba9ea3cf59a9d..91deabedb0030a809a319a9be11085370e9d07b2 100644
+--- a/gamedata/configs/gameplay/character_desc_general_csky.xml
++++ b/gamedata/configs/gameplay/character_desc_general_csky.xml
+@@ -1,1236 +1,1236 @@
+-    <!------------------CLEAR SKY-------------------->
+-    <!--  Clear Sky Rookie  -->
+-    <specific_character id="sim_default_csky_0_default_0" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_1</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_0</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_01\csky\</snd_config>
+-    <rank min="0" max="2999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="250" max="1750" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_r</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_1.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_0_default_1" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_2</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_0</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="0" max="2999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="250" max="1750" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_r_mask</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_1.ltx"
+-        [spawn] \n
+-        device_torch \nn
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_0_default_2" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_1</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_0</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_01\csky\</snd_config>
+-    <rank min="0" max="2999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="250" max="1750" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_r_mas2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_1.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_0_default_3" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_1_gas</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_0</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="0" max="2999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="250" max="1750" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_r_gas</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_1.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_0_default_4" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_4</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_0</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_01\csky\</snd_config>
+-    <rank min="0" max="2999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="250" max="1750" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_r2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_1.ltx"
+-        [spawn] \n
+-        device_torch \
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <!--  Clear Sky Experienced  -->    
+-    <specific_character id="sim_default_csky_1_default_0" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_1_1</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_1</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_01\csky\</snd_config>
+-    <rank min="3000" max="9999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1000" max="2000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_1</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_2.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_1_default_1" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_1_1</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_1</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_02\csky\</snd_config>
+-    <rank min="3000" max="9999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1000" max="2000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_1</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_2.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_1_default_2" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_1_2</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_1</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_01\csky\</snd_config>
+-    <rank min="3000" max="9999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1000" max="2000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_a</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_2.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_1_default_3" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_1_2</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_1</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_01\csky\</snd_config>
+-    <rank min="3000" max="9999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1000" max="2000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_neboa2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_2.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_1_default_4" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_2_gas</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_1</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="3000" max="9999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1000" max="2000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_s</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_2.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_1_default_5" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_1</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_1</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_02\csky\</snd_config>
+-    <rank min="3000" max="9999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1000" max="2000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_s_mask</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_2.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_1_default_6" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_mask</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_1</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_02\csky\</snd_config>
+-    <rank min="3000" max="9999"/>
+-    <money min="1000" max="2000" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_smask1</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_2.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_1_default_7" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_sun</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_1</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_02\csky\</snd_config>
+-    <rank min="3000" max="9999"/>
+-    <money min="1000" max="2000" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_smask2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_2.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_1_default_8" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_oldgas</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_1</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="3000" max="9999"/>
+-    <money min="1000" max="2000" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_s_old</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_2.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_1_default_9" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_merc</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_1</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="3000" max="9999"/>
+-    <money min="1000" max="2000" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_s_merc</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_2.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_1_default_10" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_gp5</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_1</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="3000" max="9999"/>
+-    <money min="1000" max="2000" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_s_gp5</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_2.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_1_default_11" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_sun</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_1</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_02\csky\</snd_config>
+-    <rank min="3000" max="9999"/>
+-    <money min="1000" max="2000" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_s_mas2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_2.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_1_default_12" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_sun</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_1</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_02\csky\</snd_config>
+-    <rank min="3000" max="9999"/>
+-    <money min="1000" max="2000" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_s_mas3</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_2.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <!--  Clear Sky Experienced 2  -->  
+-    <specific_character id="sim_default_csky_2_default_0" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_1_1</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_01\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1500" max="3500" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_1</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_1" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_1_2</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_01\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1500" max="3500" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_a</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_2" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_5_2</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_01\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1500" max="3500" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_b</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_3" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_5</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1500" max="3500" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_4" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_5_2</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1500" max="3500" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_b</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_5" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_5</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1500" max="3500" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo2a</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_6" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_5_2</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1500" max="3500" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebob2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_7" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_5</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1500" max="3500" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo2b</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_8" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_1</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_02\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1500" max="3500" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_s_mask</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_9" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_mask</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_02\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <money min="1500" max="3500" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_smask1</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_10" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_sun</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_02\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <money min="1500" max="3500" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_smask2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_11" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_oldgas</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <money min="1500" max="3500" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_s_old</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_12" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_merc</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <money min="1500" max="3500" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_s_merc</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_13" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_gp5</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <money min="1500" max="3500" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_s_gp5</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_14" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_sun</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_02\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <money min="1500" max="3500" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_s_mas2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_15" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_sun</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_02\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <money min="1500" max="3500" infinitive="0" />
+-    <reputation min="-2250" max="2250"/>
+-    <visual>actors\stalker_nebo\stalker_nebo_s_mas3</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs_2.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_2_default_16" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_1_2</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_2</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_01\csky\</snd_config>
+-    <rank min="6000" max="14999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="1500" max="3500" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_neboa2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_3.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <!--  Clear Sky Veteran  -->    
+-    <specific_character id="sim_default_csky_3_default_0" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_5</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_3</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="10000" max="20999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="2500" max="5000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_4.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_3_default_1" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_3</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_3</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="10000" max="20999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="2500" max="5000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_3</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_4.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_3_default_2" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_5</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_3</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="10000" max="20999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="2500" max="5000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo2a</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_4.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_3_default_3" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_3</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_3</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="10000" max="20999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="2500" max="5000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo3a</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_4.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_3_default_4" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_5</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_3</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="10000" max="20999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="2500" max="5000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo2b</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_4.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_3_default_5" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_3</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_3</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="10000" max="20999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="2500" max="5000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo3b</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_4.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_3_default_6" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_nauchniy</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_3</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="10000" max="20999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="2500" max="5000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_seva_1</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_4.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_3_default_7" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_nauchniy</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_3</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="10000" max="20999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="2500" max="5000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_seva_2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_4.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_3_default_8" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_nauchniy</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_3</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="10000" max="20999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="2500" max="5000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_seva_2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_4.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_2.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-     <!--  Clear Sky Master  -->   
+-    <specific_character id="sim_default_csky_4_default_0" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_3</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_4</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="21000" max="27999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="5000" max="10000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_3</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_5.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_3.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_4_default_1" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_3</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_4</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="21000" max="27999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="5000" max="10000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_3</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_5.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_3.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_4_default_2" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_3</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_4</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="21000" max="27999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="5000" max="10000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo3a</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_5.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_3.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_4_default_3" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_3</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_4</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="21000" max="27999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="5000" max="10000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo3b</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_5.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_3.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_4_default_4" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_nauchniy</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_4</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="21000" max="27999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="5000" max="10000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_seva_1</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_5.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_3.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_4_default_5" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_nauchniy</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_4</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="21000" max="27999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="5000" max="10000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_seva_2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_5.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_3.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_4_default_6" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_nauchniy</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_4</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="21000" max="27999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="5000" max="10000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_seva_2</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_5.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_3.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
+-    </specific_character>
+-    
+-    <specific_character id="sim_default_csky_4_default_7" team_default="1">
+-    <name>GENERATE_NAME_stalker</name>
+-    <icon>ui_inGame2_csky_exo</icon>
+-    <map_icon x="1" y="0" />
+-    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+-    <class>sim_default_csky_4</class>
+-    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
+-    <snd_config>characters_voice\human_03\csky\</snd_config>
+-    <rank min="21000" max="27999"/>
+-    <reputation min="-2250" max="2250"/>
+-	<money min="5000" max="10000" infinitive="0" />
+-    <visual>actors\stalker_nebo\stalker_nebo_exo_1</visual>
+-    <supplies>
+-#include "gameplay\loadouts\csky_tier_5.ltx"
+-        [spawn] \n
+-        device_torch \n
+-#include "gameplay\character_items_sta_3.xml"
+-#include "gameplay\character_food.xml"
+-#include "gameplay\character_drugs.xml"
+-    </supplies>
+-#include "gameplay\character_criticals_4.xml"
+-#include "gameplay\character_dialogs.xml"
++    <!------------------CLEAR SKY-------------------->
++    <!--  Clear Sky Rookie  -->
++    <specific_character id="sim_default_csky_0_default_0" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_1</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_0</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_01\csky\</snd_config>
++    <rank min="0" max="2999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="250" max="1750" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_r</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_1.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_0_default_1" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_2</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_0</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="0" max="2999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="250" max="1750" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_r_mask</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_1.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_0_default_2" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_1</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_0</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_01\csky\</snd_config>
++    <rank min="0" max="2999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="250" max="1750" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_r_mas2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_1.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_0_default_3" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_1_gas</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_0</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="0" max="2999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="250" max="1750" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_r_gas</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_1.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_0_default_4" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_4</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_0</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_01\csky\</snd_config>
++    <rank min="0" max="2999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="250" max="1750" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_r2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_1.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <!--  Clear Sky Experienced  -->    
++    <specific_character id="sim_default_csky_1_default_0" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_1_1</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_1</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_01\csky\</snd_config>
++    <rank min="3000" max="9999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1000" max="2000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_1</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_2.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_1_default_1" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_1_1</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_1</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_02\csky\</snd_config>
++    <rank min="3000" max="9999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1000" max="2000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_1</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_2.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_1_default_2" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_1_2</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_1</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_01\csky\</snd_config>
++    <rank min="3000" max="9999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1000" max="2000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_a</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_2.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_1_default_3" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_1_2</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_1</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_01\csky\</snd_config>
++    <rank min="3000" max="9999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1000" max="2000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_neboa2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_2.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_1_default_4" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_2_gas</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_1</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="3000" max="9999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1000" max="2000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_s</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_2.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_1_default_5" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_1</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_1</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_02\csky\</snd_config>
++    <rank min="3000" max="9999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1000" max="2000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_s_mask</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_2.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_1_default_6" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_mask</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_1</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_02\csky\</snd_config>
++    <rank min="3000" max="9999"/>
++    <money min="1000" max="2000" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_smask1</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_2.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_1_default_7" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_sun</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_1</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_02\csky\</snd_config>
++    <rank min="3000" max="9999"/>
++    <money min="1000" max="2000" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_smask2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_2.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_1_default_8" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_oldgas</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_1</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="3000" max="9999"/>
++    <money min="1000" max="2000" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_s_old</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_2.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_1_default_9" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_merc</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_1</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="3000" max="9999"/>
++    <money min="1000" max="2000" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_s_merc</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_2.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_1_default_10" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_gp5</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_1</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="3000" max="9999"/>
++    <money min="1000" max="2000" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_s_gp5</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_2.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_1_default_11" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_sun</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_1</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_02\csky\</snd_config>
++    <rank min="3000" max="9999"/>
++    <money min="1000" max="2000" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_s_mas2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_2.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_1_default_12" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_sun</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_1</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_02\csky\</snd_config>
++    <rank min="3000" max="9999"/>
++    <money min="1000" max="2000" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_s_mas3</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_2.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <!--  Clear Sky Experienced 2  -->  
++    <specific_character id="sim_default_csky_2_default_0" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_1_1</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_01\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1500" max="3500" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_1</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_1" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_1_2</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_01\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1500" max="3500" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_a</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_2" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_5_2</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_01\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1500" max="3500" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_b</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_3" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_5</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1500" max="3500" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_4" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_5_2</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1500" max="3500" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_b</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_5" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_5</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1500" max="3500" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo2a</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_6" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_5_2</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1500" max="3500" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebob2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_7" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_5</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1500" max="3500" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo2b</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_8" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_1</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_02\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1500" max="3500" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_s_mask</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_9" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_mask</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_02\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <money min="1500" max="3500" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_smask1</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_10" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_sun</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_02\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <money min="1500" max="3500" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_smask2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_11" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_oldgas</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <money min="1500" max="3500" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_s_old</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_12" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_merc</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <money min="1500" max="3500" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_s_merc</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_13" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_gp5</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <money min="1500" max="3500" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_s_gp5</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_14" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_sun</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_02\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <money min="1500" max="3500" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_s_mas2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_15" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_sun</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_02\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <money min="1500" max="3500" infinitive="0" />
++    <reputation min="-2250" max="2250"/>
++    <visual>actors\stalker_nebo\stalker_nebo_s_mas3</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs_2.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_2_default_16" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_1_2</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_2</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_01\csky\</snd_config>
++    <rank min="6000" max="14999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="1500" max="3500" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_neboa2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_3.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <!--  Clear Sky Veteran  -->    
++    <specific_character id="sim_default_csky_3_default_0" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_5</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_3</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="10000" max="20999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="2500" max="5000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_4.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_3_default_1" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_3</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_3</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="10000" max="20999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="2500" max="5000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_3</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_4.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_3_default_2" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_5</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_3</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="10000" max="20999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="2500" max="5000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo2a</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_4.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_3_default_3" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_3</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_3</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="10000" max="20999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="2500" max="5000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo3a</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_4.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_3_default_4" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_5</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_3</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="10000" max="20999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="2500" max="5000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo2b</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_4.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_3_default_5" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_3</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_3</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="10000" max="20999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="2500" max="5000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo3b</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_4.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_3_default_6" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_nauchniy</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_3</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="10000" max="20999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="2500" max="5000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_seva_1</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_4.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_3_default_7" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_nauchniy</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_3</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="10000" max="20999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="2500" max="5000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_seva_2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_4.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_3_default_8" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_nauchniy</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_3</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="10000" max="20999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="2500" max="5000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_seva_2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_4.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_2.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++     <!--  Clear Sky Master  -->   
++    <specific_character id="sim_default_csky_4_default_0" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_3</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_4</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="21000" max="27999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="5000" max="10000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_3</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_5.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_3.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_4_default_1" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_3</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_4</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="21000" max="27999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="5000" max="10000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_3</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_5.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_3.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_4_default_2" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_3</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_4</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="21000" max="27999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="5000" max="10000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo3a</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_5.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_3.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_4_default_3" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_3</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_4</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="21000" max="27999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="5000" max="10000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo3b</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_5.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_3.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_4_default_4" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_nauchniy</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_4</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="21000" max="27999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="5000" max="10000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_seva_1</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_5.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_3.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_4_default_5" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_nauchniy</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_4</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="21000" max="27999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="5000" max="10000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_seva_2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_5.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_3.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_4_default_6" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_nauchniy</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_4</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="21000" max="27999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="5000" max="10000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_seva_2</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_5.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_3.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
++    </specific_character>
++    
++    <specific_character id="sim_default_csky_4_default_7" team_default="1">
++    <name>GENERATE_NAME_stalker</name>
++    <icon>ui_inGame2_csky_exo</icon>
++    <map_icon x="1" y="0" />
++    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
++    <class>sim_default_csky_4</class>
++    <community>csky</community> <terrain_sect>stalker_terrain</terrain_sect>
++    <snd_config>characters_voice\human_03\csky\</snd_config>
++    <rank min="21000" max="27999"/>
++    <reputation min="-2250" max="2250"/>
++	<money min="5000" max="10000" infinitive="0" />
++    <visual>actors\stalker_nebo\stalker_nebo_exo_1</visual>
++    <supplies>
++#include "gameplay\loadouts\csky_tier_5.ltx"
++        [spawn] \n
++        device_torch \n
++#include "gameplay\character_items_sta_3.xml"
++#include "gameplay\character_food.xml"
++#include "gameplay\character_drugs.xml"
++    </supplies>
++#include "gameplay\character_criticals_4.xml"
++#include "gameplay\character_dialogs.xml"
+     </specific_character>
+\ No newline at end of file
+diff --git a/gamedata/configs/gameplay/info_jupiter.xml b/gamedata/configs/gameplay/info_jupiter.xml
+index 42bff1f7b02f4a23159ac64eaf97003638ea60df..b753633290ad769105de39eee5d4216b946f3e7a 100644
+--- a/gamedata/configs/gameplay/info_jupiter.xml
++++ b/gamedata/configs/gameplay/info_jupiter.xml
+@@ -225,7 +225,6 @@
+ 	<!--B220-->
+ 
+ 	<info_portion id="jup_b220_trapper_about_retire_told"></info_portion>
+-	<info_portion id="jup_b208_burers_hunt_done"></info_portion>
+ 	<info_portion id="jup_b212_jupiter_chimera_hunt_told"></info_portion>
+ 	<info_portion id="jup_b212_jupiter_chimera_hunt_started"></info_portion>
+ 	<info_portion id="jup_b212_jupiter_chimera_dead"></info_portion>
+diff --git a/gamedata/configs/gameplay/info_portions.xml b/gamedata/configs/gameplay/info_portions.xml
+index 33cc27761d4fdaf10cdd299dcf4b99b54e76718e..a6fc26cbc12e235ec3bdd40034636c45e6e21ca7 100644
+--- a/gamedata/configs/gameplay/info_portions.xml
++++ b/gamedata/configs/gameplay/info_portions.xml
+@@ -55,4 +55,5 @@
+     <info_portion id="arena_fourth_battle"></info_portion>
+ 	
+  	<info_portion id="a"></info_portion>
++	<info_portion id="trx_dynamic_news_welcome_to_network"></info_portion>
+ </game_information_portions>
+\ No newline at end of file
+diff --git a/gamedata/configs/models/objects/light_night.ltx b/gamedata/configs/models/objects/light_night.ltx
+index e3923f6a6753728d3c95d83868d1ea9aeaa2cfac..332ce91b22fbf5070bed45d7e1a527c5a2345dcc 100644
+--- a/gamedata/configs/models/objects/light_night.ltx
++++ b/gamedata/configs/models/objects/light_night.ltx
+@@ -1,4 +1,8 @@
+ [torch_definition]
++color_r2                 = 1.0, 1.0, 1.0, 0.9
++range_r2                 = 23
++omni_color_r2            = 1.0, 1.0, 1.0, 0.9
++omni_range_r2            = 0.2
+ 
+ omni_range			        = 0.2							; РЈРіРѕР» С‚РµРЅРµР№                	 <Р’ РјРµС‚СЂР°С…>
+ 
+diff --git a/gamedata/configs/system.ltx b/gamedata/configs/system.ltx
+index da4493b6f50754a9e4e7f3cbff27543cfd59efa5..e456c02b32ba239ca0122b48391394f3d1e4c204 100644
+--- a/gamedata/configs/system.ltx
++++ b/gamedata/configs/system.ltx
+@@ -362,6 +362,11 @@ stop_burn_size                           = 0.0001
+ min_burn_time                            = 10000	                                       ;минимальное времљ отvгрvша партиклов (даже если рана уже зажила)
+ 
+ [hud_cursor]
++cross_length                             = 0.015
++min_radius                               = 0.0
++max_radius                               = 1.0
++radius_lerp_speed                        = 0.08
++disp_scale                               = 0.08
+ cross_color 							 = 0.7,0.7,0.7,0.5 ;цвет прицела
+ 
+ [hud_hitmark]
+diff --git a/gamedata/configs/ui/pda.xml b/gamedata/configs/ui/pda.xml
+index d4fd69930fdf8400858384300d260571940e13d2..a385d64d1d785580d81e9e5c421737f0929d3f5f 100644
+--- a/gamedata/configs/ui/pda.xml
++++ b/gamedata/configs/ui/pda.xml
+@@ -37,9 +37,9 @@
+ 		</text>
+ 	</hint_wnd>
+ 
+-	<tab x="298" y="57" width="566" height="27">
+-	<button x="0" y="0" width="112" height="27" id="eptTasks" hint="pda_btn_quests_hint" frame_mode="0">
+-		<text align="c" vert_align="c" x="0" y="0" width="157" height="27" font="letterica16">pda_btn_quests</text>
++	<tab x="298" y="57" width="600" height="27">
++	<button x="0" y="0" width="96" height="27" id="eptTasks" hint="pda_btn_quests_hint" frame_mode="0">
++		<text align="c" vert_align="c" x="0" y="0" width="96" height="27" font="letterica16">pda_btn_quests</text>
+ 		<texture>ui_inGame2_pda_button</texture>
+ 		<text_color>
+ 			<t r="255" g="255" b="255"/>
+@@ -48,8 +48,8 @@
+ 			<h r="170" g="170" b="170"/>
+ 		</text_color>
+ 	</button>
+-	
+-	<button x="98" y="0" width="112" height="27" id="eptRanking" hint="pda_btn_ranking_hint" frame_mode="0">
++
++	<button x="84" y="0" width="96" height="27" id="eptRanking" hint="pda_btn_ranking_hint" frame_mode="0">
+ 		<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_ranking</text>
+ 		<texture>ui_inGame2_pda_button</texture>
+ 		<text_color>
+@@ -60,7 +60,7 @@
+ 		</text_color>
+ 	</button>
+ 
+-	<button x="196" y="0" width="112" height="27" id="eptRankingGlobal" hint="pda_btn_ranking_global_hint" frame_mode="0">
++	<button x="168" y="0" width="96" height="27" id="eptRankingGlobal" hint="pda_btn_ranking_global_hint" frame_mode="0">
+ 		<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_ranking_global</text>
+ 		<texture>ui_inGame2_pda_button</texture>
+ 		<text_color>
+@@ -70,8 +70,8 @@
+ 			<h r="170" g="170" b="170"/>
+ 		</text_color>
+ 	</button>
+-	
+-	<button x="294" y="0" width="112" height="27" id="eptRelations" hint="pda_btn_relations_hint" frame_mode="0">
++
++	<button x="252" y="0" width="96" height="27" id="eptRelations" hint="pda_btn_relations_hint" frame_mode="0">
+ 		<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_relations</text>
+ 		<texture>ui_inGame2_pda_button</texture>
+ 		<text_color>
+@@ -81,8 +81,8 @@
+ 			<h r="170" g="170" b="170"/>
+ 		</text_color>
+ 	</button>
+-	
+-	<button x="392" y="0" width="112" height="27" id="eptContacts" hint="pda_btn_contacts_hint" frame_mode="0">
++
++	<button x="336" y="0" width="96" height="27" id="eptContacts" hint="pda_btn_contacts_hint" frame_mode="0">
+ 		<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_contacts</text>
+ 		<texture>ui_inGame2_pda_button</texture>
+ 		<text_color>
+@@ -93,7 +93,7 @@
+ 		</text_color>
+ 	</button>
+ 
+-	<button x="490" y="0" width="112" height="27" id="eptLogs" hint="pda_btn_logs_hint" frame_mode="0">
++	<button x="420" y="0" width="96" height="27" id="eptLogs" hint="pda_btn_logs_hint" frame_mode="0">
+ 		<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_logs</text>
+ 		<texture>ui_inGame2_pda_button</texture>
+ 		<text_color>
+@@ -103,5 +103,16 @@
+ 			<h r="170" g="170" b="170"/>
+ 		</text_color>
+ 	</button>
++
++	<button x="504" y="0" width="96" height="27" id="eptIWPGuide" hint="pda_btn_encyclopedia_hint" frame_mode="0">
++		<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_encyclopedia</text>
++		<texture>ui_inGame2_pda_button</texture>
++		<text_color>
++			<t r="255" g="255" b="255"/>
++			<d r="255" g="255" b="255"/>
++			<e r="200" g="200" b="200"/>
++			<h r="170" g="170" b="170"/>
++		</text_color>
++	</button>
+ 	</tab>
+ </w>
+diff --git a/gamedata/configs/ui/pda_16.xml b/gamedata/configs/ui/pda_16.xml
+index 8f15f4704a6184fc1d1d449d50ecfe7b541540cb..9354b9ce0c30954a9fef71b42aec6cc34cdb3b85 100644
+--- a/gamedata/configs/ui/pda_16.xml
++++ b/gamedata/configs/ui/pda_16.xml
+@@ -43,9 +43,9 @@
+ 		</text>
+ 	</hint_wnd>
+ 
+-	<tab x="325" y="57" width="472" height="27">
+-		<button x="18" y="0" width="89" height="27" id="eptTasks" hint="pda_btn_quests_hint" frame_mode="0">
+-			<text align="c" vert_align="c" x="0" y="0" width="157" height="27" font="letterica16">pda_btn_quests</text>
++	<tab x="342" y="57" width="474" height="27">
++		<button x="0" y="0" width="78" height="27" id="eptTasks" hint="pda_btn_quests_hint" frame_mode="0">
++			<text align="c" vert_align="c" x="0" y="0" width="78" height="27" font="letterica16">pda_btn_quests</text>
+             <texture>ui_inGame2_pda_button</texture>
+ 			<text_color>
+ 				<t r="255" g="255" b="255"/>
+@@ -54,8 +54,8 @@
+ 				<h r="170" g="170" b="170"/>
+ 			</text_color>
+ 		</button>
+-		
+-		<button x="96" y="0" width="89" height="27" id="eptRanking" hint="pda_btn_ranking_hint" frame_mode="0">
++
++		<button x="66" y="0" width="78" height="27" id="eptRanking" hint="pda_btn_ranking_hint" frame_mode="0">
+ 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_ranking</text>
+             <texture>ui_inGame2_pda_button</texture>
+ 			<text_color>
+@@ -65,8 +65,8 @@
+ 				<h r="170" g="170" b="170"/>
+ 			</text_color>
+ 		</button>
+-		
+-		<button x="174" y="0" width="89" height="27" id="eptRankingGlobal" hint="pda_btn_ranking_global_hint" frame_mode="0">
++
++		<button x="132" y="0" width="78" height="27" id="eptRankingGlobal" hint="pda_btn_ranking_global_hint" frame_mode="0">
+ 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_ranking_global</text>
+             <texture>ui_inGame2_pda_button</texture>
+ 			<text_color>
+@@ -77,7 +77,7 @@
+ 			</text_color>
+ 		</button>
+ 
+-		<button x="252" y="0" width="89" height="27" id="eptRelations" hint="pda_btn_relations_hint" frame_mode="0">
++		<button x="198" y="0" width="78" height="27" id="eptRelations" hint="pda_btn_relations_hint" frame_mode="0">
+ 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_relations</text>
+             <texture>ui_inGame2_pda_button</texture>
+ 			<text_color>
+@@ -87,8 +87,8 @@
+ 				<h r="170" g="170" b="170"/>
+ 			</text_color>
+ 		</button>
+-		
+-		<button x="330" y="0" width="89" height="27" id="eptContacts" hint="pda_btn_contacts_hint" frame_mode="0">
++
++		<button x="264" y="0" width="78" height="27" id="eptContacts" hint="pda_btn_contacts_hint" frame_mode="0">
+ 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_contacts</text>
+ 			<texture>ui_inGame2_pda_button</texture>
+ 			<text_color>
+@@ -99,7 +99,7 @@
+ 			</text_color>
+ 		</button>
+ 
+-		<button x="408" y="0" width="89" height="27" id="eptLogs" hint="pda_btn_logs_hint" frame_mode="0">
++		<button x="330" y="0" width="78" height="27" id="eptLogs" hint="pda_btn_logs_hint" frame_mode="0">
+ 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_logs</text>
+             <texture>ui_inGame2_pda_button</texture>
+ 			<text_color>
+@@ -109,5 +109,16 @@
+ 				<h r="170" g="170" b="170"/>
+ 			</text_color>
+ 		</button>
++
++		<button x="396" y="0" width="78" height="27" id="eptIWPGuide" hint="pda_btn_encyclopedia_hint" frame_mode="0">
++			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_encyclopedia</text>
++            <texture>ui_inGame2_pda_button</texture>
++			<text_color>
++				<t r="255" g="255" b="255"/>
++				<d r="255" g="255" b="255"/>
++				<e r="200" g="200" b="200"/>
++				<h r="170" g="170" b="170"/>
++			</text_color>
++		</button>
+ 	</tab>
+ </w>
+diff --git a/gamedata/configs/weapons/w_b725.ltx b/gamedata/configs/weapons/w_b725.ltx
+index ed4c91f5b28d756e472a59d8b62a767d4323aaed..afaeb96a672bd080538f8e1e36f8b83bb1213880 100644
+--- a/gamedata/configs/weapons/w_b725.ltx
++++ b/gamedata/configs/weapons/w_b725.ltx
+@@ -134,9 +134,9 @@ aim_hud_offset_pos								   = -0.007000,0.010800,0.009000
+ aim_hud_offset_pos_16x9							   = -0.007000,0.010800,0.009000
+ aim_hud_offset_rot								   = 0.001750,0.001250,0.000000
+ aim_hud_offset_rot_16x9							   = 0.001750,0.001250,0.000000
+-anm_bore_0                                         = b725_bore
+-anm_bore_1                                         = b725_bore
+-anm_bore_2                                         = b725_bore
++anm_bore_0                                         = b725_idle
++anm_bore_1                                         = b725_idle
++anm_bore_2                                         = b725_idle
+ anm_hide_0                                         = b725_holster
+ anm_hide_1                                         = b725_holster
+ anm_hide_2                                         = b725_holster
+diff --git a/gamedata/configs/weapons/w_mp43.ltx b/gamedata/configs/weapons/w_mp43.ltx
+index e40bede432691ee0d590370f742fa202f3ce12e1..a739e039e4a20c8112c9eb86e2a9e2b637e0f63b 100644
+--- a/gamedata/configs/weapons/w_mp43.ltx
++++ b/gamedata/configs/weapons/w_mp43.ltx
+@@ -299,6 +299,9 @@ ammochange_time									   = 1.5
+ ;sprint_start_time 						 		   = 0.1
+ 
+ [wpn_mp43_full_hud]:wpn_mp43_hud
++anm_bore_0                                         = mp43_idle
++anm_bore_1                                         = mp43_idle
++anm_bore_2                                         = mp43_idle
+ item_visual										   = dynamics\weapons\wpn_mp43\wpn_mp43_full_hud.ogf
+ aim_hud_offset_pos								   = -0.007725,0.015000,-0.001350
+ aim_hud_offset_pos_16x9							   = -0.007725,0.015000,-0.001350
+diff --git a/gamedata/configs/weapons/weapons_sounds.ltx b/gamedata/configs/weapons/weapons_sounds.ltx
+index c69a1417012aa0fa35fe06a384156d00d8732751..6976cd80445c446b1aa1ab7012e143606aa063d0 100644
+--- a/gamedata/configs/weapons/weapons_sounds.ltx
++++ b/gamedata/configs/weapons/weapons_sounds.ltx
+@@ -3429,32 +3429,7 @@ snd_4_layer3				= weapons\deagle\indoor\mono\muzzle_deagle_indoor_mono_far
+ snd_4_layer4				= weapons\deagle\indoor\mono\muzzle_deagle_indoor_mono_far
+ snd_4_layer5				= weapons\deagle\indoor\mono\muzzle_deagle_indoor_mono_far
+ 	
+-[sound_shoot_silencer_indoor_deagle]  
+-snd_1_layer					= weapons\default_shoot_indoor_echo
+-snd_1_layer1				= weapons\default_shoot_indoor_echo1
+-snd_1_layer2				= weapons\default_shoot_indoor_echo2
+-snd_1_layer3				= weapons\default_shoot_indoor_echo3
+-
+-snd_2_layer					= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono
+-snd_2_layer1				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono1
+-snd_2_layer2				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono2
+-snd_2_layer3				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono3
+-snd_2_layer4				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono4
+-snd_2_layer5				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono5
+-
+-snd_3_layer					= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono_distant
+-snd_3_layer1				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono_distant1
+-snd_3_layer2				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono_distant2
+-snd_3_layer3				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono_distant3
+-snd_3_layer4				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono_distant4
+-snd_3_layer5				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono_distant5
+-
+-snd_4_layer				    = weapons\deagle\indoor\mono\deagle_silencer_indoor_mono_far
+-snd_4_layer1				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono_far1
+-snd_4_layer2				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono_far2
+-snd_4_layer3				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono_far3
+-snd_4_layer4				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono_far4
+-snd_4_layer5				= weapons\deagle\indoor\mono\deagle_silencer_indoor_mono_far5
++[sound_shoot_silencer_indoor_deagle]:sound_shoot_muzzle_indoor_deagle
+ 
+ [sound_shoot_muzzle_deagle]
+ snd_1_layer					= weapons\default_shoot_echo
+diff --git a/gamedata/scripts/dxr_encyclopedia.script b/gamedata/scripts/dxr_encyclopedia.script
+index ae8b0b99cf3a8d241220a2008ffc479bc6ed3311..f9b26450f7585a4933575659b571decc890b1656 100644
+--- a/gamedata/scripts/dxr_encyclopedia.script
++++ b/gamedata/scripts/dxr_encyclopedia.script
+@@ -21,6 +21,7 @@ local quest_documents = {
+ }
+ 
+ function detect_intereaction(typ, obj, name)
++	if not interaction_enabled or not db.actor then return end
+ 	-- smarts / anomalies / mutants / characters / chraracters_dead / factions / items / artefacts / levels /
+ 
+ 	if name then
+@@ -46,7 +47,8 @@ function detect_intereaction(typ, obj, name)
+ end
+ 
+ function create_interaction(key, section)
+-	local guide = ui_pda_encyclopedia_tab.get_ui()
++	if not interaction_enabled or not key or not section or not db.actor then return end
++	local guide = ui_pda_encyclopedia_tab.get_content()
+ 	local interactivity = guide.interactivity or {}
+ 	if (interaction_enabled and key and section and interactivity[key] and interactivity[key][section]) then
+ 		for k, v in pairs(interactivity[key][section]) do
+@@ -59,6 +61,7 @@ end
+ -- Callbacks
+ -------------------------------
+ local function actor_on_leave_dialog(id)
++	if not interaction_enabled or not id then return end
+ 	local character = level.object_by_id(id)
+ 	detect_intereaction("characters", character)
+ end
+@@ -92,6 +95,7 @@ local anomaly_match = {
+ 	"lim_space_restrictor_0016"
+ }
+ local function actor_on_feeling_anomaly(obj, flags)
++	if not interaction_enabled or not obj then return end
+ 	if (cache_anomaly[obj:section()]) then
+ 		return false
+ 	end
+@@ -105,75 +109,66 @@ local function actor_on_feeling_anomaly(obj, flags)
+ 	end
+ end
+ 
++local function reset_interactions()
++	interaction_enabled = false
++	interaction_delay = nil
++	cache_anomaly = {}
++end
++
+ function actor_on_first_update()
+-	interaction_delay = interaction_delay or time_global() + 7500
++	if not interaction_enabled and not interaction_delay then
++		interaction_delay = time_global() + 7500
++	end
+ end
+ 
+--- Checks whether or not interaction can be enabled.
+ local function actor_on_update()
+-	if (interaction_delay and interaction_delay <= time_global()) then
+-	
+-		-- if (not has_alife_info("trx_dynamic_news_welcome_to_network")) then
+-			-- ui_dyn_msg_box.msg_box_ui("message_box_ok",true,game.translate_string("st_new_game_msg"))
+-		-- end	
+-		
+-		-- Talking-to or looting a character.
+-		RegisterScriptCallback("actor_on_leave_dialog", actor_on_leave_dialog)
+-		
+-		-- Taking, using or equipping items.
+-		RegisterScriptCallback("actor_on_item_take", actor_on_item_take)
+-		
+-		-- Anomaly articles.
+-		RegisterScriptCallback("actor_on_feeling_anomaly", actor_on_feeling_anomaly)
+-		
+-		-- We don't need these callbacks anymore.
+-		UnregisterScriptCallback("actor_on_first_update", actor_on_first_update)
+-		
+-		-- Enable guide interactivity.
+-		interaction_enabled = true
+-		
+-        -- Unlock articles the player's faction and the current level.
+-        local faction = character_community(db.actor):sub(7)
+-        detect_intereaction("factions", nil, faction)
+-        detect_intereaction("levels", nil, level.name())
+-        db.actor:iterate_inventory(
+-            function(temp, obj)
+-                detect_intereaction("items", obj)
+-                return false
+-            end,
+-            db.actor
+-        )
+-		
+-		interaction_delay = nil
+-	end
++	if not interaction_delay or time_global() < interaction_delay then return end
++	local actor = db.actor
++	if not actor or not actor:alive() then return end
++	-- Consume the pending scan before any user code can re-enter it.
++	interaction_delay = nil
++	interaction_enabled = true
++	local faction = (actor:character_community() or "stalker"):gsub("^actor_", "")
++	if faction == "actor" then faction = "stalker" end
++	detect_intereaction("factions", nil, faction)
++	detect_intereaction("levels", nil, level.name())
++	actor:iterate_inventory(function(_, obj)
++		detect_intereaction("items", obj)
++		return false
++	end, actor)
++end
++
++-- bind_stalker_ext sends the hit source as argument four on this IX-Ray build.
++local function on_hit(obj, amount, direction, who)
++	if interaction_enabled and who and amount > 0 then actor_on_feeling_anomaly(who) end
+ end
+ 
+--- Initialises callbacks for interactivity plugin.
+ function on_game_start()
+-	RegisterScriptCallback("actor_on_interaction",detect_intereaction)
++	reset_interactions()
++	RegisterScriptCallback("actor_on_interaction", detect_intereaction)
+ 	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+ 	RegisterScriptCallback("actor_on_update", actor_on_update)
++	RegisterScriptCallback("actor_on_net_destroy", reset_interactions)
++	RegisterScriptCallback("actor_on_leave_dialog", actor_on_leave_dialog)
++	RegisterScriptCallback("actor_on_item_take", actor_on_item_take)
++	RegisterScriptCallback("actor_on_hit_callback", on_hit)
+ end
+ 
+-----------------------
+------ Statistics -----
+-----------------------
+-
+ -- Counts how many articles currently exist.
+ function get_articles_count()
+-	local guide = ui_pda_encyclopedia_tab.get_ui()
++	local guide = ui_pda_encyclopedia_tab.get_content()
+ 	return guide.articles_count
+ end
+ 
+ -- Counts how many articles are locked.
+ function get_articles_locked_count()
+-	local guide = ui_pda_encyclopedia_tab.get_ui()
++	local guide = ui_pda_encyclopedia_tab.get_content()
+ 	return guide.articles_locked_count
+ end
+ 
+ -- Counts how many articles are unlocked.
+ function get_articles_unlocked_count()
+-	local guide = ui_pda_encyclopedia_tab.get_ui()
++	local guide = ui_pda_encyclopedia_tab.get_content()
+ 	return guide.articles_unlocked_count
+ end
+ 
+@@ -181,43 +176,34 @@ end
+ ----- Article Manipulation -----
+ --------------------------------
+ 
+--- Jumps straight to a specific article.
+--- Also returns the category and article indices.
+-function set_article(section)
+-	-- Instance of the guide object.
+-	local guide = ui_pda_encyclopedia_tab.get_ui()
+-	
+-	-- Return if no section exists.
+-	if not (section) then
+-		return
+-	end
+-	
+-	-- Discover the category of the article.
+-	local article = nil
+-	local category = nil
+-	for index_c = 1, #guide.categories do
+-		category = guide.categories[index_c]
+-		-- Determine if the article is in this category.
+-		if (category) then
+-			for index_a = 1, #category.articles do
+-				article = category.articles[index_a]
+-				-- Set the category and article if correct.
+-				if (article and article == section) then
+-					guide:SelectCategory(index_c)
+-					guide:SelectArticle(index_a)
+-					return index_a, index_c
+-				end
+-			end
++local function article_indices(section)
++	if not section then return end
++	local guide = ui_pda_encyclopedia_tab.get_content()
++	for c, category in ipairs(guide.categories) do
++		for a, id in ipairs(category.articles) do
++			if id == section then return a, c end
+ 		end
+ 	end
+ end
+ 
++-- Explicit requests may navigate. Automatic discoveries only change the data.
++function set_article(section)
++	local a, c = article_indices(section)
++	if a and c then
++		local ui = ui_pda_encyclopedia_tab.get_ui()
++		ui:SelectCategory(c)
++		ui:SelectArticle(a)
++	end
++	return a, c
++end
++
+ -- Unlocks an article for the player.
+ -- A random one will be chosen if none is specified.
+ function unlock_article(section, excluded)
++	if not db.actor then return end
+ 	excluded = excluded or {}
+ 	-- Instance of the guide object.
+-	local guide = ui_pda_encyclopedia_tab.get_ui()
++	local guide = ui_pda_encyclopedia_tab.get_content()
+ 	
+ 	-- Instance of the locked and unlocked article tables.
+ 	local locked_articles = guide.locked_articles
+@@ -284,7 +270,7 @@ function unlock_article(section, excluded)
+ 	--xr_statistic.increment_statistic("articles")
+ 	
+ 	-- Set the article and retrieve the indices.
+-	local index_a, index_c = set_article(section)
++	local index_a, index_c = article_indices(section)
+ 	if not (index_a and index_c) then return end
+ 	
+ 	-- Article and category texts.
+diff --git a/gamedata/scripts/dynamic_news_manager.script b/gamedata/scripts/dynamic_news_manager.script
+index 9c1dcde6272861be8d937e473b7813768f3443ba..046b18e2f81cf64788eb9904a02f6f8825c26448 100644
+--- a/gamedata/scripts/dynamic_news_manager.script
++++ b/gamedata/scripts/dynamic_news_manager.script
+@@ -72,46 +72,46 @@ function get_dynamic_news()
+ end
+ 
+ function destroy_dynamic_news()
++	delay = nil
+ 	if (instance) then 
+ 		instance:destroy()
+ 	end
+ 	instance = nil
+ end
+ 
+-function actor_on_first_update()
+-	delay = delay or time_global() + 3000
++local function enabled()
++	return GetRegistryValue("coc_core", "coc_dynamic_news", true) ~= false
++		and not (trx_da and IsLastStandMode())
+ end
+ 
+-function actor_on_update()
+-	if (delay and delay <= time_global()) then
+-		UnregisterScriptCallback("actor_on_first_update", actor_on_first_update)
+-		UnregisterScriptCallback("actor_on_update", actor_on_update)
+-		
+-		get_dynamic_news()
++function set_enabled(value)
++	if not value or not enabled() then
++		destroy_dynamic_news()
++	elseif instance then
+ 		update_options()
++	else
++		delay = delay or time_global() + 3000
+ 	end
+ end
+ 
++function actor_on_first_update()
++	set_enabled(enabled())
++end
++
++function actor_on_update()
++	if not delay or time_global() < delay then return end
++	if not db.actor or not db.actor:alive() then return end
++	delay = nil
++	if not enabled() then return end
++	get_dynamic_news()
++	update_options()
++end
++
+ function on_game_start()
+-    delay = nil
+-	
+ 	destroy_dynamic_news()
+-	
+-	if (GetRegistryValue("coc_core", "coc_dynamic_news", true) == false) then
+-		return 
+-	end
+-	
+-	if trx_da then -- Dead Air
+-		if IsLastStandMode() then
+-			return
+-		end
+-	end
+-		
+-	local function on_game_load()
+-		RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+-		RegisterScriptCallback("actor_on_update", actor_on_update)
+-	end 
+-	RegisterScriptCallback("on_game_load",on_game_load)
++	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
++	RegisterScriptCallback("actor_on_update", actor_on_update)
++	RegisterScriptCallback("actor_on_net_destroy", destroy_dynamic_news)
+ end
+ 
+ --==============================================< Class Declaring >==============================================
+@@ -121,7 +121,7 @@ function DynamicNewsManager:__init()
+ 	-- Get player's faction
+ 	local comm = db.actor:character_community()
+ 	if (comm ~= "actor") then 
+-		comm = comm:sub(7) -- remove 'actor_' prefix
++		comm = (comm or "stalker"):gsub("^actor_", "")
+ 	end
+ 	
+ 	self.channel_status = {
+diff --git a/gamedata/scripts/ixray_options_coc.script b/gamedata/scripts/ixray_options_coc.script
+index aee9757ca5ba6f21bacdabe8cacab8bc5028f746..bf618fb8769a9cfca9373097416ab1f413bf6209 100644
+--- a/gamedata/scripts/ixray_options_coc.script
++++ b/gamedata/scripts/ixray_options_coc.script
+@@ -63,13 +63,10 @@ function on_change_slot_hud(group, name, value, is_value_from_code)
+ end
+ 
+ function on_change_dynamic_news(group, name, value, is_value_from_code)
+-	if level.present() and dynamic_news_manager then 
+-		if value then 
+-			dynamic_news_manager.get_dynamic_news()
+-		else
+-			dynamic_news_manager.destroy_dynamic_news()
+-		end
+-	end
++	SetRegistryValue("coc_core", tostring(name), value)
++	-- The options registry can be populated while a level has no player yet.
++	if is_value_from_code or not level.present() or not db or not db.actor then return end
++	if dynamic_news_manager then dynamic_news_manager.set_enabled(value) end
+ end
+ 
+ function on_change_sleep_deprived(group, name, value, is_value_from_code)
+diff --git a/gamedata/scripts/pda.script b/gamedata/scripts/pda.script
+index a836f67b0833a7b5df66ebddaa1a4ee7805192c9..67b69c67820a90b90097d7a5990fb35813f6f1a9 100644
+--- a/gamedata/scripts/pda.script
++++ b/gamedata/scripts/pda.script
+@@ -19,6 +19,8 @@ function set_active_subdialog(section)
+         return nil
+ 	elseif (section == "eptLogs") then 
+         return nil
++	elseif (section == "eptIWPGuide") then
++		return ui_pda_encyclopedia_tab.get_ui()
+ 	elseif (section == "eptRelations") then 
+ 		return ui_pda_relations_tab.get_ui()
+ --	elseif (section == "eptContactsCoC") then
+diff --git a/gamedata/scripts/ui_pda_encyclopedia_tab.script b/gamedata/scripts/ui_pda_encyclopedia_tab.script
+index ff92b516d4af37c2486bd4f380101b0f914b9c15..fd87c674f8f0b857aa91d6ecbc4aa5f6d0ccf7e2 100644
+--- a/gamedata/scripts/ui_pda_encyclopedia_tab.script
++++ b/gamedata/scripts/ui_pda_encyclopedia_tab.script
+@@ -1,398 +1,420 @@
+---------------------------------
+------ Written by Darryl123 -----
+---------------------------------
+-
+-------------------------
+------ Constructors -----
+-------------------------
+-
+--- Encyclopedia interface.
+-class "pda_encyclopedia_tab" (CUIScriptWnd)
+-function pda_encyclopedia_tab:__init() super()
+-	-- Counters.
+-	self.articles_count = 0
+-	self.articles_locked_count = 0
+-	self.articles_unlocked_count = 0
+-
+-	-- Tables.
+-	self.categories = {}
+-	self.interactivity = {}
+-	self.locked_articles = {}
+-
+-	-- Tiering.
+-	self.highest_tier = 0
+-
+-	-- Plugin init.
+-	self:InitPlugin()
+-	self:InitPlugin2()
+-
+-	-- Interface init.
+-	self:InitControls()
+-	self:InitCallbacks()
+-	self:InitCategories()
+-end
+-
+--- Article and category items.
+-class "pda_encyclopedia_entry" (CUIListBoxItem)
+-function pda_encyclopedia_entry:__init() super(22)
+-	self.sect = self:GetTextItem()
+-	self.sect:SetWndRect(Frect():set(0, 0, 300, 22))
+-	self:SetTextColor(GetARGB(255, 216, 186, 140))
+-	self.sect:SetFont(GetFontLetterica18Russian())
+-	self.sect:SetWndSize(vector2():set(400, 22))
+-	self.sect:SetEllipsis(true)
+-end
+-
+--------------------------
+------ Miscellaneous -----
+--------------------------
+-
+--- Initialises the encyclopedia interface.
+-local SINGLETON = nil
+-function get_ui()
+-	SINGLETON = SINGLETON or pda_encyclopedia_tab()
+-	return SINGLETON
+-end
+-
+--- Finalizes the encyclopedia interface.
+-function pda_encyclopedia_tab:__finalize()
+-	SINGLETON = nil 
+-end
+-
+----------------------
+------ Callbacks -----
+----------------------
+-
+--- Called when the "images above text" checkbox is clicked.
+-function pda_encyclopedia_tab:SaveCheckBoxSettings()
+-	-- Write the updated value to axr_options so it is remembered.
+-	axr_main.config:w_value("pda_encyclopedia", "images_above_text",  self.image_checkbox:GetCheck())
+-	axr_main.config:w_value("pda_encyclopedia", "display_messages",  self.message_checkbox:GetCheck())
+-	axr_main.config:save()
+-end
+-
+--- Called when an article is selected.
+-function pda_encyclopedia_tab:SelectArticle(index_a)
+-	-- GetSelectedIndex() starts counting at 0.
+-	index_a = index_a or (self.article_list:GetSelectedIndex() + 1)
+-	index_c = (self.category_list:GetSelectedIndex() + 1)
+-
+-	-- Establish the section of the article selected.
+-	local category = self.categories[index_c]
+-	local section = category and category.articles[index_a] or nil
+-	if not (section) then return end
+-
+-	-- Calls to this method may require a forced index change.
+-	-- This is only to update the selection visually after an unlock.
+-	self.article_list:SetSelectedIndex(index_a - 1)
+-	self.category_list:SetSelectedIndex(index_c - 1)
+-
+-	-- Load the article text and image if it is unlocked.
+-	local locked = (self.locked_articles[section] ~= nil)
+-	local images_above_text = self.image_checkbox:GetCheck()
+-	if (not locked) then
+-		-- Set the article's text.
+-		self.information:SetText(game.translate_string(section .. "_text"))
+-
+-		-- Set the article's image.
+-		-- A bit hacky, but to allow for dynamic width/height we have to initialise the texture twice.
+-		-- We load the texture, grab its dimensions, set the window size then reinitialise it a second time.
+-		-- If we don't do this then for whatever weird and wonderful reason the image refuses to draw on the UI.
+-		self.image:InitTexture(section .. "_image")
+-
+-		-- Grab the dimensions of the image to resize the container.
+-		local image_width = self.image:GetTextureRect().x2 - self.image:GetTextureRect().x1
+-		local image_height = self.image:GetTextureRect().y2 - self.image:GetTextureRect().y1
+-
+-		-- Offset is used to add "padding" around the image when text is present.
+-		-- If images appear above text and there is no height to the image, then use no offset.
+-		local image_offset = images_above_text and (image_height > 0 and 7 or 0) or (image_height > 0 and 15 or 0)
+-
+-		-- Resize the image and container, and then reinitialise the texture so it gets drawn.
+-		-- The x_coefficient variable is used to fix image stretchiness when using widescreen resolutions.
+-		local x_coefficient = (device().height / device().width) / (768 / 1024)
+-		self.image_container:SetWndSize(vector2():set(image_width, image_height + image_offset))
+-		self.image:SetWndSize(vector2():set(image_width * x_coefficient, image_height))
+-		self.image:SetStretchTexture(true)
+-		self.image:InitTexture(section .. "_image")
+-	else
+-		self.information:SetText(game.translate_string("pda_encyclopedia_locked_text"))
+-	end
+-
+-	-- Same reasoning as the offset for the image height.
+-	-- Creates a "better-looking" padding between the text and the image.
+-	local information_offset = images_above_text and 10 or 3
+-
+-	-- Adjust the text component size.
+-	self.information:AdjustHeightToText()
+-	self.information:SetWndSize(vector2():set(self.information:GetWidth(), self.information:GetHeight() + information_offset))
+-
+-	-- Clear the scrollbar.
+-	self.scrollbar:Clear()
+-
+-	-- Add the image above text depending on checkbox.
+-	if (not locked and images_above_text) then
+-		self.scrollbar:AddWindow(self.image_container, true)
+-		self.image_container:SetAutoDelete(false)
+-		self.image:SetAutoDelete(false)
+-	end
+-
+-	-- Add the text to the article window.
+-	self.scrollbar:AddWindow(self.information, true)
+-	self.information:SetAutoDelete(false)
+-
+-	-- Add the image below text depending on checkbox.
+-	if not (locked or images_above_text) then
+-		self.scrollbar:AddWindow(self.image_container, true)
+-		self.image_container:SetAutoDelete(false)
+-		self.image:SetAutoDelete(false)
+-	end
+-end
+-
+--- Called when a category is selected.
+-function pda_encyclopedia_tab:SelectCategory(index)
+-	-- GetSelectedIndex() starts counting at 0.
+-	index = index or (self.category_list:GetSelectedIndex() + 1)
+-	self.category_list:SetSelectedIndex(index - 1)
+-
+-	-- Initialise the category's articles.
+-	local category = self.categories[index]
+-	
+-	self:InitArticles(category)
+-	self.scrollbar:Clear()
+-end
+-
+---------------------------
+------ Initialisation -----
+---------------------------
+-
+--- Add all of the required articles to a list box.
+--- Called when selecting a category, do not call via constructor.
+-function pda_encyclopedia_tab:InitArticles(category)
+-	-- Blank the article list before changing category.
+-    self.article_list:RemoveAll()
+-
+-	-- Return if the articles table cannot be retrieved.
+-    local articles = category and category.articles or nil
+-    if not articles then return end
+-
+-    for i = 1, #articles do
+-        local item = pda_encyclopedia_entry()
+-        local section = articles[i]
+-        if section then
+-            if self.locked_articles[section] then
+-                item.sect:SetText(game.translate_string("pda_encyclopedia_locked"))
+-            else
+-                item.sect:SetText(game.translate_string(section))
+-            end
+-            self.article_list:AddExistingItem(item)
+-        end
+-    end
+-end
+-
+--- Add the callbacks for the article and category lists.
+-function pda_encyclopedia_tab:InitCallbacks()
+-	self:AddCallback("images_above_text", ui_events.BUTTON_CLICKED, self.SaveCheckBoxSettings, self)
+-	self:AddCallback("display_messages", ui_events.BUTTON_CLICKED, self.SaveCheckBoxSettings, self)
+-	self:AddCallback("article_list", ui_events.LIST_ITEM_SELECT, self.SelectArticle, self)
+-	self:AddCallback("category_list", ui_events.LIST_ITEM_SELECT, self.SelectCategory, self)
+-end
+-
+--- Add all of the required categories to a list box.
+-function pda_encyclopedia_tab:InitCategories()
+-	local item = nil
+-	local section = nil
+-	self.category_list:RemoveAll()
+-	for i = 1, #self.categories do
+-		item = pda_encyclopedia_entry()
+-		section = self.categories[i].section
+-		if (section) then
+-			item.sect:SetText(game.translate_string(section))
+-			self.category_list:AddExistingItem(item)
+-		end
+-	end
+-end
+-
+--- Create the interface.
+-function pda_encyclopedia_tab:InitControls()
+-	local xml = CScriptXmlInit()
+-	xml:ParseFile("pda_encyclopedia.xml")
+-
+-	-- Main frame.
+-	self:SetWndRect(Frect():set(0, 0, 1024, 768))
+-	xml:InitFrame("frame1", self)
+-	xml:InitFrame("frame2", self)
+-	xml:InitFrame("border", self)
+-	xml:InitStatic("frame1:caption", self)
+-
+-	-- "Images on top" checkbox.
+-	self.image_checkbox = xml:InitCheck("image_checkbox", self)
+-	self.image_checkbox:SetCheck(axr_main.config:r_value("pda_encyclopedia", "images_above_text", 1, true))
+-	self:Register(self.image_checkbox, "images_above_text")
+-
+-	-- "Show messages" checkbox.
+-	self.message_checkbox = xml:InitCheck("message_checkbox", self)
+-	self.message_checkbox:SetCheck(axr_main.config:r_value("pda_encyclopedia", "display_messages", 1, true))
+-	self:Register(self.message_checkbox, "display_messages")
+-
+-	-- Article and category lists.
+-	self.article_list = xml:InitListBox("article_list", self)
+-	self:Register(self.article_list, "article_list")
+-	self.category_list = xml:InitListBox("category_list", self)
+-	self:Register(self.category_list, "category_list")
+-
+-	-- Text information, footer image (and container), and the scrollbar.
+-	self.information = xml:InitTextWnd("description:information", nil)
+-	self.image_container = xml:InitStatic("description:image_container", nil)
+-	self.image = xml:InitStatic("description:image_container:image", self.image_container)
+-	self.scrollbar = xml:InitScrollView("description:scrollbar", self)
+-
+-	-- Add components to the scrollbar.
+-	self.scrollbar:AddWindow(self.information, true)
+-	self.scrollbar:AddWindow(self.image_container, true)
+-
+-	-- Prevent components being deleted while used.
+-	self.information:SetAutoDelete(false)
+-	self.image_container:SetAutoDelete(false)
+-	self.image:SetAutoDelete(false)
+-end
+-
+--- Load the encyclopedia content plugin.
+-function pda_encyclopedia_tab:InitPlugin()
+-	-- Return if the encyclopedia plugin does not exist.
+-	local ini = ini_file("plugins\\encyclopedia.ltx")
+-	local plugin_section = "encyclopedia"
+-	if not (ini:section_exist(plugin_section)) then
+-		printf("Encyclopedia section \"" .. plugin_section .. "\" does not exist.")
+-		return
+-	end
+-
+-	-- Create a table for each encyclopedia category.
+-	local line_count = ini:line_count(plugin_section) or 0
+-	for i = 0, line_count - 1 do
+-		local junk1, section, junk2 = ini:r_line(plugin_section, i, "", "")
+-		self.categories[i + 1] = { section = section }
+-	end
+-
+-	table.sort(self.categories, function(a, b)
+-		return game.translate_string(a.section) < game.translate_string(b.section)
+-	end)
+-
+-	-- Handles each individual article.
+-	local unlocked_articles = xr_statistic.actor_articles
+-	local function handle_article(section, value)
+-		-- Information about the article.
+-		local disabled = nil
+-		local tier = 0
+-		local unlocked = nil
+-
+-		-- Game mode toggles.
+-		local modes = { -->>
+-			["azazel"] = true,
+-			["debug"] = true,
+-			["dev_debug"] = true,
+-			["ironman"] = true,
+-			["story"] = true,
+-			["survival"] = true
+-		}
+-
+-		-- Check each value attached to the article.
+-		if (value) then
+-			for k, v in string.gmatch(value, "([%w_%-%s%.]+)=([%w_%-%s%.]+)") do
+-				-- Value read from article flag.
+-				local v_bool = ((tonumber(v) or 0) ~= 0)
+-				local v_numb = (tonumber(v) or 0)
+-				-- Unlocks the article by default.
+-				if (k == "unlocked") then
+-					unlocked = v_bool
+-				-- Tiers the article.
+-				elseif (k == "tier") then
+-					tier = v_numb > 0 and v_numb or 0
+-				-- Enables/disables article based on game mode.
+-				elseif (not disabled) then
+-					for k2, v2 in pairs(modes) do
+-						if (k == k2) then
+-							if (v2 and not v_bool) or (v_bool and not v2) then
+-								disabled = true
+-								break
+-							end
+-						end
+-					end
+-				end
+-			end
+-		end
+-
+-		-- Prevents the article being added.
+-		if (disabled) then
+-			return false
+-		end
+-
+-		-- Update the tiering information.
+-		self.highest_tier = tier > self.highest_tier and tier or self.highest_tier
+-
+-		-- Lock or unlock the appropriate articles.
+-		if (unlocked or unlocked_articles[section]) then
+-			unlocked_articles[section] = true
+-		else
+-			self.locked_articles[section] = tier
+-			self.articles_locked_count = self.articles_locked_count + 1
+-		end
+-
+-		-- Article can be added.
+-		return true
+-	end
+-
+-	-- Fill the categories with their articles.
+-	for i = 1, #self.categories do
+-		if (ini:section_exist(self.categories[i].section)) then
+-			line_count = ini:line_count(self.categories[i].section) or 0
+-			self.categories[i].articles = {}
+-			for j = 0, line_count - 1 do
+-				local junk1, section, value = ini:r_line(self.categories[i].section, j, "", "")
+-				if (handle_article(section, value) == true) then
+-					table.insert(self.categories[i].articles, section)
+-					self.articles_count = self.articles_count + 1
+-				end
+-			end
+-			table.sort(self.categories[i].articles, function(a, b)
+-				return game.translate_string(a) < game.translate_string(b)
+-			end)
+-		else printf("Encyclopedia category \"" .. self.categories[i].section .. "\" does not exist.") end
+-	end
+-
+-	-- Calculate how many articles must logically be unlocked.
+-	self.articles_unlocked_count = (self.articles_count - self.articles_locked_count)
+-end
+-
+--- Load the encyclopedia interactivity plugin.
+-function pda_encyclopedia_tab:InitPlugin2()
+-	-- Return if the encyclopedia interactivity plugin does not exist.
+-	local ini = ini_file("plugins\\encyclopedia_interactivity.ltx")
+-	local plugin_section = "encyclopedia_interactivity"
+-	if not (ini:section_exist(plugin_section)) then
+-		printf("Encyclopedia interactivity section \"" .. plugin_section .. "\" does not exist.")
+-		return
+-	end
+-
+-	-- Create a match-list of each key with a section.
+-	local plugin_sections = {}
+-	local line_count = ini:line_count(plugin_section) or 0
+-	for i = 0, line_count - 1 do
+-		local junk1, section, value = ini:r_line(plugin_section, i, "", "")
+-		plugin_sections[section] = value
+-	end
+-
+-	-- Create a table for each key, and fill it with its contents.
+-	for match_key, match_section in pairs (plugin_sections) do
+-		self.interactivity[match_key] = {}
+-		line_count = ini:line_count(match_section) or 0
+-		for i = 0, line_count - 1 do
+-			local junk1, section, value = ini:r_line(match_section, i, "", "")
+-			local values = alun_utils.str_explode(value, ",")
+-			self.interactivity[match_key][section] = {}
+-			for j = 1, #values do
+-				table.insert(self.interactivity[match_key][section], values[j])
+-			end
+-		end
+-	end
++--------------------------------
++----- Written by Darryl123 -----
++--------------------------------
++
++------------------------
++----- Constructors -----
++------------------------
++
++-- The actor can unlock entries before the PDA has ever been displayed.
++-- Never allocate UI controls from inventory or first-update callbacks.
++local init_plugin, init_plugin2
++local content, owner
++function get_content()
++	local articles = xr_statistic.actor_articles
++	if content and owner == articles then return content end
++	local model = {
++		articles_count = 0, articles_locked_count = 0, articles_unlocked_count = 0,
++		highest_tier = 0, categories = {}, interactivity = {}, locked_articles = {}
++	}
++	init_plugin(model)
++	init_plugin2(model)
++	content, owner = model, articles
++	return model
++end
++
++class "pda_encyclopedia_tab" (CUIScriptWnd)
++function pda_encyclopedia_tab:__init() super()
++	self.content = get_content()
++	self.categories = self.content.categories
++	self.locked_articles = self.content.locked_articles
++	self.shown_count = self.content.articles_unlocked_count
++
++	-- Interface init.
++	self:InitControls()
++	self:InitCallbacks()
++	self:InitCategories()
++end
++
++-- Article and category items.
++class "pda_encyclopedia_entry" (CUIListBoxItem)
++function pda_encyclopedia_entry:__init() super(22)
++	self.sect = self:GetTextItem()
++	self.sect:SetWndRect(Frect():set(0, 0, 300, 22))
++	self:SetTextColor(GetARGB(255, 216, 186, 140))
++	self.sect:SetFont(GetFontLetterica18Russian())
++	self.sect:SetWndSize(vector2():set(400, 22))
++	self.sect:SetEllipsis(true)
++end
++
++-------------------------
++----- Miscellaneous -----
++-------------------------
++
++-- Initialises the encyclopedia interface.
++local SINGLETON = nil
++function get_ui()
++	local model = get_content()
++	if not SINGLETON or SINGLETON.content ~= model then
++		SINGLETON = pda_encyclopedia_tab()
++	elseif SINGLETON.shown_count ~= model.articles_unlocked_count then
++		local ui = SINGLETON
++		local cat = ui.category_list:GetSelectedIndex() + 1
++		local entry = ui.article_list:GetSelectedIndex() + 1
++		if model.categories[cat] then
++			ui:SelectCategory(cat)
++			if model.categories[cat].articles[entry] then ui:SelectArticle(entry) end
++		end
++		ui.shown_count = model.articles_unlocked_count
++	end
++	return SINGLETON
++end
++
++function pda_encyclopedia_tab:__finalize()
++	if SINGLETON == self then SINGLETON = nil end
++end
++
++---------------------
++----- Callbacks -----
++---------------------
++
++-- Called when the "images above text" checkbox is clicked.
++function pda_encyclopedia_tab:SaveCheckBoxSettings()
++	-- Write the updated value to axr_options so it is remembered.
++	axr_main.config:w_value("pda_encyclopedia", "images_above_text",  self.image_checkbox:GetCheck())
++	axr_main.config:w_value("pda_encyclopedia", "display_messages",  self.message_checkbox:GetCheck())
++	axr_main.config:save()
++end
++
++-- Called when an article is selected.
++function pda_encyclopedia_tab:SelectArticle(index_a)
++	-- GetSelectedIndex() starts counting at 0.
++	index_a = index_a or (self.article_list:GetSelectedIndex() + 1)
++	local index_c = (self.category_list:GetSelectedIndex() + 1)
++
++	-- Establish the section of the article selected.
++	local category = self.categories[index_c]
++	local section = category and category.articles[index_a] or nil
++	if not (section) then return end
++
++	-- Calls to this method may require a forced index change.
++	-- This is only to update the selection visually after an unlock.
++	self.article_list:SetSelectedIndex(index_a - 1)
++	self.category_list:SetSelectedIndex(index_c - 1)
++
++	-- Load the article text and image if it is unlocked.
++	local locked = (self.locked_articles[section] ~= nil)
++	local images_above_text = self.image_checkbox:GetCheck()
++	if (not locked) then
++		-- Set the article's text.
++		self.information:SetText(game.translate_string(section .. "_text"))
++
++		-- Set the article's image.
++		-- A bit hacky, but to allow for dynamic width/height we have to initialise the texture twice.
++		-- We load the texture, grab its dimensions, set the window size then reinitialise it a second time.
++		-- If we don't do this then for whatever weird and wonderful reason the image refuses to draw on the UI.
++		self.image:InitTexture(section .. "_image")
++
++		-- Grab the dimensions of the image to resize the container.
++		local image_width = self.image:GetTextureRect().x2 - self.image:GetTextureRect().x1
++		local image_height = self.image:GetTextureRect().y2 - self.image:GetTextureRect().y1
++
++		-- Offset is used to add "padding" around the image when text is present.
++		-- If images appear above text and there is no height to the image, then use no offset.
++		local image_offset = images_above_text and (image_height > 0 and 7 or 0) or (image_height > 0 and 15 or 0)
++
++		-- Resize the image and container, and then reinitialise the texture so it gets drawn.
++		-- The x_coefficient variable is used to fix image stretchiness when using widescreen resolutions.
++		local x_coefficient = (device().height / device().width) / (768 / 1024)
++		local available = math.max(1, self.information:GetWidth() - 10)
++		if image_width * x_coefficient > available then
++			local scale = available / (image_width * x_coefficient)
++			image_width, image_height = image_width * scale, image_height * scale
++		end
++		self.image_container:SetWndSize(vector2():set(image_width * x_coefficient, image_height + image_offset))
++		self.image:SetWndSize(vector2():set(image_width * x_coefficient, image_height))
++		self.image:SetStretchTexture(true)
++		self.image:InitTexture(section .. "_image")
++	else
++		self.information:SetText(game.translate_string("pda_encyclopedia_locked_text"))
++	end
++
++	-- Same reasoning as the offset for the image height.
++	-- Creates a "better-looking" padding between the text and the image.
++	local information_offset = images_above_text and 10 or 3
++
++	-- Adjust the text component size.
++	self.information:AdjustHeightToText()
++	self.information:SetWndSize(vector2():set(self.information:GetWidth(), self.information:GetHeight() + information_offset))
++
++	-- Clear the scrollbar.
++	self.scrollbar:Clear()
++
++	-- Add the image above text depending on checkbox.
++	if (not locked and images_above_text) then
++		self.scrollbar:AddWindow(self.image_container, true)
++		self.image_container:SetAutoDelete(false)
++		self.image:SetAutoDelete(false)
++	end
++
++	-- Add the text to the article window.
++	self.scrollbar:AddWindow(self.information, true)
++	self.information:SetAutoDelete(false)
++
++	-- Add the image below text depending on checkbox.
++	if not (locked or images_above_text) then
++		self.scrollbar:AddWindow(self.image_container, true)
++		self.image_container:SetAutoDelete(false)
++		self.image:SetAutoDelete(false)
++	end
++end
++
++-- Called when a category is selected.
++function pda_encyclopedia_tab:SelectCategory(index)
++	-- GetSelectedIndex() starts counting at 0.
++	index = index or (self.category_list:GetSelectedIndex() + 1)
++	self.category_list:SetSelectedIndex(index - 1)
++
++	-- Initialise the category's articles.
++	local category = self.categories[index]
++	
++	self:InitArticles(category)
++	self.scrollbar:Clear()
++end
++
++--------------------------
++----- Initialisation -----
++--------------------------
++
++-- Add all of the required articles to a list box.
++-- Called when selecting a category, do not call via constructor.
++function pda_encyclopedia_tab:InitArticles(category)
++	-- Blank the article list before changing category.
++    self.article_list:RemoveAll()
++
++	-- Return if the articles table cannot be retrieved.
++    local articles = category and category.articles or nil
++    if not articles then return end
++
++    for i = 1, #articles do
++        local item = pda_encyclopedia_entry()
++        local section = articles[i]
++        if section then
++            if self.locked_articles[section] then
++                item.sect:SetText(game.translate_string("pda_encyclopedia_locked"))
++            else
++                item.sect:SetText(game.translate_string(section))
++            end
++            item.sect:SetWndSize(vector2():set(math.max(1, self.article_list:GetWidth() - 20), 22))
++			self.article_list:AddExistingItem(item)
++        end
++    end
++end
++
++-- Add the callbacks for the article and category lists.
++function pda_encyclopedia_tab:InitCallbacks()
++	self:AddCallback("images_above_text", ui_events.BUTTON_CLICKED, self.SaveCheckBoxSettings, self)
++	self:AddCallback("display_messages", ui_events.BUTTON_CLICKED, self.SaveCheckBoxSettings, self)
++	self:AddCallback("article_list", ui_events.LIST_ITEM_SELECT, self.SelectArticle, self)
++	self:AddCallback("category_list", ui_events.LIST_ITEM_SELECT, self.SelectCategory, self)
++end
++
++-- Add all of the required categories to a list box.
++function pda_encyclopedia_tab:InitCategories()
++	local item = nil
++	local section = nil
++	self.category_list:RemoveAll()
++	for i = 1, #self.categories do
++		item = pda_encyclopedia_entry()
++		section = self.categories[i].section
++		if (section) then
++			item.sect:SetText(game.translate_string(section))
++			item.sect:SetWndSize(vector2():set(math.max(1, self.category_list:GetWidth() - 20), 22))
++			self.category_list:AddExistingItem(item)
++		end
++	end
++end
++
++-- Create the interface.
++function pda_encyclopedia_tab:InitControls()
++	local xml = CScriptXmlInit()
++	xml:ParseFile("pda_encyclopedia.xml")
++
++	-- Main frame.
++	self:SetWndRect(Frect():set(0, 0, 1024, 768))
++	xml:InitFrame("frame1", self)
++	xml:InitFrame("frame2", self)
++	xml:InitFrame("border", self)
++	xml:InitStatic("frame1:caption", self)
++
++	-- "Images on top" checkbox.
++	self.image_checkbox = xml:InitCheck("image_checkbox", self)
++	self.image_checkbox:SetCheck(axr_main.config:r_value("pda_encyclopedia", "images_above_text", 1, true))
++	self:Register(self.image_checkbox, "images_above_text")
++
++	-- "Show messages" checkbox.
++	self.message_checkbox = xml:InitCheck("message_checkbox", self)
++	self.message_checkbox:SetCheck(axr_main.config:r_value("pda_encyclopedia", "display_messages", 1, true))
++	self:Register(self.message_checkbox, "display_messages")
++
++	-- Article and category lists.
++	self.article_list = xml:InitListBox("article_list", self)
++	self:Register(self.article_list, "article_list")
++	self.category_list = xml:InitListBox("category_list", self)
++	self:Register(self.category_list, "category_list")
++
++	-- Text information, footer image (and container), and the scrollbar.
++	self.information = xml:InitTextWnd("description:information", nil)
++	self.image_container = xml:InitStatic("description:image_container", nil)
++	self.image = xml:InitStatic("description:image_container:image", self.image_container)
++	self.scrollbar = xml:InitScrollView("description:scrollbar", self)
++
++	-- Add components to the scrollbar.
++	self.scrollbar:AddWindow(self.information, true)
++	self.scrollbar:AddWindow(self.image_container, true)
++
++	-- Prevent components being deleted while used.
++	self.information:SetAutoDelete(false)
++	self.image_container:SetAutoDelete(false)
++	self.image:SetAutoDelete(false)
++end
++
++-- Load the encyclopedia content plugin.
++init_plugin = function(self)
++	-- Return if the encyclopedia plugin does not exist.
++	local ini = ini_file("plugins\\encyclopedia.ltx")
++	local plugin_section = "encyclopedia"
++	if not (ini:section_exist(plugin_section)) then
++		printf("Encyclopedia section \"" .. plugin_section .. "\" does not exist.")
++		return
++	end
++
++	-- Create a table for each encyclopedia category.
++	local line_count = ini:line_count(plugin_section) or 0
++	for i = 0, line_count - 1 do
++		local junk1, section, junk2 = ini:r_line(plugin_section, i, "", "")
++		self.categories[i + 1] = { section = section, articles = {} }
++	end
++
++	table.sort(self.categories, function(a, b)
++		return game.translate_string(a.section) < game.translate_string(b.section)
++	end)
++
++	-- Handles each individual article.
++	local unlocked_articles = xr_statistic.actor_articles
++	local function handle_article(section, value)
++		-- Information about the article.
++		local disabled = nil
++		local tier = 0
++		local unlocked = nil
++
++		-- Game mode toggles.
++		local modes = { -->>
++			["azazel"] = true,
++			["debug"] = true,
++			["dev_debug"] = true,
++			["ironman"] = true,
++			["story"] = true,
++			["survival"] = true
++		}
++
++		-- Check each value attached to the article.
++		if (value) then
++			for k, v in string.gmatch(value, "([%w_%-%.]+)%s*=%s*([%w_%-%.]+)") do
++				-- Value read from article flag.
++				local v_bool = ((tonumber(v) or 0) ~= 0)
++				local v_numb = (tonumber(v) or 0)
++				-- Unlocks the article by default.
++				if (k == "unlocked") then
++					unlocked = v_bool
++				-- Tiers the article.
++				elseif (k == "tier") then
++					tier = v_numb > 0 and v_numb or 0
++				-- Enables/disables article based on game mode.
++				elseif (not disabled) then
++					for k2, v2 in pairs(modes) do
++						if (k == k2) then
++							if (v2 and not v_bool) or (v_bool and not v2) then
++								disabled = true
++								break
++							end
++						end
++					end
++				end
++			end
++		end
++
++		-- Prevents the article being added.
++		if (disabled) then
++			return false
++		end
++
++		-- Update the tiering information.
++		self.highest_tier = tier > self.highest_tier and tier or self.highest_tier
++
++		-- Lock or unlock the appropriate articles.
++		if (unlocked or unlocked_articles[section]) then
++			unlocked_articles[section] = true
++		else
++			self.locked_articles[section] = tier
++			self.articles_locked_count = self.articles_locked_count + 1
++		end
++
++		-- Article can be added.
++		return true
++	end
++
++	-- Fill the categories with their articles.
++	for i = 1, #self.categories do
++		if (ini:section_exist(self.categories[i].section)) then
++			line_count = ini:line_count(self.categories[i].section) or 0
++			self.categories[i].articles = {}
++			for j = 0, line_count - 1 do
++				local junk1, section, value = ini:r_line(self.categories[i].section, j, "", "")
++				if (handle_article(section, value) == true) then
++					table.insert(self.categories[i].articles, section)
++					self.articles_count = self.articles_count + 1
++				end
++			end
++			table.sort(self.categories[i].articles, function(a, b)
++				return game.translate_string(a) < game.translate_string(b)
++			end)
++		else printf("Encyclopedia category \"" .. self.categories[i].section .. "\" does not exist.") end
++	end
++
++	-- Calculate how many articles must logically be unlocked.
++	self.articles_unlocked_count = (self.articles_count - self.articles_locked_count)
++end
++
++-- Load the encyclopedia interactivity plugin.
++init_plugin2 = function(self)
++	-- Return if the encyclopedia interactivity plugin does not exist.
++	local ini = ini_file("plugins\\encyclopedia_interactivity.ltx")
++	local plugin_section = "encyclopedia_interactivity"
++	if not (ini:section_exist(plugin_section)) then
++		printf("Encyclopedia interactivity section \"" .. plugin_section .. "\" does not exist.")
++		return
++	end
++
++	-- Create a match-list of each key with a section.
++	local plugin_sections = {}
++	local line_count = ini:line_count(plugin_section) or 0
++	for i = 0, line_count - 1 do
++		local junk1, section, value = ini:r_line(plugin_section, i, "", "")
++		plugin_sections[section] = value
++	end
++
++	-- Create a table for each key, and fill it with its contents.
++	for match_key, match_section in pairs (plugin_sections) do
++		self.interactivity[match_key] = {}
++		line_count = ini:line_count(match_section) or 0
++		for i = 0, line_count - 1 do
++			local junk1, section, value = ini:r_line(match_section, i, "", "")
++			local values = alun_utils.str_explode(value or "", ",")
++			self.interactivity[match_key][section] = {}
++			for j = 1, #values do
++				table.insert(self.interactivity[match_key][section], values[j])
++			end
++		end
++	end
+ end
+\ No newline at end of file
+diff --git a/gamedata/scripts/xr_statistic.script b/gamedata/scripts/xr_statistic.script
+index 7af29e7f5b1d00e1210d2ec44be921772734ec7d..00b596fcd7906551c53ae62a7b0a0838f2f6dfc7 100644
+--- a/gamedata/scripts/xr_statistic.script
++++ b/gamedata/scripts/xr_statistic.script
+@@ -161,6 +161,7 @@ artefacts_table = {
+ }
+ 
+ taken_artefacts = {}
++actor_articles = {}
+ 
+ function on_game_start()
+ 	RegisterScriptCallback("on_game_load",on_game_load)
+@@ -204,13 +205,24 @@ function save_state(data)
+ 	data.xr_statistic.actor_statistic = actor_statistic
+ 	data.xr_statistic.artefacts_table = artefacts_table
+ 	data.xr_statistic.taken_artefacts = taken_artefacts
++	data.xr_statistic.actor_articles = {}
++	for id, unlocked in pairs(actor_articles) do
++		if unlocked then data.xr_statistic.actor_articles[id] = true end
++	end
+ 	data.xr_statistic.weapons_table = weapons_table
+ end
+ 
+ function load_state(data)
+-	if not (data.xr_statistic) then
+-		return
++	local stats = data and data.xr_statistic
++	-- A save without encyclopedia data starts with its own collection.
++	actor_articles = {}
++	if type(stats) ~= "table" then return end
++	if type(stats.actor_articles) == "table" then
++		for id, unlocked in pairs(stats.actor_articles) do
++			if unlocked and type(id) == "string" then actor_articles[id] = true end
++		end
+ 	end
++	if type(stats.actor_statistic) ~= "table" then stats.actor_statistic = {} end
+ 	-- previous save compatibility
+ 	for i,j in pairs(actor_statistic) do
+ 		if data.xr_statistic.actor_statistic[i] == nil then
+diff --git a/gamedata/shaders/d3d11/models_lightplanes_bulb.lua b/gamedata/shaders/d3d11/models_lightplanes_bulb.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..86820ba2fb156ae57d2fcbca9eda273ca83563d3
+--- /dev/null
++++ b/gamedata/shaders/d3d11/models_lightplanes_bulb.lua
+@@ -0,0 +1,11 @@
++function normal(shader, t_base, t_second, t_detail)
++    shader:begin("model_distort_inv", "base_lplanes")
++        :fog(false)
++        :zb(true, false)
++        :blend(true, blend.srcalpha, blend.one)
++        :aref(true, 0)
++        :sorting(2, true)
++    --shader:sampler	("s_base")      :texture  (t_base)
++    shader:dx10texture("s_base", t_base)
++    shader:dx10sampler("smp_base")
++end
+diff --git a/gamedata/shaders/d3d11/models_nglass.lua b/gamedata/shaders/d3d11/models_nglass.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..9ba7b1ae3067286f1f105fcbdc3a5fa4b43126ff
+--- /dev/null
++++ b/gamedata/shaders/d3d11/models_nglass.lua
+@@ -0,0 +1,38 @@
++function normal(shader, t_base, t_second, t_detail)
++    shader:begin("deffer_model", "forward_base")
++        :fog(true)
++        :zb(true, false)
++        :blend(true, blend.srcalpha, blend.invsrcalpha)
++        :aref(true, 0)
++        :sorting(3, true)
++
++    shader:dx10texture("s_base", t_base)
++
++    shader:dx10texture("env_s0", "$user$env_s0")
++    shader:dx10texture("env_s1", "$user$env_s1")
++
++    shader:dx10texture("sky_s0", "$user$sky0")
++    shader:dx10texture("sky_s1", "$user$sky1")
++
++    shader:dx10texture("s_material", "$user$material")
++    shader:dx10texture("s_smap_sun", "$user$smap_depth_sun")
++
++    shader:dx10sampler("smp_base")
++    shader:dx10sampler("smp_linear")
++    shader:dx10sampler("smp_smap")
++    shader:dx10sampler("smp_rtlinear")
++    shader:dx10sampler("smp_material")
++end
++
++function l_special(shader, t_base, t_second, t_detail)
++    shader:begin("model_distort4glass", "particle_distort_hard")
++        :sorting(3, true)
++        :blend(true, blend.srcalpha, blend.invsrcalpha)
++        :zb(true, false)
++        :fog(false)
++        :distort(true)
++
++    shader:dx10texture("s_base", t_base)
++    shader:dx10texture("s_distort", "pfx\\pfx_dist_glass")
++    shader:dx10sampler("smp_linear")
++end
+diff --git a/gamedata/shaders/d3d11/models_selflight_bulb.lua b/gamedata/shaders/d3d11/models_selflight_bulb.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..4a226542811f766f9aca2bc7ba21bd071f1fa434
+--- /dev/null
++++ b/gamedata/shaders/d3d11/models_selflight_bulb.lua
+@@ -0,0 +1,18 @@
++function normal(shader, t_base, t_second, t_detail)
++    shader:begin("deffer_model", "deffer_base")
++        :fog(false)
++        :emissive(true)
++    shader:dx10texture("s_base", t_base)
++    shader:dx10sampler("smp_base")
++    shader:dx10stencil(true, cmp_func.always, 255, 127, stencil_op.keep, stencil_op.replace, stencil_op.keep)
++    shader:dx10stencil_ref(1)
++end
++
++function l_special(shader, t_base, t_second, t_detail)
++    shader:begin("deffer_model", "accum_emissive")
++        :zb(true, false)
++        :fog(false)
++        :emissive(true)
++    shader:dx10texture("s_base", t_base)
++    shader:dx10sampler("smp_base")
++end
+diff --git a/gamedata/shaders/d3d11/models_selflightf_bulb.lua b/gamedata/shaders/d3d11/models_selflightf_bulb.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..4a226542811f766f9aca2bc7ba21bd071f1fa434
+--- /dev/null
++++ b/gamedata/shaders/d3d11/models_selflightf_bulb.lua
+@@ -0,0 +1,18 @@
++function normal(shader, t_base, t_second, t_detail)
++    shader:begin("deffer_model", "deffer_base")
++        :fog(false)
++        :emissive(true)
++    shader:dx10texture("s_base", t_base)
++    shader:dx10sampler("smp_base")
++    shader:dx10stencil(true, cmp_func.always, 255, 127, stencil_op.keep, stencil_op.replace, stencil_op.keep)
++    shader:dx10stencil_ref(1)
++end
++
++function l_special(shader, t_base, t_second, t_detail)
++    shader:begin("deffer_model", "accum_emissive")
++        :zb(true, false)
++        :fog(false)
++        :emissive(true)
++    shader:dx10texture("s_base", t_base)
++    shader:dx10sampler("smp_base")
++end
+diff --git a/gamedata/shaders/d3d11/models_selflightl_bulb.lua b/gamedata/shaders/d3d11/models_selflightl_bulb.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..155ae3b02213ec74aadd45e36ef51e9774cefb18
+--- /dev/null
++++ b/gamedata/shaders/d3d11/models_selflightl_bulb.lua
+@@ -0,0 +1,33 @@
++function normal(shader, t_base, t_second, t_detail)
++    shader:begin("deffer_model", "deffer_base")
++        :fog(false)
++        :emissive(true)
++    shader:dx10texture("s_base", t_base)
++    shader:dx10sampler("smp_base")
++    shader:dx10stencil(true, cmp_func.always, 255, 127, stencil_op.keep, stencil_op.replace, stencil_op.keep)
++    shader:dx10stencil_ref(1)
++end
++
++function normal_ui(shader, t_base, t_second, t_detail)
++    shader:begin("deffer_model", "ui_base")
++        :fog(false)
++        :emissive(true)
++    shader:dx10texture("s_base", t_base)
++    shader:dx10sampler("smp_base")
++    shader:dx10stencil(true, cmp_func.always, 255, 127, stencil_op.keep, stencil_op.replace, stencil_op.keep)
++    shader:dx10stencil_ref(1)
++    shader:dx10texture("env_s0", "shaders\\newsky_viewport#small")
++    shader:dx10texture("sky_s0", "shaders\\newsky_viewport")
++    shader:dx10texture("s_material", "$user$material")
++    shader:dx10sampler("smp_linear")
++    shader:dx10sampler("smp_material")
++end
++
++function l_special(shader, t_base, t_second, t_detail)
++    shader:begin("deffer_model", "accum_emissivel")
++        :zb(true, false)
++        :fog(false)
++        :emissive(true)
++    shader:dx10texture("s_base", t_base)
++    shader:dx10sampler("smp_base")
++end
+diff --git a/gamedata/shaders/d3d11/models_sglass.lua b/gamedata/shaders/d3d11/models_sglass.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..9ba7b1ae3067286f1f105fcbdc3a5fa4b43126ff
+--- /dev/null
++++ b/gamedata/shaders/d3d11/models_sglass.lua
+@@ -0,0 +1,38 @@
++function normal(shader, t_base, t_second, t_detail)
++    shader:begin("deffer_model", "forward_base")
++        :fog(true)
++        :zb(true, false)
++        :blend(true, blend.srcalpha, blend.invsrcalpha)
++        :aref(true, 0)
++        :sorting(3, true)
++
++    shader:dx10texture("s_base", t_base)
++
++    shader:dx10texture("env_s0", "$user$env_s0")
++    shader:dx10texture("env_s1", "$user$env_s1")
++
++    shader:dx10texture("sky_s0", "$user$sky0")
++    shader:dx10texture("sky_s1", "$user$sky1")
++
++    shader:dx10texture("s_material", "$user$material")
++    shader:dx10texture("s_smap_sun", "$user$smap_depth_sun")
++
++    shader:dx10sampler("smp_base")
++    shader:dx10sampler("smp_linear")
++    shader:dx10sampler("smp_smap")
++    shader:dx10sampler("smp_rtlinear")
++    shader:dx10sampler("smp_material")
++end
++
++function l_special(shader, t_base, t_second, t_detail)
++    shader:begin("model_distort4glass", "particle_distort_hard")
++        :sorting(3, true)
++        :blend(true, blend.srcalpha, blend.invsrcalpha)
++        :zb(true, false)
++        :fog(false)
++        :distort(true)
++
++    shader:dx10texture("s_base", t_base)
++    shader:dx10texture("s_distort", "pfx\\pfx_dist_glass")
++    shader:dx10sampler("smp_linear")
++end
