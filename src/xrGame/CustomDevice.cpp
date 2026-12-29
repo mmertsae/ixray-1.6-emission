@@ -46,7 +46,7 @@ bool CCustomDevice::CheckCompatibilityInt(CHudItem* itm, u16* slot_to_activate)
 	{
 		*slot_to_activate = NO_ACTIVE_SLOT;
 
-		if (m_pInventory->ItemFromSlot(BOLT_SLOT))
+		if (m_pInventory->ItemFromSlot(BOLT_SLOT) && !m_pInventory->IsSlotBlocked(m_pInventory->ItemFromSlot(BOLT_SLOT)))
 		{
 			*slot_to_activate = BOLT_SLOT;
 		}
@@ -58,11 +58,11 @@ bool CCustomDevice::CheckCompatibilityInt(CHudItem* itm, u16* slot_to_activate)
 		{
 			*slot_to_activate = INV_SLOT_2;
 		}
-		else if (m_pInventory->ItemFromSlot(PISTOL_SLOT_NEW))
+		else if (m_pInventory->ItemFromSlot(PISTOL_SLOT_NEW) && !m_pInventory->IsSlotBlocked(m_pInventory->ItemFromSlot(PISTOL_SLOT_NEW)))
 		{
 			*slot_to_activate = PISTOL_SLOT_NEW;
 		}
-		else if (m_pInventory->ItemFromSlot(KNIFE_SLOT))
+		else if (m_pInventory->ItemFromSlot(KNIFE_SLOT) && !m_pInventory->IsSlotBlocked(m_pInventory->ItemFromSlot(KNIFE_SLOT)))
 		{
 			*slot_to_activate = KNIFE_SLOT;
 		}
@@ -189,7 +189,6 @@ void CCustomDevice::ToggleDetector(bool bFastMode, bool switching)
 						CGameObject::u_EventSend(P);
 					}
 				}
-				m_pInventory->Activate(slot_to_activate);
 				m_bNeedActivation = true;
 
 				if (PIItem PItemFromSlot = m_pInventory->ItemFromSlot(slot_to_activate))
@@ -305,8 +304,15 @@ void CCustomDevice::switch_device()
 
 	if (GetState() == eHidden && g_player_hud->attached_item(0) && need_fx && active_item && IsSidearmPhysicalSlot(active_item->BaseSlot()))
 	{
-		if (g_player_hud->animator_play(g_player_hud->check_anim("anm_hide", 0) ? "anm_hide" : "anm_hide_0", 0, 1, true, 1.5f, 0, false, true, [](CBlend* B) {static_cast<CCustomDevice*>(B->CallbackParam)->ShowingCallback(B); }, this, 0))
-			g_player_hud->animator_fx_play(g_player_hud->check_anim("anm_hide", 0) ? "anm_hide" : "anm_hide_0", 0, 2, 0, 3.f, 1.f, 1.f, 0.5f);
+		const char* hide = g_player_hud->check_anim("anm_hide", 0) ? "anm_hide" : "anm_hide_0";
+		if (g_player_hud->check_anim(hide, 0) && g_player_hud->animator_play(hide, 0, 1, true, 1.5f, 0, false, true, [](CBlend* B) {static_cast<CCustomDevice*>(B->CallbackParam)->ShowingCallback(B); }, this, 0))
+		{
+			g_player_hud->animator_fx_play(hide, 0, 2, 0, 3.f, 1.f, 1.f, 0.5f);
+		}
+		else if (hud_item && !hud_item->IsPending())
+		{
+			ToggleDetector(true, true);
+		}
 	}
 	else
 	{

@@ -394,6 +394,17 @@ void CHudItem::OnAnimationEnd(u8 state)
 	}
 	case ePrepareDetector:
 	{
+		// Legacy motions may finish without crossing a Left mark.
+		CActor* actor = m_object && m_object->H_Parent() ? m_object->H_Parent()->cast_actor() : nullptr;
+		if (actor && actor == Actor() && actor->inventory().ActiveItem() == &item())
+		{
+			CCustomDevice* device = actor->GetDevice(true);
+			if (device && device->GetState() == eHidden && device->GetNextState() == eHidden)
+			{
+				device->SwitchState(eShowing);
+				device->TurnDetectorInternal(true);
+			}
+		}
 		SwitchState(eIdle);
 		break;
 	}
