@@ -1,0 +1,413 @@
+diff --git a/gamedata/configs/weapons/w_toz34.ltx b/gamedata/configs/weapons/w_toz34.ltx
+index ead8f7f5cdd62a53209757f213866a690972bba7..9401fd5f8b1223e2e7a9f241d14801c808fdf1f2 100644
+--- a/gamedata/configs/weapons/w_toz34.ltx
++++ b/gamedata/configs/weapons/w_toz34.ltx
+@@ -134,9 +134,9 @@ aim_hud_offset_pos								   = -0.007000,0.011500,0.009000
+ aim_hud_offset_pos_16x9							   = -0.007000,0.011500,0.009000
+ aim_hud_offset_rot								   = 0.001750,0.001250,0.000000
+ aim_hud_offset_rot_16x9							   = 0.001750,0.001250,0.000000
+-anm_bore_0                                         = toz34_bore
+-anm_bore_1                                         = toz34_bore
+-anm_bore_2                                         = toz34_bore
++anm_bore_0                                         = toz34_idle
++anm_bore_1                                         = toz34_idle
++anm_bore_2                                         = toz34_idle
+ anm_hide_0                                         = toz34_holster
+ anm_hide_1                                         = toz34_holster
+ anm_hide_2                                         = toz34_holster
+diff --git a/gamedata/scripts/_g.script b/gamedata/scripts/_g.script
+index 4189c00cb226629dd8c13438465f966cbc91a827..0af9cb5809570a932b9d8e177b271f5b1eafd582 100644
+--- a/gamedata/scripts/_g.script
++++ b/gamedata/scripts/_g.script
+@@ -52,7 +52,7 @@ end
+ 
+ function start_game_callback()
+ 	math.randomseed(os.time())
+-	printf("Call of Chernobyl version %s",GAME_VERSION)
++	printf("Powered by IX-Ray (default branch)")
+ 	if (USE_MARSHAL) then
+ 		printf("using marshal library")
+ 	end
+diff --git a/gamedata/scripts/ai_stalker.script b/gamedata/scripts/ai_stalker.script
+index 7f36dbcdde89e2496fa5424d3d045e4521c7d96e..1e85ca661cab21fed2f765271e40b7036d282a03 100644
+--- a/gamedata/scripts/ai_stalker.script
++++ b/gamedata/scripts/ai_stalker.script
+@@ -6,13 +6,6 @@
+ -- Last edits: _V_O_IN_
+ -- ====================================================================
+ 
+--- La version anterior presentaba un problema en el que los NPC usaban un arma basandose casi unicamente en su estado, ahora existe una ponderación en la que un NPC preferira usar una SPAS-12 en lugar de una TOZ-66 para enfrentar mutantes o algun inocente que se cruce muy cerca. -- Aunque siguen habiendo problemas a distancias muy cortas especialmente notables con los compañeros de equipo, pero eso quiza no se resuelve aqui y no quiero meter mas mano en axr_bla bla bla.
+--- Se habia añadido una seccion para usar cuchillos pero tal logica no existe en el Mod asi que se corto (Aunque en realidad dicha version nunca la llegue a subir).
+--- Se añadio cache local para evitar lectura en disco constante... No era un problema, pero deberia ser mejor asi de todas maneras.
+--- Ahora los NPC deberian descartar armas y equipamiento como trajes y cascos chatarra.
+--- Se añadio un sistema de spawn dinamico de accesorios, en el script de Ekidona esta estructurado de otra manera, pero en IWP puede o no funcionar... No lo he probado a fondo y quiza requiera una partida nueva para que todos los NPC obtengan nuevo equipo, pero ya he avanzado un poco en mi partida, sera para despues. -- De todas maneras tenia pensado hacer esto, solo que en death_manager en lugar de aqui.
+--- Tambien planeo añadir algunos mensajes para que los NPC pidan municion cuando les hace falta, de todas maneras ya la funcion base esta alli, por lo que solo queda hacerlo... Algun dia.
+--- ====================================================================
+ local sysini = system_ini()
+ local WClassArray = {
+     [1] = _G.IsPistol,
+@@ -33,7 +26,6 @@ local priority_heli         = { 5, 4, 6, 2 }
+ 
+ -- Configuración
+ local CRITICAL_COND_LIMIT = 0.35        -- Umbral (35%) para descartar chatarra / equipamiento roto
+-local DESTROY_CRITICAL_WEAPONS = true    -- true: borra del mapa | false: tira al suelo
+ 
+ local cache_cost = {}
+ local cache_misfire = {}
+@@ -60,209 +52,107 @@ local function GetMaxRadius(sec)
+     return cache_radius[sec]
+ end
+ 
+-local function IsWeaponWorking(wpn)
+-    return wpn and wpn:condition() > GetMisfireLimit(wpn:section())
++-- Weapon choice must never destroy, detach or unload an object while the
++-- inventory owner and planner are evaluating it. Nil requests IX-Ray fallback.
++local function owned(npc, item)
++    local parent = item and item:parent()
++    return parent ~= nil and parent:id() == npc:id()
+ end
+ 
+--- Gestión de munición virtual (para NPCs sin armas funcionales)
+-function GetRAmmoDB(id)
+-    local mdata = alife_storage_manager.get_state()
+-    if not mdata then return nil end
+-    if not mdata.RAmmoDB then mdata.RAmmoDB = {} end
+-    return mdata.RAmmoDB[id]
++local function usable(npc, wpn)
++    if not (owned(npc, wpn) and IsWeapon(wpn) and not IsGrenade(wpn)) then return false end
++    local condition = wpn:condition()
++    return condition > CRITICAL_COND_LIMIT and condition > GetMisfireLimit(wpn:section())
+ end
+ 
+-function SetRAmmoDB(id, var)
+-    local mdata = alife_storage_manager.get_state()
+-    if not mdata then return end
+-    if not mdata.RAmmoDB then mdata.RAmmoDB = {} end
+-    mdata.RAmmoDB[id] = var
++local function ammo_types(wpn)
++    local upgraded
++    wpn:iterate_installed_upgrades(function(key)
++        if not key or not sysini:section_exist(key) then return false end
++        local section = sysini:r_string_ex(key, "section")
++        if not section or section == "" or not sysini:section_exist(section) then return false end
++        local value = sysini:r_string_ex(section, "ammo_class")
++        if not value or value == "" then return false end
++        upgraded = alun_utils.str_explode(value, ",")
++        return true
++    end)
++    return upgraded or alun_utils.parse_list(sysini, wpn:section(), "ammo_class")
+ end
+ 
+-function ReturnAllItems(nid)
+-    for k, v in pairs(GetRAmmoDB(nid) or {}) do
+-        local obj = level.object_by_id(k)
+-        if obj then
+-            if IsWeapon(obj) then
+-                obj:set_ammo_elapsed(v)
+-            else
+-                obj:ammo_set_count(v)
+-            end
+-        end
++local function ammo_available(wpn, reserve)
++    if wpn:get_ammo_in_magazine_and_chamber() > 0 then return true end
++    for _, sec in ipairs(ammo_types(wpn)) do
++        if reserve[sec] then return true end
+     end
+-    SetRAmmoDB(nid, nil)
++    return false
+ end
+ 
+-local function GetWeaponAmmoList(wpn, sec)
+-    local ammos
+-    if wpn and wpn.iterate_installed_upgrades then
+-        wpn:iterate_installed_upgrades(function(usec)
+-            if ammos then return end
+-            local astr = sysini:r_string_ex(sysini:r_string_ex(usec, "section"), "ammo_class")
+-            if astr and astr ~= "" then
+-                ammos = alun_utils.str_explode(astr, ",")
+-            end
+-        end)
++-- Specific classes overlap with the broad rifle and sniper groups in CoC.
++local class_order = {7,6,1,2,3,4,5}
++local function weapon_class(item)
++    for _, id in ipairs(class_order) do
++        local match = WClassArray[id]
++        if match and match(item) then return id end
+     end
+-    return ammos or alun_utils.parse_list(sysini, sec, "ammo_class")
+ end
+ 
+--- ====================================================================
+--- SELECCIÓN PRINCIPAL DE ARMAS Y LIMPIEZA DE EQUIPAMIENTO
+--- ====================================================================
++local function priorities(npc, target)
++    if (target and target:clsid() == clsid.helicopter) or
++       (axr_npc_vs_heli and axr_npc_vs_heli.is_under_npc_vs_heli(npc)) then return priority_heli end
++    if not target then return priority_medium end
++    local d = target:position():distance_to_sqr(npc:position())
++    if d > 5625 then return priority_very_far end
++    if d > 2500 then return priority_far end
++    if d > 900 then return priority_medium end
++    if d > 225 then return priority_close end
++    return priority_very_close
++end
++
+ function update_best_weapon(npc, cur_wpn)
+     if not (npc and npc:alive()) then return nil end
+-
+     local st = db.storage[npc:id()]
+     if not st then return nil end
+-
+-    local tg = time_global()
+-    if st._choose_bw_timer and tg <= (st._choose_bw_timer + 2000) and cur_wpn and IsWeaponWorking(cur_wpn) then
++    local now = time_global()
++    local target = npc:best_enemy()
++    local target_id = target and target:id() or -1
++    local elapsed = now - (st._choose_bw_timer or -3000)
++    if elapsed >= 0 and elapsed < 2000 and st._iwp_target_id == target_id
++        and cur_wpn and cur_wpn:id() == st._iwp_weapon_id
++        and usable(npc,cur_wpn) and cur_wpn:get_ammo_in_magazine_and_chamber() > 0 then
+         return cur_wpn
+     end
+-    st._choose_bw_timer = tg
+-
+-    -- Determinar prioridad táctica
+-    local be = npc:best_enemy()
+-    local prior = priority_medium
+-	local is_heli = (axr_npc_vs_heli and axr_npc_vs_heli.is_under_npc_vs_heli(npc)) or (be and be:clsid() == clsid.helicopter)
+-
+-    if is_heli then
+-        prior = priority_heli
+-    elseif be then
+-        local dist_sqr = be:position():distance_to_sqr(npc:position())
+-        if dist_sqr > 5625 then -- 75m
+-            prior = priority_very_far
+-        elseif dist_sqr > 2500 then -- 50m
+-            prior = priority_far
+-        elseif dist_sqr > 900 then -- 30m
+-            prior = priority_medium
+-        elseif dist_sqr > 225 then -- 15m
+-            prior = priority_close
+-        else
+-            prior = priority_very_close
++    local weights = {}
++    for rank, group in ipairs(priorities(npc,target)) do weights[group] = rank end
++    local weapons, reserve = {}, {}
++    npc:iterate_inventory(function(_, item)
++        if item and IsAmmo(item) then
++            if owned(npc,item) and item:ammo_get_count() > 0 then reserve[item:section()] = true end
++        elseif item and usable(npc,item) then
++            weapons[#weapons+1] = item
+         end
+-    end
+-
+-    local pkoeffs = {}
+-    for k, v in pairs(prior) do
+-        pkoeffs[v] = k
+-    end
+-
+-    -- Clasificar inventario y descartar objetos inservibles (Armas, Trajes, Cascos)
+-    local weapon_list = {}
+-    local discard_list = {}
+-
+-    npc:iterate_inventory(function(temp, item)
+-        local is_wpn = IsWeapon(item) and not IsGrenade(item)
+-        local is_apparel = (IsOutfitItem and IsOutfitItem(item)) or (IsHeadgear and IsHeadgear(item))
+-
+-        if is_wpn or is_apparel then
+-            if item:condition() <= CRITICAL_COND_LIMIT then
+-                table.insert(discard_list, item)
+-            elseif is_wpn then
+-                local wtype
+-                for k, v in pairs(WClassArray) do
+-                    if v(item) then
+-                        wtype = k
+-                        break
+-                    end
+-                end
+-                if wtype then
+-                    table.insert(weapon_list, { wtype, item })
+-                end
++        return false
++    end, npc)
++
++    local chosen, best_score
++    for _, item in ipairs(weapons) do
++        local group = weapon_class(item)
++        local weight = group and weights[group]
++        if weight and ammo_available(item,reserve) then
++            local cost = math.max(0, GetWpnCost(item:section()))
++            local score = math.log(cost+1) * item:condition()^1.2 / weight
++            if not chosen or score > best_score or (score == best_score and item:id() < chosen:id()) then
++                chosen, best_score = item, score
+             end
+         end
+-    end)
+-
+-    -- Procesar descarte de objetos en estado crítico
+-    for _, bad_item in ipairs(discard_list) do
+-        if DESTROY_CRITICAL_WEAPONS then
+-            local se_obj = alife_object(bad_item:id())
+-            if se_obj then alife():release(se_obj, true) end
+-        else
+-            npc:drop_item(bad_item)
+-        end
+     end
+-
+-    -- Seleccionar la mejor arma por puntuación
+-    local selected = nil
+-    local highest_score = nil
+-
+-    for wind, wpnary in ipairs(weapon_list) do
+-        local wpn = wpnary[2]
+-        local wtype = wpnary[1]
+-
+-        if pkoeffs[wtype] and IsWeaponWorking(wpn) then
+-            local sec = wpn:section()
+-            local cost = GetWpnCost(sec)
+-            local base_power = math.log(cost + 1)
+-            local cond_factor = math.pow(wpn:condition(), 1.2)
+-            local score = (base_power * cond_factor) / pkoeffs[wtype]
+-
+-            local atype = nil
+-            local ammos = GetWeaponAmmoList(wpn, sec)
+-            if ammos then
+-                for k, v in pairs(ammos) do
+-                    if npc:object(v) then
+-                        atype = k - 1
+-                        break
+-                    end
+-                end
+-            end
+-
+-            if (atype or wpn:get_ammo_in_magazine() > 0) and (not highest_score or score > highest_score) then
+-                highest_score = score
+-                selected = wind
+-                if atype then
+-                    wpn:set_ammo_type(atype)
+-                    wpn:set_ammo_elapsed(wpn:get_ammo_in_magazine())
+-                    wpn:set_ammo_type(atype)
+-                end
+-            end
+-        end
+-    end
+-
+-    local witem = selected and weapon_list[selected][2]
+-
+-    if not witem then
+-        local savedata = GetRAmmoDB(npc:id()) or {}
+-        local ammodict = {}
+-
+-        for wind, wpnary in ipairs(weapon_list) do
+-            local ammos = GetWeaponAmmoList(wpnary[2], wpnary[2]:section())
+-            if ammos then
+-                for k, v in pairs(ammos) do
+-                    ammodict[v] = true
+-                end
+-            end
+-            savedata[wpnary[2]:id()] = savedata[wpnary[2]:id()] or wpnary[2]:get_ammo_in_magazine()
+-            wpnary[2]:set_ammo_elapsed(0)
+-        end
+-
+-        npc:iterate_inventory(function(temp, item)
+-            if ammodict[item:section()] then
+-                savedata[item:id()] = savedata[item:id()] or item:ammo_get_count()
+-                item:ammo_set_count(0)
+-            end
+-        end)
+-        SetRAmmoDB(npc:id(), savedata)
+-    else
+-        ReturnAllItems(npc:id())
++    st._choose_bw_timer = now
++    st._iwp_target_id = target_id
++    st._iwp_weapon_id = nil
++    if not chosen or not owned(npc,chosen) then
++        npc:set_range(150)
++        return nil
+     end
+-
+-    -- Configurar rango de combate y fix para escopetas con recarga tristate
+-    npc:set_range((witem and math.max(30, GetMaxRadius(witem:section()))) or 150)
+-
+-    if witem and sysini:r_string_ex(witem:section(), "tri_state_reload") == "on" then
+-        if witem:condition() <= (sysini:r_float_ex(witem:section(), "misfire_start_condition") or 0.6) and ((st.triloadtmr or 0) <= time_global()) then
+-            local ammon = witem:get_ammo_in_magazine()
+-            st.triloadtmr = time_global() + 10000
+-            if ammon == sysini:r_float_ex(witem:section(), "ammo_mag_size") then
+-                witem:set_ammo_elapsed(math.max(ammon - 1, 0))
+-            end
+-        end
+-    end
+-
+-    return witem
+-end
+\ No newline at end of file
++    st._iwp_weapon_id = chosen:id()
++    npc:set_range(math.max(30, GetMaxRadius(chosen:section())))
++    return chosen
++end
+diff --git a/gamedata/scripts/ixr_framework/global_options/ixray_global_options.script b/gamedata/scripts/ixr_framework/global_options/ixray_global_options.script
+index cedbf5147626413f31c873dec530ab521f204afc..0ce50a855e672b56bf254a36a8ec0a8c45891698 100644
+--- a/gamedata/scripts/ixr_framework/global_options/ixray_global_options.script
++++ b/gamedata/scripts/ixr_framework/global_options/ixray_global_options.script
+@@ -1,7 +1,7 @@
+ function on_game_start()
+ 	SetOptionTitle("st_ixray_global_options") -- Задаём заголовок для вкладки опций
+ 	SetOptionAddonName("st_ixray_global_options_addon") -- Задаём название аддона для вкладки опций
+-	SetOptionScriptVersion("1.0.0") -- Задаём версию скрипта для вкладки опций
++	SetOptionScriptVersion("Powered by IX-Ray (default branch)") -- Задаём версию скрипта для вкладки опций
+ 	SetOptionAuthors("IXRay Team | FFx0001") -- Задаём авторов аддона для вкладки опций
+ 	SetOptionIcon("ui\\ixr_options\\icons\\ixr_global_icon") -- Задаём путь до иконки вкладки опций
+ 	
+diff --git a/gamedata/scripts/ixr_framework/ixray_options/ixray_global_options.script b/gamedata/scripts/ixr_framework/ixray_options/ixray_global_options.script
+index 5e16370d31d02ebd4972313c90b04972f18ef24f..f0de5eb825a8d48d01330e0d86fa36ee6c8c5725 100644
+--- a/gamedata/scripts/ixr_framework/ixray_options/ixray_global_options.script
++++ b/gamedata/scripts/ixr_framework/ixray_options/ixray_global_options.script
+@@ -1,7 +1,7 @@
+ function on_game_start()
+ 	SetOptionTitle("st_ixray_global_options") -- Задаём заголовок для вкладки опций
+ 	SetOptionAddonName("st_ixray_global_options_addon") -- Задаём название аддона для вкладки опций
+-	SetOptionScriptVersion("1.0.0") -- Задаём версию скрипта для вкладки опций
++	SetOptionScriptVersion("Powered by IX-Ray (default branch)") -- Задаём версию скрипта для вкладки опций
+ 	SetOptionAuthors("IXRay Team") -- Задаём авторов аддона для вкладки опций
+ 	SetOptionIcon("ui\\ixr_options\\icons\\ixr_global_icon") -- Задаём путь до иконки вкладки опций
+ 	
+diff --git a/gamedata/scripts/ixr_framework/modules/ixr_module_options.script b/gamedata/scripts/ixr_framework/modules/ixr_module_options.script
+index aa5f126bff66820f648b6c06f505395c2f734e7f..b6ec761edfa21acf01bcbbe544dfa11d60ab4a8b 100644
+--- a/gamedata/scripts/ixr_framework/modules/ixr_module_options.script
++++ b/gamedata/scripts/ixr_framework/modules/ixr_module_options.script
+@@ -2895,7 +2895,7 @@ function AddonItem:__init(wnd_size, icon_path, script_name, color_option_title,
+ 	end
+ 	self.script_name = add_line(has_title and detail_style or title_style, "script: " .. self.addon_script_name, has_title and color_platform or color_option_title)
+ 	self.addon_status = add_line(detail_style, "Addon: " .. self.options_addon_name, color_status)
+-	self.addon_version = add_line(detail_style, "Version: " .. self.options_script_version, color_version)
++	self.addon_version = add_line(detail_style, self.options_script_version == "Powered by IX-Ray (default branch)" and self.options_script_version or ("Version: " .. self.options_script_version), color_version)
+ 	self.addon_authors = add_line(detail_style, "Authors: " .. tostring(self.options_authors_text), color_platform)
+ 
+ 	-- AddExistingItem applies the list's current item height on insertion.
+diff --git a/gamedata/scripts/ixray_options_coc.script b/gamedata/scripts/ixray_options_coc.script
+index bf618fb8769a9cfca9373097416ab1f413bf6209..54aba040b7dd945bdbcf120480d406939698f9c8 100644
+--- a/gamedata/scripts/ixray_options_coc.script
++++ b/gamedata/scripts/ixray_options_coc.script
+@@ -2,7 +2,7 @@
+ function on_game_start()
+ 	SetOptionTitle("st_ixray_title_coc") -- Задаём заголовок для вкладки опций
+ 	SetOptionAddonName("st_ixray_title_coc") -- Задаём название аддона для вкладки опций
+-	SetOptionScriptVersion("1.4.22") -- Задаём версию скрипта для вкладки опций
++	SetOptionScriptVersion("Powered by IX-Ray (default branch)") -- Задаём версию скрипта для вкладки опций
+ 	SetOptionAuthors("TeamEPIC, St4lker0k765") -- Задаём авторов аддона для вкладки опций
+ 	SetOptionIcon("ui\\ixr_options\\icons\\ixr_global_icon") -- Задаём путь до иконки вкладки опций
+ 	
+diff --git a/gamedata/scripts/ui_main_menu.script b/gamedata/scripts/ui_main_menu.script
+index 3cc2c9c2140aeb8e8b78b740b43e7346325da780..6dfc684fa4c2bcf786b93e87d2dd49e7e627aa7e 100644
+--- a/gamedata/scripts/ui_main_menu.script
++++ b/gamedata/scripts/ui_main_menu.script
+@@ -63,7 +63,7 @@ function main_menu:InitControls()
+ 
+ 	local _ver = self.main_xml:InitStatic("static_version",self)
+ 	local mm						= _G.main_menu.get_main_menu()
+-	_ver:TextControl():SetText("Call of Chernobyl ver. " .. (_G.GAME_VERSION))
++	_ver:TextControl():SetText("") -- Powered by IX-Ray (default branch) is drawn by CMainMenu
+ 	
+ 	-- IX-Ray start
+ 	if self.main_xml:NodeExist("english_lang", 0) then
