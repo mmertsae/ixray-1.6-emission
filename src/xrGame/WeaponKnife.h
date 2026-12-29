@@ -31,6 +31,7 @@ protected:
 
 protected:
 	bool WorldAttackPending = false;
+	bool StrikeDelivered = false;
     bool				attackStarted;
     bool				attackMotionMarksAvailable;
     bool				oldStrikeMethod;

@@ -16,6 +16,12 @@ void CBolt::OnH_A_Chield()
 
 void CBolt::Throw() 
 {
+	// eThrow and FastThrow reset m_throw before each new throw.
+	if (m_throw || !H_Parent() || !m_fake_missile)
+	{
+		return;
+	}
+
 	CMissile* l_pBolt = m_fake_missile->cast_missile();
 	if (!l_pBolt)
 	{
@@ -24,6 +30,7 @@ void CBolt::Throw()
 
 	l_pBolt->set_destroy_time(u32(m_dwDestroyTimeMax/phTimefactor));
 
+	m_throw = true;
 	inherited::Throw();
 	spawn_fake_missile();
 }

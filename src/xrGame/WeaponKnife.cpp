@@ -353,7 +353,7 @@ void CWeaponKnife::OnMotionMark(u8 state, const motion_marks& M)
 
 void CWeaponKnife::OnKnifeStrike(u8 state)
 {
-	if (state != eFire && state != eFire2)
+	if (StrikeDelivered || (state != eFire && state != eFire2))
 	{
 		return;
 	}
@@ -376,6 +376,7 @@ void CWeaponKnife::OnKnifeStrike(u8 state)
 	if (H_Parent())
 	{
 		H_Parent()->cast_entity()->g_fireParams(this, p1, d);
+		StrikeDelivered = true;
 		KnifeStrike(p1, d);
 	}
 }
@@ -464,6 +465,7 @@ bool CWeaponKnife::ConsumeWorldAttack()
 
 void CWeaponKnife::switch2_Attacking(u8 state)
 {
+	StrikeDelivered = false;
 	CActor* pActor = H_Parent() != nullptr ? H_Parent()->cast_actor() : nullptr;
 	if (pActor && pActor->PlanningSuicide && pActor->CheckActorVisibilityForController())
 	{
@@ -1258,6 +1260,7 @@ void CWeaponKnife::best_victim_selector::operator()(
 
 void CWeaponKnife::FastKick()
 {
+	StrikeDelivered = false;
 	m_eHitType = m_eHitType_1;
 	fCurrentHit = fvHitPower_1[g_SingleGameDifficulty];
 	fHitImpulse_cur = fHitImpulse_1;
