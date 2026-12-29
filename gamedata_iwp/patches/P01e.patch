@@ -1,0 +1,331 @@
+diff --git a/gamedata/configs/weapons/w_rgd5.ltx b/gamedata/configs/weapons/w_rgd5.ltx
+index 66e3dd5629ba02ae732135c7bb6576b543b8fd58..92cbfb2c472d924144491561c80c93a66e6aa7f0 100644
+--- a/gamedata/configs/weapons/w_rgd5.ltx
++++ b/gamedata/configs/weapons/w_rgd5.ltx
+@@ -74,7 +74,7 @@ zoom_dof                                           = 0.5, 1.0, 180
+ use_device_anims = true
+ 
+ [grenade_rgd5_hud]:hud_base
+-anm_bore                                           = rgd5_bore, idle
++anm_bore                                           = rgd5_idle, idle
+ anm_hide                                           = rgd5_holster, holster
+ anm_idle                                           = rgd5_idle, idle
+ anm_idle_moving_slow                               = rgd5_moving_slow, moving_slow
+diff --git a/gamedata/configs/weapons/w_sks.ltx b/gamedata/configs/weapons/w_sks.ltx
+index e3d9580e4f989087c17ebced1f0d735e85a00b8d..0f2d2c31d9c7d4f29911a5e345bfbd2638de820d 100644
+--- a/gamedata/configs/weapons/w_sks.ltx
++++ b/gamedata/configs/weapons/w_sks.ltx
+@@ -181,8 +181,8 @@ anm_idle_moving_crouch_empty 					   = sks_crouch, idle_empty
+ anm_idle_sprint									   = sks_sprint, idle
+ anm_idle_sprint_empty							   = sks_sprint, idle_empty
+ 
+-anm_bore										   = sks_bore, idle
+-anm_bore_empty									   = sks_bore, idle_empty
++anm_bore										   = sks_idle, idle
++anm_bore_empty									   = sks_idle, idle_empty
+ 
+ anm_sprint_start         						   = sks_sprint_start
+ anm_sprint_idle         						   = sks_sprint
+diff --git a/gamedata/configs/weapons/w_svu.ltx b/gamedata/configs/weapons/w_svu.ltx
+index a2a0df84764253595e0361047118d116f05aef92..d74e6bcfe7bc37d37ffebe2c1a337a50a68c5d04 100644
+--- a/gamedata/configs/weapons/w_svu.ltx
++++ b/gamedata/configs/weapons/w_svu.ltx
+@@ -154,8 +154,8 @@ aim_hud_offset_pos                                 = 0.000200,0.004100,-0.008800
+ aim_hud_offset_pos_16x9                            = 0.000200,0.004100,-0.008800
+ aim_hud_offset_rot                                 = 0,0,0
+ aim_hud_offset_rot_16x9                            = 0,0,0
+-anm_bore                                           = svu_bore
+-anm_bore_empty                                     = svu_bore, idle_empty
++anm_bore                                           = svu_idle
++anm_bore_empty                                     = svu_idle, idle_empty
+ anm_hide                                           = svu_holster
+ anm_hide_empty                                     = svu_holster, idle_empty
+ anm_idle                                           = svu_idle
+diff --git a/gamedata/scripts/_g.script b/gamedata/scripts/_g.script
+index 0af9cb5809570a932b9d8e177b271f5b1eafd582..ae19d88be8f69f9fdb24856392dc834427c4ae0a 100644
+--- a/gamedata/scripts/_g.script
++++ b/gamedata/scripts/_g.script
+@@ -1386,6 +1386,9 @@ function CSE_ALifeDynamicObject_on_unregister(id)
+ end
+ 
+ function _G_on_before_level_changing(packet)
++    -- A change-level message has a u16, a u32 and two vec3s.
++    if not packet or packet:r_elapsed() < 30 then return end
++    local cursor = packet:r_tell()
+ --[[
+ 	C++:
+ 	net_packet.r					(&graph().actor()->m_tGraphID,sizeof(graph().actor()->m_tGraphID));
+@@ -1409,6 +1412,7 @@ function _G_on_before_level_changing(packet)
+ 	local lvid = packet:r_u32()
+ 	packet:r_vec3(pos)
+ 	packet:r_vec3(angle)
++	packet:r_seek(cursor)
+ 	-- crazy hack to help prevent crash on Trucks Cemetery
+ 	local gg = game_graph()
+ 	if (gg:valid_vertex_id(gvid) and alife():level_name(gg:vertex(gvid):level_id()) == "k02_trucks_cemetery") then
+@@ -1421,17 +1425,6 @@ function _G_on_before_level_changing(packet)
+ 	if (car) then
+ 		TeleportObject(car:id(),pos,lvid,gvid)
+ 	end
+-		-- REPACK it for engine method to read as normal
+-	--[[
+-	packet:w_begin(13)
+-	packet:w_u16(gvid)
+-	packet:w_u32(lvid)
+-	packet:w_vec3(pos)
+-	packet:w_vec3(angle)
+-	--]]
+-	-- reset read pointer
+-	packet:r_seek(2)
+-		
+ 	if (bind_container.containers) then
+ 		for id,t in pairs(bind_container.containers) do
+ 			if (t.id) then
+diff --git a/gamedata/scripts/ui_sr_teleport.script b/gamedata/scripts/ui_sr_teleport.script
+index 3f3b7f1c1312683789f36d3c7335558c3f9f3f74..89b7b32dcdc173e9b6fb2bcfe29a93a2c399601d 100644
+--- a/gamedata/scripts/ui_sr_teleport.script
++++ b/gamedata/scripts/ui_sr_teleport.script
+@@ -64,103 +64,153 @@ function msg_box_ui:InitCallBacks()
+ 	self:AddCallback("msg_box",     ui_events.MESSAGE_BOX_NO_CLICKED,			self.OnMsgCancel,					self)
+ end
+ 
+-function msg_box_ui:OnMsgOk()
+-	local pos = ini:r_string_ex(self.name,"position")
+-	local path = pos == nil and ini:r_string_ex(self.name,"path")
+-	local point = path and patrol(path)
++-- The drop point is on this map. IX-Ray supplies the real destination
++-- packet only after the actor enters the level changer at that point.
++local pending
++local local_routes = {
++    mar_teleport_from_base_to_north=true,
++    mar_teleport_from_base_to_west=true,
++    mar_teleport_to_base=true
++}
++
++local function clear_travel()
++    pending = nil
++    RemoveTimeEvent(0, "delay_travel")
++end
+ 
+-	if not (pos or point) then
+-		return
+-	end
++local function release_travel(t, reason)
++    pending = nil
++    if t.locked and db.actor and level.name() == t.origin then
++        level.enable_input()
++        if t.indicators then level.show_indicators() end
++        level.remove_pp_effector(1313)
++        local con = get_console()
++        con:execute("snd_volume_music "..tostring(t.music))
++        con:execute("snd_volume_eff "..tostring(t.effects))
++        _G.mus_vol, _G.amb_vol = 0, 0
++    end
++    if reason then printf("! [IWP] Level transfer %s stopped: %s", t.name, tostring(reason)) end
++end
+ 
+-	if not (self.disable_msg) then
+-		xr_effects.disable_ui_change_level(db.actor, nil)
+-		level.add_pp_effector("change_level.ppe", 1313, false)
+-		-- db.actor:stop_hud_animator()
+-	end
+-	
+-	local function travel()
+-	
+-	-- if (ini:r_bool_ex(self.name,"autosave",false)) then
+-		-- xr_effects.scenario_autosave(nil,nil,{ini:r_string_ex(self.name,"hint") or "moving"})
+-	-- end
+-	
+-	local p = pos and alun_utils.str_explode(pos,",")
+-	pos = p and vector():set(tonumber(p[1]),tonumber(p[2]),tonumber(p[3]))
+-
+-	local allow_car = ini:r_bool_ex(self.name,"allow_vehicle",true)
+-	if (allow_car) then
+-		-- allow vehicles to teleport too
+-		local car = db.actor:get_attached_vehicle()
+-		if (car) then
+-			car:force_set_position(pos or point and point:point(0))
+-		else
+-			db.actor:set_actor_position(pos or point and point:point(0))
+-		end
+-	else
+-		-- If not wanting vehicles to teleport
+-		local car = db.actor:get_attached_vehicle()
+-		if (car) then 
+-			db.actor:detach_vehicle()
+-			
+-			local cpos = ini:r_string_ex(self.name,"reject")
+-			local cpath = cpos == nil and ini:r_string_ex(self.name,"reject_path")
+-			local cpoint = cpath and patrol(cpath)
+-			
+-			local cp = cpos and alun_utils.str_explode(cpos,",")
+-			cpos = cp and vector():set(tonumber(cp[1]) or 0,tonumber(cp[2]) or 0,tonumber(cp[3]) or 0)
+-
+-			if (cpos or cpoint) then
+-				TeleportObject(car:id(),cpos or cpoint and cpoint:point(0),cpoint and cpoint:level_vertex_id(0),cpoint and cpoint:game_vertex_id(0))
+-			end
+-		end
+-		db.actor:set_actor_position(pos or point and point:point(0) or db.actor:position())
+-	end
+-----------------------------------------------------------------hours and minutes
+---Время перехода с локации на локацию (по умолчанию - от 1 до 3ч)
+---Более тонко можно настроить в sr_teleport_sections.ltx для каждого перехода.
+-
+-	local hours_min = tonumber(ini:r_string_ex(self.name,"hours_min") or 1)
+-	local hours_max = tonumber(ini:r_string_ex(self.name,"hours_max") or 2)
+-	local minutes_min = tonumber(ini:r_string_ex(self.name,"minutes_min") or 1)
+-	local minutes_max = tonumber(ini:r_string_ex(self.name,"minutes_max") or 59)
+-
+-	level.change_game_time(0, math.random(hours_min, hours_max), math.random(minutes_min,minutes_max))
+-		
+-	surge_manager.get_surge_manager().time_forwarded = true
+-	psi_storm_manager.get_psi_storm_manager().time_forwarded = true	
+-	level_weathers.get_weather_manager():forced_weather_change()
+----------------------------av661194 end----------------------------
+-
+-	if (pos and p[4]) then
+-		db.actor:set_actor_direction(tonumber(p[4]) or 0)
+-	end
+-		return true
+-	end
+-		
+-	SendScriptCallback("on_before_level_changing")
+-	
+-	CreateTimeEvent(0,"delay_travel",2,travel)
++local function resolve_point(name, key)
++    local raw = ini:r_string_ex(name, key)
++    if raw then
++        local v = alun_utils.str_explode(raw, ",")
++        local x,y,z = tonumber(v[1]),tonumber(v[2]),tonumber(v[3])
++        if not (x and y and z) then return end
++        return vector():set(x,y,z),tonumber(v[4])
++    end
++    local path = ini:r_string_ex(name, key == "position" and "path" or "reject_path")
++    if not path or not level.patrol_path_exists(path) then return end
++    local point = patrol(path)
++    if not point or point:count() < 1 then return end
++    return vector():set(point:point(0)),nil,point
+ end
+ 
+-function msg_box_ui:OnMsgCancel()
+-	local pos = ini:r_string_ex(self.name,"reject")
+-	local path = pos == nil and ini:r_string_ex(self.name,"reject_path")
+-	local point = path and patrol(path)
++local function interval(name,unit,first,last)
++    local low = tonumber(ini:r_string_ex(name,unit.."_min")) or first
++    local high = tonumber(ini:r_string_ex(name,unit.."_max")) or last
++    return math.random(math.max(0,math.min(low,high)),math.max(0,low,high))
++end
+ 
+-	if not (pos or point) then
+-		return
+-	end
++local function advance_time(t)
++    level.change_game_time(0, t.hours, t.minutes)
++    surge_manager.get_surge_manager().time_forwarded = true
++    psi_storm_manager.get_psi_storm_manager().time_forwarded = true
++    level_weathers.get_weather_manager():forced_weather_change()
++end
+ 
+-	local p = pos and alun_utils.str_explode(pos,",")
+-	pos = p and vector():set(tonumber(p[1]) or 0,tonumber(p[2]) or 0,tonumber(p[3]) or 0)
++local function accept_transfer(packet)
++    local t = pending
++    if not (t and t.moved and packet and packet:r_elapsed() >= 30) then return end
++    -- The actor binder restores sound on detach. Never unlock the next level here.
++    pending = nil
++    local ok, err = pcall(advance_time,t)
++    if not ok then printf("! [IWP] Travel time for %s: %s",t.name,tostring(err)) end
++end
+ 
+-	db.actor:set_actor_position(pos or point and point:point(0) or db.actor:position())
+-	if (pos and p[4]) then
+-		db.actor:set_actor_direction(tonumber(p[4]) or 0)
+-		return
+-	end
+-	db.actor:set_actor_direction(-device().cam_dir:getH())
++function on_game_start()
++    RegisterScriptCallback("on_before_level_changing",accept_transfer)
++    RegisterScriptCallback("actor_on_net_destroy",clear_travel)
++    RegisterScriptCallback("on_game_load",clear_travel)
++end
++
++local function move_to_changer(t)
++    local car = db.actor:get_attached_vehicle()
++    if car and ini:r_bool_ex(t.name,"allow_vehicle",true) then
++        car:force_set_position(t.pos)
++    else
++        if car then
++            local reject,_,path = resolve_point(t.name,"reject")
++            db.actor:detach_vehicle()
++            if path then
++                TeleportObject(car:id(),reject,path:level_vertex_id(0),path:game_vertex_id(0))
++            elseif reject then
++                car:force_set_position(reject)
++            end
++        end
++        db.actor:set_actor_position(t.pos)
++    end
++    if t.angle then db.actor:set_actor_direction(t.angle) end
++end
++
++local function travel_tick()
++    local t = pending
++    if not t then return true end
++    if not db.actor or level.name() ~= t.origin then pending = nil return true end
++    if not t.moved then
++        t.moved = time_global()
++        local ok, err = pcall(move_to_changer,t)
++        if ok and pending == t and local_routes[t.name] then
++            ok,err = pcall(advance_time,t)
++            release_travel(t,err)
++        elseif not ok and pending == t then
++            release_travel(t,err)
++        end
++        return pending ~= t
++    end
++    if time_global() - t.moved < 5000 then return false end
++    release_travel(t,"no level changer packet after 5 s")
++    return true
++end
++
++function msg_box_ui:OnMsgOk()
++    if pending or not db.actor then return end
++    local pos,angle = resolve_point(self.name,"position")
++    if not pos then
++        printf("! [IWP] Invalid level transfer point for %s",tostring(self.name))
++        return
++    end
++    local t = {
++        name=self.name, pos=pos, angle=angle, origin=level.name(),
++        hours=interval(self.name,"hours",1,2), minutes=interval(self.name,"minutes",1,59),
++        locked=not self.disable_msg
++    }
++    local con = get_console()
++    t.music, t.effects = con:get_float("snd_volume_music"), con:get_float("snd_volume_eff")
++    t.indicators = level.is_ui_shown()
++    -- Arm the timer before muting or locking input. Never retain the UI userdata.
++    RemoveTimeEvent(0,"delay_travel")
++    pending = t
++    CreateTimeEvent(0,"delay_travel",2,travel_tick)
++    if t.locked then
++        local ok, err = pcall(function()
++            xr_effects.disable_ui_change_level(db.actor, nil)
++            level.add_pp_effector("change_level.ppe",1313,false)
++        end)
++        if not ok then
++            RemoveTimeEvent(0,"delay_travel")
++            release_travel(t,err)
++        end
++    end
++end
++
++function msg_box_ui:OnMsgCancel()
++    if pending or not db.actor then return end
++    local pos,angle = resolve_point(self.name,"reject")
++    if not pos then return end
++    db.actor:set_actor_position(pos)
++    db.actor:set_actor_direction(angle or -device().cam_dir:getH())
+ end
+ 
+ function msg_box_ui:InitControls()
