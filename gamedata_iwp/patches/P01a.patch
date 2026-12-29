@@ -1,0 +1,773 @@
+diff --git a/gamedata/configs/gameplay/info_jupiter.xml b/gamedata/configs/gameplay/info_jupiter.xml
+index cc29be0cb04435367db97a313d989a2a47b7e253..42bff1f7b02f4a23159ac64eaf97003638ea60df 100644
+--- a/gamedata/configs/gameplay/info_jupiter.xml
++++ b/gamedata/configs/gameplay/info_jupiter.xml
+@@ -206,7 +206,7 @@
+ 	<info_portion id="jup_b6_scientist_medic_soldier_outfit_done"></info_portion>
+ 	<info_portion id="jup_b6_scientist_nuclear_physicist_soldier_outfit_done"></info_portion>
+ 	<info_portion id="jup_b6_scientist_biochemist_soldier_outfit_done"></info_portion>
+-	<info_portion id="jup_b6_scientist_biochemist_anomalous_grove_done""></info_portion>
++	<info_portion id="jup_b6_scientist_biochemist_anomalous_grove_done"></info_portion>
+ 	<info_portion id="jup_b206_anomalous_grove_has_plant_done"></info_portion>
+ 	<info_portion id="jup_b6_scientist_biochemist_anomalous_plant_done"></info_portion>
+ 	<info_portion id="jup_b206_nuclear_physicist_get_outfit_done"></info_portion>
+diff --git a/gamedata/configs/misc/outfit.ltx b/gamedata/configs/misc/outfit.ltx
+index 00c4fb8197a913706ab66b8460734a5b10a2638a..623b5fd865e57c15f5821c271685b3d82e3ea5f3 100644
+--- a/gamedata/configs/misc/outfit.ltx
++++ b/gamedata/configs/misc/outfit.ltx
+@@ -89,6 +89,7 @@
+ ;       BASE
+ ;---------------------------------------------------------------------------------------------
+ [outfit_base]
++full_icon_name                           = npc_icon_without_outfit
+ GroupControlSection                      = spawn_group
+ discovery_dependency                     =
+ class                                    = EQU_STLK ;Change to E_STLK if you want to use se_item.se_outfit script binding
+@@ -109,6 +110,7 @@ sprint_allowed                           = true
+ 
+ ; РєРѕСЃС‚СЋРј СЃС‚Р°Р»РєРµСЂР° Р±РµР· Р±СЂРѕРЅРё
+ [without_outfit]:outfit_base
++full_icon_name                           = npc_icon_without_outfit
+ player_hud_section                       = actor_hud_05
+ 
+ control_inertion_factor                  = 1
+@@ -130,6 +132,7 @@ wound_protection                         = 0.0
+ ;       STALKER SUIT
+ ;---------------------------------------------------------------------------------------------
+ [stalker_outfit]:outfit_base
++full_icon_name                           = npc_icon_stalker_outfit
+ $spawn                                   = "outfit\stalker_outfit"
+ visual                                   = dynamics\outfit\stalker_outfit
+ actor_visual                             = actors\stalker_neutral\stalker_neutral_2.ogf
+@@ -206,6 +209,7 @@ fire_wound_immunity                      = -0.02
+ ;       STALKER SUIT (CLEAR SKY)
+ ;---------------------------------------------------------------------------------------------
+ [cs_stalker_outfit]:outfit_base
++full_icon_name                           = npc_icon_stalker_outfit
+ $spawn                                   = "outfit\cs_stalker_outfit"
+ visual                                   = dynamics\outfit\stalker_outfit
+ actor_visual                             = actors\stalker_nebo\stalker_nebo_s_old.ogf
+@@ -282,6 +286,7 @@ fire_wound_immunity                      = -0.02
+ ;       STALKER SUIT PRIZRAK
+ ;---------------------------------------------------------------------------------------------
+ [stalker_outfit_barge]:outfit_base
++full_icon_name                           = npc_icon_stalker_outfit
+ $spawn                                   = "outfit\stalker_outfit"
+ visual                                   = dynamics\outfit\stalker_outfit
+ actor_visual                             = actors\stalker_neutral\stalker_neutral_2.ogf
+@@ -360,6 +365,7 @@ fire_wound_immunity                      = -0.02
+ ;       BANDIT SUIT
+ ;---------------------------------------------------------------------------------------------
+ [banditmerc_outfit]:outfit_base
++full_icon_name                           = npc_icon_killer_outfit
+ $spawn                                   = "outfit\banditmerc_outfit"
+ visual                                   = dynamics\outfit\banditmerc_outfit
+ actor_visual                             = actors\stalker_bandit\stalker_band_2_mask.ogf
+@@ -436,6 +442,7 @@ fire_wound_immunity                      = -0.02
+ ;       CLEAR SKY SUIT
+ ;---------------------------------------------------------------------------------------------
+ [cs_light_outfit]:outfit_base
++full_icon_name                           = npc_icon_svoboda_light_outfit
+ $spawn                                   = "outfit\cs_light_outfit"
+ visual                                   = dynamics\outfit\cs_light_outfit
+ actor_visual                             = actors\stalker_nebo\stalker_nebo_3
+@@ -512,6 +519,7 @@ fire_wound_immunity                      = -0.02
+ ;       DUTY SUIT
+ ;---------------------------------------------------------------------------------------------
+ [dolg_outfit]:outfit_base
++full_icon_name                           = npc_icon_dolg_outfit
+ $spawn                                   = "outfit\dolg_outfit"
+ visual                                   = dynamics\outfit\dolg_outfit
+ actor_visual                             = actors\stalker_dolg\stalker_dolg_2.ogf
+@@ -588,6 +596,7 @@ fire_wound_immunity                      = -0.02
+ ;       ECOLOGIST GUARD STALKER SUIT
+ ;---------------------------------------------------------------------------------------------
+ [ecolog_guard_outfit]:outfit_base
++full_icon_name                           = npc_icon_stalker_outfit
+ $spawn                                   = "outfit\ecologist_guard_outfit"
+ visual                                   = dynamics\outfit\ecolog_guard_outfit
+ actor_visual                             = actors\stalker_ecologist\stalker_ecolog_guard.ogf
+@@ -664,6 +673,7 @@ fire_wound_immunity                      = -0.02
+ ;       FREEDOM SUIT
+ ;---------------------------------------------------------------------------------------------
+ [svoboda_heavy_outfit_2]:outfit_base
++full_icon_name                           = npc_icon_svoboda_heavy_outfit
+ $spawn                                   = "outfit\freedom_heavy_outfit"
+ visual                                   = dynamics\outfit\freeheavy_outfit
+ actor_visual                             = actors\stalker_freedom\stalker_freedom_2.ogf
+@@ -740,6 +750,7 @@ fire_wound_immunity                      = -0.02
+ ;       ISG OUTFIT
+ ;---------------------------------------------------------------------------------------------
+ [isg_outfit]:outfit_base
++full_icon_name                           = npc_icon_specops_outfit
+ $spawn                                   = "outfit\isg_outfit"
+ visual                                   = dynamics\outfit\isg_outfit
+ actor_visual                             = actors\stalker_oon\stalker_oon_2.ogf
+@@ -816,6 +827,7 @@ fire_wound_immunity                      = -0.02
+ ;       MERC SUIT
+ ;---------------------------------------------------------------------------------------------
+ [merc_outfit]:outfit_base
++full_icon_name                           = npc_icon_killer_outfit
+ $spawn                                   = "outfit\merc_outfit"
+ visual                                   = dynamics\outfit\merc_outfit
+ actor_visual                             = actors\stalker_merc\stalker_merc_2.ogf
+@@ -892,6 +904,7 @@ fire_wound_immunity                      = -0.02
+ ;       MERC BAR GUARD SUIT
+ ;---------------------------------------------------------------------------------------------
+ [barmerc_outfit]:outfit_base
++full_icon_name                           = npc_icon_killer_outfit
+ $spawn                                   = "outfit\barmerc_outfit"
+ visual                                   = dynamics\outfit\barmerc_outfit
+ actor_visual                             = actors\stalker_neutral\stalker_bar_security.ogf
+@@ -968,6 +981,7 @@ fire_wound_immunity                      = -0.02
+ ;       MONOLITH SUIT
+ ;---------------------------------------------------------------------------------------------
+ [monolith_outfit]:outfit_base
++full_icon_name                           = npc_icon_monolit_outfit
+ $spawn                                   = "outfit\monolith_stalker_outfit"
+ visual                                   = dynamics\outfit\monolith_outfit
+ actor_visual                             = actors\stalker_monolith\stalker_monolith_2.ogf
+@@ -1044,6 +1058,7 @@ fire_wound_immunity                      = -0.02
+ ;       SOLDIER SUIT
+ ;---------------------------------------------------------------------------------------------
+ [specops_outfit]:outfit_base
++full_icon_name                           = npc_icon_specops_outfit
+ $spawn                                   = "outfit\specops_outfit"
+ visual                                   = dynamics\outfit\specops_outfit
+ actor_visual                             = actors\stalker_soldier\stalker_soldier_3.ogf
+@@ -1120,6 +1135,7 @@ fire_wound_immunity                      = -0.008
+ ;       BANDIT ARMOURED SUIT
+ ;---------------------------------------------------------------------------------------------
+ [bandit_specops_outfit]:outfit_base
++full_icon_name                           = npc_icon_specops_outfit
+ $spawn                                   = "outfit\bandit_heavy_outfit"
+ visual                                   = dynamics\outfit\bandit_specops_outfit
+ actor_visual                             = actors\stalker_bandit\stalker_bandit_5_gasmask.ogf
+@@ -1196,6 +1212,7 @@ fire_wound_immunity                      = -0.008
+ ;       CLEAR SKY ARMOURED SUIT
+ ;---------------------------------------------------------------------------------------------
+ [cs_medium_outfit]:outfit_base
++full_icon_name                           = npc_icon_svoboda_heavy_outfit
+ $spawn                                   = "outfit\cs_medium_outfit"
+ visual                                   = dynamics\outfit\cs_medium_outfit
+ actor_visual                             = actors\stalker_nebo\stalker_nebo_2
+@@ -1272,6 +1289,7 @@ fire_wound_immunity                      = -0.01
+ ;       DUTY ARMOURED SUIT
+ ;---------------------------------------------------------------------------------------------
+ [dolg_heavy_outfit]:outfit_base
++full_icon_name                           = npc_icon_dolg_outfit
+ $spawn                                   = "outfit\dolg_heavy_outfit"
+ visual                                   = dynamics\outfit\dolg_heavy_outfit
+ actor_visual                             = actors\stalker_dolg\stalker_dolg_3.ogf
+@@ -1348,6 +1366,7 @@ fire_wound_immunity                      = -0.016
+ ;       FREEDOM ARMOURED SUIT
+ ;---------------------------------------------------------------------------------------------
+ [svoboda_heavy_outfit]:outfit_base
++full_icon_name                           = npc_icon_svoboda_heavy_outfit
+ $spawn                                   = "outfit\svoboda_heavy_outfit"
+ visual                                   = dynamics\outfit\svoboda_heavy_outfit
+ actor_visual                             = actors\stalker_freedom\stalker_freedom_3.ogf
+@@ -1424,6 +1443,7 @@ fire_wound_immunity                      = -0.02
+ ;       SOLDIER ARMOURED SUIT
+ ;---------------------------------------------------------------------------------------------
+ [military_outfit]:outfit_base
++full_icon_name                           = npc_icon_military_outfit
+ $spawn                                   = "outfit\military_outfit"
+ visual                                   = dynamics\outfit\military_outfit
+ actor_visual                             = actors\stalker_soldier\stalker_soldier_4.ogf
+@@ -1500,6 +1520,7 @@ fire_wound_immunity                      = -0.015
+ ;       SOLDIER COMMANDER ARMOURED SUIT
+ ;---------------------------------------------------------------------------------------------
+ [commander_outfit]:outfit_base
++full_icon_name                           = npc_icon_military_outfit
+ $spawn                                   = "outfit\military_outfit"
+ visual                                   = dynamics\outfit\military_outfit
+ actor_visual                             = actors\stalker_skat9m.ogf
+diff --git a/gamedata/configs/misc/outfit_exoskeleton.ltx b/gamedata/configs/misc/outfit_exoskeleton.ltx
+index 9ee858e2af4c0c236c5d63505f10d87f23776804..97062fa686d6585d2d58e657867fcdcf96ec1049 100644
+--- a/gamedata/configs/misc/outfit_exoskeleton.ltx
++++ b/gamedata/configs/misc/outfit_exoskeleton.ltx
+@@ -2,6 +2,7 @@
+ ;       BASE
+ ;---------------------------------------------------------------------------------------------
+ [outfit_exo_base]
++full_icon_name                           = npc_icon_exo_outfit
+ GroupControlSection                      = spawn_group
+ discovery_dependency                     =
+ class                                    = EQU_STLK ;Change to E_STLK if you want to use se_item.se_outfit script binding
+@@ -69,6 +70,7 @@ fire_wound_immunity                      = -0.007
+ ;       EXOSKELETON
+ ;---------------------------------------------------------------------------------------------
+ [exo_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_exo_outfit
+ $spawn                                   = "outfit\exo_outfit"
+ visual                                   = dynamics\outfit\exo_outfit
+ actor_visual                             = actors\stalker_neutral\stalker_neutral_4.ogf
+@@ -123,6 +125,7 @@ character_portrait                       = ui_inGame2_neutral_4
+ ;       BANDIT EXOSKELETON
+ ;---------------------------------------------------------------------------------------------
+ [bandit_exo_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_exo_outfit
+ $spawn                                   = "outfit\bandit_exo_outfit"
+ visual                                   = dynamics\outfit\bandit_exo_outfit
+ actor_visual                             = actors\stalker_bandit\stalker_bandit_exo.ogf
+@@ -177,6 +180,7 @@ character_portrait                       = ui_inGame2_merc_4
+ ;		CLEAR SKY EXOSKELETON
+ ;---------------------------------------------------------------------------------------------
+ [cs_exo_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_exo_outfit
+ $spawn                                   = "outfit\cs_exo_outfit"
+ visual                                   = dynamics\outfit\cs_exo_outfit
+ actor_visual                             = actors\stalker_nebo\stalker_nebo_exo_1.ogf
+@@ -231,6 +235,7 @@ character_portrait						 = ui_inGame2_csky_exo
+ ;       DUTY EXOSKELETON
+ ;---------------------------------------------------------------------------------------------
+ [dolg_exo_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_exo_outfit
+ $spawn                                   = "outfit\duty_exo_outfit"
+ visual                                   = dynamics\outfit\dolg_exo_outfit
+ actor_visual                             = actors\stalker_dolg\stalker_dolg_4.ogf
+@@ -285,6 +290,7 @@ character_portrait                       = ui_inGame2_Dolg_4
+ ;       FREEDOM EXOSKELETON
+ ;---------------------------------------------------------------------------------------------
+ [svoboda_exo_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_exo_outfit
+ $spawn                                   = "outfit\freedom_exo_outfit"
+ visual                                   = dynamics\outfit\freedom_exo_outfit
+ actor_visual                             = actors\stalker_freedom\stalker_freedom_4.ogf
+@@ -339,6 +345,7 @@ character_portrait                       = ui_inGame2_Freedom_4
+ ;       MERCENARY EXOSKELETON
+ ;---------------------------------------------------------------------------------------------
+ [merc_exo_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_exo_outfit
+ $spawn                                   = "outfit\merc_exo_outfit"
+ visual                                   = dynamics\outfit\merc_exo_outfit
+ actor_visual                             = actors\stalker_merc\stalker_merc_4.ogf
+@@ -393,6 +400,7 @@ character_portrait                       = ui_inGame2_merc_4
+ ;       MONOLITH EXOSKELETON
+ ;---------------------------------------------------------------------------------------------
+ [monolith_exo_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_exo_outfit
+ $spawn                                   = "outfit\monolith_exo_outfit"
+ visual                                   = dynamics\outfit\monolith_exo_outfit
+ actor_visual                             = actors\stalker_monolith\stalker_monolith_4.ogf
+@@ -447,6 +455,7 @@ character_portrait                       = ui_inGame2_monolit_4
+ ;       SOLDIER EXOSKELETON
+ ;---------------------------------------------------------------------------------------------
+ [military_exo_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_exo_outfit
+ $spawn                                   = "outfit\military_exo_outfit"
+ visual                                   = dynamics\outfit\military_exo_outfit
+ actor_visual                             = actors\stalker_soldier\stalker_military_exo.ogf
+@@ -501,6 +510,7 @@ character_portrait                       = ui_inGame2_monolit_4
+ ;       HEAVY ARMOURED SUIT
+ ;---------------------------------------------------------------------------------------------
+ [radiation_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_exo_outfit
+ $spawn                                   = "outfit\radiation_outfit"
+ visual                                   = dynamics\outfit\stalker_rad_outfit
+ actor_visual                             = actors\stalker_neutral\stalker_neutral_3.ogf
+@@ -560,6 +570,7 @@ character_portrait                       = ui_inGame2_neutral_3
+ ;       CLEAR SKY HEAVY ARMOURED SUIT
+ ;---------------------------------------------------------------------------------------------
+ [cs_heavy_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_svoboda_heavy_outfit
+ $spawn                                   = "outfit\cs_heavy_outfit"
+ visual                                   = dynamics\outfit\cs_heavy_outfit
+ actor_visual                             = actors\stalker_nebo\stalker_nebo_b
+@@ -619,6 +630,7 @@ character_portrait                       = ui_inGame2_csky_5_2
+ ;       HEAVY DUTY ARMOURED SUIT
+ ;---------------------------------------------------------------------------------------------
+ [dolg_radiation_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_dolg_outfit
+ $spawn                                   = "outfit\dolg_radiation_outfit"
+ visual                                   = dynamics\outfit\duty_rad_outfit
+ actor_visual                             = actors\stalker_dolg\stalker_dolgexo_4.ogf
+@@ -678,6 +690,7 @@ character_portrait                       = ui_inGame2_Dolg_4e
+ ;       HEAVY FREEDOM ARMOURED SUIT
+ ;---------------------------------------------------------------------------------------------
+ [svoboda_radiation_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_svoboda_heavy_outfit
+ $spawn                                   = "outfit\svoboda_radiation_outfit"
+ visual                                   = dynamics\outfit\freedom_rad_outfit
+ actor_visual                             = actors\stalker_freedom\stalker_freedom5a.ogf
+@@ -737,6 +750,7 @@ character_portrait                       = ui_inGame2_Freedom_5
+ ;       HEAVY MERC ARMOURED SUIT
+ ;---------------------------------------------------------------------------------------------
+ [merc_radiation_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_killer_outfit
+ $spawn                                   = "outfit\merc_heavy_outfit"
+ visual                                   = dynamics\outfit\killer_rad_outfit
+ actor_visual                             = actors\stalker_merc\stalker_mercexo_4
+@@ -796,6 +810,7 @@ character_portrait                       = ui_inGame2_merc_4a
+ ;       HEAVY MONOLITH ARMOURED SUIT
+ ;---------------------------------------------------------------------------------------------
+ [monolith_radiation_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_monolit_outfit
+ $spawn                                   = "outfit\monolith_radiation_outfit"
+ visual                                   = dynamics\outfit\monolith_rad_outfit
+ actor_visual                             = actors\stalker_monolith\stalker_monolith_3.ogf
+@@ -855,6 +870,7 @@ character_portrait                       = ui_inGame2_monolit_3
+ ;       FIELD-MADE EXOSKELETON
+ ;---------------------------------------------------------------------------------------------
+ [exo_proto_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_exo_outfit
+ $spawn                                   = "outfit\exo_proto_outfit"
+ visual                                   = dynamics\outfit\exo_proto_outfit
+ actor_visual                             = actors\stalker_neutral\stalker_neutral_exo_proto.ogf
+@@ -939,6 +955,7 @@ fire_wound_immunity                      = -0.0175
+ ;		UNIQ EXOSKELETON
+ ;---------------------------------------------------------------------------------------------
+ [exo_uniq_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_exo_outfit
+ $spawn                                   = "outfit\exo_uniq_outfit"
+ visual                                   = dynamics\outfit\exoup_outfit
+ actor_visual                             = actors\stalker_neutral\stalker_exoup.ogf
+@@ -1008,6 +1025,7 @@ fire_wound_immunity                      = 0.015
+ ;       HALO OUTFIT
+ ;---------------------------------------------------------------------------------------------
+ [halo_outfit]:outfit_exo_base
++full_icon_name                           = npc_icon_exo_outfit
+ $spawn                                   = "outfit\halo_outfit"
+ visual                                   = dynamics\outfit\halo_outfit
+ actor_visual                             = actors\stalker_admin\halo.ogf
+diff --git a/gamedata/configs/misc/outfit_novice.ltx b/gamedata/configs/misc/outfit_novice.ltx
+index 347c2064cde721faf61160803f0c83ff442320f6..48053acf92f500bcf30587198984b8e8baf8f09a 100644
+--- a/gamedata/configs/misc/outfit_novice.ltx
++++ b/gamedata/configs/misc/outfit_novice.ltx
+@@ -2,6 +2,7 @@
+ ;       BASE
+ ;---------------------------------------------------------------------------------------------
+ [outfit_novice_base]
++full_icon_name                           = npc_icon_novice_outfit
+ GroupControlSection                      = spawn_group
+ discovery_dependency                     =
+ class                                    = EQU_STLK ;Change to E_STLK if you want to use se_item.se_outfit script binding
+@@ -67,6 +68,7 @@ fire_wound_immunity                      = -0.03
+ ;       NOVICE LEATHER JACKET
+ ;---------------------------------------------------------------------------------------------
+ [novice_outfit]:outfit_novice_base
++full_icon_name                           = npc_icon_novice_outfit
+ $spawn                                   = "outfit\novice_outfit"
+ visual                                   = dynamics\outfit\rookie_outfit
+ actor_visual                             = actors\stalker_neutral\stalker_neutral_1_gas.ogf
+@@ -117,6 +119,7 @@ character_portrait                       = ui_inGame2_neutral_1_gas
+ ;       NOVICE LEATHER JACKET (WHITE)
+ ;---------------------------------------------------------------------------------------------
+ [novice_2_outfit]:outfit_novice_base
++full_icon_name                           = npc_icon_novice_outfit
+ $spawn                                   = "outfit\novice_outfit_white"
+ visual                                   = dynamics\outfit\monolith_rookie_outfit
+ actor_visual                             = actors\stalker_neutral\stalker_neutral1b_gas.ogf
+@@ -167,6 +170,7 @@ character_portrait                       = ui_inGame2_neutral_1w_gas
+ ;       BANDIT LEATHER JACKET
+ ;---------------------------------------------------------------------------------------------
+ [bandit_novice_outfit]:outfit_novice_base
++full_icon_name                           = npc_icon_novice_outfit
+ $spawn                                   = "outfit\bandit_novice_outfit"
+ visual                                   = dynamics\outfit\bandit_outfit
+ actor_visual                             = actors\stalker_bandit\stalker_bandit_1_gas.ogf
+@@ -217,6 +221,7 @@ character_portrait                       = ui_inGame2_bandit_1
+ ;       CLEAR SKY LEATHER JACKET
+ ;---------------------------------------------------------------------------------------------
+ [cs_novice_outfit]:outfit_novice_base
++full_icon_name                           = npc_icon_novice_outfit
+ $spawn                                   = "outfit\cs_novice_outfit"
+ visual                                   = dynamics\outfit\cs_rookie_outfit
+ actor_visual                             = actors\stalker_nebo\stalker_nebo_r2.ogf
+@@ -267,6 +272,7 @@ character_portrait                       = ui_inGame2_csky_1
+ ;       DUTY LEATHER JACKET
+ ;---------------------------------------------------------------------------------------------
+ [dolg_novice_outfit]:outfit_novice_base
++full_icon_name                           = npc_icon_novice_outfit
+ $spawn                                   = "outfit\novice_outfit_duty"
+ visual                                   = dynamics\outfit\duty_rookie_outfit
+ actor_visual                             = actors\stalker_dolg\stalker_dolg_0.ogf
+@@ -317,6 +323,7 @@ character_portrait                       = ui_inGame2_Dolg_0
+ ;       FREEDOM LEATHER JACKET
+ ;---------------------------------------------------------------------------------------------
+ [svoboda_novice_outfit]:outfit_novice_base
++full_icon_name                           = npc_icon_novice_outfit
+ $spawn                                   = "outfit\novice_outfit_freedom"
+ visual                                   = dynamics\outfit\freedom_rookie_outfit
+ actor_visual                             = actors\stalker_freedom\stalker_freedom_0.ogf
+@@ -367,6 +374,7 @@ character_portrait                       = ui_inGame2_freedom_nov
+ ;       CLEAR SKY LIGHT SUIT
+ ;---------------------------------------------------------------------------------------------
+ [cs_light_novice_outfit]:outfit_novice_base
++full_icon_name                           = npc_icon_svoboda_light_outfit
+ $spawn                                   = "outfit\cs_light_outfit"
+ visual                                   = dynamics\outfit\cs_light_outfit
+ actor_visual                             = actors\stalker_nebo\stalker_nebo_1
+@@ -442,6 +450,7 @@ fire_wound_immunity                      = -0.02
+ ;       FREEDOM LIGHT SUIT
+ ;---------------------------------------------------------------------------------------------
+ [svoboda_light_outfit]:outfit_novice_base
++full_icon_name                           = npc_icon_svoboda_light_outfit
+ $spawn                                   = "outfit\svoboda_light_outfit"
+ visual                                   = dynamics\outfit\svoboda_light_outfit
+ actor_visual                             = actors\stalker_freedom\stalker_freedom_1.ogf
+@@ -517,6 +526,7 @@ fire_wound_immunity                      = -0.02
+ ;       SOLDIER OUTFIT
+ ;---------------------------------------------------------------------------------------------
+ [army_outfit]:outfit_novice_base
++full_icon_name                           = npc_icon_military_outfit
+ $spawn                                   = "outfit\army_outfit"
+ visual                                   = dynamics\outfit\army_outfit
+ actor_visual                             = actors\stalker_soldier\stalker_soldier1e
+@@ -592,6 +602,7 @@ fire_wound_immunity                      = -0.02
+ ;       TRENCH COAT
+ ;---------------------------------------------------------------------------------------------
+ [trenchcoat_outfit]:outfit_novice_base
++full_icon_name                           = npc_icon_novice_outfit
+ $spawn                                   = "outfit\trenchcoat_outfit"
+ visual                                   = dynamics\outfit\novice_outfit
+ actor_visual                             = actors\stalker_bandit\stalker_bandit_3_mask.ogf
+@@ -643,6 +654,7 @@ character_portrait                       = ui_inGame2_bandit_3_mask
+ ;       TRENCH COAT (BROWN)
+ ;---------------------------------------------------------------------------------------------
+ [trenchcoat_brown_outfit]:outfit_novice_base
++full_icon_name                           = npc_icon_novice_outfit
+ $spawn                                   = "outfit\trenchcoat_outfit_brown"
+ visual                                   = dynamics\outfit\bandit_commander_outfit
+ actor_visual                             = actors\stalker_bandit\stalker_bandit6a.ogf
+diff --git a/gamedata/configs/misc/outfit_scientific.ltx b/gamedata/configs/misc/outfit_scientific.ltx
+index df816dad9967fffba3da5cb65aed30de52a0f355..082ea479c85528b157f4956e9a11114da49c6bb8 100644
+--- a/gamedata/configs/misc/outfit_scientific.ltx
++++ b/gamedata/configs/misc/outfit_scientific.ltx
+@@ -2,6 +2,7 @@
+ ;       BASE
+ ;---------------------------------------------------------------------------------------------
+ [outfit_scientific_base]
++full_icon_name                           = npc_icon_scientific_outfit
+ GroupControlSection                      = spawn_group
+ discovery_dependency                     =
+ class                                    = EQU_STLK ;Change to E_STLK if you want to use se_item.se_outfit script binding
+@@ -67,6 +68,7 @@ fire_wound_immunity                      = -0.006
+ ;       SEVA SUIT
+ ;---------------------------------------------------------------------------------------------
+ [scientific_outfit]:outfit_scientific_base
++full_icon_name                           = npc_icon_scientific_outfit
+ $spawn                                   = "outfit\scientific_outfit"
+ visual                                   = dynamics\outfit\scientific_outfit
+ actor_visual                             = actors\stalker_neutral\stalker_neutral_nauchniy.ogf
+@@ -119,6 +121,7 @@ character_portrait                       = ui_inGame2_neutral_nauchniy
+ ;       CLEAR SKY SEVA SUIT
+ ;---------------------------------------------------------------------------------------------
+ [cs_scientific_outfit]:outfit_scientific_base
++full_icon_name                           = npc_icon_scientific_outfit
+ $spawn                                   = "outfit\cs_scientific_outfit"
+ visual                                   = dynamics\outfit\cs_scientific_outfit
+ actor_visual                             = actors\stalker_nebo\stalker_nebo_seva_2.ogf
+@@ -171,6 +174,7 @@ character_portrait                       = ui_inGame2_csky_nauchniy
+ ;       DUTY SEVA SUIT
+ ;---------------------------------------------------------------------------------------------
+ [dolg_scientific_outfit]:outfit_scientific_base
++full_icon_name                           = npc_icon_dolg_scientific_outfit
+ $spawn                                   = "outfit\dolg_scientific_outfit"
+ visual                                   = dynamics\outfit\dolg_scientific_outfit
+ actor_visual                             = actors\stalker_dolg\stalker_dolg_1.ogf
+@@ -247,6 +251,7 @@ fire_wound_immunity                      = -0.0055
+ ;       FREEDOM SEVA SUIT
+ ;---------------------------------------------------------------------------------------------
+ [svoboda_scientific_outfit]:outfit_scientific_base
++full_icon_name                           = npc_icon_scientific_outfit
+ $spawn                                   = "outfit\svoboda_scientific_outfit"
+ visual                                   = dynamics\outfit\svoboda_scientific_outfit
+ actor_visual                             = actors\stalker_freedom\stalker_free_0.ogf
+@@ -299,6 +304,7 @@ character_portrait                       = ui_inGame2_freedom_0
+ ;       ISG SEVA SUIT
+ ;---------------------------------------------------------------------------------------------
+ [isg_scientific_outfit]:outfit_scientific_base
++full_icon_name                           = npc_icon_scientific_outfit
+ $spawn                                   = "outfit\isg_scientific_outfit"
+ visual                                   = dynamics\outfit\isg_scientific_outfit
+ actor_visual                             = actors\stalker_oon\stalker_oon_1.ogf
+@@ -351,6 +357,7 @@ character_portrait                       = ui_inGame2_monolit_1
+ ;       MERC SEVA SUIT
+ ;---------------------------------------------------------------------------------------------
+ [merc_scientific_outfit]:outfit_scientific_base
++full_icon_name                           = npc_icon_scientific_outfit
+ $spawn                                   = "outfit\merc_scientific_outfit"
+ visual                                   = dynamics\outfit\killer_scientific_outfit
+ actor_visual                             = actors\stalker_merc\stalker_mercenary3.ogf
+@@ -403,6 +410,7 @@ character_portrait                       = ui_inGame2_mercenary3
+ ;       MONOLITH SEVA SUIT
+ ;---------------------------------------------------------------------------------------------
+ [monolith_scientific_outfit]:outfit_scientific_base
++full_icon_name                           = npc_icon_scientific_outfit
+ $spawn                                   = "outfit\monolith_scientific_outfit"
+ visual                                   = dynamics\outfit\monolith_scientific_outfit
+ actor_visual                             = actors\stalker_monolith\stalker_monolith_1.ogf
+@@ -455,6 +463,7 @@ character_portrait                       = ui_inGame2_monolit_1
+ ;       SEVA HEAVY SUIT
+ ;---------------------------------------------------------------------------------------------
+ [scientific_heavy_outfit]:outfit_scientific_base
++full_icon_name                           = npc_icon_scientific_outfit
+ $spawn                                   = "outfit\scientific_heavy_outfit"
+ visual                                   = dynamics\outfit\scientific_heavy_outfit
+ actor_visual                             = actors\stalker_neutral\stalker_neutral_nauchni4.ogf
+@@ -531,6 +540,7 @@ fire_wound_immunity                      = -0.0055
+ ;       ECOLOGIST PROTECTION SUIT
+ ;---------------------------------------------------------------------------------------------
+ [ecolog_outfit_orange]:outfit_scientific_base
++full_icon_name                           = npc_icon_ecolog_outfit
+ $spawn                                   = "outfit\ecolog_outfit_orange"
+ visual                                   = dynamics\outfit\ecolog_outfit_orange
+ actor_visual                             = actors\stalker_ecologist\stalker_ecolog.ogf
+@@ -605,6 +615,7 @@ fire_wound_immunity                      = -0.01
+ ;       ECOLOGIST PROTECTION SUIT (GREEN)
+ ;---------------------------------------------------------------------------------------------
+ [ecolog_outfit_green]:outfit_scientific_base
++full_icon_name                           = npc_icon_ecolog_outfit
+ $spawn                                   = "outfit\ecolog_outfit_green"
+ visual                                   = dynamics\outfit\ecolog_outfit_green
+ actor_visual                             = actors\stalker_ecologist\stalker_ecolog_military.ogf
+@@ -679,6 +690,7 @@ fire_wound_immunity                      = -0.009
+ ;       ECOLOGIST PROTECTION SUIT (BLUE)
+ ;---------------------------------------------------------------------------------------------
+ [ecolog_outfit_blue]:outfit_scientific_base
++full_icon_name                           = npc_icon_ecolog_outfit
+ $spawn                                   = "outfit\ecolog_outfit_blue"
+ visual                                   = dynamics\outfit\ecolog_outfit_blue
+ actor_visual                             = actors\stalker_ecologist\stalker_ecolog_blue.ogf
+@@ -753,6 +765,7 @@ fire_wound_immunity                      = -0.01
+ ;       ECOLOGIST PROTECTION SUIT (WHITE)
+ ;---------------------------------------------------------------------------------------------
+ [ecolog_outfit_white]:outfit_scientific_base
++full_icon_name                           = npc_icon_ecolog_outfit
+ $spawn                                   = "outfit\ecolog_outfit_white"
+ visual                                   = dynamics\outfit\ecolog_outfit_white
+ actor_visual                             = actors\stalker_ecologist\stalker_ecolog_white.ogf
+@@ -827,6 +840,7 @@ fire_wound_immunity                      = -0.01
+ ;       NBC OUTFIT
+ ;---------------------------------------------------------------------------------------------
+ [nbc_outfit]:outfit_scientific_base
++full_icon_name                           = npc_icon_protection_outfit
+ $spawn                                   = "outfit\nbc_outfit"
+ visual                                   = dynamics\outfit\stalker_outfit
+ actor_visual                             = actors\stalker_neutral\stalker_neutral_2_gp5.ogf
+@@ -901,6 +915,7 @@ fire_wound_immunity                      = -0.02
+ ;       ECOLOGIST NBC OUTFIT
+ ;---------------------------------------------------------------------------------------------
+ [cs_nbc_outfit]:outfit_scientific_base
++full_icon_name                           = npc_icon_protection_outfit
+ $spawn                                   = "outfit\cs_nbc_outfit"
+ visual                                   = dynamics\outfit\ecolog_guard_outfit
+ actor_visual                             = actors\stalker_ecologist\stalker_ecolog_guard_gp5.ogf
+@@ -975,6 +990,7 @@ fire_wound_immunity                      = -0.02
+ ;       MONOLITH NBC OUTFIT
+ ;---------------------------------------------------------------------------------------------
+ [monolith_nbc_outfit]:outfit_scientific_base
++full_icon_name                           = npc_icon_protection_outfit
+ $spawn                                   = "outfit\monolith_nbc_outfit"
+ visual                                   = dynamics\outfit\monolith_outfit
+ actor_visual                             = actors\stalker_monolith\stalker_monolith2_gp5.ogf
+@@ -1049,6 +1065,7 @@ fire_wound_immunity                      = -0.02
+ ;		SSP-100M ECOLOGIST PROTECTION SUIT (UNIQ)
+ ;---------------------------------------------------------------------------------------------
+ [ecolog_outfit_uniq]:outfit_scientific_base
++full_icon_name                           = npc_icon_scientific_outfit
+ $spawn                                   = "outfit\ecolog_outfit_uniq"
+ visual                                   = dynamics\outfit\sevassp_outfit
+ actor_visual                             = actors\stalker_neutral\stalker_sevassp.ogf
+diff --git a/gamedata/configs/text/eng/ui_st_ixray.xml b/gamedata/configs/text/eng/ui_st_ixray.xml
+index b717ff17284ba23adefd813d99adba4509f8b7c8..a4937287746e2c733aa7a9cba4963e735584b453 100644
+--- a/gamedata/configs/text/eng/ui_st_ixray.xml
++++ b/gamedata/configs/text/eng/ui_st_ixray.xml
+@@ -18,12 +18,6 @@
+ 	<string id="st_discord_level">
+ 		<text>Level:</text>
+ 	</string>
+-	<string id="quicksave">
+-		<text>quick save</text>
+-	</string>
+-	<string id="autosave">
+-		<text>auto save</text>
+-	</string>
+ 	<string id="ui_mm_r_actor_shadow">
+ 		<text>Protagonist Shadow</text>
+ 	</string>
+@@ -45,12 +39,6 @@
+ 	<string id="ui_mm_vid_scale">
+ 		<text>Rendering Scale</text>
+ 	</string>
+-	<string id="fxaa">
+-		<text>FXAA</text>
+-	</string>
+-	<string id="smaa">
+-		<text>SMAA</text>
+-	</string>
+ 	<string id="taa">
+ 		<text>TAA</text>
+ 	</string>
+@@ -204,9 +192,6 @@
+ 	<string id="Ultra">
+ 		<text>ultra</text>
+ 	</string>
+-	<string id="st_proc">
+-		<text>%</text>
+-	</string>
+ 	<string id="st_parse">
+ 		<text>parse</text>
+ 	</string>					   
+@@ -396,12 +381,6 @@
+ 	<string id="st_track_opt_on">
+ 		<text>on</text>
+ 	</string>
+-	<string id="st_undress_backpack">
+-		<text>take off backpack</text>
+-	</string>
+-	<string id="st_dress_backpack">
+-		<text>put on backpack</text>
+-	</string>
+ 	<string id="ui_mm_bobbing_factor">
+ 		<text>Camera bobbing factor</text>
+ 	</string>
+@@ -414,9 +393,6 @@
+ 	<string id="ui_mm_wpn_aim_toggle">
+ 		<text>Toggle Aim</text>
+ 	</string>
+-	<string id="kb_clear_gasmask">
+-		<text>Wipe mask</text>
+-	</string>
+ 	<string id="ui_mm_r4_use_gasmask">
+ 		<text>Glass mask effect</text>
+ 	</string>
+@@ -981,9 +957,6 @@
+ 	<string id="kb_cam_2">
+ 		<text>Change camera</text>
+ 	</string>
+-	<string id="ui_mm_fov">
+-		<text>Field of view</text>
+-	</string>
+ 	<string id="ui_mm_bloom_amount">
+ 		<text>Bloom intensity</text>
+ 	</string>
+diff --git a/gamedata/configs/text/eng/ui_st_keybinding.xml b/gamedata/configs/text/eng/ui_st_keybinding.xml
+index e91f02a5024318d96398e404458e3b0735ac334b..959c19c765f335cf5c6f25646dd9d3ddaebe81f7 100644
+--- a/gamedata/configs/text/eng/ui_st_keybinding.xml
++++ b/gamedata/configs/text/eng/ui_st_keybinding.xml
+@@ -243,9 +243,6 @@
+ 	<string id="kb_cam_1">
+ 		<text>First-person view</text>
+ 	</string>
+-	<string id="kb_cam_2">
+-		<text>Third-person view (1)</text>
+-	</string>
+ 	<string id="kb_cam_3">
+ 		<text>Third-person view (2)</text>
+ 	</string>
+diff --git a/gamedata/configs/text/eng/ui_st_screen.xml b/gamedata/configs/text/eng/ui_st_screen.xml
+index 12c63fbed5f50f65834f618c7945029ea12b5936..d509673ca674806a5861ffdc63ff194aa425f0f6 100644
+--- a/gamedata/configs/text/eng/ui_st_screen.xml
++++ b/gamedata/configs/text/eng/ui_st_screen.xml
+@@ -492,7 +492,7 @@
+ 		<text>Your relations with the %s faction have improved.</text>
+ 	</string>	
+ 	<string id="st_hold_breath_msg">
+-		<text>Breath Holding (LSHIFT or $$ACTION_BREATH_HOLD$$)</text>
++		<text>Breath Holding</text>
+ 	</string>
+ 	<string id="st_cur_time">
+ 		<text>Current:</text>
+diff --git a/gamedata/configs/text/rus/ui_st_ixray.xml b/gamedata/configs/text/rus/ui_st_ixray.xml
+index e6c482264bb3f7b047fb85b266da7e6583fbed6c..3993004a3e8b11f7cf96de465ad653993d685aa1 100644
+--- a/gamedata/configs/text/rus/ui_st_ixray.xml
++++ b/gamedata/configs/text/rus/ui_st_ixray.xml
+@@ -18,12 +18,6 @@
+ 	<string id="st_discord_level">
+ 		<text>Уровень:</text>
+ 	</string>
+-	<string id="quicksave">
+-		<text>быстрое сохранение</text>
+-	</string>
+-	<string id="autosave">
+-		<text>автоматическое сохранение</text>
+-	</string>
+ 	<string id="ui_mm_r_actor_shadow">
+ 		<text>Тень от протагониста</text>
+ 	</string>
+@@ -45,12 +39,6 @@
+ 	<string id="ui_mm_vid_scale">
+ 		<text>Масштаб визуализации</text>
+ 	</string>
+-	<string id="fxaa">
+-		<text>FXAA</text>
+-	</string>
+-	<string id="smaa">
+-		<text>SMAA</text>
+-	</string>
+ 	<string id="taa">
+ 		<text>TAA</text>
+ 	</string>
+@@ -204,9 +192,6 @@
+ 	<string id="Ultra">
+ 		<text>ультра</text>
+ 	</string>
+-	<string id="st_proc">
+-		<text>%</text>
+-	</string>
+ 	<string id="st_parse">
+ 		<text>разобрать</text>
+ 	</string>
+@@ -396,12 +381,6 @@
+ 	<string id="st_track_opt_on">
+ 		<text>вкл.</text>
+ 	</string>
+-	<string id="st_undress_backpack">
+-		<text>снять рюкзак</text>
+-	</string>
+-	<string id="st_dress_backpack">
+-		<text>надеть рюкзак</text>
+-	</string>
+ 	<string id="ui_mm_bobbing_factor">
+ 		<text>Сила качания камеры</text>
+ 	</string>
+@@ -414,9 +393,6 @@
+ 	<string id="ui_mm_wpn_aim_toggle">
+ 		<text>Прицеливание по клику</text>
+ 	</string>
+-	<string id="kb_clear_gasmask">
+-		<text>Протирание маски</text>
+-	</string>
+ 	<string id="ui_mm_r4_use_gasmask">
+ 		<text>Эффект маски стекла</text>
+ 	</string>
+@@ -981,9 +957,6 @@
+ 	<string id="kb_cam_2">
+ 		<text>Смена перспективы</text>
+ 	</string>
+-	<string id="ui_mm_fov">
+-		<text>Угол обзора</text>
+-	</string>
+ 	<string id="ui_mm_bloom_amount">
+ 		<text>Интенсивность Bloom</text>
+ 	</string>
+diff --git a/gamedata/configs/text/rus/ui_st_keybinding.xml b/gamedata/configs/text/rus/ui_st_keybinding.xml
+index 50c7b32968da275a6163a48d3db3e623847ce75a..3db4b07e1c2e810369b7acd38a7fbe7b7e915def 100644
+--- a/gamedata/configs/text/rus/ui_st_keybinding.xml
++++ b/gamedata/configs/text/rus/ui_st_keybinding.xml
+@@ -243,9 +243,6 @@
+ 	<string id="kb_cam_1">
+ 		<text>Вид от 1-го лица</text>
+ 	</string>
+-	<string id="kb_cam_2">
+-		<text>Вид от 3-го лица(1)</text>
+-	</string>
+ 	<string id="kb_cam_3">
+ 		<text>Вид от 3-го лица(2)</text>
+ 	</string>
+diff --git a/gamedata/configs/text/rus/ui_st_screen.xml b/gamedata/configs/text/rus/ui_st_screen.xml
+index 306ade5607f0fd408782b138cc7e9c848982a9eb..9b1e3ef6fad45acaa5270055d781f2cfe364d07d 100644
+--- a/gamedata/configs/text/rus/ui_st_screen.xml
++++ b/gamedata/configs/text/rus/ui_st_screen.xml
+@@ -492,7 +492,7 @@
+ 		<text>Ваши отношения с группировкой %s улучшены.</text>
+ 	</string>
+ 	<string id="st_hold_breath_msg">
+-		<text>Задержка дыхания (LSHIFT или $$ACTION_BREATH_HOLD$$)</text>
++		<text>Задержка дыхания</text>
+ 	</string>
+ 	<string id="st_cur_time">
+ 		<text>Сейчас:</text>
