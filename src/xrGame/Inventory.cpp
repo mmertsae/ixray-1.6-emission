@@ -1584,6 +1584,12 @@ bool CInventory::CanPutInSlot(PIItem pIItem, u16 slot_id, bool bAllowReplacement
 		return false;
 	}
 
+	if ((slot_id == INV_SLOT_2 || slot_id == INV_SLOT_3) && m_pOwner->cast_actor() &&
+		InventoryHolsterPistolSlotActiveInSettings() && InventoryHolsterExclusivePistolFootprint(pIItem))
+	{
+		return false;
+	}
+
 	if (!GetOwner()->CanPutInSlot(pIItem, slot_id))
 	{
 		return false;

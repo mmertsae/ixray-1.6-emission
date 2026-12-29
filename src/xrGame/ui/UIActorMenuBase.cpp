@@ -476,6 +476,12 @@ u32 CUIActorMenuBase::CalcItemsPrice(CUIDragDropListEx* pList, CTrade* pTrade, b
 bool CUIActorMenuBase::CanSetItemToList(PIItem item, CUIDragDropListEx* l, u16& ret_slot)
 {
 	u16 item_slot = item->BaseSlot();
+	if (m_pInvList[PISTOL_SLOT_NEW] && InventoryHolsterPistolSlotActiveInSettings() &&
+		InventoryHolsterExclusivePistolFootprint(item) && (l == m_pInvList[INV_SLOT_2] || l == m_pInvList[INV_SLOT_3]))
+	{
+		return false;
+	}
+
 	if (GetSlotList(item_slot) == l)
 	{
 		ret_slot	= item_slot;
@@ -491,18 +497,6 @@ bool CUIActorMenuBase::CanSetItemToList(PIItem item, CUIDragDropListEx* l, u16& 
 			return		true;
 		}
 		return false;
-	}
-
-	if (InventoryHolsterPistolSlotActiveInSettings() &&
-		m_pInvList[PISTOL_SLOT_NEW] &&
-		l == m_pInvList[INV_SLOT_2] &&
-		InventoryHolsterExclusivePistolFootprint(item))
-	{
-		if (GetInventoryOwner()->inventory().CanPutInSlot(item, PISTOL_SLOT_NEW, true))
-		{
-			ret_slot	= PISTOL_SLOT_NEW;
-			return		true;
-		}
 	}
 
 	if (item_slot == INV_SLOT_3 && l == m_pInvList[INV_SLOT_2] && !InventorySecondarySlotPairingStrict())

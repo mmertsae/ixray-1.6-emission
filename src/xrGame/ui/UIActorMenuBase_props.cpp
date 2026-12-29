@@ -283,7 +283,7 @@ void CUIActorMenuBase::PropertiesBoxForSlots(CUICellItem* cell_item, PIItem item
 
 	// Флаг-признак для невлючения пункта контекстного меню: Dreess Outfit, если костюм уже надет
 	bool bAlreadyDressed = false;
-	u16 cur_slot = item->BaseSlot();
+	u16 cur_slot = InventoryResolveSidearmEquipSlot(item);
 
 	if (cur_slot == GRENADE_SLOT && IsSlotHiddenInUi(cur_slot))
 	{
@@ -292,7 +292,7 @@ void CUIActorMenuBase::PropertiesBoxForSlots(CUICellItem* cell_item, PIItem item
 
 	if (!pOutfit && !pHelmet && !pBackpack && cur_slot != NO_ACTIVE_SLOT && !pInv->SlotIsPersistent(cur_slot) && pInv->CanPutInSlot(item, cur_slot, true))
 	{
-		if (item && item->cast_weapon() && !InventorySecondarySlotPairingStrict() && (item->BaseSlot() == INV_SLOT_2 || item->BaseSlot() == INV_SLOT_3))
+		if (cur_slot != PISTOL_SLOT_NEW && item && item->cast_weapon() && !InventorySecondarySlotPairingStrict() && (item->BaseSlot() == INV_SLOT_2 || item->BaseSlot() == INV_SLOT_3))
 		{
 			if (cell_item->OwnerList() != m_pInvList[INV_SLOT_2])
 			{
@@ -309,7 +309,7 @@ void CUIActorMenuBase::PropertiesBoxForSlots(CUICellItem* cell_item, PIItem item
 		}
 		else
 		{
-			m_UIPropertiesBox->AddItem("st_move_to_slot", (void*)item->BaseSlot(), INVENTORY_TO_SLOT_ACTION);
+			m_UIPropertiesBox->AddItem("st_move_to_slot", (void*)cur_slot, INVENTORY_TO_SLOT_ACTION);
 		}
 		b_show = true;
 	}
