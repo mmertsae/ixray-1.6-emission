@@ -1152,6 +1152,7 @@ bool CWeaponMagazinedWGrenade::install_upgrade_ammo_class(const char* section, b
 		}
 
 		AmmoType.MagazineType = 0;
+		m_ChamberAmmoType = 0;
 		AmmoType.GrenadeType = 0;
 	}
 	result |= result2;
@@ -1260,7 +1261,7 @@ bool CWeaponMagazinedWGrenade::GetBriefInfo(II_BriefInfo& info)
 		info.fire_mode._set(int_str);
 	}
 
-	const int at = GetSuitableAmmoTotal() - (GetAmmoElapsed() + iAmmoChamberElapsed); // update m_BriefInfo_CalcFrame
+	const int at = GetSuitableAmmoTotal() - GetActiveAmmoCount(); // update m_BriefInfo_CalcFrame
 	xr_sprintf(int_str, "%d", at);
 	info.total_ammo = int_str;
 

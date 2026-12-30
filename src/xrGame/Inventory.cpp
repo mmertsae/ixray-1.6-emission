@@ -1114,6 +1114,15 @@ void CInventory::UpdateMenuHands()
 		return;
 	}
 
+	// Activate() cannot restore a slot while the use-item animator owns the hands.
+	// Keep the slot until that animation finishes, even if the menu has closed.
+	if (!Block)
+	{
+		auto* ActorOwner = m_pOwner->cast_actor();
+		if (ActorOwner->HudAnimator() && ActorOwner->HudAnimator()->IsAnyAnimatorActive())
+			return;
+	}
+
 	MenuBlocksHands = Block;
 	if (Block)
 	{

@@ -2763,6 +2763,9 @@ void CCC_RegisterCommands()
 	// Demo
 	CMD1(CCC_DemoPlay, "demo_play");
 	CMD1(CCC_DemoRecord, "demo_record");
+	// Demo input looks this up via FastCommand, but user.ltx loads first.
+	static float DemoRollSpeed = 1.f;
+	CMD4(CCC_Float, "roll_angle_per_second", &DemoRollSpeed, -1000.f, 1000.f);
 	CMD1(CCC_DemoRecordSetPos, "demo_set_cam_position");
 
 	extern float dr_cam_inert;

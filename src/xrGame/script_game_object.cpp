@@ -705,7 +705,7 @@ u32 CScriptGameObject::GetAmmoElapsedWithChamber()
 {
 	if (const CWeapon* weapon = object().cast_weapon())
 	{
-		return weapon->GetAmmoElapsed() + weapon->GetAmmoChamberElapsed();
+		return weapon->GetActiveAmmoCount();
 	}
 
 	return 0;

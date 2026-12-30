@@ -1427,7 +1427,9 @@ bool CWeapon::net_Spawn(CSE_Abstract* DC)
 		iChamberSize = 0;
 	}
 
-	GiveAmmoFromMagToChamber();
+	// This is still the rifle magazine, including on old saves in GL mode.
+	// Feed before the WGL swaps the grenade and rifle vectors.
+	FeedRifleChamber();
 
 	UpdateAltScope();
 	UpdateAddonsVisibility();
@@ -2634,7 +2636,7 @@ void CWeapon::SetAmmoMagSize(int size)
 
 int CWeapon::GetSuitableAmmoTotal( bool use_item_to_spawn ) const
 {
-	int ae_count = AmmoElapsed.MagazineElapsed + iAmmoChamberElapsed;
+	int ae_count = GetActiveAmmoCount();
 	if ( !m_pInventory )
 	{
 		return ae_count;
@@ -5126,23 +5128,23 @@ void CWeapon::LoadCurrentScopeParams(const char* section)
 
 void CWeapon::GiveAmmoFromMagToChamber()
 {
-	if (!m_bAmmoInChamber)
-		return;
+	if (!IsGrenadeMode())
+		FeedRifleChamber();
+}
 
-	if (IsGrenadeMode())
-		return;
-
-	if (m_magazine.empty())
+void CWeapon::FeedRifleChamber()
+{
+	if (!m_bAmmoInChamber || m_magazine.empty())
 		return;
 
 	if (!m_chamber.empty())
 		return;
 
 	CCartridge FirstBulletInMag;
-	while (iAmmoChamberElapsed < iChamberSize)
+	while (iAmmoChamberElapsed < iChamberSize && !m_magazine.empty())
 	{
 		FirstBulletInMag = m_magazine.back();
-		m_ChamberAmmoType = AmmoType.MagazineType;
+		m_ChamberAmmoType = FirstBulletInMag.m_LocalAmmoType;
 		m_DefaultCartridgeInChamber = FirstBulletInMag;
 		m_magazine.pop_back();
 		--AmmoElapsed.MagazineElapsed;

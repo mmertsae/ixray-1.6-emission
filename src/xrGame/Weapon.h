@@ -927,6 +927,7 @@ protected:
 
 	virtual bool			IsNecessaryItem	    (const shared_str& item_sect);
 
+	void					FeedRifleChamber();
 	virtual void			GiveAmmoFromMagToChamber();
 	virtual void			DeleteAmmoInChamber();
 	virtual int				GetMagCapacity();

@@ -67,6 +67,7 @@ bool CWeapon::install_upgrade_ammo_class(const char* section, bool test)
 			m_ammoTypes.push_back(ammoItem);
 		}
 		AmmoType.MagazineType = 0;
+		m_ChamberAmmoType = 0;
 	}
 	result |= result2;
 
