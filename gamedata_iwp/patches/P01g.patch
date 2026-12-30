@@ -1,0 +1,5130 @@
+diff --git a/gamedata/configs/mod_system_ixray.ltx b/gamedata/configs/mod_system_ixray.ltx
+index 6bcc55303c0454a3891687423b101cd24475a55f..f16a34cc7a5a62ea986ffd1b6e8c1bd8798e7689 100644
+--- a/gamedata/configs/mod_system_ixray.ltx
++++ b/gamedata/configs/mod_system_ixray.ltx
+@@ -10,6 +10,7 @@ files =
+ ; This is due to the fact that GSC has prescribed the sound of a gun being pulled out
+ ; w_knife.ltx
+ ![inventory]
++hide_weapon_in_menu = true
+ slot_persistent_4 = false ;grenades
+ 
+ slot_persistent_13  = false ;backpack
+@@ -279,18 +280,18 @@ hud_move_slow_crouch_factor = 0.3	;пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅ
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
+-hud_move_left_offset_pos = -0.02, 0.014, 0
++hud_move_left_offset_pos = -0.02, 0, 0
+ hud_move_left_offset_rot = 0, 0, -3.5
+ 
+-hud_move_left_offset_pos_16x9 = -0.02, 0.014, 0
++hud_move_left_offset_pos_16x9 = -0.02, 0, 0
+ hud_move_left_offset_rot_16x9 = 0, 0, -3.5
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+-hud_move_right_offset_pos = 0.03, -0.007, 0
+-hud_move_right_offset_rot = 0, 0, 5
++hud_move_right_offset_pos = 0.02, 0, 0
++hud_move_right_offset_rot = 0, 0, 3.5
+ 
+-hud_move_right_offset_pos_16x9 = 0.03, -0.007, 0
+-hud_move_right_offset_rot_16x9 = 0, 0, 5
++hud_move_right_offset_pos_16x9 = 0.02, 0, 0
++hud_move_right_offset_rot_16x9 = 0, 0, 3.5
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+ hud_move_forward_offset_pos = 0, 0.003, 0.017
+@@ -308,23 +309,23 @@ hud_move_back_offset_rot_16x9 = 0, 0, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ
+ 
+-hud_move_jump_offset_pos_16x9 = 0.002, -0.0035, -0.0005
+-hud_move_jump_offset_rot_16x9 = -6.5, 0, -4
++hud_move_jump_offset_pos_16x9 = 0, 0.008, 0
++hud_move_jump_offset_rot_16x9 = 0, 4.5, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+ 
+-hud_move_fall_offset_pos_16x9 = 0.002, -0.01, 0.02
+-hud_move_fall_offset_rot_16x9 = 5.5, 0, 1
++hud_move_fall_offset_pos_16x9 = 0, -0.01, 0.015
++hud_move_fall_offset_rot_16x9 = 0, -3.5, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
+ 
+-hud_move_landing_offset_pos_16x9 = 0, -0.06, 0
+-hud_move_landing_offset_rot_16x9 = -5, 0, -1.5
++hud_move_landing_offset_pos_16x9 = 0, -0.035, 0
++hud_move_landing_offset_rot_16x9 = 0, -3, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
+ 
+-hud_move_landing2_offset_pos_16x9 = 0, -0.06, 0
+-hud_move_landing2_offset_rot_16x9 = -5, 0, -1.5
++hud_move_landing2_offset_pos_16x9 = 0, -0.05, 0
++hud_move_landing2_offset_rot_16x9 = 0, -4, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+ to_crouch_time = 0.15
+@@ -389,17 +390,17 @@ hud_move_from_rlookout_offset_rot_16x9 = 0, 0, 1
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
+ hud_move_llookout_offset_speed_factor = 1.5
+-hud_move_llookout_offset_pos = -0.05, 0.03, 0
+-hud_move_llookout_offset_pos_16x9 = -0.05, 0.03, 0
+-hud_move_llookout_offset_rot = 0, 0, -7
+-hud_move_llookout_offset_rot_16x9 = 0, 0, -7
++hud_move_llookout_offset_pos = -0.025, 0, 0
++hud_move_llookout_offset_pos_16x9 = -0.025, 0, 0
++hud_move_llookout_offset_rot = 0, 0, -5
++hud_move_llookout_offset_rot_16x9 = 0, 0, -5
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
+ hud_move_rlookout_offset_speed_factor = 1.5
+-hud_move_rlookout_offset_pos = 0.03, -0.01, 0
+-hud_move_rlookout_offset_pos_16x9 = 0.03, -0.01, 0
+-hud_move_rlookout_offset_rot = 0, 0, 8.5
+-hud_move_rlookout_offset_rot_16x9 = 0, 0, 8.5
++hud_move_rlookout_offset_pos = 0.025, 0, 0
++hud_move_rlookout_offset_pos_16x9 = 0.025, 0, 0
++hud_move_rlookout_offset_rot = 0, 0, 5
++hud_move_rlookout_offset_rot_16x9 = 0, 0, 5
+ 
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+@@ -457,32 +458,32 @@ hud_aim_move_from_rlookout_offset_pos_16x9 = 0.0012, 0, 0
+ hud_aim_move_from_rlookout_offset_rot_16x9 = 0, 0, 0.3
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ
+-hud_aim_move_jump_offset_pos = 0.0006, -0.00105, -0.00015
+-hud_aim_move_jump_offset_rot = -1.95, 0, -1.2
++hud_aim_move_jump_offset_pos = 0, 0.0024, 0
++hud_aim_move_jump_offset_rot = 0, 1.35, 0
+ 
+-hud_aim_move_jump_offset_pos_16x9 = 0.0006, -0.00105, -0.00015
+-hud_aim_move_jump_offset_rot_16x9 = -1.95, 0, -1.2
++hud_aim_move_jump_offset_pos_16x9 = 0, 0.0024, 0
++hud_aim_move_jump_offset_rot_16x9 = 0, 1.35, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+-hud_aim_move_fall_offset_pos = 0.0006, -0.003, 0.006
+-hud_aim_move_fall_offset_rot = 1.65, 0, 0.3
++hud_aim_move_fall_offset_pos = 0, -0.003, 0.0045
++hud_aim_move_fall_offset_rot = 0, -1.05, 0
+ 
+-hud_aim_move_fall_offset_pos_16x9 = 0.0006, -0.003, 0.006
+-hud_aim_move_fall_offset_rot_16x9 = 1.65, 0, 0.3
++hud_aim_move_fall_offset_pos_16x9 = 0, -0.003, 0.0045
++hud_aim_move_fall_offset_rot_16x9 = 0, -1.05, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
+-hud_aim_move_landing_offset_pos = 0, -0.018, 0
+-hud_aim_move_landing_offset_rot = -1.5, 0, -0.45
++hud_aim_move_landing_offset_pos = 0, -0.0105, 0
++hud_aim_move_landing_offset_rot = 0, -0.9, 0
+ 
+-hud_aim_move_landing_offset_pos_16x9 = 0, -0.018, 0
+-hud_aim_move_landing_offset_rot_16x9 = -1.5, 0, -0.45
++hud_aim_move_landing_offset_pos_16x9 = 0, -0.0105, 0
++hud_aim_move_landing_offset_rot_16x9 = 0, -0.9, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
+-hud_aim_move_landing2_offset_pos = 0, -0.018, 0
+-hud_aim_move_landing2_offset_rot = -1.5, 0, -0.45
++hud_aim_move_landing2_offset_pos = 0, -0.015, 0
++hud_aim_move_landing2_offset_rot = 0, -1.2, 0
+ 
+-hud_aim_move_landing2_offset_pos_16x9 = 0, -0.018, 0
+-hud_aim_move_landing2_offset_rot_16x9 = -1.5, 0, -0.45
++hud_aim_move_landing2_offset_pos_16x9 = 0, -0.015, 0
++hud_aim_move_landing2_offset_rot_16x9 = 0, -1.2, 0
+ hud_collision_enabled							= true
+ hud_collision_offset_pos						= 0,-0.5,0
+ hud_collision_offset_pos_16x9					= 0,-0.5,0
+@@ -490,6 +491,33 @@ hud_collision_offset_rot						= -0.8,0,0
+ hud_collision_offset_rot_16x9					= -0.8,0,0
+ 
+ ;effectors.ltx
++disable_bore = true
++configurable_aim_fov = true
++hud_move_jump_offset_pos = 0, 0.008, 0
++hud_move_jump_offset_rot = 0, 4.5, 0
++hud_move_fall_offset_pos = 0, -0.01, 0.015
++hud_move_fall_offset_rot = 0, -3.5, 0
++hud_move_landing_offset_pos = 0, -0.035, 0
++hud_move_landing_offset_rot = 0, -3, 0
++hud_move_landing2_offset_pos = 0, -0.05, 0
++hud_move_landing2_offset_rot = 0, -4, 0
++hud_aim_move_llookout_offset_pos = -0.0075, 0, 0
++hud_aim_move_llookout_offset_rot = 0, 0, -1.5
++hud_aim_move_llookout_offset_pos_16x9 = -0.0075, 0, 0
++hud_aim_move_llookout_offset_rot_16x9 = 0, 0, -1.5
++hud_aim_move_left_offset_pos = -0.006, 0, 0
++hud_aim_move_left_offset_rot = 0, 0, -1.05
++hud_aim_move_left_offset_pos_16x9 = -0.006, 0, 0
++hud_aim_move_left_offset_rot_16x9 = 0, 0, -1.05
++hud_aim_move_rlookout_offset_pos = 0.0075, 0, 0
++hud_aim_move_rlookout_offset_rot = 0, 0, 1.5
++hud_aim_move_rlookout_offset_pos_16x9 = 0.0075, 0, 0
++hud_aim_move_rlookout_offset_rot_16x9 = 0, 0, 1.5
++hud_aim_move_right_offset_pos = 0.006, 0, 0
++hud_aim_move_right_offset_rot = 0, 0, 1.05
++hud_aim_move_right_offset_pos_16x9 = 0.006, 0, 0
++hud_aim_move_right_offset_rot_16x9 = 0, 0, 1.05
++
+ ![bobbing_effector] ; Gunslinger Style
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ
+@@ -647,6 +675,7 @@ vibration_time = 2.0
+ 
+ ;w_mp5.ltx
+ ![wpn_mp5]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+@@ -655,6 +684,8 @@ shell_ejection_dispersion_angle = 4.999
+ 
+ ;w_pm.ltx
+ ![wpn_pm]
++ammo_in_chamber = true
++ammo_params_use_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+@@ -663,6 +694,7 @@ shell_ejection_dispersion_angle = 4.999
+ 
+ ;w_spas12.ltx
+ ![wpn_svd]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+@@ -671,6 +703,7 @@ shell_ejection_dispersion_angle = 4.999
+ 
+ ;w_svu.ltx
+ ![wpn_svu]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+@@ -901,762 +934,889 @@ Master_Difficulty_Error_Angle			= 8
+ ; IWP P01f / scale CryRay impulse profiles for IX-Ray linear velocities.
+ 
+ ![wpn_abakan]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_abakan_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_abakan_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_abakan_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_abakan_pso]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_abakan_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak103]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak103_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak103_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak103_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak103_pso]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak103_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak12]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak12_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak12_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak12_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak12_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak12_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74_pso]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74_rpm]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74_rpm_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74_rpm_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74_rpm_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74_rpm_pso]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74_rpm_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u_snag]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u_snag_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u_snag_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u_snag_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u_snag_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u_snag_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u_snag_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u_snag_pso]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ak74u_snag_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ash12]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ash12_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ash12_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ash12_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ash12_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_ash12_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_aug]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_aug_a3]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_aug_a3_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_aug_a3_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_aug_a3_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_aug_a3_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_aug_a3_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_awm]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_beretta]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_bizon]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_bizon_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_bizon_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_bizon_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_colt1911]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_coltm45a1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_desert_eagle]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_desert_eagle_nimble]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_desert_eagle_nimble_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_desert_eagle_nimble_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_desert_eagle_nimble_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_dvl_10]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_fiveseven]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_fn2000]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 2.7
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_fn2000_nimble]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 2.7
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_fn2000_nimble_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 2.7
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_fn2000_nimble_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 2.7
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_fn2000_nimble_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 2.7
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_fn2000_nimble_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 2.7
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_fn2000_nimble_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 2.7
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_fort]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_fort_snag]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_g28]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_g36]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_g36_nimble]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_g36_nimble_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_g36_nimble_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_g36_nimble_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_g36_nimble_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_g36_nimble_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_galil]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_galil31]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_galil31_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_galil31_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_galil31_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_galil31_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_galil31_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_galil_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_galil_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_galil_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_galil_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_galil_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_glock]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_glock18]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_groza]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_groza_nimble]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_groza_nimble_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_groza_nimble_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_groza_nimble_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_groza_nimble_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_groza_nimble_po4x34]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_groza_nimble_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_groza_po4x34]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_groza_specops]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_hpsa]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_l85]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.6
+ shell_ejection_speed = 3.42
+ shell_ejection_dispersion_angle = 4.021
+ 
+ ![wpn_l85_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.6
+ shell_ejection_speed = 3.42
+ shell_ejection_dispersion_angle = 4.021
+ 
+ ![wpn_l85_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.6
+ shell_ejection_speed = 3.42
+ shell_ejection_dispersion_angle = 4.021
+ 
+ ![wpn_l85_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.6
+ shell_ejection_speed = 3.42
+ shell_ejection_dispersion_angle = 4.021
+ 
+ ![wpn_l85_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.6
+ shell_ejection_speed = 3.42
+ shell_ejection_dispersion_angle = 4.021
+ 
+ ![wpn_l85_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.6
+ shell_ejection_speed = 3.42
+ shell_ejection_dispersion_angle = 4.021
+ 
+ ![wpn_l85_susat]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.6
+ shell_ejection_speed = 3.42
+ shell_ejection_dispersion_angle = 4.021
+ 
+ ![wpn_lr300]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_lr300_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_lr300_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_lr300_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_lr300_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_lr300_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+@@ -1693,78 +1853,91 @@ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.32
+ 
+ ![wpn_m700]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mdr]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 4.14
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_mdr_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 4.14
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_mdr_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 4.14
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_mdr_drum]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 4.14
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_mdr_drum_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 4.14
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_mdr_drum_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 4.14
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_mdr_drum_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 4.14
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_mdr_drum_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 4.14
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_mdr_drum_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 4.14
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_mdr_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 4.14
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_mdr_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 4.14
+ shell_ejection_dispersion_angle = 1.693
+ 
+ ![wpn_mdr_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.45, 0.1, 1
+ shell_ejection_speed = 4.14
+@@ -1791,120 +1964,141 @@ shell_ejection_speed = 3.06
+ shell_ejection_dispersion_angle = 4.619
+ 
+ ![wpn_mp5_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp5_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp5_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp5_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp5_nimble]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp5_nimble_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp5_nimble_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp5_nimble_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp5_nimble_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp5_nimble_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp5_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp9]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp9_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp9_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_mp9_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_p90]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0, -0.9, 0.2
+ shell_ejection_speed = 2.7
+ shell_ejection_dispersion_angle = 3.783
+ 
+ ![wpn_p90_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0, -0.9, 0.2
+ shell_ejection_speed = 2.7
+ shell_ejection_dispersion_angle = 3.783
+ 
+ ![wpn_p90_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0, -0.9, 0.2
+ shell_ejection_speed = 2.7
+ shell_ejection_dispersion_angle = 3.783
+ 
+ ![wpn_p90_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0, -0.9, 0.2
+ shell_ejection_speed = 2.7
+ shell_ejection_dispersion_angle = 3.783
+ 
+ ![wpn_pb]
++ammo_in_chamber = true
++ammo_params_use_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+@@ -1936,6 +2130,8 @@ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.32
+ 
+ ![wpn_pm_actor]
++ammo_in_chamber = true
++ammo_params_use_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+@@ -1967,354 +2163,413 @@ shell_ejection_speed = 3.06
+ shell_ejection_dispersion_angle = 4.619
+ 
+ ![wpn_rpk]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk16]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk16_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk16_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk16_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk16_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk16_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk74]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk74_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk74_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk74_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk74_pso]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk74_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk74m]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk74m_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk74m_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk74m_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk74m_pso]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk74m_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk_pso]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_rpk_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sa58]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sa58_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sa58_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sa58_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sa58_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sa58_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_saiga12]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.95, 0.4, 0.2
+ shell_ejection_speed = 3.06
+ shell_ejection_dispersion_angle = 4.619
+ 
+ ![wpn_saiga12_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.95, 0.4, 0.2
+ shell_ejection_speed = 3.06
+ shell_ejection_dispersion_angle = 4.619
+ 
+ ![wpn_saiga12_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.95, 0.4, 0.2
+ shell_ejection_speed = 3.06
+ shell_ejection_dispersion_angle = 4.619
+ 
+ ![wpn_saiga12_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.95, 0.4, 0.2
+ shell_ejection_speed = 3.06
+ shell_ejection_dispersion_angle = 4.619
+ 
+ ![wpn_saiga12m]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.95, 0.4, 0.2
+ shell_ejection_speed = 3.06
+ shell_ejection_dispersion_angle = 4.619
+ 
+ ![wpn_saiga12m_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.95, 0.4, 0.2
+ shell_ejection_speed = 3.06
+ shell_ejection_dispersion_angle = 4.619
+ 
+ ![wpn_saiga12m_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.95, 0.4, 0.2
+ shell_ejection_speed = 3.06
+ shell_ejection_dispersion_angle = 4.619
+ 
+ ![wpn_saiga12m_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.95, 0.4, 0.2
+ shell_ejection_speed = 3.06
+ shell_ejection_dispersion_angle = 4.619
+ 
+ ![wpn_scarh]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_scarh_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_scarh_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_scarh_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_scarh_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_scarh_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig220]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig220_nimble]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig550]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig550_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig550_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig550_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig550_luckygun]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig550_luckygun_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig550_luckygun_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig550_luckygun_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig550_luckygun_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig550_luckygun_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig550_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig550_sniper]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sig550_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+@@ -2382,480 +2637,560 @@ shell_ejection_speed = 3.06
+ shell_ejection_dispersion_angle = 4.619
+ 
+ ![wpn_sr1m]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sr2m]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sr2m_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sr2m_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sr2m_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sv98]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_sv98m]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svd_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svd_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svd_nimble]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svd_nimble_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svd_nimble_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svd_nimble_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svd_nimble_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svd_nimble_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svd_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svd_pso]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svd_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svu_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svu_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svu_nimble]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svu_nimble_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svu_nimble_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svu_nimble_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svu_nimble_pso]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svu_nimble_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svu_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svu_pso]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_svu_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_tt33]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_usas12]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 0.95, 0.4, 0.2
+ shell_ejection_speed = 3.06
+ shell_ejection_dispersion_angle = 4.619
+ 
+ ![wpn_usp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_usp_nimble]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_9x39scope]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_nimble]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_nimble_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_nimble_9x39scope]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_nimble_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_nimble_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_nimble_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_nimble_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_nimble_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_nimble_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_val_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vector]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vector_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vector_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vector_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vector_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vector_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vintorez]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vintorez_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vintorez_9x39scope]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vintorez_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vintorez_nimble]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vintorez_nimble_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vintorez_nimble_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vintorez_nimble_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vintorez_nimble_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vintorez_nimble_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vintorez_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vintorez_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vityaz]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vityaz_ac10632]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vityaz_acog]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vityaz_eot]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vityaz_microt1]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vityaz_specter]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vpo101]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vpo101_1p78]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vpo101_ekp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vpo101_okp]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vpo101_pso]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_vpo101_rakurs]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_wa2000]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+ shell_ejection_dispersion_angle = 4.999
+ 
+ ![wpn_walther]
++ammo_in_chamber = true
+ change_misfire_mag = true
+ shell_dir = 1, 0.4, 0.2
+ shell_ejection_speed = 3.78
+@@ -2890,2094 +3225,2250 @@ shell_ejection_dispersion_angle = 4.619
+ 
+ ![wpn_abakan_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_abakan_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_abakan_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_abakan_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_abakan_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_abakan_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak103_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak103_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak103_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak103_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak103_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak103_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak12_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak12_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak12_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak12_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak12_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak12_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_rpm_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ash12_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ash12_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ash12_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ash12_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ash12_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ash12_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_a3_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_a3_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_a3_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_a3_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_a3_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_a3_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_awm_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_b725_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_beretta_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_bizon_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_bizon_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_bizon_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_bizon_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_bm16_full_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_bm16_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_colt1911_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_coltm45a1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_desert_eagle_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_desert_eagle_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_desert_eagle_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_desert_eagle_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_desert_eagle_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_dvl_10_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fiveseven_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_nimble_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_nimble_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fort_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fort_snag_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g28_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_nimble_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_nimble_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil31_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil31_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil31_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil31_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil31_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil31_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_gauss_comp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_gauss_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_glock18_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_glock_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_po4x34_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_po4x34_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_hpsa_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_susat_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_lr300_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_lr300_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_lr300_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_lr300_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_lr300_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_lr300_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m249_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m249_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m249_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m249_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m249_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m249_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m700_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_drum_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_drum_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_drum_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_drum_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_drum_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_hud_drum]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mosin_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mosin_pu_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp133_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp153_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp43_full_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp43_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_nimble_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_nimble_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp9_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp9_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp9_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp9_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mts255_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_p90_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_p90_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_p90_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_p90_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pb_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pkm_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pkm_zulus_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pkm_zulus_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pkm_zulus_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pkm_zulus_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pm_actor_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pm_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_protecta_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_protecta_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_protecta_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_protecta_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_protecta_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk16_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk16_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk16_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk16_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk16_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk16_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74m_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74m_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74m_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74m_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74m_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74m_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rsh12_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rsh12_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rsh12_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rsh12_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sa58_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sa58_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sa58_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sa58_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sa58_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sa58_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12m_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12m_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12m_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12m_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_scarh_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_scarh_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_scarh_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_scarh_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_scarh_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_scarh_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig220_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig220_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_luckygun_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_luckygun_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_luckygun_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_luckygun_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_luckygun_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_luckygun_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_sniper_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sks_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sks_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sks_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sks_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sks_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sks_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_spas12_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_spas12_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_spas12_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_spas12_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_spas12_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sr1m_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sr2m_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sr2m_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sr2m_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sr2m_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sv98_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sv98m_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_nimble_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_nimble_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_nimble_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_nimble_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_nimble_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_nimble_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_nimble_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_taurus_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_toz34_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_toz34_hunter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_tt33_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_usas12_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_usp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_usp_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_9x39scope_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_9x39scope_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vector_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vector_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vector_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vector_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vector_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vector_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_9x39scope_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_nimble_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_nimble_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vityaz_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vityaz_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vityaz_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vityaz_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vityaz_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vityaz_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vpo101_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vpo101_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vpo101_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vpo101_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vpo101_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vpo101_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_wa2000_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_walther_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_winchester1300_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_winchester1300_trapper_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_winchester1300_trapper_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_winchester1300_trapper_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_winchester1300_trapper_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.18
++hud_fov_factor = 1.08
+ hud_fov_zoom_factor = 1.0
+ hud_fov_gl_zoom_factor = 1.0
++
++![detector_hud_base]
++
++hud_move_jump_offset_pos = 0, 0.008, 0
++hud_move_jump_offset_rot = 0, 4.5, 0
++hud_move_fall_offset_pos = 0, -0.01, 0.015
++hud_move_fall_offset_rot = 0, -3.5, 0
++hud_move_landing_offset_pos = 0, -0.035, 0
++hud_move_landing_offset_rot = 0, -3, 0
++hud_move_landing2_offset_pos = 0, -0.05, 0
++hud_move_landing2_offset_rot = 0, -4, 0
++
++
++![mp_wpn_abakan]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_ak74]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_ak74u]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_beretta]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_colt1911]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_desert_eagle]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_fn2000]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_fort]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_g36]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_groza]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_hpsa]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_l85]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_lr300]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_mp5]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_pb]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_pm]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_sig220]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_sig550]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_svd]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_svu]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_usp]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_val]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_vintorez]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
++
++![mp_wpn_walther]
++
++ammo_in_chamber = false
++ammo_params_use_chamber = false
++
+diff --git a/gamedata/configs/text/eng/ui_st_ixray.xml b/gamedata/configs/text/eng/ui_st_ixray.xml
+index a4937287746e2c733aa7a9cba4963e735584b453..c915c839db1f325f03cf7bdb53721a58b0ddef4b 100644
+--- a/gamedata/configs/text/eng/ui_st_ixray.xml
++++ b/gamedata/configs/text/eng/ui_st_ixray.xml
+@@ -1002,4 +1002,8 @@
+ 	<string id="procedural">
+ 		<text>Procedural</text>
+ 	</string>
++	<string id="iwp_opt_fov"><text>Field of view</text></string>
++	<string id="iwp_opt_hud_fov"><text>Weapon FOV</text></string>
++	<string id="iwp_opt_ads_fov"><text>Aim FOV</text></string>
++	<string id="iwp_opt_ads_hud_fov"><text>Aim HUD FOV</text></string>
+ </string_table>
+diff --git a/gamedata/configs/text/rus/ui_st_ixray.xml b/gamedata/configs/text/rus/ui_st_ixray.xml
+index 3993004a3e8b11f7cf96de465ad653993d685aa1..bf99a233f12160f0d791f324f13e0a4500f2be49 100644
+--- a/gamedata/configs/text/rus/ui_st_ixray.xml
++++ b/gamedata/configs/text/rus/ui_st_ixray.xml
+@@ -1002,4 +1002,8 @@
+ 	<string id="procedural">
+ 		<text>Процедурные</text>
+ 	</string>
++	<string id="iwp_opt_fov"><text>Поле зрения</text></string>
++	<string id="iwp_opt_hud_fov"><text>HUD FOV</text></string>
++	<string id="iwp_opt_ads_fov"><text>Прицел FOV</text></string>
++	<string id="iwp_opt_ads_hud_fov"><text>Прицел HUD</text></string>
+ </string_table>
+diff --git a/gamedata/configs/ui/ui_mm_main.xml b/gamedata/configs/ui/ui_mm_main.xml
+index 10bdca9d1501a96e4ed7eacec2aeee00d7dce097..90b95b2a122bd5c50c2ab44e80b98418401ec810 100644
+--- a/gamedata/configs/ui/ui_mm_main.xml
++++ b/gamedata/configs/ui/ui_mm_main.xml
+@@ -38,7 +38,7 @@
+   <button h="24"/>
+ 
+ 	<menu_main btn_height="34" font="graffiti19">
+-    <btn name="btn_new_game"	caption="ui_mm_newgame" />
++    <btn name="btn_iwp_character"	caption="ui_mm_newgame" />
+ 		<btn name="btn_load"		caption="ui_mm_load_game" />
+ 		<btn name="btn_lastsave"	caption="ui_mm_last_save" />
+ 		<btn name="btn_options"		caption="ui_mm_options_n" />
+@@ -54,7 +54,7 @@
+   </menu_network_game>
+ 
+   <menu_main_logout btn_height="30" font="graffiti22" a="255" r="255" g="255" b="255">
+-  	<btn name="btn_new_game"	  caption="ui_mm_newgame" />
++  	<btn name="btn_iwp_character"	  caption="ui_mm_newgame" />
+ 		<btn name="btn_load"		  caption="ui_mm_load_game" />
+ 		<btn name="btn_logout"		  caption="ui_mm_logout" />
+ 		<btn name="btn_options"		  caption="ui_mm_options_n" />
+@@ -67,7 +67,7 @@
+ 
+   <menu_main_last_save btn_height="30" font="graffiti19" a="255" r="255" g="255" b="255">
+ 		<btn name="btn_lastsave"	caption="ui_mm_last_save" />
+-		<btn name="btn_new_game"	caption="ui_mm_newgame" />
++		<btn name="btn_iwp_character"	caption="ui_mm_newgame" />
+ 		<btn name="btn_load"		caption="ui_mm_load_game" />
+ 		<btn name="btn_options"		caption="ui_mm_options_n" />
+ 		<btn name="btn_af_options"	caption="ui_mm_weather_options" />
+diff --git a/gamedata/configs/ui/ui_mm_main_16.xml b/gamedata/configs/ui/ui_mm_main_16.xml
+index 0d1839853ba0821f6d479a58419b28dfcc8fa0d7..31014857154180d54c60bbb946941c10fb1973dc 100644
+--- a/gamedata/configs/ui/ui_mm_main_16.xml
++++ b/gamedata/configs/ui/ui_mm_main_16.xml
+@@ -38,7 +38,7 @@
+   <button h="24"/>
+ 
+ 	<menu_main btn_height="34" font="graffiti19">
+-    	<btn name="btn_new_game"	caption="ui_mm_newgame" />
++    	<btn name="btn_iwp_character"	caption="ui_mm_newgame" />
+ 		<btn name="btn_load"		caption="ui_mm_load_game" />
+ 		<btn name="btn_lastsave"	caption="ui_mm_last_save" />
+ 		<btn name="btn_options"		caption="ui_mm_options_n" />
+@@ -54,7 +54,7 @@
+   </menu_network_game>
+ 
+   <menu_main_logout btn_height="30" font="graffiti22" a="255" r="255" g="255" b="255">
+-  	<btn name="btn_new_game"	  caption="ui_mm_newgame" />
++  	<btn name="btn_iwp_character"	  caption="ui_mm_newgame" />
+ 		<btn name="btn_load"		  caption="ui_mm_load_game" />
+ 		<btn name="btn_logout"		  caption="ui_mm_logout" />
+ 		<btn name="btn_options"		  caption="ui_mm_options_n" />
+@@ -67,7 +67,7 @@
+ 
+   <menu_main_last_save btn_height="30" font="graffiti19" a="255" r="255" g="255" b="255">
+ 		<btn name="btn_lastsave"	caption="ui_mm_last_save" />
+-		<btn name="btn_new_game"	caption="ui_mm_newgame" />
++		<btn name="btn_iwp_character"	caption="ui_mm_newgame" />
+ 		<btn name="btn_load"		caption="ui_mm_load_game" />
+ 		<btn name="btn_options"		caption="ui_mm_options_n" />
+ 		<btn name="btn_af_options"	caption="ui_mm_weather_options" />
+diff --git a/gamedata/scripts/alife_storage_manager.script b/gamedata/scripts/alife_storage_manager.script
+index 804e726e5bcbb6548ab14f67291725cd1b6aa16a..5bc718d86e9e623ce7223a95463eb5d4eebaaecb 100644
+--- a/gamedata/scripts/alife_storage_manager.script
++++ b/gamedata/scripts/alife_storage_manager.script
+@@ -57,7 +57,7 @@ end
+ local function save_online(id, st, data)
+ 	if not st.iwp_writer then return end
+ 	local obj = level.object_by_id(id)
+-	if not obj or obj ~= st.object or obj:name() ~= st.iwp_client_name then return end
++	if not obj or not rawequal(db.storage[id], st) or not st.object or obj:name() ~= st.iwp_client_name then return end
+ 	st.iwp_writer(obj, data)
+ end
+ 
+diff --git a/gamedata/scripts/bind_campfire.script b/gamedata/scripts/bind_campfire.script
+index 6e06b7f88c2f53909cc62c0d89a9cd8852af98e4..e18b97572a2857765c5a7f5b11525d41946a53b6 100644
+--- a/gamedata/scripts/bind_campfire.script
++++ b/gamedata/scripts/bind_campfire.script
+@@ -109,6 +109,7 @@ function campfire_binder:net_spawn(server_object)
+ 		return false
+ 	end
+ 	
++	self.iwp_name = self.object:name()
+ 	campfires_all[self.object:id()] = self
+ 
+ 	local id = self.object:id()
+diff --git a/gamedata/scripts/bind_monster.script b/gamedata/scripts/bind_monster.script
+index d3a258eb8d249e3918ff6437546dae5678b1fcb2..4b99f8fddf86dc2562b781741515e93544c2e79d 100644
+--- a/gamedata/scripts/bind_monster.script
++++ b/gamedata/scripts/bind_monster.script
+@@ -332,7 +332,7 @@ end
+ 
+ function generic_object_binder:net_spawn(sobject)
+ 	local ok = spawn_online(self, sobject)
+-	if ok and USE_MARSHAL and self.st and self.st.object == self.object then
++	if ok and USE_MARSHAL and self.st and self.st.object and rawequal(db.storage[self.object:id()], self.st) then
+ 		self.st.iwp_client_name = self.object:name()
+ 		self.st.iwp_writer = write_online
+ 	end
+diff --git a/gamedata/scripts/bind_trader.script b/gamedata/scripts/bind_trader.script
+index 96b6406da96846dbcfb08200e4885de173efa505..aaa5985478c5af7c14a43fa5f57d94b572e826d1 100644
+--- a/gamedata/scripts/bind_trader.script
++++ b/gamedata/scripts/bind_trader.script
+@@ -97,7 +97,7 @@ end
+ 
+ function trader_object_binder:net_spawn(sobject)
+ 	local ok = spawn_online(self, sobject)
+-	if ok and USE_MARSHAL and self.st and self.st.object == self.object then
++	if ok and USE_MARSHAL and self.st and self.st.object and rawequal(db.storage[self.object:id()], self.st) then
+ 		self.st.iwp_client_name = self.object:name()
+ 		self.st.iwp_writer = write_online
+ 	end
+diff --git a/gamedata/scripts/ui_main_menu.script b/gamedata/scripts/ui_main_menu.script
+index e1c65b58f7b1ddde03fe5d2fd4e971aff74c84af..aa795e8c4ff3d6c19943e262b4762841d9d4d5a9 100644
+--- a/gamedata/scripts/ui_main_menu.script
++++ b/gamedata/scripts/ui_main_menu.script
+@@ -103,6 +103,7 @@ end
+ 
+ 
+ function main_menu:InitCallBacks()
++	self:AddCallback("btn_iwp_character", ui_events.BUTTON_CLICKED, self.OnIwpCharacter, self)
+ 	-- new game
+ 	self:AddCallback("btn_novice",		ui_events.BUTTON_CLICKED,				self.OnButton_new_novice_game,		self)
+ 	self:AddCallback("btn_stalker",		ui_events.BUTTON_CLICKED,				self.OnButton_new_stalker_game,		self)
+@@ -233,6 +234,10 @@ function main_menu:OnButton_return_game()
+ 	SendScriptCallback("main_menu_on_quit", self)
+ end
+ 
++function main_menu:OnIwpCharacter()
++	self:ShowFactionUI()
++end
++
+ function main_menu:OnButton_new_novice_game()
+ 	local console = get_console()
+ 	console:execute("g_game_difficulty gd_novice")
+diff --git a/gamedata/scripts/ui_mm_faction_select.script b/gamedata/scripts/ui_mm_faction_select.script
+index 7c551ff6237767260eb096f9a3a995164cdbb3a6..1bb00cb08f426ed7ccff2da0bd5bb69fc476e3c9 100644
+--- a/gamedata/scripts/ui_mm_faction_select.script
++++ b/gamedata/scripts/ui_mm_faction_select.script
+@@ -80,7 +80,7 @@ local function near_fire()
+ 	local pos = db.actor:position()
+ 	for id, binder in pairs(bind_campfire.campfires_all) do
+ 		local obj = level.object_by_id(id)
+-		if obj and obj == binder.object and binder.campfire and binder.campfire:is_on()
++		if obj and obj:name() == binder.iwp_name and binder.campfire and binder.campfire:is_on()
+ 			and pos:distance_to_sqr(obj:position()) <= 9 then return true end
+ 	end
+ 	return false
+@@ -1709,6 +1709,7 @@ function faction_ui:OnStartGame()
+ 	set_start_position_from_smart("")
+ 	set_start_game_vertex_id(point[2])
+ 	set_start_position(point[3])
++	get_console():execute("g_game_difficulty " .. self.selected_difficulty)
+ 	self.owner:StartGame() -- Start the game
+ end
+ 
+diff --git a/gamedata/scripts/ui_mm_opt_gameplay.script b/gamedata/scripts/ui_mm_opt_gameplay.script
+index 0c7650340152e645532a9bd38f9a7d5ecb471141..00c3d95e1ffb3cff5ecfa268f120d7712998ef2d 100644
+--- a/gamedata/scripts/ui_mm_opt_gameplay.script
++++ b/gamedata/scripts/ui_mm_opt_gameplay.script
+@@ -28,6 +28,10 @@ function opt_gameplay:InitControls(x, y, xml, handler)
+ 	handler:addComboBox(self, true, "st_quicksaves_count", "g_quicksaves_count", 4, false, system_depends.sdNothing)
+ 	
+ 	handler:lineFrame(self, true, "st_gameplay_settings")
++	handler:addTrack(self, true, "iwp_opt_fov", "fov", 0.5, false, "float", true, system_depends.sdNothing)
++	handler:addTrack(self, true, "iwp_opt_hud_fov", "hud_fov", 0.5, false, "float", true, system_depends.sdNothing)
++	handler:addTrack(self, true, "iwp_opt_ads_fov", "ads_fov", 0.5, false, "float", true, system_depends.sdNothing)
++	handler:addTrack(self, true, "iwp_opt_ads_hud_fov", "ads_hud_fov", 0.5, false, "float", true, system_depends.sdNothing)
+ 
+ 	handler:addCheck(self, true, "st_3d_scopes", "g_3d_scopes", system_depends.sdNothing)
+ 	handler:addTrack(self, true, "ui_mm_bobbing_factor", "g_bobbing_factor", 0.1, false, "float", true, system_depends.sdNothing, nil, 10)
+diff --git a/gamedata/scripts/xr_motivator.script b/gamedata/scripts/xr_motivator.script
+index db2ecd80f58b7db4427a58b373f2facac6a89661..3390ed94578c70ed63b48831485b61f51e63e2f6 100644
+--- a/gamedata/scripts/xr_motivator.script
++++ b/gamedata/scripts/xr_motivator.script
+@@ -210,7 +210,7 @@ end
+ 
+ function motivator_binder:net_spawn(sobject)
+ 	local ok = spawn_online(self, sobject)
+-	if ok and USE_MARSHAL and self.st and self.st.object == self.object then
++	if ok and USE_MARSHAL and self.st and self.st.object and rawequal(db.storage[self.object:id()], self.st) then
+ 		self.st.iwp_client_name = self.object:name()
+ 		self.st.iwp_writer = write_online
+ 	end

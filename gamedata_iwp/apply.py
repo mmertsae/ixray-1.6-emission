@@ -31,7 +31,7 @@ def build(base, out):
                 shutil.copyfile(base / path, stage / path)
         git = ["git", "-c", "core.autocrlf=false", "-c", "core.whitespace=cr-at-eol"]
         subprocess.run(git + ["init", "-q"], cwd=stage, check=True)
-        for letter in "abcdef":
+        for letter in "abcdefg":
             patch = HERE / "patches" / f"P01{letter}.patch"
             subprocess.run(git + ["apply", "--whitespace=nowarn", str(patch)], cwd=stage, check=True)
         for name, (_, after) in files.items():
@@ -42,7 +42,7 @@ def build(base, out):
             raise SystemExit("Unexpected files in output")
         out.mkdir(parents=True)
         shutil.copytree(stage / "gamedata", out / "gamedata")
-        print(f"Verified {len(files)} P01f files in {out}")
+        print(f"Verified {len(files)} P01g files in {out}")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

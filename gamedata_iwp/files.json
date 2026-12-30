@@ -53,7 +53,7 @@
   ],
   "gamedata/configs/mod_system_ixray.ltx": [
     "f13c23299018ae724acc3e96bbcdb775d981be775d49d4b8a3d0b4c3c55c8c2a",
-    "55e5b05b8ee2661e88071eb63460a216ba6e62ea5920fe2f6215b8e3d55bcdb7"
+    "c2a17bfbf8376e03ebb607558e178a40022ea25cc216ee9bd98519c1b96f8c1d"
   ],
   "gamedata/configs/models/objects/light_night.ltx": [
     "d667bd44b73a25e0e99ace0799845d2f182b61f558284bc6bb90889a24b62f0b",
@@ -65,7 +65,7 @@
   ],
   "gamedata/configs/text/eng/ui_st_ixray.xml": [
     "17738f150e967bb6434bd2c1768f37563242e44a8d993964d223023a263f5cbf",
-    "668920b4c93390b3125444ca106c9b7d34bfc92a434ace1b3ff8917d7483320d"
+    "ca9b57c964184d9f7e2e94334e6884a7cfd791ac9baf08bfbecbe46f61910454"
   ],
   "gamedata/configs/text/eng/ui_st_keybinding.xml": [
     "a941e7880182f6e48c138a791652e30c2fdaa1cce9b58c1d1e178b29082502a7",
@@ -77,7 +77,7 @@
   ],
   "gamedata/configs/text/rus/ui_st_ixray.xml": [
     "42b0d8816f89ac9bf6f83a543ec5f4d68be9b67c6882fd61e41e1b0218d4b04f",
-    "b771d76d994d62fa8ba8c67286c0752013e5f44cb15930929f540dbbb38749f5"
+    "6654a4bf4baddeea32b9ff785cc2623287f0946da53bf9ab10bf277a3ce04144"
   ],
   "gamedata/configs/text/rus/ui_st_keybinding.xml": [
     "11cac8d4bd0e068489267d420d8a2b9640c61c268366dad6048d27bff37c5f0f",
@@ -122,6 +122,14 @@
   "gamedata/configs/ui/ui_mm_faction_select_16.xml": [
     "35006d977425ebe7e955357174c9f35984d8b30f6fa5a2683840edf491bbf669",
     "001edb21f90fad24d335e21cfe720004fe51d23a65dba1d4ad0f6afefe8956c1"
+  ],
+  "gamedata/configs/ui/ui_mm_main.xml": [
+    "0d7cebbfdba088e4e27c163cedf9301a5cd9630d9af6f1665cc51b0ff06ceb8d",
+    "3fbd2155682306f3ea415a966dab7c0ad4fbd6fcba6e52852b6707a3b4c587ab"
+  ],
+  "gamedata/configs/ui/ui_mm_main_16.xml": [
+    "9ed2addeb6256e49f7f39b9be5091c684d1c1deb47b79ed3d4a78ed9b16800e5",
+    "fe00bd21687e5eec213e4fd2bff5d6e6c4788447324bbf9e7594c48ae6c4b99e"
   ],
   "gamedata/configs/ui/ui_mm_opt.xml": [
     "56872d4bd74e3d27fb4e088a7ff621ffd2fdda96072dbdd7237a1dde64854b87",
@@ -181,7 +189,7 @@
   ],
   "gamedata/scripts/alife_storage_manager.script": [
     "8c3a6830fc3817e8023fc4ec32755fe386dc3b0025c143b9005001d635b41a8b",
-    "22abdfb6005c6928941fabf2c2ec4c83c1ab088c4ffbbc9eb1e2f6b8a277f977"
+    "2ef42c19d7a746437cf123931dd374f73476f66ac4a940b836fd63b2800f2e94"
   ],
   "gamedata/scripts/axr_keybind.script": [
     "4d3940cb6918b9df7ad253c22a898ccb5b4c8ee2b33aa0801e78776ac1c4a2bc",
@@ -197,11 +205,11 @@
   ],
   "gamedata/scripts/bind_campfire.script": [
     "ab46cde36d0b769979e63479ac49b556d143c3148e9625a315cbe2cee50ebcff",
-    "4406d43333760a56dbae98e2d8a015010a0622f901978a6e768ae4b0ec9a05cb"
+    "5989f6f9dd7181f090ef18e0ccafa667d5c8551d2b7b5412d629ce1288d00f4e"
   ],
   "gamedata/scripts/bind_monster.script": [
     "49eded721ee92e3d475c40a7ddf10208e788b8369ef851830aa3e28c6d9e45e7",
-    "5686e707ad5072eb178f42cb274d66f6b4db34edb89743d76741b587f8610af5"
+    "d66eee62ea2c59f78749e0034eeaf3516692ee0c5598774f9bc224e3fede1dca"
   ],
   "gamedata/scripts/bind_stalker.script": [
     "eb90af50ec32ad9bc64dbdb2d38d870b6bc8501b1e4de86b283fd8297990f72b",
@@ -213,7 +221,7 @@
   ],
   "gamedata/scripts/bind_trader.script": [
     "afe731d0747d191589a63c50e7cd5a52e940704d6de4ac2ab0d4b49d08fdbfa5",
-    "4bfb78f66a4784b08700d970cd207a2860cb8b8b86dd6381fb395500c72ad9c0"
+    "cdc210e3981ce4680b4241237f7f718032de1c7b1d06b554f31233924d61b25c"
   ],
   "gamedata/scripts/coc_treasure_manager.script": [
     "703d40ab86de4ba22c01ad5ff0136dadbc9df376a5c08db1ce69f272bfcc11b7",
@@ -277,11 +285,15 @@
   ],
   "gamedata/scripts/ui_main_menu.script": [
     "89752cc8f32eab8bc49fab22f936610fd2f3646f955d9761cfcdea646df0dfa9",
-    "ec06991f3aad354347725dd6fb4b7836a8c8774dadd780953d5050ee0114258e"
+    "12f9fea162fec254685d353f811abfc02eac3110a927da91e5641ba0c8b35697"
   ],
   "gamedata/scripts/ui_mm_faction_select.script": [
     "3bb3049b7cd76e402449d0acd7b85e741d63a06987c5264d2df29ae063e21467",
-    "c0af081c0bf2a00fd9de5cf17f4dc08cab162e977aedfadc73c0363f002a1ea8"
+    "3f53482e9860299b77abccff4a26a63661381c7a1a0f2c2210155cc445ba2b76"
+  ],
+  "gamedata/scripts/ui_mm_opt_gameplay.script": [
+    "32e91e358c983ad808a7227186de848317576028cf086b40330ace8f65388db1",
+    "b04bf66e561db5a8b7af343ae31e571272bb9e575d83b05da0013c4c41306a4f"
   ],
   "gamedata/scripts/ui_pda_encyclopedia_tab.script": [
     "e6be415f85e9fdd5a850c07930327e29232f55690049bda96126f62d618c6e54",
@@ -301,7 +313,7 @@
   ],
   "gamedata/scripts/xr_motivator.script": [
     "90284d2f64924c846324363550799f284d66f882d8d5ef1168ffac5771b6fd1b",
-    "868777c195897497d8459cd1db38f881e1e2f3eb87f8eb3334d5fd705ba850de"
+    "ec4d43bda94a064ab3fbf60b25ae5cffabb41a672a9d9e499f2dcbd158fa4b5f"
   ],
   "gamedata/scripts/xr_statistic.script": [
     "b94b7ac89bd2b4cd1a85324202c8e184b48b475e711a15b3194e5a91d408f359",
