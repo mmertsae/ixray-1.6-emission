@@ -1,4 +1,4 @@
-# IWP port for IX-Ray
+# IWP port for IX-Ray - EMISSION mod
 
 This branch follows IX-Ray default. Keep IWP files separate from stock CoC. The P01g runtime was built from commit 812741009bf296c41350f2f421c1548c34e48076. The data patch adds no native code.
 
