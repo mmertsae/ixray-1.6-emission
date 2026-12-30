@@ -16,6 +16,7 @@
 class CGameFont;
 class CInifile;
 class CResourceManager;
+class CSVGStorage;
 #undef CreateWindow
 //------------------------------------------------------------------------------
 class ECORE_API CEditorRenderDevice;
@@ -33,11 +34,10 @@ class ECORE_API CEditorRenderDevice :
 	friend class TUI;
 
 private:
-	float m_fNearer;
-
 	ref_shader m_CurrentShader;
 	ref_texture SearchIcon;
 
+	CSVGStorage* GetSVGStorage();
 	void _SetupStates();
 	void _Create(IReader* F);
 	void _Destroy(bool bKeepTextures);
@@ -167,7 +167,10 @@ public:
 	CRegistrator<pureDrawUI> seqDrawUI;
 
 	// Dependent classes
-	CResourceManager* Resources;
+	CResourceManager* Resources = nullptr;
+
+	const FactoryPtr<IUIShader>* GetSVGShader(xr_string_view Path, float Width, float Height, SVGTintRGBA Tint) override;
+	Frect GetSVGUV(xr_string_view Path, float Width, float Height, SVGTintRGBA Tint) override;
 
 private:
 	virtual void _BCL AddSeqFrame(pureFrame* f, bool mt);

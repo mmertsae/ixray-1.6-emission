@@ -2187,6 +2187,11 @@ void CActor::UpdateCL()
 	PickupModeUpdate(DirectPickupItem, Aim);
 	Check_for_AutoPickUp();
 
+	if (IsFocused())
+	{
+		g_player_hud->UpdateBareSprint();
+	}
+
 	cam_Update(Device.fTimeDelta, current_fov);
 	UpdateWorldAim();
 

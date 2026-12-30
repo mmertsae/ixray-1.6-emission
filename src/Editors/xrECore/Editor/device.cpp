@@ -8,6 +8,7 @@
 #include "render.h"
 #include "../Engine/XrGameMaterialLibraryEditors.h"
 #include "../Layers/xrRender/ResourceManager.h"
+#include "../Layers/xrRender/SVGStorage.h"
 #include "../Layers/xrRender/dxRenderDeviceRender.h"
 #include "UI_ToolsCustom.h"
 #include "SoundProcessor.h"
@@ -208,13 +209,16 @@ void CEditorRenderDevice::Clear()
 }
 
 //---------------------------------------------------------------------------
-void CEditorRenderDevice::RenderNearer(float n){
-    mProject._43=m_fNearer-n;
-    RCache.set_xform_project(mProject);
+void CEditorRenderDevice::RenderNearer(float n)
+{
+	Fmatrix OverlayProject = mProject;
+	OverlayProject._43 -= n;
+	RCache.set_xform_project(OverlayProject);
 }
-void CEditorRenderDevice::ResetNearer(){
-    mProject._43=m_fNearer;
-    RCache.set_xform_project(mProject);
+
+void CEditorRenderDevice::ResetNearer()
+{
+	RCache.set_xform_project(mProject);
 }
 //---------------------------------------------------------------------------
 bool CEditorRenderDevice::Create()
@@ -442,6 +446,30 @@ void CEditorRenderDevice::ResoreWindow(bool moving)
 	EDevice->isZoomed = false;
 }
 
+CSVGStorage* CEditorRenderDevice::GetSVGStorage()
+{
+	if (!b_is_Ready || !Resources)
+	{
+		return nullptr;
+	}
+
+	// Create the atlas only when an editor UI requests its first SVG.
+	Resources->Initialize_SVGStorage();
+	return Resources->GetSVGStorage();
+}
+
+const FactoryPtr<IUIShader>* CEditorRenderDevice::GetSVGShader(xr_string_view Path, float Width, float Height, SVGTintRGBA Tint)
+{
+	auto* Storage = GetSVGStorage();
+	return Storage ? &Storage->get_shader(Path, Width, Height, Tint) : nullptr;
+}
+
+Frect CEditorRenderDevice::GetSVGUV(xr_string_view Path, float Width, float Height, SVGTintRGBA Tint)
+{
+	auto* Storage = GetSVGStorage();
+	return Storage ? Storage->get_uv(Path, Width, Height, Tint) : Frect{};
+}
+
 bool CEditorRenderDevice::Begin()
 {
 	VERIFY(b_is_Ready);
@@ -472,6 +500,12 @@ bool CEditorRenderDevice::Begin()
 	Clear();
 
 	RCache.OnFrameBegin();
+	if (auto* Storage = Resources->GetSVGStorage())
+	{
+		Storage->BeginRasterFrameCache();
+	}
+	GRHI->StateManager->SetCullMode(ERHI_CULLMODE::BACK);
+	RCache.set_Z(true);
 	g_bRendering = true;
 	return		true;
 }
@@ -488,16 +522,15 @@ void CEditorRenderDevice::End()
 
 void CEditorRenderDevice::UpdateView()
 {
-// set camera matrix
 	if (!Tools->UpdateCamera())
 	{
 		UI->CurrentView().m_Camera.GetView(mView);
 	}
-    RCache.set_xform_view(mView);
-    mFullTransform.mul(mProject,mView);
 
-// frustum culling sets
-    ::Render->ViewBase.CreateFromMatrix(mFullTransform,FRUSTUM_P_ALL);
+	RCache.set_xform_view(mView);
+	RCache.set_xform_project(mProject);
+	mFullTransform.mul(mProject, mView);
+	::Render->ViewBase.CreateFromMatrix(mFullTransform, FRUSTUM_P_ALL);
 }
 
 void CEditorRenderDevice::FrameMove()

@@ -3,6 +3,7 @@
 
 #include "../Layers/xrRenderDX9/dx9ShaderUtils.h"
 #include "render.h"
+#include "ui_main.h"
 
 
 #include "../Layers/xrRender/ResourceManager.h"
@@ -339,7 +340,6 @@ void CRender::Calculate()
 		if (g_hud)
 		{
 			g_hud->Render_First();	// R1 shadows
-			g_hud->Render_Last();
 		}
 		u32 uID_LTRACK = 0xffffffff;
 		/*if (phase == PHASE_NORMAL)*/
@@ -386,13 +386,21 @@ void CRender::Calculate()
 				set_Object(nullptr);
 			}
 		}
+		if (g_hud)
+		{
+			// Sample the completed world before drawing the weapon into the viewport.
+			if (UI->IsPlayInEditor() && Device.hudViewportData.isRenderActive && UI->RTCopy && UI->RTCopy->pRT)
+			{
+				GRHI->CopySurface(UI->RTCopy->pRT, UI->RT->pRT);
+			}
+			g_hud->Render_Last();
+		}
 	}
 
 	dwFrameCalc = Device.dwFrame;
 }
 
 #include "../xrEngine/IGame_Persistent.h"
-#include "../../../Layers/xrRender/CHudInitializer.h"
 #include "../../../Layers/xrRender/CHudInitializer.cpp"
 #include "../../../Layers/xrRender/dxEnvironmentRender.h"
 #include "../../../xrEngine/IGame_Level.h"
@@ -527,29 +535,28 @@ void CRender::reset_end() {
 
 void CRender::set_HUD(bool V)
 {
-	static CHudInitializer initalizer(false);
-
-	if(!!V) {
-		initalizer = CHudInitializer(false);
-		initalizer.SetHudMode();
-
-		RCache.set_xform_view(Device.mView);
-		RCache.set_xform_project(Device.mProject);
-
-		RImplementation.rmNear();
+	if (V == get_HUD())
+	{
+		return;
 	}
-	else {
-		initalizer.SetDefaultMode();
 
-		RCache.set_xform_view(Device.mView);
-		RCache.set_xform_project(Device.mProject);
-
-		RImplementation.rmNormal();
+	if (V)
+	{
+		HudMode.emplace(true, true);
 	}
+	else
+	{
+		HudMode.reset();
+	}
+
+	// Editor rendering binds camera matrices directly to RCache.
+	RCache.set_xform_view(Device.mView);
+	RCache.set_xform_project(Device.mProject);
 }
 
-bool CRender::get_HUD() {
-	return false;
+bool CRender::get_HUD()
+{
+	return HudMode.has_value();
 }
 
 void CRender::set_UI(bool V)

@@ -1,6 +1,8 @@
 #include "stdafx.h"
 #include "Terrain.h"
 
+static constexpr u32 TerrainHeightChunk = 0x1000;
+
 CTerrain::CTerrain(LPVOID data, const char* name):
 	inherited(data,name), TerrainObject(new CEditableObject(name ? name : "terrain"))
 {
@@ -31,65 +33,58 @@ void CTerrain::OnUpdateTransform()
 	}
 }
 
+bool CTerrain::LoadHeightMap(IReader& Reader)
+{
+	if (!HMap.LoadSteam(&Reader))
+	{
+		return false;
+	}
+
+	XRay::Editor::HeightmapUtils::GenerateMeshByHeightmap(HMap, TerrainObject, ScaleY);
+	HMap.PrecacheRenderData(*TerrainObject);
+	UpdateTransform();
+	return true;
+}
+
 bool CTerrain::LoadStream(IReader& F)
 {
-	HMap.LoadSteam(&F);
-	XRay::Editor::HeightmapUtils::GenerateMeshByHeightmap(HMap, TerrainObject, ScaleY);
+	const auto Size = F.find_chunk(TerrainHeightChunk);
+	if (Size <= sizeof(s32))
+	{
+		return false;
+	}
 
-	return true;
+	ScaleY = F.r_s32();
+	IReader Raw(F.pointer(), Size - sizeof(s32));
+	return inherited::LoadStream(F) && LoadHeightMap(Raw);
 }
 
 void CTerrain::SaveStream(IWriter& F)
 {
-	HMap.SaveSteam(&F);
 	inherited::SaveStream(F);
-}
-
-void CTerrain::OnFrame()
-{
-	CCustomObject::OnFrame();
-
-	auto fequal = [](float a, float b, float eps = EPS)
-	{
-		return fabs(a - b) < eps;
-	};
-
-	if (!fequal(HMap.Pos.x, FPosition.x) || !fequal(HMap.Pos.y, FPosition.y) || !fequal(HMap.Pos.z, FPosition.z))
-	{
-		HMap.Pos = FPosition;
-		HMap.MarkDirty();
-	}
-
-	if (!fequal(HMap.Size.x, FScale.x) || !fequal(HMap.Size.y, FScale.y) || !fequal(HMap.Size.z, FScale.z))
-	{
-		HMap.Size = FScale;
-		HMap.MarkDirty();
-	}
+	F.open_chunk(TerrainHeightChunk);
+	F.w_s32(ScaleY);
+	HMap.SaveSteam(&F);
+	F.close_chunk();
 }
 
 bool CTerrain::RayPick(float& dist, const Fvector& S, const Fvector& D, SRayPickInfo* pinf)
 {
-	if (!IsLoaded && !pinf->IsForcePickup)
+	if (!IsLoaded && (!pinf || !pinf->IsForcePickup))
+	{
 		return false;
-
-	if (LTools->GetTarget() == OBJCLASS_TERRAIN)
-	{
-		if (HMap.RayPick(dist, S, D, _ITransform(), pinf))
-		{
-			if (pinf) pinf->s_obj = this;
-			return true;
-		}
-	}
-	else
-	{
-		if (TerrainObject->RayPick(dist, S, D, _ITransform(), pinf))
-		{
-			if (pinf) pinf->s_obj = this;
-			return true;
-		}
 	}
 
-	return false;
+	if (!TerrainObject->RayPick(dist, S, D, _ITransform(), pinf))
+	{
+		return false;
+	}
+
+	if (pinf)
+	{
+		pinf->s_obj = this;
+	}
+	return true;
 }
 
 void CTerrain::Render(int priority, bool strictB2F)
@@ -98,7 +93,7 @@ void CTerrain::Render(int priority, bool strictB2F)
 	{
 		if (priority == 1 && !strictB2F)
 		{
-			HMap.Draw(ScaleY, 1.f);
+			HMap.Draw(*TerrainObject, _Transform());
 
 			if (Selected())
 			{
@@ -113,20 +108,6 @@ void CTerrain::Render(int priority, bool strictB2F)
 	{
 		TerrainObject->Render(_Transform(), priority, strictB2F);
 	}
-}
-
-void CTerrain::Move(Fvector& amount)
-{
-	inherited::Move(amount);
-	HMap.MarkDirty();
-	HMap.Pos = FPosition;
-}
-
-void CTerrain::Scale(Fvector& amount)
-{
-	inherited::Scale(amount);
-	HMap.MarkDirty();
-	HMap.Size = FScale;
 }
 
 void CTerrain::FillProp(const char* pref, PropItemVec& items)
@@ -170,8 +151,6 @@ bool CTerrain::OnChangeHMData(PropValue* sender, int& NewValue)
 	if (NewValue < 0)
 		return false;
 
-	HMap.MarkDirty();
-
 	// Очень медленная херня. Нужно просто аплаить дельту на высоту вертексов
 	// но пока впадлу, мб потом
 	CEditableObject* OldObject = TerrainObject;
@@ -185,6 +164,8 @@ bool CTerrain::OnChangeHMData(PropValue* sender, int& NewValue)
 
 	TerrainObject = new CEditableObject(GetName());
 	XRay::Editor::HeightmapUtils::GenerateMeshByHeightmap(HMap, TerrainObject, NewValue);
+	HMap.PrecacheRenderData(*TerrainObject);
+	UpdateTransform();
 
 	LTools->UpdateProperties(false);
 
