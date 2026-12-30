@@ -97,11 +97,11 @@ transparency_threshold	 	= 0.6				;Low value = easier to see through objects (if
 still_visible_time          = 0					;The time (milliseconds) that the object is still considered visible , even if it is not in the frustum (u32)
 
 [stalker_sound_perceive]
-	weapon					= 2		; 0.75; 10 коэффициент усиления приоритета\силы звука
-	item					= 0.25	; коэффициент усиления приоритета\силы звука
-	npc						= 1 	;коэффициент усиления приоритета\силы звука
-	anomaly					= 0.0	; коэффициент усиления приоритета\силы звука
-	world					= 0.1	; коэффициент усиления приоритета\силы звука
+	weapon					= 2		; 0.75; 10 ГЄГ®ГЅГґГґГЁГ¶ГЁГҐГ­ГІ ГіГ±ГЁГ«ГҐГ­ГЁГї ГЇГ°ГЁГ®Г°ГЁГІГҐГІГ \Г±ГЁГ«Г» Г§ГўГіГЄГ 
+	item					= 0.25	; ГЄГ®ГЅГґГґГЁГ¶ГЁГҐГ­ГІ ГіГ±ГЁГ«ГҐГ­ГЁГї ГЇГ°ГЁГ®Г°ГЁГІГҐГІГ \Г±ГЁГ«Г» Г§ГўГіГЄГ 
+	npc						= 1 	;ГЄГ®ГЅГґГґГЁГ¶ГЁГҐГ­ГІ ГіГ±ГЁГ«ГҐГ­ГЁГї ГЇГ°ГЁГ®Г°ГЁГІГҐГІГ \Г±ГЁГ«Г» Г§ГўГіГЄГ 
+	anomaly					= 0.0	; ГЄГ®ГЅГґГґГЁГ¶ГЁГҐГ­ГІ ГіГ±ГЁГ«ГҐГ­ГЁГї ГЇГ°ГЁГ®Г°ГЁГІГҐГІГ \Г±ГЁГ«Г» Г§ГўГіГЄГ 
+	world					= 0.1	; ГЄГ®ГЅГґГґГЁГ¶ГЁГҐГ­ГІ ГіГ±ГЁГ«ГҐГ­ГЁГї ГЇГ°ГЁГ®Г°ГЁГІГҐГІГ \Г±ГЁГ«Г» Г§ГўГіГЄГ 
 
 [stalker_damage]
 default						= 0.5, -1, 1.0
@@ -256,9 +256,9 @@ sleep_psy_health			= 1.0
 use_limping_state			= off
 limping_threshold			= 0.05
 
-;открытые раны
-bleeding_v					= 0.0	;потеря крови при номинальной ране в секунду
-wound_incarnation_v			= 0.001		;крутизна кривой заживления (какой процент раны останется после заживления в игровую секунду)
+;Г®ГІГЄГ°Г»ГІГ»ГҐ Г°Г Г­Г»
+bleeding_v					= 0.0	;ГЇГ®ГІГҐГ°Гї ГЄГ°Г®ГўГЁ ГЇГ°ГЁ Г­Г®Г¬ГЁГ­Г Г«ГјГ­Г®Г© Г°Г Г­ГҐ Гў Г±ГҐГЄГіГ­Г¤Гі
+wound_incarnation_v			= 0.001		;ГЄГ°ГіГІГЁГ§Г­Г  ГЄГ°ГЁГўГ®Г© Г§Г Г¦ГЁГўГ«ГҐГ­ГЁГї (ГЄГ ГЄГ®Г© ГЇГ°Г®Г¶ГҐГ­ГІ Г°Г Г­Г» Г®Г±ГІГ Г­ГҐГІГ±Гї ГЇГ®Г±Г«ГҐ Г§Г Г¦ГЁГўГ«ГҐГ­ГЁГї Гў ГЁГЈГ°Г®ГўГіГѕ Г±ГҐГЄГіГ­Г¤Гі)
 min_wound_size				= 0.01
 
 [stalker_terrain]
@@ -342,7 +342,7 @@ use_single_item_rule	= off
 ;---GAME--------------------------------------------------------------
 $prefetch 			= 32
 cform				= skeleton					; collision class
-;биолог вид существа
+;ГЎГЁГ®Г«Г®ГЈ ГўГЁГ¤ Г±ГіГ№ГҐГ±ГІГўГ 
 species				= human
 
 ;---MATERIAL----------------------------------------------------------
@@ -373,7 +373,7 @@ search_speed					= 0.5					; option for ALife Simulator
 going_item_detect_probability	= 0		;0 Alundaio gather_item			; option for ALife Simulator
 search_item_detect_probability	= 0		;0 Alundaio gather_item			; option for ALife Simulator
 max_item_mass					= 10000000.0				; option for ALife Simulator
-inv_max_weight					= 10000000.0				; Допустимый вес инвентори
+inv_max_weight					= 10000000.0				; Г„Г®ГЇГіГ±ГІГЁГ¬Г»Г© ГўГҐГ± ГЁГ­ГўГҐГ­ГІГ®Г°ГЁ
 MaxHealthValue					= 100				; option for ALife Simulator, range [0..200]
 smart_terrain_choose_interval	= 00:15:00
 
@@ -398,8 +398,8 @@ vision_danger_section			= stalker_vision_danger
 vision_free_section				= stalker_vision_free
 eye_fov							= 90
 eye_range						= 150
-far_plane_factor				= 1.0		; фактор дальности тумана
-fog_density_factor				= 0.05		; фактор плотности тумана
+far_plane_factor				= 1.0		; ГґГ ГЄГІГ®Г° Г¤Г Г«ГјГ­Г®Г±ГІГЁ ГІГіГ¬Г Г­Г 
+fog_density_factor				= 0.05		; ГґГ ГЄГІГ®Г° ГЇГ«Г®ГІГ­Г®Г±ГІГЁ ГІГіГ¬Г Г­Г 
 
 
 ;---MEMORY------------------------------------------------------------
@@ -452,8 +452,8 @@ foot_bones				= stalker_foot_bones
 movement_speeds					= stalker_movement_speeds;
 
 ;---SIGHT-------------------------------------------------------------------------
-max_left_torso_angle			= 45 ; максимальный угол поворота налево без доворота тела
-max_right_torso_angle			= 30 ; максимальный угол поворота направо без доворота тела
+max_left_torso_angle			= 45 ; Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г»Г© ГіГЈГ®Г« ГЇГ®ГўГ®Г°Г®ГІГ  Г­Г Г«ГҐГўГ® ГЎГҐГ§ Г¤Г®ГўГ®Г°Г®ГІГ  ГІГҐГ«Г 
+max_right_torso_angle			= 30 ; Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г»Г© ГіГЈГ®Г« ГЇГ®ГўГ®Г°Г®ГІГ  Г­Г ГЇГ°Г ГўГ® ГЎГҐГ§ Г¤Г®ГўГ®Г°Г®ГІГ  ГІГҐГ«Г 
 
 ;---WEAPON BONES------------------------------------------------------------------
 weapon_bone0					= bip01_r_finger1
@@ -517,37 +517,37 @@ ph_collision_damage_factor		= 0.1
 ph_mass 				 = 80
 
 ;---------------------------------------------------------------------
-ph_character_have_wounded_state = false; имеет ли персонаж состояние раненый
+ph_character_have_wounded_state = false; ГЁГ¬ГҐГҐГІ Г«ГЁ ГЇГҐГ°Г±Г®Г­Г Г¦ Г±Г®Г±ГІГ®ГїГ­ГЁГҐ Г°Г Г­ГҐГ­Г»Г©
 ;--------------------------------------------------------------------------------------------------------------------
 
 ;--------------------------------------------------------------------------------------------------------------------
-;--					АНИМАЦИИ ДЛЯ СМЕРТИ
+;--					ГЂГЌГ€ГЊГЂГ–Г€Г€ Г„Г‹Гџ Г‘ГЊГ…ГђГ’Г€
 ;--------------------------------------------------------------------------------------------------------------------
-;cлучайные
+;cГ«ГіГ·Г Г©Г­Г»ГҐ
 ;random_death_animations = norm_2_critical_hit_legs_right_0,norm_2_critical_hit_torso_0,norm_2_critical_hit_torso_1,norm_2_critical_hit_legs_left_0,norm_2_critical_hit_hend_left_0,norm_2_critical_hit_hend_right_0,norm_2_critical_hit_head_0
 
 
 
 ;front/back/left/right
-;kill_enertion           = ragdoll_inertion_front_0/ragdoll_inertion_front_3/ragdoll_inertion_front_2/ragdoll_inertion_front_1
+kill_enertion           = ragdoll_inertion_front_0/ragdoll_inertion_front_3/ragdoll_inertion_front_2/ragdoll_inertion_front_1
 
 
-;kill_burst				= ragdoll_burst_front_0,ragdoll_burst_front_1/ragdoll_burst_back_0/ragdoll_burst_left_0/ragdoll_burst_right_0
+kill_burst				= ragdoll_burst_front_0,ragdoll_burst_front_1/ragdoll_burst_back_0/ragdoll_burst_left_0/ragdoll_burst_right_0
 
 
-;kill_shortgun	        = ragdoll_shortgun_front_0,ragdoll_shortgun_front_1,ragdoll_shortgun_front_2,ragdoll_shortgun_front_3,ragdoll_shortgun_front_4,ragdoll_shortgun_front_5,ragdoll_shortgun_front_6,ragdoll_shortgun_front_7,ragdoll_shortgun_front_8/ragdoll_shortgun_back_0,ragdoll_shortgun_back_1,ragdoll_shortgun_back_2,ragdoll_shortgun_back_3,ragdoll_shortgun_back_4,ragdoll_shortgun_back_5,ragdoll_shortgun_back_6/ragdoll_shortgun_left_0,ragdoll_shortgun_left_1,ragdoll_shortgun_left_2/ragdoll_shortgun_right_0,ragdoll_shortgun_right_1
+kill_shortgun	        = ragdoll_shortgun_front_0,ragdoll_shortgun_front_1,ragdoll_shortgun_front_2,ragdoll_shortgun_front_3,ragdoll_shortgun_front_4,ragdoll_shortgun_front_5,ragdoll_shortgun_front_6,ragdoll_shortgun_front_7,ragdoll_shortgun_front_8/ragdoll_shortgun_back_0,ragdoll_shortgun_back_1,ragdoll_shortgun_back_2,ragdoll_shortgun_back_3,ragdoll_shortgun_back_4,ragdoll_shortgun_back_5,ragdoll_shortgun_back_6/ragdoll_shortgun_left_0,ragdoll_shortgun_left_1,ragdoll_shortgun_left_2/ragdoll_shortgun_right_0,ragdoll_shortgun_right_1
 
 
-;kill_headshot		= ragdoll_headshot_front_0,ragdoll_headshot_front_1,ragdoll_headshot_front_2,ragdoll_headshot_front_3,ragdoll_headshot_front_4,ragdoll_headshot_front_5,ragdoll_headshot_front_6,ragdoll_headshot_front_7,ragdoll_headshot_front_8,ragdoll_headshot_front_9,ragdoll_headshot_front_10/ragdoll_headshot_back_0,ragdoll_headshot_back_1,ragdoll_headshot_back_2,ragdoll_headshot_back_3,ragdoll_headshot_back_4,ragdoll_headshot_back_5/ragdoll_headshot_left_0,ragdoll_headshot_left_1,ragdoll_headshot_left_2,ragdoll_headshot_left_3,ragdoll_headshot_left_4,ragdoll_headshot_left_5,ragdoll_headshot_left_6,ragdoll_headshot_left_7/ragdoll_headshot_right_0,ragdoll_headshot_right_1,ragdoll_headshot_right_2,ragdoll_headshot_right_3,ragdoll_headshot_right_4,ragdoll_headshot_right_5,ragdoll_headshot_right_6
+kill_headshot		= ragdoll_headshot_front_0,ragdoll_headshot_front_1,ragdoll_headshot_front_2,ragdoll_headshot_front_3,ragdoll_headshot_front_4,ragdoll_headshot_front_5,ragdoll_headshot_front_6,ragdoll_headshot_front_7,ragdoll_headshot_front_8,ragdoll_headshot_front_9,ragdoll_headshot_front_10/ragdoll_headshot_back_0,ragdoll_headshot_back_1,ragdoll_headshot_back_2,ragdoll_headshot_back_3,ragdoll_headshot_back_4,ragdoll_headshot_back_5/ragdoll_headshot_left_0,ragdoll_headshot_left_1,ragdoll_headshot_left_2,ragdoll_headshot_left_3,ragdoll_headshot_left_4,ragdoll_headshot_left_5,ragdoll_headshot_left_6,ragdoll_headshot_left_7/ragdoll_headshot_right_0,ragdoll_headshot_right_1,ragdoll_headshot_right_2,ragdoll_headshot_right_3,ragdoll_headshot_right_4,ragdoll_headshot_right_5,ragdoll_headshot_right_6
 
 
-;kill_sniper_headshot	= ragdoll_sniper_headshot_front_0,ragdoll_sniper_headshot_front_1,ragdoll_sniper_headshot_front_2/ragdoll_sniper_headshot_back_0/ragdoll_sniper_headshot_left_0/ragdoll_sniper_headshot_right_0
+kill_sniper_headshot	= ragdoll_sniper_headshot_front_0,ragdoll_sniper_headshot_front_1,ragdoll_sniper_headshot_front_2/ragdoll_sniper_headshot_back_0/ragdoll_sniper_headshot_left_0/ragdoll_sniper_headshot_right_0
 
 
-;kill_sniper_body	= ragdoll_sniper_body_front_0,ragdoll_sniper_body_front_1,ragdoll_sniper_body_front_2/ragdoll_sniper_body_back_0,ragdoll_sniper_body_back_1,ragdoll_sniper_body_back_2,ragdoll_sniper_body_back_3/ragdoll_sniper_body_left_0/ragdoll_sniper_body_right_0
+kill_sniper_body	= ragdoll_sniper_body_front_0,ragdoll_sniper_body_front_1,ragdoll_sniper_body_front_2/ragdoll_sniper_body_back_0,ragdoll_sniper_body_back_1,ragdoll_sniper_body_back_2,ragdoll_sniper_body_back_3/ragdoll_sniper_body_left_0/ragdoll_sniper_body_right_0
 
 
-;kill_grenade            = ragdoll_grenade_front_0/ragdoll_grenade_back_0/ragdoll_grenade_left_0/ragdoll_grenade_right_0
+kill_grenade            = ragdoll_grenade_front_0/ragdoll_grenade_back_0/ragdoll_grenade_left_0/ragdoll_grenade_right_0
 
 ;front-norm_2_rag_doll_front_0,norm_2_rag_doll_front_1,norm_2_rag_doll_front_2/back-norm_2_rag_doll_back_0,norm_2_rag_doll_back_1,norm_2_rag_doll_back_2/right-norm_2_rag_doll_right_0/left-norm_2_rag_doll_left_0
 
@@ -602,9 +602,9 @@ sleep_psy_health			= 1.0
 use_limping_state			= off
 limping_threshold			= 0.5
 
-;открытые раны
-bleeding_v					= 0.0						;потеря крови при номинальной ране в секунду
-wound_incarnation_v			= 0.0025					;крутизна кривой заживления (какой процент раны останется после заживления в игровую секунду)
+;Г®ГІГЄГ°Г»ГІГ»ГҐ Г°Г Г­Г»
+bleeding_v					= 0.0						;ГЇГ®ГІГҐГ°Гї ГЄГ°Г®ГўГЁ ГЇГ°ГЁ Г­Г®Г¬ГЁГ­Г Г«ГјГ­Г®Г© Г°Г Г­ГҐ Гў Г±ГҐГЄГіГ­Г¤Гі
+wound_incarnation_v			= 0.0025					;ГЄГ°ГіГІГЁГ§Г­Г  ГЄГ°ГЁГўГ®Г© Г§Г Г¦ГЁГўГ«ГҐГ­ГЁГї (ГЄГ ГЄГ®Г© ГЇГ°Г®Г¶ГҐГ­ГІ Г°Г Г­Г» Г®Г±ГІГ Г­ГҐГІГ±Гї ГЇГ®Г±Г«ГҐ Г§Г Г¦ГЁГўГ«ГҐГ­ГЁГї Гў ГЁГЈГ°Г®ГўГіГѕ Г±ГҐГЄГіГ­Г¤Гі)
 min_wound_size				= 0.01
 
 
