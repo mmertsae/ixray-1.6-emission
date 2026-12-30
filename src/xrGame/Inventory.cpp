@@ -115,6 +115,7 @@ CInventory::CInventory()
 	}
 
 
+	HideHandsInMenu = READ_IF_EXISTS(pSettings, r_bool, "inventory", "hide_weapon_in_menu", false);
 	InitPriorityGroupsForQSwitch();
 	LoadCallbackGlobals(m_isItemAvailableToTrade, m_onItemAvailableToTrade, "OnItemAvailableToTrade");
 	LoadCallbackGlobals(m_isInventoryEat, m_onInventoryEat, "OnInventoryEat");
@@ -131,6 +132,7 @@ void CInventory::Clear()
 		m_slots[i].m_pIItem = nullptr;
 	}
 
+	MenuBlocksHands = false;
 	m_pOwner = nullptr;
 
 	CalcTotalWeight();
@@ -1100,10 +1102,38 @@ void CInventory::ActiveWeapon(u16 slot)
 	Activate(slot);
 }
 
+void CInventory::UpdateMenuHands()
+{
+	// Inventory, boxes and corpses can use either actor-menu implementation.
+	// Keep this lock separate from dialogue, vehicle and ladder counters.
+	auto* UI = CurrentGameUI();
+	auto* Menu = UI ? UI->GetActiveInventoryWindow() : nullptr;
+	const bool Block = Menu && (Menu->GetMenuMode() == mmInventory || Menu->GetMenuMode() == mmDeadBodySearch);
+	if (Block == MenuBlocksHands)
+	{
+		return;
+	}
+
+	MenuBlocksHands = Block;
+	if (Block)
+	{
+		TryDeactivateActiveSlot(true);
+	}
+	else
+	{
+		TryActivatePrevSlot();
+	}
+}
+
 void CInventory::Update()
 {
 	if (OnServer())
 	{
+		if (HideHandsInMenu && m_pOwner && m_pOwner->cast_actor() && IsGameTypeSingle())
+		{
+			UpdateMenuHands();
+		}
+
 		if (m_iActiveSlot != m_iNextActiveSlot)
 		{
 			CObject* pActor_owner = m_pOwner != nullptr ? m_pOwner->cast_game_object()->dcast_CObject() : nullptr;
@@ -2022,7 +2052,8 @@ bool CInventory::IsSlotBlocked(u16 slot_id) const
 		return false;
 	}
 
-	return m_blocked_slots[slot_id] > 0;
+	// The dedicated pistol slot is outside the legacy 16-bit hide mask.
+	return MenuBlocksHands || m_blocked_slots[slot_id] > 0;
 }
 
 bool CInventory::IsSlotBlocked(PIItem const iitem) const

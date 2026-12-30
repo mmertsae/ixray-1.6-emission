@@ -2642,7 +2642,10 @@ bool CWeaponMagazined::Action(u16 cmd, u32 flags)
 					return false;
 				}
 
-				if ((AmmoElapsed.MagazineElapsed < GetMagCapacity() || IsMisfire()))
+				// NPCs stop after a full empty reload (N-1 + 1). The actor can
+				// still request a tactical top-up or clear a jam.
+				const int Loaded = ParentIsActor() ? GetAmmoElapsed() : GetActiveAmmoCount();
+				if (Loaded < GetMagCapacity() || IsMisfire())
 				{
 					if (!SetKeyRepeatFlag(ACTOR_DEFS::EActorKeyflags::kfRELOAD))
 					{

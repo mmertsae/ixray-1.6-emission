@@ -35,7 +35,7 @@ class FRbmkObjectPropertyEmpty final : public FRbmkGoapProperty
 public:
 	virtual bool GetProperty() const override
 	{
-		return (ItemObject->GetAmmoElapsed() + ItemObject->GetAmmoChamberElapsed()) == 0;
+		return (ItemObject->GetActiveAmmoCount()) == 0;
 	}
 
 	CWeapon* ItemObject;
@@ -46,7 +46,7 @@ class FRbmkObjectPropertyReady final : public FRbmkGoapProperty
 public:
 	virtual bool GetProperty() const override
 	{
-		return !ItemObject->IsMisfire() && ((ItemObject->GetAmmoElapsed() + ItemObject->GetAmmoChamberElapsed()) > 0 && (ItemObject->GetState() != CWeapon::eReload));
+		return !ItemObject->IsMisfire() && ((ItemObject->GetActiveAmmoCount()) > 0 && (ItemObject->GetState() != CWeapon::eReload));
 	}
 
 	CWeapon* ItemObject;
@@ -57,7 +57,7 @@ class FRbmkObjectPropertyFull final : public FRbmkGoapProperty
 public:
 	virtual bool GetProperty() const override
 	{
-		return ItemObject->GetAmmoElapsed() + ItemObject->GetAmmoChamberElapsed() >= ItemObject->GetAmmoMagSize();
+		return ItemObject->GetActiveAmmoCount() >= ItemObject->GetAmmoMagSize();
 	}
 
 	CWeapon* ItemObject;
@@ -720,15 +720,15 @@ public:
 			return;
 		}
 
-		if (!weapon->IsMisfire() && (weapon->GetAmmoElapsed() + weapon->GetAmmoChamberElapsed()) > 0)
+		if (!weapon->IsMisfire() && (weapon->GetActiveAmmoCount()) > 0)
 		{
-			VERIFY(weapon->GetSuitableAmmoTotal() >= weapon->GetAmmoElapsed() + weapon->GetAmmoChamberElapsed());
-			if (weapon->GetSuitableAmmoTotal() <= weapon->GetAmmoElapsed() + weapon->GetAmmoChamberElapsed())
+			VERIFY(weapon->GetSuitableAmmoTotal() >= weapon->GetActiveAmmoCount());
+			if (weapon->GetSuitableAmmoTotal() <= weapon->GetActiveAmmoCount())
 			{
 				return;
 			}
 
-			if (weapon->GetAmmoElapsed() + weapon->GetAmmoChamberElapsed() >= weapon->GetAmmoMagSize())
+			if (weapon->GetActiveAmmoCount() >= weapon->GetAmmoMagSize())
 			{
 				return;
 			}

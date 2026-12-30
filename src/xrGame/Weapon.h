@@ -131,6 +131,7 @@ protected:
 	//время удаления оружия
 	ALife::_TIME_ID			m_dwWeaponRemoveTime;
 	ALife::_TIME_ID			m_dwWeaponIndependencyTime;
+	bool ConfigurableAimFov = false;
 	float m_fHudFovZoomFactor;
 	float m_fHudFovGLZoomFactor;
 	float m_HudFovZoom;
@@ -865,6 +866,11 @@ public:
 	IC int					GetAmmoElapsed		()	const		{ return AmmoElapsed.MagazineElapsed; }
 	virtual int				GetCurrentElapsed	(bool for_grenade_mode = false)	const { return AmmoElapsed.MagazineElapsed; }
 	int						GetAmmoChamberElapsed()	const		{ return iAmmoChamberElapsed; }
+	bool UsesAimFovSettings();
+	int GetActiveAmmoCount() const
+	{
+		return GetAmmoElapsed() + (IsGrenadeMode() ? 0 : GetAmmoChamberElapsed());
+	}
 	IC int					GetAmmoMagSize		()	const		{ return iMagazineSize; }
 	bool					IsChamber			()  const		{ return m_bAmmoInChamber; }
 	bool					IsChangeAmmoType	()	const		{ return (m_set_next_ammoType_on_reload != undefined_ammo_type || AmmoType.MagazineType == m_set_next_ammoType_on_reload); }

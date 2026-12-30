@@ -198,14 +198,13 @@ void CObjectActionReload::execute			()
 	if (weapon->IsPending())
 		return;
 	
-	if (weapon->GetAmmoElapsed()) {
-		VERIFY					(weapon->GetSuitableAmmoTotal() >= weapon->GetAmmoElapsed());
-		if (weapon->GetSuitableAmmoTotal() == weapon->GetAmmoElapsed())
+	const int Loaded = weapon->GetActiveAmmoCount();
+	if (!weapon->IsMisfire() && Loaded > 0)
+	{
+		if (Loaded >= weapon->GetAmmoMagSize() || weapon->GetSuitableAmmoTotal() <= Loaded)
+		{
 			return;
-
-		VERIFY					(weapon->GetAmmoMagSize() >= weapon->GetAmmoElapsed());
-		if (weapon->GetAmmoMagSize() == weapon->GetAmmoElapsed())
-			return;
+		}
 	}
 
 	object().inventory().Action	(kWPN_RELOAD,CMD_START);

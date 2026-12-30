@@ -6,6 +6,7 @@
 #include "PhysicsGamePars.h"
 #include "../xrPhysics/PhysicsExternalCommon.h"
 #include "PHSoundPlayer.h"
+#include "Shell.h"
 #include "PhysicsShellHolder.h"
 #include "PHCommander.h"
 #include "../xrPhysics/MathUtils.h"
@@ -220,6 +221,17 @@ void TContactShotMark(CDB::TRI* T, dContactGeom* c)
 	float square_cam_dist = to_camera.square_magnitude();
 	if (data)
 	{
+		CShell* Casing = nullptr;
+		if (square_cam_dist < SQUARE_SOUND_EFFECT_DIST && data->ph_ref_object && !g_dedicated_server &&
+			!GMLib.GetMaterialByIdx(T->material)->Flags.test(SGameMtl::flPassable))
+		{
+			Casing = smart_cast<CShell*>(data->ph_ref_object);
+			if (Casing)
+			{
+				Casing->PlaySurfaceImpact(T->material, data->material, cast_fv(c->pos), cast_fv(c->normal));
+			}
+		}
+
 		SGameMtlPair* mtl_pair = GMLib.GetMaterialPair(T->material, data->material);
 		if (mtl_pair)
 		{
@@ -229,7 +241,7 @@ void TContactShotMark(CDB::TRI* T, dContactGeom* c)
 				Level().ph_commander().add_call(new CPHOnesCondition(), new CPHWallMarksCall(*((Fvector*)c->pos), T, WallmarkShader));
 			}
 
-			if (square_cam_dist < SQUARE_SOUND_EFFECT_DIST)
+			if (!Casing && square_cam_dist < SQUARE_SOUND_EFFECT_DIST)
 			{
 				SGameMtl* static_mtl = GMLib.GetMaterialByIdx(T->material);
 				VERIFY(static_mtl);

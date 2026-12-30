@@ -1653,6 +1653,8 @@ void CActor::g_Physics			(Fvector& _accel, float jump, float dt)
 
 float g_base_fov = 67.5f;
 float g_fov = g_base_fov;
+float g_AdsFov = 0.f;
+float g_AdsHudFov = 0.f;
 
 float CActor::currentFOV()
 {
@@ -1670,6 +1672,12 @@ float CActor::currentFOV()
 	}
 	
 	CWeapon* pWeapon = inventory().ActiveItem() ? inventory().ActiveItem()->cast_weapon() : nullptr;
+
+	if (eacFreeLook != cam_active && pWeapon && (pWeapon->IsZoomed() || pWeapon->GetAimFactor() > 0.f) && pWeapon->UsesAimFovSettings())
+	{
+		const float Target = g_AdsFov >= 5.f ? g_AdsFov : g_base_fov;
+		return g_fov + (Target - g_fov) * std::clamp(pWeapon->GetAimFactor(), 0.f, 1.f);
+	}
 
 	if (eacFreeLook != cam_active && pWeapon && pWeapon->IsZoomed() && (!pWeapon->ZoomTexture() || (!pWeapon->IsRotatingToZoom() && pWeapon->ZoomTexture())))
 	{

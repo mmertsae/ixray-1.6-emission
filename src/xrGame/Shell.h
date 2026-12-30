@@ -18,6 +18,8 @@ class CShell : public CPhysicObject
 	bool RefreshPoint = false;
 	bool NeedEject = false;
 	bool HudEjection = false;
+	u32 LastImpactTime = 0;
+	u8 AudibleImpacts = 0;
 	Fvector HudOrigin{};
 
 public:
@@ -29,6 +31,7 @@ public:
 
 	virtual bool net_Spawn(CSE_Abstract* e) override;
 	virtual void UpdateCL() override;
+	void PlaySurfaceImpact(u16 Surface, u16 Casing, Fvector Point, const Fvector& Normal);
 	void renderable_Render() override;
 
 	virtual void PH_A_CrPr() override;

@@ -62,6 +62,8 @@ class CUIWorldSpaceManager;
 inline constexpr float MaxActorFov = 179.0f;
 extern float g_fov;
 extern float g_base_fov;
+extern float g_AdsFov;
+extern float g_AdsHudFov;
 
 const int maxRP = 64;
 const int maxTeams = 32;

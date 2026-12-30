@@ -74,7 +74,7 @@ CObjectPropertyEvaluatorEmpty::CObjectPropertyEvaluatorEmpty(CWeapon *item, CAI_
 bool CObjectPropertyEvaluatorEmpty::evaluate()
 {
 	if (!m_ammo_type)
-		return !m_item->GetAmmoElapsed();
+		return m_item->GetActiveAmmoCount() == 0;
 
 	return false;
 }
@@ -92,7 +92,7 @@ CObjectPropertyEvaluatorFull::CObjectPropertyEvaluatorFull	(CWeapon *item, CAI_S
 bool CObjectPropertyEvaluatorFull::evaluate	()
 {
 	if (!m_ammo_type)
-		return		(bool(m_item->GetAmmoElapsed() == m_item->GetAmmoMagSize()));
+		return m_item->GetActiveAmmoCount() >= m_item->GetAmmoMagSize();
 	else
 		return false;
 }
@@ -110,7 +110,7 @@ CObjectPropertyEvaluatorReady::CObjectPropertyEvaluatorReady(CWeapon *item, CAI_
 bool CObjectPropertyEvaluatorReady::evaluate	()
 {
 	if (!m_ammo_type)
-		return (bool(!m_item->IsMisfire() && (m_item->GetAmmoElapsed() && (m_item->GetState() != CWeapon::eReload))));
+		return !m_item->IsMisfire() && m_item->GetActiveAmmoCount() > 0 && m_item->GetState() != CWeapon::eReload;
 
 	return false;
 }

@@ -205,6 +205,9 @@ private:
 	u32 m_next_item_iteration_time = 0;
 
 	U8Vec m_blocked_slots = {};
+	bool HideHandsInMenu = false;
+	bool MenuBlocksHands = false;
+	void UpdateMenuHands();
 
 	bool IsSlotBlocked(u16 slot_id) const;
 	void TryActivatePrevSlot();

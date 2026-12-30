@@ -2294,8 +2294,20 @@ bool CActor::Check_for_BackStab_Bone(u16 element)
 bool CActor::InventoryAllowSprint()
 {
 	PIItem pActiveItem = inventory().ActiveItem();
-	if (pActiveItem && !pActiveItem->IsSprintAllowed())
-		return false;
+	if (pActiveItem)
+	{
+		if (!pActiveItem->IsSprintAllowed())
+		{
+			return false;
+		}
+
+		// Cover the queued transition as well as the running exit motion.
+		const auto* Hands = pActiveItem->cast_hud_item();
+		if (Hands && (Hands->GetState() == CHUDState::eSprintEnd || Hands->GetNextState() == CHUDState::eSprintEnd))
+		{
+			return false;
+		}
+	}
 
 	CCustomOutfit* pOutfitItem = GetOutfit();
 	if (pOutfitItem && !pOutfitItem->IsSprintAllowed())

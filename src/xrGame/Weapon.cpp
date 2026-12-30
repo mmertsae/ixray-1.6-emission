@@ -706,6 +706,7 @@ void CWeapon::Load		(const char* section)
 		hud_gl = pSettings->r_string(section, "hud_gl");
 	}
 
+	ConfigurableAimFov = READ_IF_EXISTS(pSettings, r_bool, hud_sect, "configurable_aim_fov", false);
 	m_fHudFovZoomFactor = READ_IF_EXISTS(pSettings, r_float, hud_sect, "hud_fov_zoom_factor", m_fHudFovFactor);
 	m_fHudFovGLZoomFactor = READ_IF_EXISTS(pSettings, r_float, hud_sect, "hud_fov_gl_zoom_factor", m_fHudFovFactor);
 	m_HudFovZoom = READ_IF_EXISTS(pSettings, r_float, hud_sect, "hud_fov_zoom", 0.0f);
@@ -1402,7 +1403,14 @@ bool CWeapon::net_Spawn(CSE_Abstract* DC)
 
 	if (m_bAmmoInChamber)
 	{
-		m_DefaultCartridgeInChamber.Load(*getAmmoTypes()[m_ChamberAmmoType], u8(m_ChamberAmmoType));
+		// A WGL restores rifle cartridges before swapping its two magazines.
+		// getAmmoTypes() would still point at the grenade list on a GL-mode load.
+		if (m_ChamberAmmoType >= m_ammoTypes.size())
+		{
+			m_ChamberAmmoType = AmmoType.MagazineType;
+		}
+		iAmmoChamberElapsed = std::clamp(int(iAmmoChamberElapsed), 0, iChamberSize);
+		m_DefaultCartridgeInChamber.Load(*m_ammoTypes[m_ChamberAmmoType], m_ChamberAmmoType);
 		if (iAmmoChamberElapsed)
 		{
 			m_fCurrentCartirdgeDisp = m_DefaultCartridgeInChamber.param_s.kDisp;
@@ -3970,7 +3978,16 @@ void CWeapon::SetAmmoElapsed(int ammo_count)
 
 void CWeapon::SetChamberAmmoElapsed(int ammo_count)
 {
-	iAmmoChamberElapsed = ammo_count;
+	const auto& RifleTypes = getAmmoTypes();
+	if (m_ChamberAmmoType >= RifleTypes.size())
+	{
+		m_ChamberAmmoType = 0;
+	}
+	if (!m_chamber.empty() && m_chamber.back().m_LocalAmmoType != m_ChamberAmmoType)
+	{
+		m_chamber.clear();
+	}
+	iAmmoChamberElapsed = RifleTypes.empty() ? 0 : std::clamp(ammo_count, 0, iChamberSize);
 
 	u32 uAmmo = u32(iAmmoChamberElapsed);
 
@@ -3979,7 +3996,7 @@ void CWeapon::SetChamberAmmoElapsed(int ammo_count)
 		if (uAmmo > m_chamber.size())
 		{
 			CCartridge l_cartridge;
-			l_cartridge.Load(m_ammoTypes[m_ChamberAmmoType].c_str(), m_ChamberAmmoType);
+			l_cartridge.Load(RifleTypes[m_ChamberAmmoType].c_str(), m_ChamberAmmoType);
 
 			while (uAmmo > m_chamber.size())
 			{
@@ -4724,8 +4741,22 @@ u32 CWeapon::Cost() const
 	return res;
 }
 
+bool CWeapon::UsesAimFovSettings()
+{
+	// Keep optical magnification, overlays and binoculars on the original path.
+	return ConfigurableAimFov && !cast_weapon_binoculars() && !ZoomTexture() &&
+		(IsGrenadeMode() || (!IsScopeAttached() && !IsLensedScopeInstalled()));
+}
+
 float CWeapon::GetHudFov()
 {
+	if (UsesAimFovSettings())
+	{
+		const float Hip = inherited::GetHudFov();
+		const float Target = g_AdsHudFov >= 5.f ? g_AdsHudFov * m_fHudFovFactor : Hip;
+		return Hip + (Target - Hip) * std::clamp(GetAimFactor(), 0.f, 1.f);
+	}
+
 	float get = inherited::GetHudFov() / m_fHudFovFactor;
 	float zoom = m_HudFovZoom ? m_HudFovZoom : Allow3DScopes() && IsLensedScopeInstalled() ? get : (get * Device.fFOV / g_fov);
 	get += (zoom - get) * m_zoom_params.m_fZoomRotationFactor;

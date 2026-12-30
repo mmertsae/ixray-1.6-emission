@@ -110,6 +110,7 @@ bool player_hud_motion_container::has_motion(const shared_str& name)
 void player_hud_motion_container::load(IKinematicsAnimated* model, const shared_str& sect, IKinematicsAnimated* item_model)
 {
 	CInifile::Sect& _sect = pSettings->r_section(sect);
+	const bool DisableBore = READ_IF_EXISTS(pSettings, r_bool, sect, "disable_bore", false);
 
 	for (const auto& data : _sect.Data)
 	{
@@ -126,6 +127,11 @@ void player_hud_motion_container::load(IKinematicsAnimated* model, const shared_
 			xr_string str = res.substr(5);
 			res = "anm_" + str;
 		};
+
+		if (DisableBore && (res == "anm_bore" || res.find("anm_bore_") == 0 || res == "anm_bp_bore" || res.find("anm_bp_bore_") == 0))
+		{
+			continue;
+		}
 
 		if (strstr(data.first.c_str(), "anm_bp_") == data.first.c_str())
 		{

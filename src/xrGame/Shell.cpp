@@ -58,6 +58,8 @@ bool CShell::net_Spawn(CSE_Abstract* e)
 	Physics->set_DynamicLimits(default_l_limit, std::max(MaxSpin, AngularVelocity.magnitude()));
 	Physics->SetSmall();
 	Physics->set_ObjectContactCallback(ContactCallback);
+	AudibleImpacts = 0;
+	LastImpactTime = 0;
 	NeedEject = true;
 
 	return true;
@@ -154,9 +156,56 @@ void CShell::ContactCallback(bool& do_collide, bool bo1, dContact& c, SGameMtl* 
 		shell->HudEjection = false;
 	}
 
-	c.surface.bounce = 0.5f;
-	c.surface.bounce_vel = 0.4f;
+	// Dampen the first bounce and let low-speed contacts settle.
+	c.surface.bounce = 0.35f;
+	c.surface.bounce_vel = 0.55f;
 	c.surface.mode |= dContactBounce;
+}
+
+void CShell::PlaySurfaceImpact(u16 Surface, u16 Casing, Fvector Point, const Fvector& Normal)
+{
+	const u32 Now = Device.dwTimeGlobal;
+	if (AudibleImpacts >= 3 || (AudibleImpacts && Now - LastImpactTime < 85) || getDestroy() || !PPhysicsShell())
+	{
+		return;
+	}
+
+	// The general mass-weighted threshold suppresses small brass impacts.
+	Fvector Velocity;
+	PHGetLinearVell(Velocity);
+	const float Speed = std::abs(Velocity.dotproduct(Normal));
+	if (Speed < (AudibleImpacts ? 0.85f : 0.4f))
+	{
+		return;
+	}
+
+	auto* Pair = GMLib.GetMaterialPair(Surface, Casing);
+	if (!Pair || Pair->CollideSounds.empty())
+	{
+		// Preserve the ground type when the casing mesh lacks a sound pair.
+		const auto Metal = GMLib.GetMaterialIt("objects\\small_metal_trash");
+		if (Metal != GMLib.LastMaterial())
+		{
+			Pair = GMLib.GetMaterialPair(Surface, u16(Metal - GMLib.FirstMaterial()));
+		}
+	}
+	if (!Pair || Pair->CollideSounds.empty())
+	{
+		const auto Ground = GMLib.GetMaterialIt("default");
+		if (Ground != GMLib.LastMaterial())
+		{
+			Pair = GMLib.GetMaterialPair(u16(Ground - GMLib.FirstMaterial()), Casing);
+		}
+	}
+	if (!Pair || Pair->CollideSounds.empty())
+	{
+		return;
+	}
+
+	float Volume = std::clamp(Speed * 0.16f, 0.22f, 0.95f) * (AudibleImpacts ? 0.55f : 1.f);
+	GET_RANDOM(Pair->CollideSounds).play_no_feedback(nullptr, 0, 0, &Point, &Volume);
+	LastImpactTime = Now;
+	++AudibleImpacts;
 }
 
 void CShell::Eject()
