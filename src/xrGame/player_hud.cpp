@@ -454,6 +454,27 @@ void attachable_hud_item::update(bool bForce)
 	}
 }
 
+void attachable_hud_item::ApplyIwpMotion(Fmatrix& trans, float hip)
+{
+	// Do not feed lean through the general hand spring. It would keep moving
+	// the sights after ADS has completed, including when the player holds lean.
+	auto& p = m_measures.m_weapon_inertion;
+	Fvector pos = zero_vel;
+	Fvector rot = zero_vel;
+	const float scale = hip * iwp.stance;
+	AddOffsets(iwp.lean < 0.f ? p.move_llookout_offset : p.move_rlookout_offset, pos, rot, std::abs(iwp.lean) * scale);
+	AddOffsets(iwp.strafe < 0.f ? p.move_left_offset : p.move_right_offset, pos, rot, std::abs(iwp.strafe) * scale);
+	AddOffsets(iwp.forward < 0.f ? p.move_back_offset : p.move_forward_offset, pos, rot, std::abs(iwp.forward) * scale);
+	pos.mad(p.turn.position, std::abs(iwp.turn) * hip);
+	rot.mad(p.turn.rotation, iwp.turn * hip);
+
+	rot.mul(PI / 180.f);
+	Fmatrix motion;
+	motion.setHPB(rot.x, rot.y, rot.z);
+	motion.c.set(pos);
+	trans.mulB_43(motion);
+}
+
 void attachable_hud_item::update_hud_additional(Fmatrix& trans)
 {
 	if (m_parent_hud_item)
@@ -461,15 +482,33 @@ void attachable_hud_item::update_hud_additional(Fmatrix& trans)
 		m_parent_hud_item->UpdateHudAdditonal(trans);
 	}
 
+	const bool iwpMotion = m_measures.m_weapon_inertion.iwp_motion;
+	const auto* primary = m_parent->attached_item(0);
+	float hip = 1.f - (primary && primary->m_parent_hud_item ? primary->m_parent_hud_item->GetAimFactor() : 0.f);
+	clamp(hip, 0.f, 1.f);
+
+	// Probe from the camera before applying secondary motion to avoid feedback.
 	m_collision_box.m_halfsize = m_measures.m_collision_params.obb_scale;
 	trans.transform_tiny(m_collision_box.m_translate, m_measures.m_collision_params.obb_pos);
 	m_collision_box.m_rotate.set(trans);
+
+	if (iwpMotion)
+	{
+		if (hip > 0.f)
+			ApplyIwpMotion(trans, hip);
+		if (hip <= 0.f || !m_parent_hud_item || !m_parent_hud_item->WpnCanShoot())
+		{
+			ResetCollision();
+			return;
+		}
+	}
 
 	CollisionQuery.r_clear();
 	CollisionQuery.obb_options(CDB::OPT_FULL_TEST);
 	CollisionQuery.obb_query(Level().ObjectSpace.GetStaticModel(), m_collision_box);
 
-	float NearestDistanceSquared = 1.f;
+	const float limit = m_measures.m_collision_params.dist_max;
+	float NearestDistanceSquared = limit * limit;
 	for (CDB::RESULT& Result : CollisionQuery.r_vec())
 	{
 		SGameMtl* Material = GMLib.GetMaterialByIdx(Result.material);
@@ -487,11 +526,10 @@ void attachable_hud_item::update_hud_additional(Fmatrix& trans)
 
 	const float NearestDistance = _sqrt(NearestDistanceSquared);
 
-	float fContactK = 1.0f - ((NearestDistance - m_measures.m_collision_params.dist_min) / (m_measures.m_collision_params.dist_max - m_measures.m_collision_params.dist_min));
-
-	clamp(fContactK, 0.0f, 1.0f);
-
-	fContactK *= 1.0f - (m_parent->attached_item(0) ? m_parent->attached_item(0)->m_parent_hud_item->GetAimFactor() : 0.0f);
+	const float range = limit - m_measures.m_collision_params.dist_min;
+	float fContactK = range > EPS ? (limit - NearestDistance) / range : 0.f;
+	clamp(fContactK, 0.f, 1.f);
+	fContactK *= hip;
 
 	Fvector fTargetPos = m_measures.m_hands_positions.hands_offsets[0][EHudOffsetType::eCollision];
 	fTargetPos.mul(fContactK);
@@ -777,6 +815,21 @@ void hud_item_measures::load(const shared_str& sect_name, IKinematics* K, bool c
 
 void weapon_inertion::Load(const shared_str& section, bool is_16x9)
 {
+	iwp_motion = READ_IF_EXISTS(pSettings, r_bool, section, "iwp_hud_motion", false);
+	if (iwp_motion)
+	{
+		strafe.rate = READ_IF_EXISTS(pSettings, r_float, section, "strafe_transition_time", 2.2f);
+		strafe.stop = READ_IF_EXISTS(pSettings, r_float, section, "strafe_stop_speed_factor", 3.3f);
+		strafe.reverse = READ_IF_EXISTS(pSettings, r_float, section, "strafe_change_dir_speed_factor", 1.2f);
+		forward.rate = READ_IF_EXISTS(pSettings, r_float, section, "move_fb_transition_time", 3.2f);
+		forward.stop = READ_IF_EXISTS(pSettings, r_float, section, "move_fb_stop_speed_factor", 2.4f);
+		forward.reverse = READ_IF_EXISTS(pSettings, r_float, section, "move_fb_change_dir_speed_factor", 2.4f);
+		turn.position = READ_IF_EXISTS(pSettings, r_fvector3, section, "inertion_hud_offset_pos", zero_vel);
+		turn.rotation = READ_IF_EXISTS(pSettings, r_fvector3, section, "inertion_hud_offset_rot", zero_vel);
+		turn_scale = READ_IF_EXISTS(pSettings, r_float, section, "iwp_turn_scale", 0.4f);
+		turn_return = READ_IF_EXISTS(pSettings, r_float, section, "inertion_tendto_ret_speed", 4.0f);
+	}
+
 	move_suicide_offset.Load(section, "hud_move_suicide_offset", is_16x9);
 
 	move_to_crouch_offset.Load(section, "hud_move_to_crouch_offset", is_16x9);
@@ -1243,36 +1296,39 @@ void attachable_hud_item::GetCurrentTargetOffset_aim(weapon_inertion& inertion_p
 		AddOffsets(inertion_params.aim_move_from_slow_crouch_offset, pos, rot, koef);
 	}
 
-	if (torlookout_time_remains > 0)
+	if (!inertion_params.iwp_motion)
 	{
-		AddOffsets(inertion_params.aim_move_to_rlookout_offset, pos, rot, koef);
-	}
+		if (torlookout_time_remains > 0)
+		{
+			AddOffsets(inertion_params.aim_move_to_rlookout_offset, pos, rot, koef);
+		}
 
-	if (fromrlookout_time_remains > 0)
-	{
-		AddOffsets(inertion_params.aim_move_from_rlookout_offset, pos, rot, koef);
-	}
+		if (fromrlookout_time_remains > 0)
+		{
+			AddOffsets(inertion_params.aim_move_from_rlookout_offset, pos, rot, koef);
+		}
 
-	if (tollookout_time_remains > 0)
-	{
-		AddOffsets(inertion_params.aim_move_to_llookout_offset, pos, rot, koef);
-	}
+		if (tollookout_time_remains > 0)
+		{
+			AddOffsets(inertion_params.aim_move_to_llookout_offset, pos, rot, koef);
+		}
 
-	if (fromllookout_time_remains > 0)
-	{
-		AddOffsets(inertion_params.aim_move_from_llookout_offset, pos, rot, koef);
-	}
+		if (fromllookout_time_remains > 0)
+		{
+			AddOffsets(inertion_params.aim_move_from_llookout_offset, pos, rot, koef);
+		}
 
-	if ((real & mcRLookout) && !(real & mcLLookout))
-	{
-		AddOffsets(inertion_params.aim_move_rlookout_offset, pos, rot, koef);
-		factor = inertion_params.move_rlookout_offset_speed_factor;
-	}
+		if ((real & mcRLookout) && !(real & mcLLookout))
+		{
+			AddOffsets(inertion_params.aim_move_rlookout_offset, pos, rot, koef);
+			factor = inertion_params.move_rlookout_offset_speed_factor;
+		}
 
-	if ((real & mcLLookout) && !(real & mcRLookout))
-	{
-		AddOffsets(inertion_params.aim_move_llookout_offset, pos, rot, koef);
-		factor = inertion_params.move_llookout_offset_speed_factor;
+		if ((real & mcLLookout) && !(real & mcRLookout))
+		{
+			AddOffsets(inertion_params.aim_move_llookout_offset, pos, rot, koef);
+			factor = inertion_params.move_llookout_offset_speed_factor;
+		}
 	}
 
 	if ((real & mcJump) && !(real & mcFall) && !(real & mcLanding) && !(real & mcLanding2))
@@ -1346,64 +1402,67 @@ void attachable_hud_item::GetCurrentTargetOffset(weapon_inertion& inertion_param
 		factor = 1.0f;
 	}
 
-	if (torlookout_time_remains > 0)
+	if (!inertion_params.iwp_motion)
 	{
-		AddOffsets(inertion_params.move_to_rlookout_offset, pos, rot, koef);
-		factor = 1.0f;
-	}
+		if (torlookout_time_remains > 0)
+		{
+			AddOffsets(inertion_params.move_to_rlookout_offset, pos, rot, koef);
+			factor = 1.0f;
+		}
 
-	if (fromrlookout_time_remains > 0)
-	{
-		AddOffsets(inertion_params.move_from_rlookout_offset, pos, rot, koef);
-		factor = 1.0f;
-	}
+		if (fromrlookout_time_remains > 0)
+		{
+			AddOffsets(inertion_params.move_from_rlookout_offset, pos, rot, koef);
+			factor = 1.0f;
+		}
 
-	if (tollookout_time_remains > 0)
-	{
-		AddOffsets(inertion_params.move_to_llookout_offset, pos, rot, koef);
-		factor = 1.0f;
-	}
+		if (tollookout_time_remains > 0)
+		{
+			AddOffsets(inertion_params.move_to_llookout_offset, pos, rot, koef);
+			factor = 1.0f;
+		}
 
-	if (fromllookout_time_remains > 0)
-	{
-		AddOffsets(inertion_params.move_from_llookout_offset, pos, rot, koef);
-		factor = 1.0f;
-	}
+		if (fromllookout_time_remains > 0)
+		{
+			AddOffsets(inertion_params.move_from_llookout_offset, pos, rot, koef);
+			factor = 1.0f;
+		}
 
-	if ((real & mcRLookout) && !(real & mcLLookout))
-	{
-		AddOffsets(inertion_params.move_rlookout_offset, pos, rot, koef);
-		factor = inertion_params.move_rlookout_offset_speed_factor;
-	}
+		if ((real & mcRLookout) && !(real & mcLLookout))
+		{
+			AddOffsets(inertion_params.move_rlookout_offset, pos, rot, koef);
+			factor = inertion_params.move_rlookout_offset_speed_factor;
+		}
 
-	if ((real & mcLLookout) && !(real & mcRLookout))
-	{
-		AddOffsets(inertion_params.move_llookout_offset, pos, rot, koef);
-		factor = inertion_params.move_llookout_offset_speed_factor;
-	}
+		if ((real & mcLLookout) && !(real & mcRLookout))
+		{
+			AddOffsets(inertion_params.move_llookout_offset, pos, rot, koef);
+			factor = inertion_params.move_llookout_offset_speed_factor;
+		}
 
-	if ((real & mcLStrafe) && !(real & mcRStrafe))
-	{
-		AddOffsets(inertion_params.move_left_offset, pos, rot, koef);
-		factor = 1.0f;
-	}
+		if ((real & mcLStrafe) && !(real & mcRStrafe))
+		{
+			AddOffsets(inertion_params.move_left_offset, pos, rot, koef);
+			factor = 1.0f;
+		}
 
-	if ((real & mcRStrafe) && !(real & mcLStrafe))
-	{
-		AddOffsets(inertion_params.move_right_offset, pos, rot, koef);
-		factor = 1.0f;
-	}
+		if ((real & mcRStrafe) && !(real & mcLStrafe))
+		{
+			AddOffsets(inertion_params.move_right_offset, pos, rot, koef);
+			factor = 1.0f;
+		}
 
-	if ((real & mcFwd) && !(real & mcBack))
-	{
-		AddOffsets(inertion_params.move_forward_offset, pos, rot, koef);
-		factor = 1.0f;
-	}
+		if ((real & mcFwd) && !(real & mcBack))
+		{
+			AddOffsets(inertion_params.move_forward_offset, pos, rot, koef);
+			factor = 1.0f;
+		}
 
-	if ((real & mcBack) && !(real & mcFwd))
-	{
-		AddOffsets(inertion_params.move_back_offset, pos, rot, koef);
-		factor = 1.0f;
+		if ((real & mcBack) && !(real & mcFwd))
+		{
+			AddOffsets(inertion_params.move_back_offset, pos, rot, koef);
+			factor = 1.0f;
+		}
 	}
 
 	if ((real & mcCrouch) && !(real & mcAccel))
@@ -1441,6 +1500,33 @@ void attachable_hud_item::GetCurrentTargetOffset(weapon_inertion& inertion_param
 		AddOffsets(inertion_params.move_landing2_offset, pos, rot, koef);
 		factor = 1.0f;
 	}
+}
+
+void attachable_hud_item::UpdateIwpMotion(float dt, CActor* actor, u32 real)
+{
+	const auto& p = m_measures.m_weapon_inertion;
+	// Use the collision-limited torso angle. A blocked lean must not move the gun.
+	iwp.lean = actor->Orientation().roll / PI_DIV_4;
+	clamp(iwp.lean, -1.f, 1.f);
+	iwp.stance = (real & mcCrouch) ? ((real & mcAccel) ? p.move_slow_crouch_factor : p.move_crouch_factor)
+		: ((real & mcAccel) ? p.move_slow_factor : 1.f);
+
+	auto advance = [real, dt](float& value, u32 negative, u32 positive, const weapon_inertion::move_rates& rates)
+	{
+		const float target = ((real & positive) ? 1.f : 0.f) - ((real & negative) ? 1.f : 0.f);
+		const float speed = target == 0.f ? rates.stop : (target * value < 0.f ? rates.reverse : 1.f);
+		const float step = std::max(0.f, dt * rates.rate * speed);
+		float delta = target - value;
+		clamp(delta, -step, step);
+		value += delta;
+	};
+	advance(iwp.strafe, mcLStrafe, mcRStrafe, p.strafe);
+	advance(iwp.forward, mcBack, mcFwd, p.forward);
+
+	float target = actor->fFPCamYawMagnitude * p.turn_scale;
+	clamp(target, -1.f, 1.f);
+	const float speed = std::max(0.f, p.turn_return);
+	iwp.turn += (target - iwp.turn) * (1.f - std::exp(-speed * dt));
 }
 
 void attachable_hud_item::UpdateInertion(u32 delta, CActor* actor)
@@ -1485,7 +1571,7 @@ void attachable_hud_item::UpdateInertion(u32 delta, CActor* actor)
 
 	if ((wishful & mcRLookout) && !(real & mcRLookout))
 	{
-		torlookout_time_remains = current_params.to_llookout_time;
+		torlookout_time_remains = current_params.to_rlookout_time;
 		fromrlookout_time_remains = 0;
 	}
 	else if (!(wishful & mcRLookout) && (real & mcRLookout))
@@ -1534,6 +1620,14 @@ void attachable_hud_item::UpdateInertion(u32 delta, CActor* actor)
 		{
 			AddSuicideOffset(current_params, section, targetpos, targetrot);
 		}
+	}
+
+	if (current_params.iwp_motion)
+	{
+		if (actor->SuicideNow || actor->PlanningSuicide || itm->GetState() == CHUDState::eHiding)
+			iwp = {};
+		else
+			UpdateIwpMotion(delta * 0.001f, actor, real);
 	}
 
 	targetpos.add(pos);
@@ -2433,7 +2527,11 @@ void player_hud::update_inertion(Fmatrix& trans)
 		Fvector& origin						= trans.c; 
 		xform								= trans;
 
-		static Fvector						st_last_dir={0,0,0};
+		static Fvector st_last_dir = xform.k;
+		static u32 last_frame = Device.dwFrame;
+		if (Device.dwFrame - last_frame > 1)
+			st_last_dir = xform.k;
+		last_frame = Device.dwFrame;
 
 		// calc difference
 		Fvector								diff_dir;
@@ -2450,7 +2548,10 @@ void player_hud::update_inertion(Fmatrix& trans)
 		}
 
 		// tend to forward
-		st_last_dir.mad						(diff_dir, inertion.TendtoSpeed*Device.fTimeDelta);
+		float blend = inertion.TendtoSpeed * Device.fTimeDelta;
+		if (hi->m_measures.m_weapon_inertion.iwp_motion)
+			blend = 1.f - std::exp(-std::max(0.f, blend));
+		st_last_dir.mad(diff_dir, blend);
 		origin.mad							(diff_dir, inertion.OriginOffset);
 
 		// pitch compensation
@@ -2594,6 +2695,8 @@ void player_hud::attach_item(CHudItem* item)
 
 		m_attached_items[item_idx] = pi;
 		UpdateHudViewportNear();
+		pi->iwp = {};
+		pi->ResetCollision();
 		pi->m_parent_hud_item = item;
 		pi->m_parent_hud_item->m_disable_random_animations = pi->m_model_combined;
 

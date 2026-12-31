@@ -91,6 +91,14 @@ protected:
 
 	virtual void	UpdateSounds	();
 
+	float ReloadTailMs = 0.f;
+	u16 ReloadFollowUp = u16(-1);
+	void InsertReloadCartridge();
+	void BeginReloadTail(bool Closing);
+	bool TryFinishReloadTail(u16 Command);
+	void ResumeAfterReload(u8 State);
+	CActor* ReloadActor();
+
 	bool			TryReload		();
 	bool			TryReloadChamber		();
 

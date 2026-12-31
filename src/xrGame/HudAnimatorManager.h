@@ -23,6 +23,7 @@ protected:
 	const CMotionDef* m_current_motion_def = nullptr;
 
 	bool m_bCanSprint = false;
+	bool m_bDisableInput = false;
 	bool m_bNeedActivated = false;
 	bool m_bIsPlaying = false;
 	bool m_bHideUI = true;
@@ -67,6 +68,12 @@ public:
 	virtual void StopAnimator();
 	virtual float GetHudFov() const;
 	virtual bool CanSprint() const { return m_bCanSprint; }
+	bool IsInputLocked() const
+	{
+		// A pending item can still need input to finish hiding its weapon.
+		// Missing or looping motions cannot release a lock on completion.
+		return m_bDisableInput && m_bIsPlaying && m_bStopAtEndAnimIsRunning && m_current_motion_def;
+	}
 
 	void SetLeftCallback(xr_delegate<void()> callback) { m_left_callback = callback; }
 	void SetLeft2Callback(xr_delegate<void()> callback) { m_left2_callback = callback; }
@@ -216,6 +223,7 @@ public:
 	void StopGetAnimator();
 	void OnMovementChanged();
 	bool IsAnyAnimatorActive();
+	bool IsInputLocked() const { return m_current_animator && m_current_animator->IsInputLocked(); }
 	bool CanSprint();
 	float GetHudFov();
 	bool& ForceHideItems();

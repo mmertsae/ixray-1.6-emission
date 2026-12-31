@@ -34,6 +34,8 @@
 #include "Weapons/Components/WeaponAmmoBones.h"
 #include "WeaponBinocularsVision.h"
 #include "../xrEngine/GamepadService.h"
+#include "../xrEngine/SkeletonMotions.h"
+#include <utility>
 
 CUIXml* pWpnScopeXml = nullptr;
 
@@ -1102,8 +1104,118 @@ u8 CWeaponMagazined::AddCartridge(u8 cnt)
 	return cnt;
 }
 
+void CWeaponMagazined::InsertReloadCartridge()
+{
+	// Some clips insert the first shell during opening, before the insert loop.
+	const bool OpeningEmpty = m_sub_state == eSubstateReloadBegin && AmmoElapsed.MagazineElapsed + iAmmoChamberElapsed == 0;
+	m_bIsReloaded = true;
+	if (AddCartridge(1) == 0 && OpeningEmpty && !m_sounds.FindSoundItem("sndOpenEmpty", false) &&
+		m_sounds.FindSoundItem("sndAddCartridgeEmpty", false) && SoundExist(cNameSect().c_str(), "snd_add_first_cartridge"))
+	{
+		PlaySound("sndAddCartridgeEmpty", get_LastFP());
+	}
+}
+
+CActor* CWeaponMagazined::ReloadActor()
+{
+	if (!H_Parent() || !IsGameTypeSingle() || H_Parent() != Level().CurrentControlEntity())
+	{
+		return nullptr;
+	}
+
+	CActor* Actor = H_Parent()->cast_actor();
+	return Actor && Actor->inventory().ActiveItem() == this ? Actor : nullptr;
+}
+
+void CWeaponMagazined::BeginReloadTail(bool Closing)
+{
+	ReloadTailMs = 0.f;
+	if (!m_bStopAtEndAnimIsRunning || m_startedMotionState != eReload || !m_current_motion_def ||
+		(m_bTriStateReload && !Closing) || !ReloadActor())
+	{
+		return;
+	}
+
+	// Capture the variant before a Right mark changes the magazine or chamber.
+	const bool Grenade = IsGrenadeMode();
+	const bool Empty = m_bAmmoInChamber ? iAmmoChamberElapsed == 0 : AmmoElapsed.MagazineElapsed == 0;
+	const char* TailKey = Grenade ? "end_gl_reload_time" : bMisfireReload ? "end_misfire_time" : "end_reload_time";
+	const char* TimeKey = Grenade ? "reload_g_time" : Empty ? "reload_empty_time" : "reload_time";
+	const float TailMs = READ_IF_EXISTS(pSettings, r_float, cNameSect(), TailKey, 0.f) * 1000.f;
+	const float MinimumMs = Closing || bMisfireReload ? TailMs : READ_IF_EXISTS(pSettings, r_float, cNameSect(), TimeKey, 0.f) * 1000.f;
+	const float DurationMs = float(m_dwMotionEndTm - m_dwMotionStartTm);
+	if (!_valid(TailMs) || !_valid(MinimumMs) || TailMs <= 0.f || TailMs >= DurationMs || MinimumMs < 0.f || MinimumMs >= DurationMs)
+	{
+		return;
+	}
+
+	// Only the final end_* seconds are optional. Preserve every gameplay mark.
+	float StartMs = std::max(MinimumMs, DurationMs - TailMs);
+	for (const auto& Mark : m_current_motion_def->marks)
+	{
+		for (const auto& Interval : Mark.intervals)
+		{
+			StartMs = std::max(StartMs, Interval.first * 1000.f);
+		}
+	}
+	ReloadTailMs = std::ceil(StartMs);
+}
+
+bool CWeaponMagazined::TryFinishReloadTail(u16 Command)
+{
+	if (ReloadTailMs <= 0.f || GetState() != eReload || GetNextState() != eReload ||
+		!m_bStopAtEndAnimIsRunning || m_startedMotionState != eReload ||
+		float(m_dwMotionCurrTm - m_dwMotionStartTm) < ReloadTailMs)
+	{
+		return false;
+	}
+
+	CActor* Actor = ReloadActor();
+	if (!Actor)
+	{
+		return false;
+	}
+
+	if (Command == kNOTBINDED)
+	{
+		const bool Sprint = (Actor->GetMovementState(ACTOR_DEFS::EMovementStates::eWishful) & ACTOR_DEFS::EMoveCommand::mcSprint) != 0;
+		if (!Sprint)
+		{
+			if (IsZoomed() || !Actor->IsActionKeyPressedInGame(kWPN_ZOOM))
+			{
+				return false;
+			}
+			Command = kWPN_ZOOM;
+		}
+	}
+
+	// Keep the ordinary completion path, including the mark guard and chamber feed.
+	ReloadTailMs = 0.f;
+	ReloadFollowUp = Command;
+	StopCurrentAnimWithoutCallback();
+	OnAnimationEnd(eReload);
+	return true;
+}
+
+void CWeaponMagazined::ResumeAfterReload(u8 State)
+{
+	const u16 Command = std::exchange(ReloadFollowUp, u16(-1));
+	if (State != eIdle || GetNextState() != eIdle || (Command != kWPN_FIRE && Command != kWPN_ZOOM))
+	{
+		return;
+	}
+
+	// State changes are queued. Never forward a released key or switch weapons.
+	CActor* Actor = ReloadActor();
+	if (Actor && Actor->IsActionKeyPressedInGame(static_cast<EGameActions>(Command)))
+	{
+		Action(Command, CMD_START);
+	}
+}
+
 void CWeaponMagazined::OnStateSwitch	(u8 S)
 {
+	ReloadTailMs = 0.f;
 	inherited::OnStateSwitch(S);
 	switch (S)
 	{
@@ -1147,6 +1259,7 @@ void CWeaponMagazined::OnStateSwitch	(u8 S)
 		if(H_Parent() && H_Parent()->cast_inventory_owner())
 			m_sounds_enabled = H_Parent()->cast_inventory_owner()->CanPlayShHdRldSounds();
 		switch2_Reload	();
+		BeginReloadTail(false);
 		break;
 	case eShowing:
 		if (H_Parent() && H_Parent()->cast_inventory_owner())
@@ -1233,6 +1346,7 @@ void CWeaponMagazined::OnStateSwitch	(u8 S)
 	{
 		UpdateIdleAnimations();
 	}
+	ResumeAfterReload(S);
 }
 
 static bool is_shooting_end_callback = false;
@@ -1241,6 +1355,10 @@ void CWeaponMagazined::UpdateCL			()
 {
 	PROF_EVENT("CWeaponMagazined::UpdateCL")
 	inherited::UpdateCL	();
+	if (ReloadTailMs > 0.f)
+	{
+		TryFinishReloadTail(kNOTBINDED);
+	}
 	float dt = Device.fTimeDelta;
 
 	//когда происходит апдейт состояния оружия
@@ -1936,7 +2054,7 @@ void CWeaponMagazined::OnAnimationEnd(u8 state)
 				bMisfireReload = false;
 				m_bJustAfterReload = true;
 
-				if (NeedMisfireAmmo && AmmoElapsed.MagazineElapsed + iAmmoChamberElapsed > 0)
+				if (!m_bIsReloaded && NeedMisfireAmmo && AmmoElapsed.MagazineElapsed + iAmmoChamberElapsed > 0)
 				{
 					if (m_bAmmoInChamber)
 					{
@@ -2616,6 +2734,15 @@ void CWeaponMagazined::switch2_Pump()
 
 bool CWeaponMagazined::Action(u16 cmd, u32 flags) 
 {
+	if ((flags & CMD_STOP) && ReloadFollowUp == cmd)
+	{
+		ReloadFollowUp = u16(-1);
+	}
+	if ((flags & CMD_START) && (cmd == kWPN_FIRE || cmd == kWPN_ZOOM) && TryFinishReloadTail(cmd))
+	{
+		return true;
+	}
+
 	if (inherited::Action(cmd, flags))
 	{
 		return true;
@@ -4078,7 +4205,7 @@ void CWeaponMagazined::OnMotionMark(u8 state, const motion_marks& mark)
 		if (bMisfireReload && !grenade_mode)
 		{
 			bMisfire = false;
-			bMisfireReload = false;
+			// Shotguns still need the misfire route at animation end.
 
 			if (NeedMisfireAmmo && AmmoElapsed.MagazineElapsed + iAmmoChamberElapsed > 0)
 			{

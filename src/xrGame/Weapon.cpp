@@ -4615,16 +4615,24 @@ void CWeapon::SetSilencerY(int value)
 bool CWeapon::NeedBlockSprint() const
 {
 	const u8 State = GetState();
-	const static bool IsDelayedWeaponActions = EngineExternal()[EEngineExternalGame::EnableDelayedWeaponActions];
-
-	if (IsDelayedWeaponActions)
+	// Reload events are queued. A motion can also clear Pending before it ends.
+	const static bool IsBlockSprintInReload = EngineExternal()[EEngineExternalGame::EnableBlockSprintInReload];
+	const auto IsReload = [](u8 Value)
 	{
-		return State != eIdle && State != eSprintStart && State != eSprintEnd || m_bIsAimAnimationPlaying;
+		return Value == eReload || Value == eLoadChamber || Value == eUnloadChamber;
+	};
+	if (IsBlockSprintInReload && (IsReload(State) || IsReload(GetNextState())))
+	{
+		return true;
 	}
 
-	const static bool IsBlockSprintInReload = EngineExternal()[EEngineExternalGame::EnableBlockSprintInReload];
+	const static bool IsDelayedWeaponActions = EngineExternal()[EEngineExternalGame::EnableDelayedWeaponActions];
+	if (IsDelayedWeaponActions)
+	{
+		return (State != eIdle && State != eSprintStart && State != eSprintEnd) || m_bIsAimAnimationPlaying;
+	}
 
-	return State == eFire || State == eFire2 || IsPending() && (State == eKick || State == eSuicide || State == eSuicideStop || IsBlockSprintInReload && State == eReload) || m_bIsAimAnimationPlaying;
+	return State == eFire || State == eFire2 || (IsPending() && (State == eKick || State == eSuicide || State == eSuicideStop)) || m_bIsAimAnimationPlaying;
 }
 
 void CWeapon::render_hud_mode()
@@ -4752,11 +4760,10 @@ bool CWeapon::UsesAimFovSettings()
 
 float CWeapon::GetHudFov()
 {
-	if (UsesAimFovSettings())
+	if (ConfigurableAimFov && !cast_weapon_binoculars())
 	{
-		const float Hip = inherited::GetHudFov();
-		const float Target = g_AdsHudFov >= 5.f ? g_AdsHudFov * m_fHudFovFactor : Hip;
-		return Hip + (Target - Hip) * std::clamp(GetAimFactor(), 0.f, 1.f);
+		// Zoom changes the camera or lens, not the projection of the hands.
+		return inherited::GetHudFov();
 	}
 
 	float get = inherited::GetHudFov() / m_fHudFovFactor;

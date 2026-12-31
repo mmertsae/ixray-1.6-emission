@@ -6,6 +6,15 @@
 
 namespace
 {
+	void StopCampfireParticles(xr_shared_ptr<CParticlesObject>& Effect)
+	{
+		if (Effect)
+		{
+			Effect->Stop(false);
+			Particles::Details::Destroy(Effect);
+		}
+	}
+
 	bool HasDynamicCampfireLighting()
 	{
 		return Render && Render->get_generation() != IRender_interface::GENERATION_R1;
@@ -43,21 +52,21 @@ void CZoneCampfire::Load(const char* section)
 
 void CZoneCampfire::GoEnabledState()
 {
+	m_turned_on = true;
 	inherited::GoEnabledState();
-	
-	if(m_pDisabledParticles)
+
+	StopCampfireParticles(m_pDisabledParticles);
+	StopCampfireParticles(m_pEnablingParticles);
+	m_disabled_sound.stop();
+	m_disabled_sound.destroy();
+
+	const char* Ignition = READ_IF_EXISTS(pSettings, r_string, cNameSect(), "enabling_particles", nullptr);
+	if (Ignition && *Ignition)
 	{
-		m_pDisabledParticles->Stop	(false);
-		Particles::Details::Destroy	(m_pDisabledParticles);
+		m_pEnablingParticles = Particles::Details::Create(Ignition, false);
+		m_pEnablingParticles->UpdateParent(XFORM(), zero_vel);
+		m_pEnablingParticles->Play(false);
 	}
-
-	m_disabled_sound.stop		();
-	m_disabled_sound.destroy	();
-
-	const char* str						= pSettings->r_string(cNameSect(),"enabling_particles");
-	m_pEnablingParticles			= Particles::Details::Create(str,false);
-	m_pEnablingParticles->UpdateParent(XFORM(),zero_vel);
-	m_pEnablingParticles->Play		(false);
 }
 
 void CZoneCampfire::GoDisabledState()
@@ -68,15 +77,26 @@ void CZoneCampfire::GoDisabledState()
 		return;
 	}
 
-	inherited::GoDisabledState		();
+	m_turned_on = false;
+	inherited::GoDisabledState();
 
-	R_ASSERT						(nullptr==m_pDisabledParticles);
-	const char* str						= pSettings->r_string(cNameSect(),"disabled_particles");
-	m_pDisabledParticles			= Particles::Details::Create(str,false);
-	m_pDisabledParticles->UpdateParent	(XFORM(),zero_vel);
-	m_pDisabledParticles->Play			(false);
-	
-	
+	// Stop sparks immediately, even when switching off during ignition.
+	// The light itself still fades out in UpdateWorkload.
+	inherited::StopIdleParticles(false);
+	IdleEffectsPlaying = false;
+	StopCampfireParticles(m_pEnablingParticles);
+	StopCampfireParticles(m_pDisabledParticles);
+
+	const char* Embers = READ_IF_EXISTS(pSettings, r_string, cNameSect(), "disabled_particles", nullptr);
+	if (Embers && *Embers)
+	{
+		m_pDisabledParticles = Particles::Details::Create(Embers, false);
+		m_pDisabledParticles->UpdateParent(XFORM(), zero_vel);
+		m_pDisabledParticles->Play(false);
+	}
+
+	m_disabled_sound.stop();
+	m_disabled_sound.destroy();
 	const char* DisabledSound = READ_IF_EXISTS(pSettings, r_string, cNameSect(), "disabled_sound", nullptr);
 	if (DisabledSound && *DisabledSound)
 	{
@@ -88,20 +108,18 @@ void CZoneCampfire::GoDisabledState()
 #define OVL_TIME 3000
 void CZoneCampfire::turn_on_script()
 {
-	if (HasDynamicCampfireLighting())
+	if (HasDynamicCampfireLighting() && !m_turned_on)
 	{
 		m_turn_time				= Device.dwTimeGlobal+OVL_TIME;
-		m_turned_on				= true;
 		GoEnabledState			();
 	}
 }
 
 void CZoneCampfire::turn_off_script()
 {
-	if (HasDynamicCampfireLighting())
+	if (HasDynamicCampfireLighting() && m_turned_on)
 	{
 		m_turn_time				= Device.dwTimeGlobal+OVL_TIME;
-		m_turned_on				= false;
 		GoDisabledState			();
 	}
 }
@@ -130,6 +148,11 @@ void CZoneCampfire::shedule_Update(u32	dt)
 
 void CZoneCampfire::PlayIdleParticles(bool bIdleLight)
 {
+	if (!m_turned_on)
+	{
+		return;
+	}
+
 	if(m_turn_time==0 || m_turn_time-Device.dwTimeGlobal<(OVL_TIME-2000))
 	{
 		if (!IdleEffectsPlaying)
@@ -141,11 +164,7 @@ void CZoneCampfire::PlayIdleParticles(bool bIdleLight)
 		{
 			StartIdleLight();
 		}
-		if(m_pEnablingParticles)
-		{
-			m_pEnablingParticles->Stop	(false);
-			Particles::Details::Destroy	(m_pEnablingParticles);
-		}
+		StopCampfireParticles(m_pEnablingParticles);
 	}
 }
 

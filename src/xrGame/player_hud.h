@@ -93,6 +93,18 @@ struct weapon_inertion final
 		void Load(const shared_str& section, const shared_str& str, bool is_16x9);
 	};
 
+	struct move_rates
+	{
+		float rate = 0.f;
+		float stop = 1.f;
+		float reverse = 1.f;
+	};
+	bool iwp_motion = false;
+	move_rates strafe, forward;
+	base_params turn;
+	float turn_scale = 0.f;
+	float turn_return = 0.f;
+
 	base_params move_suicide_offset;
 
 	base_params move_to_crouch_offset;
@@ -251,6 +263,23 @@ struct attachable_hud_item final
 
 	player_hud_motion_container		m_hand_motions;
 			
+	struct
+	{
+		float lean = 0.f;
+		float strafe = 0.f;
+		float forward = 0.f;
+		float turn = 0.f;
+		float stance = 1.f;
+	} iwp;
+
+	void UpdateIwpMotion(float dt, CActor* actor, u32 real);
+	void ApplyIwpMotion(Fmatrix& trans, float hip);
+	void ResetCollision()
+	{
+		m_collision_inertia_pos = m_collision_inertia_pos_vel = zero_vel;
+		m_collision_inertia_rot = m_collision_inertia_rot_vel = zero_vel;
+	}
+
 	u32 time_accumulator = 0;
 
 	u32 tocrouch_time_remains = 0;

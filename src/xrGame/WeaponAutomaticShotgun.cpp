@@ -12,7 +12,8 @@
 
 CWeaponAutomaticShotgun::CWeaponAutomaticShotgun()
 {
-	m_eSoundClose			= ESoundTypes(SOUND_TYPE_WEAPON_SHOOTING);
+	m_eSoundOpen = ESoundTypes(SOUND_TYPE_WEAPON_RECHARGING);
+	m_eSoundClose = ESoundTypes(SOUND_TYPE_WEAPON_SHOOTING);
 	m_eSoundAddCartridge	= ESoundTypes(SOUND_TYPE_WEAPON_SHOOTING);
 }
 
@@ -50,6 +51,10 @@ void CWeaponAutomaticShotgun::LoadSounds(const char* section)
 	{
 		m_sounds.LoadSound(section, "snd_add_cartridge_empty", "sndAddCartridgeEmpty", false, m_eSoundAddCartridge);
 	}
+	else if (SoundExist(section, "snd_add_first_cartridge"))
+	{
+		m_sounds.LoadSound(section, "snd_add_first_cartridge", "sndAddCartridgeEmpty", false, m_eSoundAddCartridge);
+	}
 
 	if (SoundExist(section, "snd_add_cartridge_preloaded"))
 	{
@@ -86,7 +91,7 @@ void CWeaponAutomaticShotgun::OnAnimationEnd(u8 state)
 		{
 			if (ParentIsActor() && m_bAddCartridgeInOpen && !m_bIsReloaded)
 			{
-				AddCartridge(1);
+				InsertReloadCartridge();
 			}
 
 			if (bStopReloadSignal)
@@ -276,6 +281,7 @@ void CWeaponAutomaticShotgun::switch2_EndReload()
 
 	PlayWorldMotion("reload_end");
 	PlayAnimCloseWeapon();
+	BeginReloadTail(true);
 
 	if (ParentIsActor() && m_sounds.FindSoundItem("sndCloseEmpty", false) && AmmoElapsed.MagazineElapsed + iAmmoChamberElapsed == 0)
 	{
@@ -447,24 +453,13 @@ void CWeaponAutomaticShotgun::OnMotionMark(u8 state, const motion_marks& mark)
 {
 	inherited::OnMotionMark(state, mark);
 
-	if (ParentIsActor() && m_bTriStateReload && state == eReload && mark.name == "Right")
+	// One insertion per stage, including clips with repeated Right marks.
+	if (ParentIsActor() && m_bTriStateReload && state == eReload && mark.name == "Right" &&
+		!m_bIsReloaded && !bMisfireReload && !bReloadEmptyByScheme &&
+		(m_sub_state == eSubstateReloadBegin || m_sub_state == eSubstateReloadInProcess) &&
+		AmmoElapsed.MagazineElapsed < GetMagCapacity())
 	{
-		if (m_sub_state == EWeaponSubStates::eSubstateReloadBegin)
-		{
-			if (AmmoElapsed.MagazineElapsed < GetMagCapacity())
-			{
-				m_bIsReloaded = true;
-				AddCartridge(1);
-			}
-		}
-		else if (m_sub_state == EWeaponSubStates::eSubstateReloadInProcess)
-		{
-			if (AmmoElapsed.MagazineElapsed < GetMagCapacity())
-			{
-				m_bIsReloaded = true;
-				AddCartridge(1);
-			}
-		}
+		InsertReloadCartridge();
 	}
 
 	if (ParentIsActor() && state == eReload && m_bTriStateReload && mark.name == "Left")

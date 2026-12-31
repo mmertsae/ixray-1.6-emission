@@ -159,6 +159,13 @@ void CWeaponKnife::LoadSounds(const char* section)
 		m_sounds.LoadSound(section, "snd_kick_1", "sndKick1", false, SOUND_TYPE_WEAPON_SHOOTING);
 		m_sounds.LoadSound(section, "snd_kick_2", "sndKick2", false, SOUND_TYPE_WEAPON_SHOOTING);
 	}
+	else if (!SoundExist(section, "snd_shoot") && SoundExist(section, "snd_shoot1") && SoundExist(section, "snd_shoot2"))
+	{
+		// IWP assigns one sound per swing. The strike must not play a second sound.
+		m_eSoundsFlags.set(ESoundsFlags::sf_kick, true);
+		m_sounds.LoadSound(section, "snd_shoot1", "sndKick1", false, SOUND_TYPE_WEAPON_SHOOTING);
+		m_sounds.LoadSound(section, "snd_shoot2", "sndKick2", false, SOUND_TYPE_WEAPON_SHOOTING);
+	}
 	else
 	{
 		m_sounds.LoadSound(section, "snd_shoot", "sndShot", false, SOUND_TYPE_WEAPON_SHOOTING, st_Shooting);

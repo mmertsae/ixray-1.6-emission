@@ -24,6 +24,7 @@ void CHudAnimatorBase::Load()
 	m_sounds.Clear();
 
 	m_bCanSprint = READ_IF_EXISTS(pSettings, r_bool, m_section, "can_sprint", false);
+	m_bDisableInput = READ_IF_EXISTS(pSettings, r_bool, m_section, "disable_input", false);
 	m_bHideUI = READ_IF_EXISTS(pSettings, r_bool, m_section, "hide_ui", true);
 
 	m_fHudFov = READ_IF_EXISTS(pSettings, r_float, m_section, "hud_fov", 0.0f);

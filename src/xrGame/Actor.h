@@ -322,6 +322,9 @@ protected:
 	bool IsWaunded = false;
 
 	// media
+	xr_vector<ref_sound>	m_jumpSounds;
+	xr_vector<ref_sound>	m_landSounds;
+	void PlayJumpSound(xr_vector<ref_sound>& Sounds);
 	xr_vector<ref_sound>	sndHit[ALife::eHitTypeMax];
 	ref_sound				sndDie[SND_DIE_COUNT];
 
@@ -534,6 +537,7 @@ public:
 	void ResetCameraFocus();
 	bool IsCameraFocusActive() const { return Focus.IsActive(); }
 	bool IsCameraFocusInputLocked() const { return Focus.IsInputLocked(); }
+	bool IsGameplayInputLocked() const;
 	u32 GetCameraFocusState() const { return (u32)Focus.GetPhase(); }
 
 	float					currentFOV();

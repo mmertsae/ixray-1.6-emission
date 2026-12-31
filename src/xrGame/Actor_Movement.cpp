@@ -41,6 +41,18 @@ IC static void generate_orthonormal_basis1(const Fvector& dir,Fvector& updir, Fv
 }
 
 
+void CActor::PlayJumpSound(xr_vector<ref_sound>& Sounds)
+{
+	if (Sounds.empty() || !g_Alive())
+	{
+		return;
+	}
+
+	const bool Hud = !!HUDview();
+	Fvector PositionToPlay = Hud ? zero_vel : Position();
+	Sounds[Random.randI(static_cast<int>(Sounds.size()))].play_no_feedback(this, Hud ? sm_2D : 0, 0, &PositionToPlay);
+}
+
 void CActor::g_cl_ValidateMState(float dt, u32 mstate_wf)
 {
 	// Lookout
@@ -75,6 +87,11 @@ void CActor::g_cl_ValidateMState(float dt, u32 mstate_wf)
 					mstate_real		|= mcLanding2;
 				}
 			}
+		}
+
+		if (mstate_real & (mcJump | mcFall))
+		{
+			PlayJumpSound(m_landSounds);
 		}
 
 		if (!PlayPuddleLanding(character_physics_support()->movement()->gcontact_Power, !!HUDview()))
@@ -244,6 +261,10 @@ void CActor::g_cl_CheckControls(u32 mstate_wf, Fvector &vControlAccel, float &Ju
 			}
 			m_fJumpTime			= s_fJumpTime;
 
+			if (Jump > 0.f)
+			{
+				PlayJumpSound(m_jumpSounds);
+			}
 			PlayRainStep(!!HUDview());
 			PlayExoStep(!!HUDview());
 
