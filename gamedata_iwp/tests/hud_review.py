@@ -36,11 +36,12 @@ for aim in ("", "aim_"):
                 return tuple(map(float, fields[f"hud_{aim}move_{event}_offset_{typ}{suffix}"].split(",")))
             return vec("pos"),vec("rot")
         for event in ("jump", "fall", "landing", "landing2"):
-            (x,y,z),angles = offset(event)
-            h,p,b = map(radians,angles)
-            # Forward row of Fmatrix::setHPB for the movement delta.
-            assert x == -cos(p)*sin(h) == b == 0
-            assert (y > 0) == (sin(p) > 0) == (event == "jump")
+            # The base section supplies IWP air offsets for both aspect ratios.
+            for kind in ("pos", "rot"):
+                assert f"hud_{aim}move_{event}_offset_{kind}{suffix}" not in fields
+        pitch = float(fields["safemode_hud_offset_rot"+suffix].split(",")[0])
+        y = float(fields["safemode_hud_offset_pos"+suffix].split(",")[1])
+        assert y - .4 * sin(pitch) < -.15
         if aim:
             for direction in ("llookout", "rlookout"):
                 for motion in ("", "to_", "from_"):

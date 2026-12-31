@@ -66,11 +66,14 @@ struct weapon_inertion{
  struct base_params{Fvector position,rotation;};
  struct move_rates{float rate,stop,reverse;};
  move_rates strafe,forward;
+ base_params move_jump_offset{},move_fall_offset{},move_landing_offset{},move_landing2_offset{};
+ float JumpRate{},FallRate{},LandingRate{},HardLandingRate{};
+ Fvector AimForward{},AimBack{};
  base_params move_left_offset,move_right_offset,move_forward_offset,move_back_offset,move_llookout_offset,move_rlookout_offset,turn;
  float turn_return,turn_scale,move_crouch_factor=.5f,move_slow_crouch_factor=.3f,move_slow_factor=.5f;
  bool iwp_motion=true;
 };
-enum {mcLStrafe=1,mcRStrafe=2,mcBack=4,mcFwd=8,mcCrouch=16,mcAccel=32};
+enum {mcLStrafe=1,mcRStrafe=2,mcBack=4,mcFwd=8,mcCrouch=16,mcAccel=32,mcJump=64,mcFall=128,mcLanding=256,mcLanding2=512};
 struct CActor{float roll=0,fFPCamYawMagnitude=0;auto& Orientation(){return *this;}};
 struct{Fvector vCameraPosition{};float fTimeDelta=0;}Device;
 struct{struct{int GetStaticModel(){return 0;}}ObjectSpace;} Dummy;
@@ -86,7 +89,7 @@ struct attachable_hud_item{
  enum EHudOffsetType{eCollision};
  struct{weapon_inertion m_weapon_inertion;struct{Fvector obb_scale,obb_pos;float dist_max,dist_min,stifness,damping;}m_collision_params;struct{Fvector hands_offsets[2][1];}m_hands_positions;}m_measures;
  struct{Fvector m_halfsize,m_translate;Fmatrix m_rotate;template<class F>void FindContactsClipping(Fvector p,F f,void*d){f(p,d);}}m_collision_box;
- struct{float lean{},strafe{},forward{},turn{},stance=1;}iwp;
+ struct{float lean{},strafe{},forward{},turn{},stance=1,Depth{},LandingTime{};bool Airborne=false;Fvector AirPosition{},AirRotation{};}iwp;
  Fvector m_collision_inertia_pos,m_collision_inertia_pos_vel,m_collision_inertia_rot,m_collision_inertia_rot_vel;
 '''+fn(hdr,'void ResetCollision()')+'\n'+'\n'.join(fn(src,'void attachable_hud_item::'+m+'(').replace('attachable_hud_item::','') for m in ('AddOffsets','ApplyIwpMotion','UpdateIwpMotion','update_hud_additional'))+'''
  void load(){
@@ -94,9 +97,13 @@ struct attachable_hud_item{
  auto&c=m_measures.m_collision_params;
  auto&h=m_measures.m_hands_positions.hands_offsets;
 '''
-for event in ('llookout','rlookout','left','right','forward','back'):
+for event in ('llookout','rlookout','left','right','forward','back','jump','fall','landing','landing2'):
  for typ,member in [('pos','position'),('rot','rotation')]:
   s+=f'p.move_{event}_offset.{member}={val("hud_move_"+event+"_offset_"+typ)};\n'
+for event,rate in [('jump','JumpRate'),('fall','FallRate'),('landing','LandingRate'),('landing2','HardLandingRate')]:
+ s+=f'p.{rate}={val("hud_move_"+event+"_time")};\n'
+for name in ('Forward','Back'):
+ s+=f'p.Aim{name}={val("move_"+name.lower()+"_aim_hud_offset_pos")};\n'
 for i,(typ,member) in enumerate([('pos','position'),('rot','rotation')]):
  s+=f'h[{i}][0]={val("collision_hud_offset_"+typ)};\np.turn.{member}={val("inertion_hud_offset_"+typ)};\n'
 for k in ('dist_min','dist_max','stifness','damping'):
@@ -113,6 +120,27 @@ int main(){
  for(int fps:{15,30,60,90,144,240}){
   attachable_hud_item t;t.load();CActor a;
   float dt=1.f/fps;Device.fTimeDelta=dt;
+  attachable_hud_item flight;flight.load();
+  flight.UpdateIwpMotion(dt,&a,mcJump);
+  assert(flight.iwp.Airborne && flight.iwp.AirRotation.x<0 && flight.iwp.AirRotation.x>-6.5f);
+  Fmatrix adsJump,hipJump;flight.ApplyIwpMotion(adsJump,0);flight.ApplyIwpMotion(hipJump,1);
+  assert(hipJump.rot.x==0 && hipJump.rot.y<0 && hipJump.rot.z<0);
+  assert(std::abs(adsJump.rot.y-.3f*hipJump.rot.y)<1e-6f);
+  for(int i=0;i<fps;i++)flight.UpdateIwpMotion(dt,&a,mcFall);
+  assert(flight.iwp.AirRotation.x>5 && flight.iwp.AirPosition.z>0);
+  flight.UpdateIwpMotion(dt,&a,0);
+  assert(flight.iwp.LandingTime>0 && !flight.iwp.Airborne && flight.iwp.AirPosition.y<-.01f);
+  for(int i=0;i<fps;i++)flight.UpdateIwpMotion(dt,&a,mcLanding2);
+  assert(flight.iwp.AirPosition.y<-.059f);
+  for(int i=0;i<fps*3;i++)flight.UpdateIwpMotion(dt,&a,0);
+  assert(flight.iwp.AirPosition.magnitude()<1e-6f && flight.iwp.AirRotation.magnitude()<1e-5f);
+  flight.UpdateIwpMotion(dt,&a,mcFwd);
+  assert(flight.iwp.Depth>0 && flight.iwp.Depth<flight.iwp.forward);
+  for(int i=0;i<fps*2;i++)flight.UpdateIwpMotion(dt,&a,mcFwd);
+  Fmatrix fwd;flight.ApplyIwpMotion(fwd,0);assert(std::abs(fwd.c.z-.0025f)<1e-6f);
+  flight.UpdateIwpMotion(dt,&a,mcBack);assert(flight.iwp.Depth>flight.iwp.forward);
+  for(int i=0;i<fps*2;i++)flight.UpdateIwpMotion(dt,&a,mcBack);
+  Fmatrix back;flight.ApplyIwpMotion(back,0);assert(std::abs(back.c.z-.001f)<1e-6f);
   a.roll=-PI_DIV_4;t.UpdateIwpMotion(dt,&a,0);
   Fmatrix l;t.update_hud_additional(l);assert(l.c.x==-.05f&&l.c.y==-.03f&&l.rot.z<0);
   a.roll=PI_DIV_4;t.UpdateIwpMotion(dt,&a,0);

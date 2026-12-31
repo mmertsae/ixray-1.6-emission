@@ -1,0 +1,2836 @@
+diff --git a/gamedata/configs/default_controls.ltx b/gamedata/configs/default_controls.ltx
+index 7af49cbe8c1045c1483715df272752096444b5fd..d9864ac1a681a35aa888475bc65ea5b80c7975d7 100644
+--- a/gamedata/configs/default_controls.ltx
++++ b/gamedata/configs/default_controls.ltx
+@@ -1,13 +1,13 @@
+-bind accel kLSHIFT
++bind accel kX
+ bind active_jobs kP
+-bind artefact k7
++bind artefact kM
+ bind back kS
+ bind buy_menu kK
+ bind cam_zoom_in kADD
+ bind cam_zoom_out kSUBTRACT
+ bind chat kCOMMA
+ bind chat_team kPERIOD
+-bind clear_gasmask kH
++bind clear_gasmask kT
+ bind console kGRAVE
+ bind crouch kLCONTROL
+ bind down kDOWN
+@@ -19,8 +19,8 @@ bind left kLEFT
+ bind llookout kQ
+ bind lstrafe kA
+ bind pause kPAUSE
+-bind quick_grenade kT
+-bind quick_bolt kB
++bind quick_grenade kH
++bind quick_bolt kC
+ bind quick_kick kZ
+ bind quick_load kF9
+ bind quick_save kF5
+@@ -32,7 +32,8 @@ bind quit kESCAPE
+ bind right kRIGHT
+ bind rlookout kE
+ bind rstrafe kD
+-bind safemode kC
++bind safemode kB
++bind breath_hold kLMENU
+ bind scope_brightness_plus kEQUALS
+ bind scope_brightness_minus kMINUS
+ bind scores kTAB
+@@ -40,7 +41,7 @@ bind screenshot kF12
+ bind skin_menu kO
+ bind speech_menu_0 kF9
+ bind speech_menu_1 kZ
+-bind sprint_toggle kX
++bind sprint_toggle kLSHIFT
+ bind team_menu kU
+ bind torch kL
+ bind show_detector kO
+@@ -54,7 +55,7 @@ bind wpn_1 k1
+ bind wpn_2 k2
+ bind wpn_3 k3
+ bind wpn_4 k4
+-bind wpn_5 kM
++bind wpn_5 k7
+ bind wpn_6 k6
+ bind wpn_7 k5
+ bind wpn_fire mouse1
+@@ -76,7 +77,6 @@ slot_0 medkit
+ slot_1 bandage
+ slot_2 antirad
+ slot_3 conserva
+-bind cam_2 kF10
+ bind brake kSPACE
+ bind transmission_up kLSHIFT
+ bind transmission_down kLCONTROL
+diff --git a/gamedata/configs/ixray_settings/default_controls.ltx b/gamedata/configs/ixray_settings/default_controls.ltx
+index 4346acc851195052040c1cf47d5976c99f34dce2..8fe219ff9855d991527d6a150e8d4024b568c9b2 100644
+--- a/gamedata/configs/ixray_settings/default_controls.ltx
++++ b/gamedata/configs/ixray_settings/default_controls.ltx
+@@ -1,6 +1,6 @@
+ bind accel kX
+ bind active_jobs kP
+-bind artefact k7
++bind artefact kM
+ bind back kS
+ bind buy_menu kK
+ bind cam_zoom_in kADD
+@@ -20,7 +20,7 @@ bind llookout kQ
+ bind lstrafe kA
+ bind pause kPAUSE
+ bind quick_grenade kH
+-bind quick_bolt kB
++bind quick_bolt kC
+ bind quick_kick kZ
+ bind quick_load kF9
+ bind quick_save kF5
+@@ -32,7 +32,8 @@ bind quit kESCAPE
+ bind right kRIGHT
+ bind rlookout kE
+ bind rstrafe kD
+-bind safemode kC
++bind safemode kB
++bind breath_hold kLMENU
+ bind scope_brightness_plus kEQUALS
+ bind scope_brightness_minus kMINUS
+ bind scores kTAB
+@@ -54,7 +55,7 @@ bind wpn_1 k1
+ bind wpn_2 k2
+ bind wpn_3 k3
+ bind wpn_4 k4
+-bind wpn_5 kM
++bind wpn_5 k7
+ bind wpn_6 k6
+ bind wpn_7 k5
+ bind wpn_fire mouse1
+diff --git a/gamedata/configs/mod_system_ixray.ltx b/gamedata/configs/mod_system_ixray.ltx
+index 341ec6176248b8b83b649af09884edea6b1c76e0..e585da571960c84cd6760077db269997ad46ac78 100644
+--- a/gamedata/configs/mod_system_ixray.ltx
++++ b/gamedata/configs/mod_system_ixray.ltx
+@@ -257,6 +257,8 @@ night_vision_disabled_maps						= ai_test,ai_test2, andy_test_
+ 
+ ;defines.ltx
+ ![default_weapon_params]
++allow_safemode = true
++safemode_rotate_time = 0.30
+ 3d_static_rotate			= 0.000000,-90,0.000000
+ 3d_static_scale			= 0.900000
+ 
+@@ -309,23 +311,15 @@ hud_move_back_offset_rot_16x9 = 0, 0, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ
+ 
+-hud_move_jump_offset_pos_16x9 = 0, 0.008, 0
+-hud_move_jump_offset_rot_16x9 = 0, 4.5, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+ 
+-hud_move_fall_offset_pos_16x9 = 0, -0.01, 0.015
+-hud_move_fall_offset_rot_16x9 = 0, -3.5, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
+ 
+-hud_move_landing_offset_pos_16x9 = 0, -0.035, 0
+-hud_move_landing_offset_rot_16x9 = 0, -3, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
+ 
+-hud_move_landing2_offset_pos_16x9 = 0, -0.05, 0
+-hud_move_landing2_offset_rot_16x9 = 0, -4, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+ to_crouch_time = 0.15
+@@ -458,33 +452,22 @@ hud_aim_move_from_rlookout_offset_pos_16x9 = 0, 0, 0
+ hud_aim_move_from_rlookout_offset_rot_16x9 = 0, 0, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ
+-hud_aim_move_jump_offset_pos = 0, 0.0024, 0
+-hud_aim_move_jump_offset_rot = 0, 1.35, 0
+ 
+-hud_aim_move_jump_offset_pos_16x9 = 0, 0.0024, 0
+-hud_aim_move_jump_offset_rot_16x9 = 0, 1.35, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+-hud_aim_move_fall_offset_pos = 0, -0.003, 0.0045
+-hud_aim_move_fall_offset_rot = 0, -1.05, 0
+ 
+-hud_aim_move_fall_offset_pos_16x9 = 0, -0.003, 0.0045
+-hud_aim_move_fall_offset_rot_16x9 = 0, -1.05, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
+-hud_aim_move_landing_offset_pos = 0, -0.0105, 0
+-hud_aim_move_landing_offset_rot = 0, -0.9, 0
+ 
+-hud_aim_move_landing_offset_pos_16x9 = 0, -0.0105, 0
+-hud_aim_move_landing_offset_rot_16x9 = 0, -0.9, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
+-hud_aim_move_landing2_offset_pos = 0, -0.015, 0
+-hud_aim_move_landing2_offset_rot = 0, -1.2, 0
+ 
+-hud_aim_move_landing2_offset_pos_16x9 = 0, -0.015, 0
+-hud_aim_move_landing2_offset_rot_16x9 = 0, -1.2, 0
+ iwp_hud_motion = true
++; IX-Ray safemode offsets use metres and radians. Do not alter the calibrated aim pose.
++safemode_hud_offset_pos = 0.012, -0.048, -0.025
++safemode_hud_offset_rot = 0.31, 0.075, -0.075
++safemode_hud_offset_pos_16x9 = 0.012, -0.048, -0.025
++safemode_hud_offset_rot_16x9 = 0.31, 0.075, -0.075
+ iwp_turn_scale = 0.4
+ inertion_pitch_offset_r = 0.001
+ inertion_pitch_offset_n = 0.006
+@@ -503,14 +486,6 @@ collision_hud_offset_rot_16x9 = -0.174532925, 0, 0
+ ;effectors.ltx
+ disable_bore = true
+ configurable_aim_fov = true
+-hud_move_jump_offset_pos = 0, 0.008, 0
+-hud_move_jump_offset_rot = 0, 4.5, 0
+-hud_move_fall_offset_pos = 0, -0.01, 0.015
+-hud_move_fall_offset_rot = 0, -3.5, 0
+-hud_move_landing_offset_pos = 0, -0.035, 0
+-hud_move_landing_offset_rot = 0, -3, 0
+-hud_move_landing2_offset_pos = 0, -0.05, 0
+-hud_move_landing2_offset_rot = 0, -4, 0
+ hud_aim_move_llookout_offset_pos = 0, 0, 0
+ hud_aim_move_llookout_offset_rot = 0, 0, 0
+ hud_aim_move_llookout_offset_pos_16x9 = 0, 0, 0
+@@ -3231,2112 +3206,1057 @@ shell_dir = 0.95, 0.4, 0.2
+ shell_ejection_speed = 3.06
+ shell_ejection_dispersion_angle = 4.619
+ 
+-; IWP P01d / preserve ADS scale and user FOV. Only view models use the shorter clipping distance.
++; IWP uses the same HUD projection at hip and in ADS. Keep the short near plane.
+ 
+ ![wpn_abakan_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_abakan_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_abakan_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_abakan_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_abakan_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_abakan_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak103_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak103_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak103_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak103_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak103_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak103_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak12_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak12_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak12_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak12_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak12_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak12_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74_rpm_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ak74u_snag_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ash12_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ash12_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ash12_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ash12_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ash12_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_ash12_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_a3_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_a3_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_a3_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_a3_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_a3_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_a3_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_aug_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_awm_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_b725_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_beretta_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_bizon_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_bizon_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_bizon_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_bizon_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_bm16_full_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_bm16_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_colt1911_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_coltm45a1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_desert_eagle_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_desert_eagle_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_desert_eagle_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_desert_eagle_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_desert_eagle_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_dvl_10_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fiveseven_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_nimble_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fn2000_nimble_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fort_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_fort_snag_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g28_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_nimble_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_g36_nimble_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil31_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil31_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil31_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil31_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil31_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil31_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_galil_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_gauss_comp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_gauss_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_glock18_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_glock_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_po4x34_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_nimble_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_groza_po4x34_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_hpsa_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_l85_susat_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_lr300_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_lr300_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_lr300_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_lr300_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_lr300_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_lr300_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m249_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m249_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m249_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m249_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m249_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m249_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_m700_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_drum_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_drum_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_drum_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_drum_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_drum_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_hud_drum]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mdr_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mosin_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mosin_pu_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp133_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp153_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp43_full_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp43_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_nimble_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_nimble_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp5_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp9_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp9_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp9_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mp9_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_mts255_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_p90_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_p90_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_p90_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_p90_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pb_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pkm_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pkm_zulus_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pkm_zulus_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pkm_zulus_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pkm_zulus_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pm_actor_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_pm_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_protecta_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_protecta_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_protecta_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_protecta_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_protecta_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk16_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk16_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk16_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk16_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk16_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk16_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74m_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74m_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74m_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74m_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74m_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk74m_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rpk_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rsh12_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rsh12_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rsh12_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_rsh12_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sa58_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sa58_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sa58_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sa58_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sa58_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sa58_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12m_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12m_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12m_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_saiga12m_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_scarh_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_scarh_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_scarh_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_scarh_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_scarh_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_scarh_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig220_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig220_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_luckygun_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_luckygun_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_luckygun_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_luckygun_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_luckygun_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_luckygun_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_sniper_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sig550_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sks_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sks_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sks_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sks_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sks_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sks_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_spas12_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_spas12_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_spas12_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_spas12_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_spas12_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sr1m_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sr2m_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sr2m_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sr2m_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sr2m_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sv98_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_sv98m_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_nimble_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_nimble_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svd_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_nimble_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_nimble_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_nimble_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_nimble_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_nimble_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_svu_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_taurus_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_toz34_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_toz34_hunter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_tt33_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_usas12_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_usp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_usp_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_9x39scope_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_9x39scope_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_nimble_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_val_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vector_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vector_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vector_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vector_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vector_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vector_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_9x39scope_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_nimble_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_nimble_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_nimble_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_nimble_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_nimble_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_nimble_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vintorez_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vityaz_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vityaz_acog_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vityaz_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vityaz_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vityaz_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vityaz_specter_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vpo101_1p78_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vpo101_ekp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vpo101_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vpo101_okp_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vpo101_pso_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_vpo101_rakurs_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_wa2000_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_walther_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_winchester1300_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_winchester1300_trapper_ac10632_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_winchester1300_trapper_eot_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_winchester1300_trapper_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![wpn_winchester1300_trapper_microt1_hud]
+ hud_viewport_near = 0.01
+-hud_fov_factor = 1.08
+-hud_fov_zoom_factor = 1.0
+-hud_fov_gl_zoom_factor = 1.0
+ 
+ ![detector_hud_base]
+ 
+-hud_move_jump_offset_pos = 0, 0.008, 0
+-hud_move_jump_offset_rot = 0, 4.5, 0
+-hud_move_fall_offset_pos = 0, -0.01, 0.015
+-hud_move_fall_offset_rot = 0, -3.5, 0
+-hud_move_landing_offset_pos = 0, -0.035, 0
+-hud_move_landing_offset_rot = 0, -3, 0
+-hud_move_landing2_offset_pos = 0, -0.05, 0
+-hud_move_landing2_offset_rot = 0, -4, 0
+ hud_move_llookout_offset_pos = -0.04, 0.01, 0
+ hud_move_left_offset_pos = -0.03, -0.007, 0
+ hud_move_llookout_offset_rot = 0, 0, -8.5
+diff --git a/gamedata/configs/text/eng/ui_st_ixray.xml b/gamedata/configs/text/eng/ui_st_ixray.xml
+index 6222909d43a416738f1132362b5799a75a22ef25..200c521f3e2fd23494fee540ad55b32d2b3ce2a9 100644
+--- a/gamedata/configs/text/eng/ui_st_ixray.xml
++++ b/gamedata/configs/text/eng/ui_st_ixray.xml
+@@ -1009,7 +1009,7 @@
+ 	<string id="iwp_body_none"><text>Off</text></string>
+ 	<string id="iwp_body_all"><text>On</text></string>
+ 	<string id="iwp_hint_g_dead_body_collision"><text>Character collision with corpses. Applies to new ragdolls. Engine default follows DeadBodyRagdoll.</text></string>
+-	<string id="iwp_hint_g_breath_toggle"><text>Hold left Shift or the assigned key while aiming to reduce scope sway. Uses stamina.</text></string>
++	<string id="iwp_hint_g_breath_toggle"><text>Hold the assigned key (Left Alt by default) while aiming to steady the sight. Uses stamina.</text></string>
+ 	<string id="iwp_hint_mode_crosshair"><text>Standard stays centered. Collision checks obstacles in front of the muzzle. Inertia tracks barrel direction.</text></string>
+ 	<string id="iwp_hint_type_crosshair"><text>Choose a cross, a dot or either compact reticle.</text></string>
+ 	<string id="iwp_hint_language"><text>Language of game text and menus.</text></string>
+diff --git a/gamedata/configs/text/rus/ui_st_ixray.xml b/gamedata/configs/text/rus/ui_st_ixray.xml
+index 0f41b84ab1af9a03a7ee955f59b33ead42a2d11b..939ad103127d949d42cf694433bbdecf90b5b98b 100644
+--- a/gamedata/configs/text/rus/ui_st_ixray.xml
++++ b/gamedata/configs/text/rus/ui_st_ixray.xml
+@@ -1009,7 +1009,7 @@
+ 	<string id="iwp_body_none"><text>Выключена</text></string>
+ 	<string id="iwp_body_all"><text>Включена</text></string>
+ 	<string id="iwp_hint_g_dead_body_collision"><text>Столкновения персонажей с телами. Настройка применяется к новым физическим телам. По умолчанию действует параметр DeadBodyRagdoll.</text></string>
+-	<string id="iwp_hint_g_breath_toggle"><text>Удерживайте левый Shift или назначенную клавишу в прицеле, чтобы уменьшить покачивание. Расходуется выносливость.</text></string>
++	<string id="iwp_hint_g_breath_toggle"><text>Удерживайте назначенную клавишу (по умолчанию левый Alt) в прицеле, чтобы уменьшить покачивание. Расходует выносливость.</text></string>
+ 	<string id="iwp_hint_mode_crosshair"><text>Стандартный прицел остаётся в центре. Коллизия учитывает препятствия перед стволом. Инерция следует за направлением ствола.</text></string>
+ 	<string id="iwp_hint_type_crosshair"><text>Выберите обычное перекрестие, точку или один из двух компактных вариантов.</text></string>
+ 	<string id="iwp_hint_language"><text>Язык текста и интерфейса игры.</text></string>
+diff --git a/gamedata/configs/ui/ui_custom_msgs_16.xml b/gamedata/configs/ui/ui_custom_msgs_16.xml
+index fa1f73c6bc92b17ee04167b6690c6014dcc970da..d9734b437ea07a3bb3de084e975630ca12b31467 100644
+--- a/gamedata/configs/ui/ui_custom_msgs_16.xml
++++ b/gamedata/configs/ui/ui_custom_msgs_16.xml
+@@ -417,4 +417,303 @@
+ 		<text font="graffiti50" r="190" g="190" b="190" a="255" align="c">st_game_over_random</text>
+ 	</death_random_msg>
+ 
++	<helm_respirator1 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_respirator1</texture>
++	</helm_respirator1>
++	<helm_respirator2 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_respirator2</texture>
++	</helm_respirator2>
++	<helm_respirator3 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_respirator3</texture>
++	</helm_respirator3>
++	<helm_respirator4 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_respirator4</texture>
++	</helm_respirator4>
++	<helm_respirator5 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_respirator5</texture>
++	</helm_respirator5>
++	<helm_respirator6 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_respirator6</texture>
++	</helm_respirator6>
++	<helm_respirator7 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_respirator7</texture>
++	</helm_respirator7>
++	<helm_respirator8 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_respirator8</texture>
++	</helm_respirator8>
++	<helm_respirator9 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_respirator9</texture>
++	</helm_respirator9>
++	<helm_respirator10 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_respirator10</texture>
++	</helm_respirator10>
++	<helm_respirator11 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_respirator11</texture>
++	</helm_respirator11>
++	<helm_respirator12 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_respirator12</texture>
++	</helm_respirator12>
++
++	<helm_hardhat1 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_hardhat1</texture>
++	</helm_hardhat1>
++	<helm_hardhat2 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_hardhat2</texture>
++	</helm_hardhat2>
++	<helm_hardhat3 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_hardhat3</texture>
++	</helm_hardhat3>
++	<helm_hardhat4 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_hardhat4</texture>
++	</helm_hardhat4>
++	<helm_hardhat5 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_hardhat5</texture>
++	</helm_hardhat5>
++	<helm_hardhat6 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_hardhat6</texture>
++	</helm_hardhat6>
++	<helm_hardhat7 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_hardhat7</texture>
++	</helm_hardhat7>
++	<helm_hardhat8 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_hardhat8</texture>
++	</helm_hardhat8>
++	<helm_hardhat9 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_hardhat9</texture>
++	</helm_hardhat9>
++	<helm_hardhat10 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_hardhat10</texture>
++	</helm_hardhat10>
++	<helm_hardhat11 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_hardhat11</texture>
++	</helm_hardhat11>
++	<helm_hardhat12 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_hardhat12</texture>
++	</helm_hardhat12>
++
++	<helm_protective1 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_protective1</texture>
++	</helm_protective1>
++	<helm_protective2 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_protective2</texture>
++	</helm_protective2>
++	<helm_protective3 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_protective3</texture>
++	</helm_protective3>
++	<helm_protective4 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_protective4</texture>
++	</helm_protective4>
++	<helm_protective5 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_protective5</texture>
++	</helm_protective5>
++	<helm_protective6 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_protective6</texture>
++	</helm_protective6>
++	<helm_protective7 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_protective7</texture>
++	</helm_protective7>
++	<helm_protective8 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_protective8</texture>
++	</helm_protective8>
++	<helm_protective9 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_protective9</texture>
++	</helm_protective9>
++	<helm_protective10 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_protective10</texture>
++	</helm_protective10>
++	<helm_protective11 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_protective11</texture>
++	</helm_protective11>
++	<helm_protective12 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_protective12</texture>
++	</helm_protective12>
++
++	<helm_battle1 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_battle1</texture>
++	</helm_battle1>
++	<helm_battle2 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_battle2</texture>
++	</helm_battle2>
++	<helm_battle3 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_battle3</texture>
++	</helm_battle3>
++	<helm_battle4 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_battle4</texture>
++	</helm_battle4>
++	<helm_battle5 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_battle5</texture>
++	</helm_battle5>
++	<helm_battle6 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_battle6</texture>
++	</helm_battle6>
++	<helm_battle7 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_battle7</texture>
++	</helm_battle7>
++	<helm_battle8 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_battle8</texture>
++	</helm_battle8>
++	<helm_battle9 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_battle9</texture>
++	</helm_battle9>
++	<helm_battle10 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_battle10</texture>
++	</helm_battle10>
++	<helm_battle11 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_battle11</texture>
++	</helm_battle11>
++	<helm_battle12 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_battle12</texture>
++	</helm_battle12>
++
++	<helm_tactic1 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_tactic1</texture>
++	</helm_tactic1>
++	<helm_tactic2 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_tactic2</texture>
++	</helm_tactic2>
++	<helm_tactic3 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_tactic3</texture>
++	</helm_tactic3>
++	<helm_tactic4 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_tactic4</texture>
++	</helm_tactic4>
++	<helm_tactic5 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_tactic5</texture>
++	</helm_tactic5>
++	<helm_tactic6 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_tactic6</texture>
++	</helm_tactic6>
++	<helm_tactic7 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_tactic7</texture>
++	</helm_tactic7>
++	<helm_tactic8 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_tactic8</texture>
++	</helm_tactic8>
++	<helm_tactic9 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_tactic9</texture>
++	</helm_tactic9>
++	<helm_tactic10 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_tactic10</texture>
++	</helm_tactic10>
++	<helm_tactic11 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_tactic11</texture>
++	</helm_tactic11>
++	<helm_tactic12 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_tactic12</texture>
++	</helm_tactic12>
++
++	<helm_scientific1 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_scientific1</texture>
++	</helm_scientific1>
++	<helm_scientific2 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_scientific2</texture>
++	</helm_scientific2>
++	<helm_scientific3 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_scientific3</texture>
++	</helm_scientific3>
++	<helm_scientific4 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_scientific4</texture>
++	</helm_scientific4>
++	<helm_scientific5 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_scientific5</texture>
++	</helm_scientific5>
++	<helm_scientific6 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_scientific6</texture>
++	</helm_scientific6>
++	<helm_scientific7 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_scientific7</texture>
++	</helm_scientific7>
++	<helm_scientific8 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_scientific8</texture>
++	</helm_scientific8>
++	<helm_scientific9 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_scientific9</texture>
++	</helm_scientific9>
++	<helm_scientific10 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_scientific10</texture>
++	</helm_scientific10>
++	<helm_scientific11 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_scientific11</texture>
++	</helm_scientific11>
++	<helm_scientific12 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_scientific12</texture>
++	</helm_scientific12>
++
++	<helm_exo1 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_exo1</texture>
++	</helm_exo1>
++	<helm_exo2 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_exo2</texture>
++	</helm_exo2>
++	<helm_exo3 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_exo3</texture>
++	</helm_exo3>
++	<helm_exo4 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_exo4</texture>
++	</helm_exo4>
++	<helm_exo5 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_exo5</texture>
++	</helm_exo5>
++	<helm_exo6 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_exo6</texture>
++	</helm_exo6>
++	<helm_exo7 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_exo7</texture>
++	</helm_exo7>
++	<helm_exo8 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_exo8</texture>
++	</helm_exo8>
++	<helm_exo9 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_exo9</texture>
++	</helm_exo9>
++	<helm_exo10 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_exo10</texture>
++	</helm_exo10>
++	<helm_exo11 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_exo11</texture>
++	</helm_exo11>
++	<helm_exo12 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\helm_exo12</texture>
++	</helm_exo12>
++	<hud_glass1 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\hud_glass1</texture>
++	</hud_glass1>
++	<hud_glass2 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\hud_glass2</texture>
++	</hud_glass2>
++	<hud_glass3 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\hud_glass3</texture>
++	</hud_glass3>
++	<hud_glass4 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\hud_glass4</texture>
++	</hud_glass4>
++	<hud_glass5 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\hud_glass5</texture>
++	</hud_glass5>
++	<hud_glass6 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\hud_glass6</texture>
++	</hud_glass6>
++	<hud_glass7 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\hud_glass7</texture>
++	</hud_glass7>
++	<hud_glass8 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\hud_glass8</texture>
++	</hud_glass8>
++	<hud_glass9 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\hud_glass9</texture>
++	</hud_glass9>
++	<hud_glass10 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\hud_glass10</texture>
++	</hud_glass10>
++	<hud_glass11 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\hud_glass11</texture>
++	</hud_glass11>
++	<hud_glass12 x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\hud_glass12</texture>
++	</hud_glass12>
++	<!-- The powered night vision device keeps this mask during electronics interference. -->
++	<nv_tunnel x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>hud\nvg_vignette</texture>
++	</nv_tunnel>
++
+ </header>
+diff --git a/gamedata/scripts/bind_stalker_ext.script b/gamedata/scripts/bind_stalker_ext.script
+index a159be1525d8ac217750a7b1761ccedf523b5bcb..32b1fc64cde92d2986989c8ca8668c04d82e773a 100644
+--- a/gamedata/scripts/bind_stalker_ext.script
++++ b/gamedata/scripts/bind_stalker_ext.script
+@@ -120,9 +120,60 @@ local function migrate_2601_keys()
+ 	SetRegistryValue("coc_core", "iwp_keys_2601", true)
+ end
+ 
++-- Only migrate known default pairs. Never unbind a custom modifier or alternate.
++local function migrate_2602_keys()
++	if not hotkey_action_at or not bind_to_dik or not dik_to_bind or not action_groups then return end
++	if GetRegistryValue("coc_core", "iwp_keys_2602", false) then return end
++	if main_menu and main_menu.in_controller_mode and main_menu.in_controller_mode() then return end
++	local con = get_console()
++	local function original(key, command)
++		if not key or hotkey_action_at(key,"game") ~= command then return false end
++		local id = dik_to_bind(key, action_groups.agDefault)
++		return id and bind_to_dik(id,0) == key and bind_to_dik(id,1) == 0
++	end
++	local function exchange(first, a, second, b)
++		local ka, kb = DIK_keys["DIK_"..a], DIK_keys["DIK_"..b]
++		if not original(ka,first) or not original(kb,second) then return end
++		con:execute("bind "..first.." k"..b)
++		con:execute("bind "..second.." k"..a)
++		if not original(kb,first) or not original(ka,second) then
++			con:execute("bind "..first.." k"..a)
++			con:execute("bind "..second.." k"..b)
++		end
++	end
++	exchange("wpn_5","M","artefact","7")
++	exchange("safemode","C","quick_bolt","B")
++	-- Older profiles can have C assigned to the alternate sight and no safemode.
++	local safe = key_bindings.kSAFEMODE
++	if safe and bind_to_dik(safe,0) == 0 and bind_to_dik(safe,1) == 0 and original(DIK_keys.DIK_B,"quick_bolt") then
++		for _,name in ipairs({"C","M"}) do
++			local spare = DIK_keys["DIK_"..name]
++			if spare and hotkey_action_at(spare,"game") == "" then
++				con:execute("bind quick_bolt k"..name)
++				con:execute("bind safemode kB")
++				if not original(spare,"quick_bolt") or not original(DIK_keys.DIK_B,"safemode") then
++					con:execute("bind quick_bolt kB")
++				end
++				break
++			end
++		end
++	end
++	local function assign(action, id, key, name)
++		if id and key and bind_to_dik(id,0) == 0 and bind_to_dik(id,1) == 0 and hotkey_action_at(key,"game") == "" then
++			con:execute("bind "..action.." "..name)
++		end
++	end
++	assign("breath_hold",key_bindings.kBREATH_HOLD,DIK_keys.DIK_LMENU,"kLMENU")
++	assign("wpn_5",key_bindings.kWPN_5,DIK_keys.DIK_7,"k7")
++	assign("wpn_6",key_bindings.kWPN_6,DIK_keys.DIK_6,"k6")
++	assign("safemode",key_bindings.kSAFEMODE,DIK_keys.DIK_B,"kB")
++	SetRegistryValue("coc_core", "iwp_keys_2602", true)
++end
++
+ function actor_on_first_update(binder,delta)
+ 	migrate_weapon_keys()
+ 	migrate_2601_keys()
++	migrate_2602_keys()
+ 	local m_data = alife_storage_manager.get_state()
+ 	-- check if artefacts can respawn for this level
+ 	if (m_data.artefact_respawn_levels and m_data.artefact_respawn_levels[level.name()] == true) then 
+diff --git a/gamedata/shaders/d3d11/base_lplanes_fft.ps.hlsl b/gamedata/shaders/d3d11/base_lplanes_fft.ps.hlsl
+index 87dbd548824ae43457adcec07175c165946bd22c..212d5a6574c58a57103c8c3483ea6465cdcd68e2 100644
+--- a/gamedata/shaders/d3d11/base_lplanes_fft.ps.hlsl
++++ b/gamedata/shaders/d3d11/base_lplanes_fft.ps.hlsl
+@@ -1,4 +1,5 @@
+ #include "common.hlsli"
++#include "iwp_reticle.hlsli"
+ 
+ struct 	v2p
+ {
+@@ -7,7 +8,7 @@ struct 	v2p
+ 	float4 c0: COLOR0;		// sun
+ };
+ 
+-uniform	float4 m_hud_params;
++
+ 
+ inline bool isCollimatorActive()
+ {
+@@ -18,7 +19,7 @@ inline bool isCollimatorActive()
+ // Pixel
+ float4 main( p_bumped_new I ) : SV_Target
+ {
+-	float4 color = s_base.Sample(smp_base, I.tcdh.xy);
++	float4 color = s_base.Sample(smp_base, iwp_reticle_uv(I.tcdh.xy, I.hpos.xy));
+ 
+ 	if (isCollimatorActive())
+ 	{
+diff --git a/gamedata/shaders/d3d11/iwp_collimsight.ps.hlsl b/gamedata/shaders/d3d11/iwp_collimsight.ps.hlsl
+new file mode 100644
+index 0000000000000000000000000000000000000000..46190c70ec2513c1b5f00841185ae62ba60319c8
+--- /dev/null
++++ b/gamedata/shaders/d3d11/iwp_collimsight.ps.hlsl
+@@ -0,0 +1,20 @@
++#include "common.hlsli"
++#include "iwp_reticle.hlsli"
++
++uniform float4 ui_emissive_tint;
++
++struct v2p
++{
++    float4 hpos : SV_Position;
++    float2 tc0 : TEXCOORD0; // base
++    float4 c0 : COLOR0; // sun
++};
++
++// Pixel
++float4 main(v2p I) : SV_Target
++{
++    float4 t_base = s_base.Sample(smp_base, iwp_reticle_uv(I.tc0, I.hpos.xy));
++    float4 Color = GammaToLinear(float4(t_base.xyz, t_base.w * I.c0.w));
++    Color.xyz *= ui_emissive_tint.xyz;
++    return Color;
++}
+diff --git a/gamedata/shaders/d3d11/iwp_reticle.hlsli b/gamedata/shaders/d3d11/iwp_reticle.hlsli
+new file mode 100644
+index 0000000000000000000000000000000000000000..993efc2c90c275e0978a5578e7db393dd6674151
+--- /dev/null
++++ b/gamedata/shaders/d3d11/iwp_reticle.hlsli
+@@ -0,0 +1,24 @@
++// Project the UV origin in pixels. Equalize both axes about the mark, preserving
++// its area, roll and handedness. Keep off-axis and hip-fire parallax intact.
++uniform float4 m_hud_params;
++uniform float4 scaled_screen_res;
++
++float2 iwp_reticle_uv(float2 uv, float2 pixel)
++{
++    float2 dx = ddx(uv);
++    float2 dy = ddy(uv);
++    float det = dx.x * dy.y - dx.y * dy.x;
++    float area = abs(det);
++    if (area < 1e-12f || m_hud_params.w <= 0.85f)
++        return uv;
++
++    float2 d = uv - 0.5f;
++    float2 fromMark = float2(d.x * dy.y - d.y * dy.x, d.y * dx.x - d.x * dx.y) / det;
++    float2 fromAim = pixel - 0.5f * scaled_screen_res.xy;
++    float error = length(fromAim - fromMark) * scaled_screen_res.w;
++    float blend = smoothstep(0.85f, 1.0f, m_hud_params.w) * (1.0f - smoothstep(0.009f, 0.026f, error));
++    float2 u = normalize(float2(dx.x, dy.x));
++    float2 v = sign(det) * float2(-u.y, u.x);
++    float2 roundUV = 0.5f + sqrt(area) * float2(dot(fromAim, u), dot(fromAim, v));
++    return lerp(uv, roundUV, blend);
++}
+diff --git a/gamedata/shaders/d3d11/models_collimsight.lua b/gamedata/shaders/d3d11/models_collimsight.lua
+index 70fd6b3be5b458d8c0692dfcb63f6079a1014150..b077287bbd237774c2a843d67b5a7e0e47bf51b7 100644
+--- a/gamedata/shaders/d3d11/models_collimsight.lua
++++ b/gamedata/shaders/d3d11/models_collimsight.lua
+@@ -1,5 +1,5 @@
+ function normal(shader, t_base, t_second, t_detail)
+-  shader:begin("model_distort_inv", "base_lplanes")
++  shader:begin("model_distort_inv", "iwp_collimsight")
+       :fog(false)
+       :zb(true, false)
+       :blend(true, blend.srcalpha, blend.one)
+diff --git a/gamedata/shaders/d3d11/models_reflex_reticle.ps.hlsl b/gamedata/shaders/d3d11/models_reflex_reticle.ps.hlsl
+index 5a6badf0218ed9510e768a6f71909d6990ed3778..e6dd283f6e4a162d864d8a3f8ff5050aa47e94d0 100644
+--- a/gamedata/shaders/d3d11/models_reflex_reticle.ps.hlsl
++++ b/gamedata/shaders/d3d11/models_reflex_reticle.ps.hlsl
+@@ -9,6 +9,7 @@
+ */
+ 
+ #include "common.hlsli"
++#include "iwp_reticle.hlsli"
+ 
+ uniform float4 m_affects;
+ 
+@@ -31,6 +32,7 @@ uniform float4 m_affects;
+ // Vertex to Pixel struct
+ struct vf
+ {
++    float4 hpos : SV_Position;
+     float2 tc0 : TEXCOORD0;
+ 	
+     float3 v_pos : TEXCOORD1;
+@@ -94,6 +96,8 @@ void main(in vf I, out IXRayForward O)
+ 	parallax_tc.x = (parallax_tc.x + (SIZE_FACTOR - 1) / 2) / SIZE_FACTOR;
+ 	parallax_tc.y = (parallax_tc.y + (SIZE_FACTOR - 1) / 2) / SIZE_FACTOR;
+ 	
++    parallax_tc = iwp_reticle_uv(parallax_tc, I.hpos.xy);
++
+ #ifdef MARK_ADJUST
+ 	parallax_tc = mark_adjust(parallax_tc);
+ #endif

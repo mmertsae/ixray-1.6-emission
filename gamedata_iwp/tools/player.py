@@ -1,4 +1,4 @@
-"""Rebuild the complete 2601 player overlay from P01 and flat Release binaries."""
+"""Rebuild the complete 2602 player overlay from P01 and flat Release binaries."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -38,13 +38,24 @@ def package(base, release, output):
                 inspect_pe(binary)
             shutil.copyfile(binary, stage / "bin" / name)
         game = (stage / "bin" / "xrGame.dll").read_bytes()
-        require(b"count##IT_InGameSpawnManager" not in game and b"g_breath_toggle" in game, "Expected 2601 Release")
+        require(b"count##IT_InGameSpawnManager" not in game and b"g_breath_toggle" in game and b"Improved Weapon Pack - EMISSION" in game, "Expected 2602 Release")
         cmd = stage / "Start_IWP.cmd"
         pattern = re.compile(HASHLINE.pattern.replace("bin_dev", "bin"))
-        text, n = pattern.subn(lambda m: m[1] + sha(stage / "bin" / m[2]) + m[4], cmd.read_text(encoding="ascii"))
+        text, n = pattern.subn(lambda m: m[1] + sha(stage / "bin" / m[2]) + m[4], cmd.read_text(encoding="ascii").replace("2601", "2602"))
         require(n == 6 and text.count("-hashfile ") == n, "Launcher format mismatch")
+        checks = [
+            ("nv_tunnel", r"configs\ui\ui_custom_msgs_16.xml"),
+            ("bind breath_hold kLMENU", r"configs\ixray_settings\default_controls.ltx"),
+            ("allow_safemode = true", r"configs\mod_system_ixray.ltx"),
+            ("iwp_reticle_uv", r"shaders\d3d11\iwp_reticle.hlsli"),
+            ("iwp_reticle_uv", r"shaders\d3d11\iwp_collimsight.ps.hlsl"),
+        ]
+        extra = "".join(f'findstr /i /l /c:"{word}" "gamedata\\{name}" >nul || goto :incompletepatch\n' for word, name in checks)
+        anchor = 'findstr /i /l /c:"migrate_2602_keys"'
+        require(text.count(anchor) == 1, "Missing control migration check")
+        text = text.replace(anchor, extra + anchor)
         cmd.write_bytes(text.replace("\n", "\r\n").encode("ascii"))
-        for name in ("IWP_PORT.md", "CHANGELOG_2601.md"):
+        for name in ("IWP_PORT.md", "CHANGELOG_2602.md"):
             shutil.copyfile(HERE.parent / name, stage / name)
         shutil.copyfile(HERE / "patches" / "P01c_default.patch", stage / "P01c_default.patch")
         # Keep hashes of unchanged base files for a full post-installation check.
