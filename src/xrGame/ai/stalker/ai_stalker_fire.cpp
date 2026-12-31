@@ -182,6 +182,44 @@ void CAI_Stalker::g_fireParams(const CHudItem* pHudItem, Fvector& P, Fvector& D)
 		}
 	}
 
+	// Change only real firearm shots. Keep the AI aim error and shot effector.
+	auto AlignMuzzle = [&]()
+	{
+		if (!pHudItem || !IsGameTypeSingle() || !EngineExternal()[EEngineExternalGame::EnableRealBulletPos])
+		{
+			return;
+		}
+		CWeapon* Gun = inventory().ActiveItem()->cast_weapon();
+		if (Gun == nullptr || Gun != pHudItem || Gun->cast_weapon_knife() || Gun->IsGrenadeMode())
+		{
+			return;
+		}
+
+		const auto* Enemy = memory().enemy().selected();
+		const float Range = Enemy ? std::max(1.f, P.distance_to(Enemy->Position())) : 1000.f;
+		const Fvector Target = Fvector().mad(P, D, Range);
+		Fvector Muzzle = Gun->get_LastFP();
+		Fvector ToMuzzle = Fvector().sub(Muzzle, eye_matrix.c);
+		const float Distance = ToMuzzle.magnitude();
+		if (Distance < EPS_L || Distance > 3.f)
+		{
+			return;
+		}
+
+		ToMuzzle.div(Distance);
+		collide::rq_result Hit;
+		if (Level().ObjectSpace.RayPick(eye_matrix.c, ToMuzzle, Distance, collide::rqtStatic, Hit, this))
+		{
+			Muzzle.mad(eye_matrix.c, ToMuzzle, std::max(0.f, Hit.range - 0.01f));
+		}
+		Fvector Direction = Fvector().sub(Target, Muzzle);
+		if (Direction.square_magnitude() > EPS_S && Direction.dotproduct(D) > 0.f)
+		{
+			D = Direction.normalize_safe();
+		}
+		P = Muzzle;
+	};
+
 	switch (movement().body_state())
 	{
 	case eBodyStateStand:
@@ -213,6 +251,7 @@ void CAI_Stalker::g_fireParams(const CHudItem* pHudItem, Fvector& P, Fvector& D)
 			D.setHP(-movement().m_head.target.yaw, -movement().m_head.target.pitch);
 		}
 
+		AlignMuzzle();
 		return;
 	}
 	case eBodyStateCrouch:
@@ -231,6 +270,7 @@ void CAI_Stalker::g_fireParams(const CHudItem* pHudItem, Fvector& P, Fvector& D)
 			D.setHP(-movement().m_head.target.yaw, -movement().m_head.target.pitch);
 		}
 
+		AlignMuzzle();
 		return;
 	}
 	default: NODEFAULT;

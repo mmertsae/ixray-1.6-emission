@@ -19,6 +19,7 @@ class CShell : public CPhysicObject
 	bool NeedEject = false;
 	bool HudEjection = false;
 	u32 LastImpactTime = 0;
+	u32 SpawnTime = 0;
 	u8 AudibleImpacts = 0;
 	Fvector HudOrigin{};
 
@@ -31,6 +32,7 @@ public:
 
 	virtual bool net_Spawn(CSE_Abstract* e) override;
 	virtual void UpdateCL() override;
+	bool Expired(u32 Now) const { return Now - SpawnTime >= 10000u; }
 	void PlaySurfaceImpact(u16 Surface, u16 Casing, Fvector Point, const Fvector& Normal);
 	void renderable_Render() override;
 

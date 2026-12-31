@@ -229,7 +229,7 @@ void CActor::g_fireParams(const CHudItem* pHudItem, Fvector& fire_pos, Fvector& 
 			fire_pos = pWeap->get_LastFP();
 			fire_dir = Cameras().Direction();
 
-			if (IsFocused())
+			if (IsFocused() && HUDview())
 			{
 				Device.transform_hud2world(fire_pos, fire_dir);
 			}
@@ -237,11 +237,10 @@ void CActor::g_fireParams(const CHudItem* pHudItem, Fvector& fire_pos, Fvector& 
 			collide::rq_result RQ;
 			Fvector ray_trace_dir = Fvector().set(fire_pos).sub(Cameras().Position());
 			float ray_trace_len = ray_trace_dir.magnitude();
-			ray_trace_dir.normalize();
-
-			if (g_pGameLevel->ObjectSpace.RayPick(Cameras().Position(), ray_trace_dir, ray_trace_len, collide::rqtBoth, RQ, this))
+			if (ray_trace_len > EPS_L && g_pGameLevel->ObjectSpace.RayPick(Cameras().Position(),
+				ray_trace_dir.div(ray_trace_len), ray_trace_len, collide::rqtBoth, RQ, this))
 			{
-				fire_pos.sub(ray_trace_dir.mul(ray_trace_len - RQ.range + 0.01f));
+				fire_pos.mad(Cameras().Position(), ray_trace_dir, std::max(0.f, RQ.range - 0.01f));
 			}
 
 			float PickDist = HUD().GetCurrentRayQuery().range;
@@ -263,7 +262,8 @@ void CActor::g_fireParams(const CHudItem* pHudItem, Fvector& fire_pos, Fvector& 
 			fire_pos = pWeap->get_LastFP();
 			fire_dir = Cameras().Direction();
 
-			if (pWeap->get_LastFD().dotproduct(Cameras().Direction()) >= 0.7f)
+			if ((EngineExternal()[EEngineExternalGame::EnableRealBulletPos] && !pWeap->cast_weapon_knife() && !pWeap->IsGrenadeMode()) ||
+				pWeap->get_LastFD().dotproduct(Cameras().Direction()) >= 0.7f)
 			{
 				fire_dir = Fvector().sub(WorldCameraTarget(), fire_pos).normalize_safe();
 			}

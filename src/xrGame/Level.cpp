@@ -794,6 +794,11 @@ void CLevel::OnFrame()
 		pStatGraphR->AppendItem(float(m_dwRPS) * fRPS_Mult, 0xff00ff00, 0);
 	}
 
+	if (shell_manager && !Device.Paused())
+	{
+		shell_manager->Expire(Device.dwTimeGlobal);
+	}
+
 	if (m_electronics_problems_manager != nullptr)
 	{
 		m_electronics_problems_manager->UpdateCL();

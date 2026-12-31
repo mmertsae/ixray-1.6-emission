@@ -30,6 +30,8 @@ public:
 	};
 protected:
 	bool m_bFastAnimMode = false;
+	bool HasQuickDraw = false;
+	bool HasQuickHide = false;
 	bool m_bNeedActivation = false;
 	bool m_bWorking = false;
 	bool m_bIsZoomed = false;

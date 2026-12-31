@@ -1167,7 +1167,8 @@ void CHudItem::OnMotionMark(u8 state, const motion_marks& mark)
 	{
 		if (CActor* pActor = m_object && m_object->H_Parent() ? m_object->H_Parent()->cast_actor() : nullptr)
 		{
-			if (CCustomDevice* dev = pActor->GetDevice(true))
+			if (CCustomDevice* dev = pActor->GetDevice(true);
+				dev && dev->GetState() == eHidden && dev->GetNextState() == eHidden)
 			{
 				dev->SwitchState(eShowing);
 				dev->TurnDetectorInternal(true);

@@ -23,6 +23,16 @@ void CCustomDevice::LoadSounds(const char* section)
 
 	m_sounds.LoadSound(section, "snd_draw", "sndShow");
 	m_sounds.LoadSound(section, "snd_holster", "sndHide");
+	HasQuickDraw = SoundExist(section, "snd_draw_fast");
+	HasQuickHide = SoundExist(section, "snd_holster_fast");
+	if (HasQuickDraw)
+	{
+		m_sounds.LoadSound(section, "snd_draw_fast", "sndShowFast");
+	}
+	if (HasQuickHide)
+	{
+		m_sounds.LoadSound(section, "snd_holster_fast", "sndHideFast");
+	}
 }
 
 bool CCustomDevice::net_Spawn(CSE_Abstract* DC)
@@ -169,6 +179,10 @@ void CCustomDevice::ToggleDetector(bool bFastMode, bool switching)
 			return;
 		}
 
+		if (itm && HasQuickDraw && HudAnimationExist("anm_show_fast"))
+		{
+			m_bFastAnimMode = true;
+		}
 		if (CheckCompatibilityInt(itm, &slot_to_activate))
 		{
 			if (slot_to_activate != NO_ACTIVE_SLOT)
@@ -206,6 +220,12 @@ void CCustomDevice::ToggleDetector(bool bFastMode, bool switching)
 					if (itm->GetState() == CHUDState::eIdle || !itm->IsPending())
 					{
 						itm->SwitchState(CHUDState::ePrepareDetector);
+						// IWP pairs the two hand motions. Do not wait for an optional Left mark.
+						if (HasQuickDraw && m_bFastAnimMode && HudAnimationExist("anm_show_fast"))
+						{
+							SwitchState(eShowing);
+							TurnDetectorInternal(true);
+						}
 					}
 				}
 				else
@@ -345,14 +365,16 @@ void CCustomDevice::OnStateSwitch(u8 S)
 	case eShowing:
 	{
 		g_player_hud->attach_item(this);
-		m_sounds.PlaySound("sndShow", Fvector().set(0, 0, 0), this, true, false);
-		PlayHUDMotion(m_bFastAnimMode ? "anm_show_fast" : "anm_show", EHudMixType::eNoMix, S);
+		const bool Fast = m_bFastAnimMode && HudAnimationExist("anm_show_fast");
+		m_sounds.PlaySound(Fast && HasQuickDraw ? "sndShowFast" : "sndShow", Fvector().set(0, 0, 0), this, true, false);
+		PlayHUDMotion(Fast ? "anm_show_fast" : "anm_show", EHudMixType::eNoMix, S);
 		SetPending(true);
 	}break;
 	case eHiding:
 	{
-		m_sounds.PlaySound("sndHide", Fvector().set(0, 0, 0), this, true, false);
-		PlayHUDMotion(m_bFastAnimMode ? "anm_hide_fast" : "anm_hide", EHudMixType::eMixAll, S);
+		const bool Fast = m_bFastAnimMode && HudAnimationExist("anm_hide_fast");
+		m_sounds.PlaySound(Fast && HasQuickHide ? "sndHideFast" : "sndHide", Fvector().set(0, 0, 0), this, true, false);
+		PlayHUDMotion(Fast ? "anm_hide_fast" : "anm_hide", EHudMixType::eMixAll, S);
 		SetPending(true);
 		PlayWpnFinishDetector();
 	}break;

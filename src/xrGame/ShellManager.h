@@ -51,6 +51,20 @@ public:
 		return Weapon;
 	}
 
+	// Sleeping casings may no longer receive UpdateCL.
+	void Expire(u32 Now)
+	{
+		while (!Active.empty() && Active.front()->Expired(Now))
+		{
+			auto* Oldest = Active.front();
+			Active.pop_front();
+			if (!Oldest->getDestroy())
+			{
+				Oldest->DestroyObject();
+			}
+		}
+	}
+
 	void Push(CShell* Shell)
 	{
 		VERIFY(Shell && std::ranges::find(Active, Shell) == Active.end());
@@ -58,7 +72,10 @@ public:
 		{
 			auto* Oldest = Active.front();
 			Active.pop_front();
-			Oldest->DestroyObject();
+			if (!Oldest->getDestroy())
+			{
+				Oldest->DestroyObject();
+			}
 		}
 		Active.push_back(Shell);
 	}

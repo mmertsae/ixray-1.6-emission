@@ -60,6 +60,7 @@ bool CShell::net_Spawn(CSE_Abstract* e)
 	Physics->set_ObjectContactCallback(ContactCallback);
 	AudibleImpacts = 0;
 	LastImpactTime = 0;
+	SpawnTime = Device.dwTimeGlobal;
 	NeedEject = true;
 
 	return true;
