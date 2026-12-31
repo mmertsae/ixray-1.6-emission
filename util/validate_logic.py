@@ -1,7 +1,7 @@
 """Check X-Ray logic without executing scripts or modifying gamedata.
 
     python util/validate_logic.py
-    python util/validate_logic.py --warnings gamedata_coc gamedata_soc
+    python util/validate_logic.py --warnings gamedata
     python util/validate_logic.py gamedata/configs/scripts/jupiter
 
 The default scan checks LTX syntax and obvious repeated assignments in Lua
@@ -21,7 +21,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITIONS = ("gamedata", "gamedata_coc", "gamedata_cs", "gamedata_soc")
+EDITIONS = ("gamedata",)
 SECTION = re.compile(r"^!{0,2}\[([^\]]+)\]")
 MISSING_EQ = re.compile(r"^([\w.]+)\s*[{%]")
 BLOCK = re.compile(r"\{([^{}%]*)\}|%([^{}%]*)%")
@@ -119,7 +119,7 @@ def check_branch(branch, key, edition, scripts):
     if effects > 1:
         yield "W002", "multiple effect blocks in one branch, check for repeated effects"
     if key == "combat_ignore_cond" and not SELECTOR.fullmatch(result):
-        if edition in ("gamedata", "gamedata_coc") and result not in ("true", "false"):
+        if edition == "gamedata" and result not in ("true", "false"):
             yield "W003", f"expected true or false, got '{result}'"
         elif "@" in result:
             yield "W003", f"combat_ignore_cond cannot switch sections to '{result}'"
@@ -132,7 +132,7 @@ def check_field(key, value, section, edition, scripts):
     if key == "combat_ignore_condition":
         yield "E007", "use combat_ignore_cond instead of combat_ignore_condition"
     if (
-        edition in ("gamedata", "gamedata_coc")
+        edition == "gamedata"
         and key == "combat_ignore"
         and section.split("@")[0] in ("walker", "remark", "camper", "animpoint")
     ):

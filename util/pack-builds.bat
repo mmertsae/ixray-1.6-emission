@@ -12,28 +12,19 @@ set "release=%~1"
 if not exist publish mkdir publish
 
 :: ============================================
-:: Pack developer build (CoP, CS, SoC)
+:: Pack developer build (IWP)
 :: ============================================
-call :PackDeveloper cop patch
-call :PackDeveloper cs patch_cs
-call :PackDeveloper soc patch_soc
-call :PackDeveloper coc patch_coc
+call :PackDeveloper iwp patch
 
 :: ============================================
-:: Pack game build (CoP, CS, SoC)
+:: Pack game build (IWP)
 :: ============================================
-call :PackGame cop patch
-call :PackGame cs patch_cs
-call :PackGame soc patch_soc
-call :PackGame coc patch_coc
+call :PackGame iwp patch
 
 :: ============================================
-:: Pack editors build (CoP, CS, SoC)
+:: Pack editors build (IWP)
 :: ============================================
-call :PackEditors cop patch
-call :PackEditors cs patch_cs
-call :PackEditors soc patch_soc
-call :PackEditors coc patch_coc
+call :PackEditors iwp patch
 
 :: ============================================
 :: Cleanup temp directories
@@ -65,16 +56,7 @@ if exist "%temp_dir%" rd /s /q "%temp_dir%"
 mkdir "%temp_dir%"
 
 :: Check if variant is coc and use appropriate fsgame.ltx
-if "%variant%"=="coc" (
-    if exist fsgame_coc.ltx (
-        copy fsgame_coc.ltx "%temp_dir%\fsgame.ltx" >nul
-    ) else (
-        echo Warning: fsgame_coc.ltx not found, using default fsgame.ltx
-        copy fsgame.ltx "%temp_dir%" >nul
-    )
-) else (
-    copy fsgame.ltx "%temp_dir%" >nul
-)
+copy fsgame.ltx "%temp_dir%" >nul
 
 copy .xrignore "%temp_dir%" >nul
 xcopy "%patch_dir%" "%temp_dir%\gamedata" /e /i /q >nul
@@ -115,16 +97,7 @@ if exist "%temp_dir%" rd /s /q "%temp_dir%"
 mkdir "%temp_dir%"
 
 :: Check if variant is coc and use appropriate fsgame.ltx
-if "%variant%"=="coc" (
-    if exist fsgame_coc.ltx (
-        copy fsgame_coc.ltx "%temp_dir%\fsgame.ltx" >nul
-    ) else (
-        echo Warning: fsgame_coc.ltx not found, using default fsgame.ltx
-        copy fsgame.ltx "%temp_dir%" >nul
-    )
-) else (
-    copy fsgame.ltx "%temp_dir%" >nul
-)
+copy fsgame.ltx "%temp_dir%" >nul
 
 copy .xrignore "%temp_dir%" >nul
 xcopy "%patch_dir%" "%temp_dir%\gamedata" /e /i /q >nul
@@ -165,16 +138,7 @@ if exist "%temp_dir%" rd /s /q "%temp_dir%"
 mkdir "%temp_dir%"
 
 :: Check if variant is coc and use appropriate fsgame.ltx for editor
-if "%variant%"=="coc" (
-    if exist fsgame_coc.ltx (
-        copy fsgame_coc.ltx "%temp_dir%\fsgame.ltx" >nul
-    ) else (
-        echo Warning: fsgame_coc.ltx not found, using default fsgame.ltx
-        copy fsgame.ltx "%temp_dir%" >nul
-    )
-) else (
-    copy fsgame.ltx "%temp_dir%" >nul
-)
+copy fsgame.ltx "%temp_dir%" >nul
 
 copy .xrignore "%temp_dir%" >nul
 copy ActorEditorLevel.cform "%temp_dir%" >nul

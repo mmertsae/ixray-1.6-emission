@@ -318,7 +318,7 @@ function Initialize-SharedWorkspace([string]$Root, [string[]]$Editors) {
     }
 
     if ($Editors -contains 'ParticlesEditor') {
-        Copy-Item -LiteralPath "$PSScriptRoot/../gamedata_soc/particles" -Destination "$root/rawdata" -Recurse
+        Copy-Item -LiteralPath "$PSScriptRoot/editor-fixtures/particles" -Destination "$root/rawdata" -Recurse
     }
 
     # Shared assets are input only. Scenes, libraries, preferences and output are local.

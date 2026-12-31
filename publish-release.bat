@@ -33,7 +33,7 @@ for %%D in (
 )
 
 :: Prepare packing
-call util\generate-patch.bat build\x64\Compressor-Windows\bin\Release\xrCompress.exe
+call util\generate-patch.bat build\x64\Compressor-Windows\bin\Release\xrCompress.exe || exit /b 1
 call util\clear-utilities.bat
 
 :: Pack all

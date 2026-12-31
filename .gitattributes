@@ -1,1 +1,6 @@
 *.sh text eol=lf
+# Keep game data and binary diffs byte-identical on Windows.
+gamedata/** -text
+gamedata_iwp/patches/** -text
+fsgame*.ltx -text
+.xrignore -text
