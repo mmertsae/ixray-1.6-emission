@@ -1,0 +1,59 @@
+function on_game_start()
+	RegisterScriptCallback("CUIActorMenu_OnItemDropped",on_item_drag_dropped)
+end
+
+--itm1 какой предмет кинули, itm2 на какой кинули
+function on_item_drag_dropped(itm1,itm2,from_slot,to_slot)
+	if (from_slot ~= EDDListType.iActorBag) then 
+		return false
+	end 
+	
+	if not (to_slot == EDDListType.iActorSlot or to_slot == EDDListType.iActorBag) then 
+		return false
+	end
+	
+	if itm1:id() == itm2:id() then
+		return false
+	end
+	
+	if itm1:section() ~= itm2:section() then
+		return false
+	end
+	
+	local max_uses_1 = itm1:get_max_uses()
+	local max_uses_2 = itm2:get_max_uses()
+	
+	if max_uses_1 == 1 or max_uses_1 == 0 or max_uses_2 == 1 or max_uses_2 == 0 then
+		return false
+	end
+	
+	local remaining_uses_1 = itm1:get_remaining_uses()
+	local remaining_uses_2 = itm2:get_remaining_uses()
+	
+	if remaining_uses_2 == max_uses_2 then
+		return false
+	end
+	
+	if remaining_uses_1 == remaining_uses_2 then
+		return false
+	end
+	
+	local can_add = max_uses_2 - remaining_uses_2
+	local transfer = math.min(remaining_uses_1, can_add)
+	
+	if transfer <= 0 then
+		return false
+	end
+	
+	remaining_uses_1 = remaining_uses_1 - transfer
+	remaining_uses_2 = remaining_uses_2 + transfer
+	
+	itm1:set_remaining_uses(remaining_uses_1)
+	itm2:set_remaining_uses(remaining_uses_2)
+	
+	if itm1:get_remaining_uses() == 0 then
+		alife():release(alife_object(itm1:id()))
+	end
+	
+	return true
+end

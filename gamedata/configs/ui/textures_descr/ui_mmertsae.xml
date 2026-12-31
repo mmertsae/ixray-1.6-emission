@@ -1,0 +1,22 @@
+<w>
+    <file name="ui\mmertsae\all_elements">
+        <texture id="mmh_ring" x="4" y="4" width="672" height="672"/>
+        <texture id="mmh_north" x="684" y="4" width="672" height="672"/>
+        <texture id="mmh_vitals" x="4" y="684" width="800" height="156"/>
+        <texture id="mmh_health" x="4" y="848" width="700" height="16"/>
+        <texture id="mmh_stamina" x="4" y="872" width="700" height="16"/>
+        <texture id="mmh_ammo" x="812" y="684" width="656" height="240"/>
+        <texture id="mmh_heading" x="4" y="896" width="152" height="68"/>
+        <texture id="mmh_pointer" x="716" y="848" width="72" height="84"/>
+        <texture id="mmh_underlay" x="168" y="896" width="64" height="64"/>
+        <texture id="mmh_clear" x="244" y="896" width="4" height="4"/>
+        <texture id="mmh_buff_psy" x="1364" y="4" width="80" height="160"/>
+        <texture id="mmh_buff_radia" x="1452" y="4" width="80" height="160"/>
+        <texture id="mmh_buff_chem" x="1364" y="172" width="80" height="160"/>
+        <texture id="mmh_buff_wound" x="1452" y="172" width="80" height="160"/>
+        <texture id="mmh_buff_weight" x="1364" y="340" width="80" height="160"/>
+        <texture id="mmh_buff_health" x="1452" y="340" width="80" height="160"/>
+        <texture id="mmh_buff_power" x="1364" y="508" width="80" height="160"/>
+        <texture id="mmh_buff_rad" x="1452" y="508" width="80" height="160"/>
+    </file>
+</w>

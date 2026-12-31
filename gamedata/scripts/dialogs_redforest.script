@@ -1,0 +1,355 @@
+-------------------------------------------Помехи--------------------------------
+local tm = task_manager.get_task_manager()
+local task_info = tm.task_info
+local tmm = 0
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_update", actor_on_update)
+end
+
+function actor_on_update()
+    if tmm < time_global() then
+        tmm = time_global() + 3000
+		-- log("forester_update")
+		if has_alife_info("got_redforest_quest_msg") and (has_alife_info("no_go_give_rew_to_scientfic") or has_alife_info("got_jupit_quest_msg") or has_alife_info("finish_full_history_army_rev")) then
+			UnregisterScriptCallback("actor_on_update", actor_on_update)
+		end
+		if dynamic_news_helper.IsInvalidMap(level.name()) then
+			return true
+		end
+		if xr_conditions.redforest_check_timer_repair_radio() and not has_alife_info("got_redforest_quest_msg") then
+			news_manager.send_tip(db.actor, "st_redforest_repair_radio_quest", nil, nil, 10000, nil, "red_tech_forester")
+			db.actor:give_info_portion("got_redforest_quest_msg")
+		end
+		if xr_conditions.jupit_check_timer_rew() and not has_alife_info("got_jupit_quest_msg") then
+			news_manager.send_tip(db.actor, "st_jupit_rew_quest", nil, nil, 10000, nil, "jup_b6_scientist_nuclear_physicist")
+			db.actor:give_info_portion("got_jupit_quest_msg")
+		end	
+	end	
+end
+
+function drink_tea(a,b)
+	play_cache_sounds("interface\\item_usage\\drink_tea_on_forester")
+	db.actor.thirst = 0.5
+end
+
+----------------Детали
+function spawn_details(a,b)
+    local pos = vector()
+--Спавним детали в Лиманске
+	pos:set(-8.3116703033447,-2.1017956733704,-140.21978759766)
+	alife():create("tech_materials_capacitor",pos,20445,2436)
+
+	pos:set(-11.784657478333,-2.3093612194061,-148.52522277832)
+	alife():create("tech_materials_transistor",pos,18646,2436)
+
+	pos:set(-7.3988547325134,-3.2902617454529,-155.3412322998)
+	alife():create("tech_materials_acetone",pos,20741,2436)	
+	-------------------------------------------------------------
+	pos:set(-10.87,-5.13,-155.85)
+	alife():create("tech_materials_capacitor",pos,19523,2434)
+	
+	pos:set(-11.373461723328,-5.5024890899658,-151.68780517578)
+	alife():create("tech_materials_capacitor",pos,18947,2435)
+
+	pos:set(-9.6361560821533,-6.0772471427917,-149.37030029297)
+	alife():create("tech_materials_capacitor",pos,19835,2443)
+
+	pos:set(-7.6692109107971,-6.3448066711426,-147.57119750977)
+	alife():create("tech_materials_acetone",pos,20752,2443)
+	
+	pos:set(-11.21,-6.4,-154.37)
+	alife():create("tech_materials_transistor",pos,19525,2443)	
+	task_manager.get_task_manager():give_task("m_lesnik_task_radio_details")
+end
+
+--Отдаём детали
+function give_box_from_actor_details(a,b)
+	dialogs.relocate_item_section_from_actor(a,b, "tech_materials_transistor", 2)
+	dialogs.relocate_item_section_from_actor(a,b, "tech_materials_capacitor", 4)
+	dialogs.relocate_item_section_from_actor(a,b, "tech_materials_acetone", 2)
+	if (task_info and task_info["m_lesnik_task_radio_details"]) then
+		task_manager.get_task_manager():set_task_completed("m_lesnik_task_radio_details")
+	end
+end
+
+--Проверка на имущество конденсаторов в количестве 4 штук
+function actor_has_details_tech_materials_capacitor(a,b)
+    local cnt = 0
+	local needed = 4
+    
+    local function itr(npc, item)
+        if (item:section() == "tech_materials_capacitor") then
+            cnt = cnt + 1
+        end
+    end
+    
+    db.actor:iterate_inventory(itr, db.actor)
+    
+    return cnt >= needed
+end
+
+--Проверка на имущество транзисторов в количестве 2 штук
+function actor_has_details_tech_materials_transistor(a,b)
+    local cnt = 0
+	local needed = 2
+    
+    local function itr(npc, item)
+        if (item:section() == "tech_materials_transistor") then
+            cnt = cnt + 1
+        end
+    end
+    
+    db.actor:iterate_inventory(itr, db.actor)
+    
+    return cnt >= needed
+end
+
+--Проверка на имущество припоя в количестве 2 штуки
+function actor_has_details_tech_materials_acetone(a,b)
+    local cnt = 0
+	local needed = 2
+    
+    local function itr(npc, item)
+        if (item:section() == "tech_materials_acetone") then
+            cnt = cnt + 1
+        end
+    end
+    
+    db.actor:iterate_inventory(itr, db.actor)
+    
+    return cnt >= needed
+end
+
+-----------------
+
+--Получаем провизию за "побегушки"
+function give_food(a,b)
+	dialogs.relocate_item_section_to_actor(a,b, "vodka", 1)
+	dialogs.relocate_item_section_to_actor(a,b, "mutant_part_chimera_meat_cook", 1)
+	dialogs.relocate_money_to_actor(a,b,5000)
+	task_manager.get_task_manager():give_task("m_lesnik_task_radio_details_wait")
+end
+-----------------
+
+function unlock_mono_article(a,b)
+	dxr_encyclopedia.unlock_article("encyclopedia_factions_monolith")
+end
+
+-----------------РЭБ
+--Спавним РЭБ
+function spawn_rew_on_limansk(a,b)
+	if (task_info and task_info["m_lesnik_task_radio_details_wait"]) then
+		task_manager.get_task_manager():set_task_completed("m_lesnik_task_radio_details_wait")
+	end
+	local rew_positions =
+	{	
+	--Первая позиция
+	{ lid = 39970, gid = 2441, pos = { 25.748025894165,28.53987121582,179.56086730957 } },
+
+	--Вторая позиция
+	{ lid = 39191, gid = 2441, pos = { 12.714434623718,28.516918182373,181.02149963379 } },
+	
+	--Третья позиция
+	{ lid = 32613, gid = 2441, pos = { 12.435297012329,24.72306060791,180.99182128906 } },
+	
+	--Четвёртая позиция
+	{ lid = 41834, gid = 2477, pos = { 28.799318313599,13.702810287476,181.30938720703 } },
+	
+	--Пятая позиция
+	{ lid = 21479, gid = 2459, pos = { -4.6437683105469,28.292070388794,182.40773010254 } },
+	}
+	local selected_position = rew_positions[math.random(#rew_positions)]
+	alife():create("tech_rew", vector():set(selected_position.pos[1], selected_position.pos[2], selected_position.pos[3]), selected_position.lid, selected_position.gid)
+	task_manager.get_task_manager():give_task("m_lesnik_task_search_rew_lim")
+end 
+
+function spawn_rew_on_radar(a,b)
+	if (task_info and task_info["m_lesnik_task_radio_details_wait"]) then
+		task_manager.get_task_manager():set_task_completed("m_lesnik_task_radio_details_wait")
+	end
+	local rew_positions =	
+	{	
+	--Первая позиция
+	{ lid = 5128, gid = 2582, pos = { -17.887456893921,0.19879788160324,-51.912914276123 } },
+	
+	--Вторая позиция
+	{ lid = 29213, gid = 2633, pos = { 55.634880065918,-0.042071849107742,0.59521746635437 } },
+
+	--Третья позиция
+	{ lid = 16019, gid = 2620, pos = { 12.553030014038,5.7753252983093,32.457996368408 } },
+
+	--Четвёртая позиция
+	{ lid = 4391, gid = 2647, pos = { -20.58024597168,-0.35174250602722,10.104235649109 } },
+
+	--Пятая позиция
+	{ lid = 5837, gid = 2640, pos = { -15.223706245422,-1.5982031822205,73.919219970703 } },
+
+	--Шестая позиция
+	{ lid = 14715, gid = 2635, pos = { 13.187859535217,-1.2476661205292,41.434303283691 } },
+	}	
+	
+	local selected_position = rew_positions[math.random(#rew_positions)]
+	alife():create("tech_rew", vector():set(selected_position.pos[1], selected_position.pos[2], selected_position.pos[3]), selected_position.lid, selected_position.gid)
+	task_manager.get_task_manager():give_task("m_lesnik_task_search_rew_rad")
+end
+
+--Отдаём РЭБ
+function give_from_actor_rew(a,b)
+	dialogs.relocate_item_section_from_actor(a,b, "tech_rew", 1)
+	if (task_info and task_info["m_lesnik_task_search_rew_lim"]) then
+		task_manager.get_task_manager():set_task_completed("m_lesnik_task_search_rew_lim")
+	end
+	if (task_info and task_info["m_lesnik_task_search_rew_rad"]) then
+		task_manager.get_task_manager():set_task_completed("m_lesnik_task_search_rew_rad")
+	end	
+end
+
+--Проверка на имущество РЭБа
+function actor_has_rew(a,b)
+	if db.actor:object("tech_rew") ~= nil then 
+		return true 
+	end 
+	return false
+end
+
+--Получаем награду за "правильный" финиш
+function give_reward_true_final(a,b)
+	dialogs.relocate_item_section_to_actor(a,b, "wpn_svd", 1)
+	dialogs.relocate_item_section_to_actor(a,b, "pso", 1)
+	dialogs.relocate_item_section_to_actor(a,b, "sil_svd", 1)
+	dialogs.relocate_item_section_to_actor(a,b, "ammo_7.62x54_7h1", 1)
+	dialogs.relocate_item_section_to_actor(a,b, "medkit_army", 2)
+	dialogs.relocate_item_section_to_actor(a,b, "bandage_army", 2)
+	dialogs.relocate_money_to_actor(a,b,15000)
+end
+
+function give_artefact_true_final(a,b)
+	dialogs.relocate_item_section_to_actor(a,b, "af_gauss", 1)
+end
+
+--Получаем награду за "альтернативный" финиш
+function give_reward_alt_final(a,b)
+	dialogs.relocate_item_section_to_actor(a,b, "wpn_knife_extreme", 1)
+	dialogs.relocate_item_section_to_actor(a,b, "equ_backpack", 1)
+	dialogs.relocate_item_section_to_actor(a,b, "medkit", 3)
+	dialogs.relocate_item_section_to_actor(a,b, "bandage", 3)
+	dialogs.relocate_item_section_to_actor(a,b, "ammo_12x76_zhekan", 3)
+	dialogs.relocate_item_section_to_actor(a,b, "ammo_7.62x54_7h1", 1)
+	dialogs.relocate_money_to_actor(a,b,6000)
+	if (task_info and task_info["m_lesnik_task_search_rew_lim"]) then
+		task_manager.get_task_manager():set_task_completed("m_lesnik_task_search_rew_lim")
+	end
+	if (task_info and task_info["m_lesnik_task_search_rew_rad"]) then
+		task_manager.get_task_manager():set_task_completed("m_lesnik_task_search_rew_rad")
+	end
+	task_manager.get_task_manager():give_task("m_lesnik_task_radio_rew_search_dealers")
+end
+
+------------------------------------------------------------------------------------------------------
+
+------------------------------------------------Отношения---------------------------------------------
+--Повышаем репутацию и ранг у сталкеров
+function up_rank25(a,b)
+    game_relations.change_factions_community_num("stalker",db.actor:id(), 25)
+	db.actor:change_character_reputation(25)
+end
+------------------------------------------------------------------------------------------------------
+
+	
+------------------------------------------------Таймеры-----------------------------------------------
+--Выдача таймера в 1 день
+function redforest_turn_timer_repair_radio(a,b)
+	utils.save_ctime(db.actor,"redforest_timer_repair_radio",game.get_game_time())
+end
+
+--Проверка таймера в 1 день
+function redforest_check_timer_repair_radio(a, b)
+	local gt = utils.load_ctime(db.actor, "redforest_timer_repair_radio")
+    if not gt then
+        return false
+    end
+
+    local ONE_DAY = 1 * 24 * 60 * 60 -- 86400 сек
+
+    return game.get_game_time():diffSec(gt) >= ONE_DAY
+end
+
+------------------------------------------------------------------------------------------------------
+
+-----------------------------------------СЦЕНА С ВОЕННЫМ----------------------------------------------
+
+--Получаем награду за первый вариант диалога (Автомат и скидка)
+function give_reward_one_option(a,b)
+	dialogs.relocate_item_section_to_actor(a,b, "wpn_ak74u_snag", 1)
+	game_relations.change_factions_community_num("army",db.actor:id(), 200)
+end
+
+--Получаем награду за второй вариант диалога (Бронежилет и деньги)
+function give_reward_two_option(a,b)
+	dialogs.relocate_money_to_actor(a,b,55000)
+	dialogs.relocate_item_section_to_actor(a,b, "military_outfit", 1)
+	game_relations.change_factions_community_num("army",db.actor:id(), 50)
+end
+
+--Получаем награду за третий вариант диалога (Бронежилет, каска и деньги)
+function give_reward_three_option(a,b)
+	dialogs.relocate_money_to_actor(a,b,25000)
+	dialogs.relocate_item_section_to_actor(a,b, "military_outfit", 1)
+	dialogs.relocate_item_section_to_actor(a,b, "helm_tactic", 1)
+	game_relations.change_factions_community_num("army",db.actor:id(), 100)
+end
+
+-----------------------------------------СЦЕНА С УЧЁНЫМИ----------------------------------------------
+--Получаем награду за первый вариант диалога (15 000 денег и репутация у ученых)
+function give_reward_one_option_for_scientic(a,b)
+	dialogs.relocate_money_to_actor(a,b,15000)
+	game_relations.change_factions_community_num("ecolog",db.actor:id(), 50)
+end
+
+-- --Получаем награду за второй вариант диалога (Первая часть)
+function give_reward_two_option_for_scientic_one(a,b)
+	dialogs.relocate_item_section_to_actor(a,b, "af_gauss", 1)
+end
+
+-- --Получаем награду за второй вариант диалога (Вторая часть)
+function give_reward_two_option_for_scientic_two(a,b)
+	dialogs.relocate_money_to_actor(a,b,33000)
+	dialogs.relocate_item_section_to_actor(a,b, "af_generator", 1)
+	dialogs.relocate_item_section_to_actor(a,b, "drug_coagulant", 3)
+	dialogs.relocate_item_section_to_actor(a,b, "drug_booster", 3)
+	dialogs.relocate_item_section_to_actor(a,b, "medkit_scientic", 5)
+	dialogs.relocate_item_section_to_actor(a,b, "bandage_army", 5)
+	dialogs.relocate_item_section_to_actor(a,b, "antirad", 5)
+	game_relations.change_factions_community_num("ecolog",db.actor:id(), 150)
+	if (task_info and task_info["m_lesnik_task_radio_rew_wait"]) then
+		task_manager.get_task_manager():set_task_completed("m_lesnik_task_radio_rew_wait")
+	end	
+end
+
+--Отдаём деньги на изучение
+function give_money_to_scientfic(a,b)
+	if not safe_take_money(a, b, 20000) then
+		return
+	end
+	task_manager.get_task_manager():give_task("m_lesnik_task_radio_rew_wait")
+	dialogs.relocate_item_section_from_actor(a,b, "tech_rew", 1)
+	utils.save_ctime(db.actor,"jupit_timer_rew",game.get_game_time())
+end
+
+--Проверка на деньги
+function check_money_on_actor_to_scientfic(a,b)
+	return db.actor:money()>= 20000
+end
+
+--Проверка таймера в 1 день
+function jupit_check_timer_rew(a, b)
+	local gt = utils.load_ctime(db.actor, "jupit_timer_rew")
+    if not gt then
+        return false
+    end
+
+    local ONE_DAY = 1 * 24 * 60 * 60 -- 86400 сек
+
+    return game.get_game_time():diffSec(gt) >= ONE_DAY
+end

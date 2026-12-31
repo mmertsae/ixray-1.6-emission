@@ -1,0 +1,171 @@
+;--------------------------------------------------------------------------------------------------
+; FIND DETECTORS FOR KRUGLOV TASK-
+
+[yan_ecolog_kruglov_task_1]
+icon = ui_inGame2_Find_detectors
+prior = 50
+storyline = false
+title = yan_ecolog_kruglov_task_1_name
+title_functor = general_fetch_task
+descr = yan_ecolog_kruglov_task_1_text
+descr_functor = general_fetch_task
+job_descr = yan_ecolog_kruglov_task_1_about
+fetch_descr = yan_ecolog_kruglov_task_1_fetch_about
+fetch_func = %=setup_generic_fetch_task_random(yan_ecolog_kruglov_task_1_fetch:2:3:detector_simple:detector_advanced)%
+stage_complete = 1
+repeat_timeout = 86400
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = yan_ecolog_kruglov_task_1_fetch_finish
+on_complete = %=complete_task_inc_goodwill(50:ecolog) =reward_stash_items(true) =reward_and_remove(yan_ecolog_kruglov_task_1_fetch:0.55) =inc_task_stage(yan_ecolog_kruglov_task_1)%
+
+;--------------------------------------------------------------------------------------------------		   
+; ESCORT SEMENOV TASK-
+
+[yan_ecolog_semenov_task_1]
+icon = ui_iconsTotal_new_yan_find_scientist_semenov
+prior = 30
+storyline = false
+title = yan_ecolog_semenov_task_1_name
+descr = yan_ecolog_semenov_task_1_text
+job_descr = yan_ecolog_semenov_task_1_about
+task_complete_descr = yan_ecolog_semenov_task_1_finish
+target_functor = yan_ecolog_semenov_task_target
+status_functor = task_type_ecolog_gathered_tissue_samples
+stage_complete = 2
+repeat_timeout = 86400
+on_init = %=pstor_set(yan_ecolog_semenov_task_1_tissue_need:5) =add_task_companion(yan_ecolog_semenov_squad) +yan_ecolog_semenov_task_1_started -yan_ecolog_semenov_task_1_completed%
+on_complete = %=complete_task_inc_goodwill(50:ecolog) =reward_random_money(3000:3750) =reward_stash_artefacts1(true) =inc_task_stage(yan_ecolog_semenov_task_1) =pstor_reset(yan_ecolog_semenov_task_1_tissue_need) =pstor_reset(yan_ecolog_semenov_task_1_tissue_count) -yan_ecolog_semenov_task_1_started -yan_ecolog_semenov_task_1_completed%
+on_fail = %=remove_task_companion(yan_ecolog_semenov_squad)%
+on_cancel = %=remove_task_companion(yan_ecolog_semenov_squad)%
+condlist_0 = {!squad_exist(yan_ecolog_semenov_squad)} fail
+condlist_1 = {=check_task_stage(yan_ecolog_semenov_task_1:1)} %+yan_ecolog_semenov_task_1_completed =inc_task_stage(yan_ecolog_semenov_task_1) =remove_task_companion(yan_ecolog_semenov_squad)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND ARTEFACT FOR ECOLOG TASK-
+
+[yan_stalker_sakharov_task_1]
+icon = ui_inGame2_Kontrakt_s_uchenimi
+prior = 5
+storyline = false
+title = yan_stalker_sakharov_task_1_name
+title_functor = general_fetch_task
+descr = yan_stalker_sakharov_task_1_text
+descr_functor = general_fetch_task
+job_descr = yan_stalker_sakharov_task_1_about
+fetch_descr = yan_stalker_sakharov_task_1_fetch_about
+fetch_func = %=setup_artefact2_fetch_task(yan_stalker_sakharov_task_1_fetch)%
+task_complete_descr = yan_stalker_sakharov_task_1_fetch_finish
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:ecolog) =reward_stash_outfits(true) =reward_item_cost_mult_and_remove(yan_stalker_sakharov_task_1_fetch:0.75) =inc_task_stage(yan_stalker_sakharov_task_1)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND RARE ARTEFACT FOR ECOLOG TASK-
+
+[yan_stalker_sakharov_task_2]
+icon = ui_inGame2_D_gonets_pravosudiya
+prior = 5
+storyline = false
+title = yan_stalker_sakharov_task_2_name
+title_functor = general_fetch_task
+descr = yan_stalker_sakharov_task_2_text
+descr_functor = general_fetch_task
+job_descr = yan_stalker_sakharov_task_2_about
+fetch_descr = yan_stalker_sakharov_task_2_fetch_about
+fetch_func = %=setup_artefact3_fetch_task(yan_stalker_sakharov_task_2_fetch)%
+task_complete_descr = yan_stalker_sakharov_task_2_fetch_finish
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:ecolog) =reward_stash_outfits(true) =reward_item_cost_mult_and_remove(yan_stalker_sakharov_task_2_fetch:1.0) =inc_task_stage(yan_stalker_sakharov_task_2)%
+precondition = {=geologist_functor} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND MUTANT PARTS FOR ECOLOG TASK-
+
+[yan_stalker_sakharov_task_3]
+icon = ui_iconsTotal_new_artefact
+prior = 50
+storyline = false
+title = yan_stalker_sakharov_task_3_name
+title_functor = general_fetch_task
+descr = yan_stalker_sakharov_task_3_text
+descr_functor = general_fetch_task
+job_descr = yan_stalker_sakharov_task_3_about
+fetch_descr = yan_stalker_sakharov_task_3_fetch_about
+task_complete_descr = yan_stalker_sakharov_task_3_fetch_finish
+fetch_func = %=setup_med_mutant_fetch_task(yan_stalker_sakharov_task_3_fetch:2:5)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:ecolog) =reward_stash_ammo(true) =reward_and_remove(yan_stalker_sakharov_task_3_fetch:2.2) =inc_task_stage(yan_stalker_sakharov_task_3)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND RARE MUTANT PARTS FOR ECOLOG TASK-
+
+[yan_stalker_sakharov_task_4]
+icon = ui_iconsTotal_new_tutorial_find_artefact
+prior = 50
+storyline = false
+title = yan_stalker_sakharov_task_4_name
+title_functor = general_fetch_task
+descr = yan_stalker_sakharov_task_4_text
+descr_functor = general_fetch_task
+job_descr = yan_stalker_sakharov_task_4_about
+fetch_descr = yan_stalker_sakharov_task_4_fetch_about
+fetch_func = %=setup_rare_mutant_fetch_task(yan_stalker_sakharov_task_4_fetch)%
+task_complete_descr = yan_stalker_sakharov_task_4_fetch_finish
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:ecolog) =reward_stash_items(true) =reward_item_cost_mult_and_remove(yan_stalker_sakharov_task_4_fetch:2.5) =inc_task_stage(yan_stalker_sakharov_task_4)%
+
+;--------------------------------------------------------------------------------------------------
+; WAIT FOR PSI HELMET CALIBRATION TASK-
+
+[yan_stalker_sakharov_psi_helmet_upgrade]
+icon = ui_iconsTotal_new_yan_scientist_return_task
+prior = 30
+storyline = true
+title = yan_stalker_sakharov_psi_helmet_upgrade_name
+descr = yan_stalker_sakharov_psi_helmet_upgrade_text
+status_functor = check_if_enough_time_passed
+status_functor_params = 172800
+target = {=has_task_on_stage(yan_stalker_sakharov_psi_helmet_upgrade:2)} yan_stalker_sakharov
+on_init = %+yan_stalker_sakharov_psi_helmet_upgrade%
+on_complete = %=erase_pstor_ctime(yan_stalker_sakharov_psi_helmet_upgrade) -yan_stalker_sakharov_psi_helmet_upgrade%
+
+;--------------------------------------------------------------------------------------------------
+; TURN OFF MIRACLE MACHINE TASK-
+
+[turn_off_brain_machine]
+icon = ui_iconsTotal_new_yan_kill_brain_task
+prior = 104
+storyline = true
+title = brain_machine_deactivate_name
+descr = brain_machine_deactivate_text
+target = yan_space_restrictor_to_x16
+condlist_0 = {+yan_labx16_switcher_primary_off} complete
+
+;--------------------------------------------------------------------------------------------------
+; BUNKER DEFENSE VS ZOMBIE-
+
+[faction_base_defense_zombie]
+icon = ui_iconsTotal_new_defend_smart
+prior = 35
+storyline = false
+title = faction_base_defense_yantar_name
+descr = faction_base_defense_yantar_text
+target_functor = faction_base_defense_target_zombie
+condlist_0 = {+faction_base_defense_zombie_killed +faction_base_defense_2nd_zombie_killed} complete
+condlist_1 = {!base_defense_zombie_is_actor_on_level} fail
+on_init = %+faction_base_defense_zombie_active =setup_base_defense_zombie_fail_conditions%
+on_complete = %-faction_base_defense_zombie_active =reward_random_money(6000:7000) =actor_surge_immuned(false)%
+on_fail = %-faction_base_defense_zombie_active =actor_surge_immuned(false)%
+on_cancel = %-faction_base_defense_zombie_active =actor_surge_immuned(false)%

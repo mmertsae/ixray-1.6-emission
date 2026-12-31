@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+    <string id="mmh_title">
+        <text>mmertsae · Improved HUD</text>
+    </string>
+    <string id="mmh_layout">
+        <text>Layout</text>
+    </string>
+    <string id="mmh_bars">
+        <text>Health and stamina</text>
+    </string>
+    <string id="mmh_bars_hint">
+        <text>Moves both bars, active effects and belt artefacts. Ammunition stays on the other side.</text>
+    </string>
+    <string id="mmh_map">
+        <text>Minimap</text>
+    </string>
+    <string id="mmh_map_hint">
+        <text>When the minimap is on the right, save notifications appear below it.</text>
+    </string>
+    <string id="mmh_edge">
+        <text>Compass position</text>
+    </string>
+    <string id="mmh_left">
+        <text>Left</text>
+    </string>
+    <string id="mmh_right">
+        <text>Right</text>
+    </string>
+    <string id="mmh_top">
+        <text>Top</text>
+    </string>
+    <string id="mmh_bottom">
+        <text>Bottom</text>
+    </string>
+    <string id="mmh_navigation">
+        <text>Tactical compass</text>
+    </string>
+    <string id="mmh_compass">
+        <text>Show compass</text>
+    </string>
+    <string id="mmh_compass_hint">
+        <text>Show the scale and selected markers. The custom1 action temporarily hides both.</text>
+    </string>
+    <string id="mmh_degrees">
+        <text>Bearing in degrees</text>
+    </string>
+    <string id="mmh_route">
+        <text>Active task and distance</text>
+    </string>
+    <string id="mmh_places">
+        <text>Stashes, camps and exits</text>
+    </string>
+    <string id="mmh_people">
+        <text>Squad leaders, specialists, quest NPCs and companions</text>
+    </string>
+    <string id="mmh_bodies">
+        <text>Nearby bodies</text>
+    </string>
+    <string id="mmh_bodies_hint">
+        <text>Show bodies within 45 m on the compass. No new marks are written to the PDA.</text>
+    </string>
+    <string id="mmh_metres">
+        <text>m</text>
+    </string>
+</string_table>

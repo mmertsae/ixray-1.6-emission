@@ -1,0 +1,36 @@
+function on_game_start()
+	RegisterScriptCallback( "actor_on_before_hit", actor_on_before_hit )
+end
+
+function actor_on_before_hit(hit, flags)
+    local hud = get_hud()
+	if (axr_main.config:r_value("mm_options","enable_actor_hit",1,true) == false) then
+		return
+	end
+	
+    if not (hit and hit.type and hit.power) then
+		return
+	end
+	
+    if hit.power == 0 then
+		return
+	end
+    
+    if not (hit.type == 5 or hit.type == 6 or hit.type == 7 or hit.type == 8) then 
+        return
+    end
+    
+    if not db.actor and db.actor:alive() then
+        return 
+    end   
+
+    if hud then
+        if hud:GetCustomStatic("vignette") then
+            hud:RemoveCustomStatic("vignette")
+        end
+        hud:AddCustomStatic("vignette", true)
+    end
+
+    level.add_cam_effector("camera_effects\\hit_" .. math.random(1,13) .. ".anm", math.random(38455, 38499), false, "")
+    level.add_pp_effector("hit.ppe",54546,false)
+end

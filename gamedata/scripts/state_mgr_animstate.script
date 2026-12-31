@@ -1,6 +1,6 @@
 
---' РЎРєСЂРёРїС‚РѕРІРѕРµ РїРѕР»РѕР¶РµРЅРёРµ Сѓ С‚РµР»Р°
---' РјС‹ СѓР¶Рµ РЅР°С…РѕРґРёРјСЃСЏ РІ РЅРµРѕР±С…РѕРґРёРјРѕРј СЃРѕСЃС‚РѕСЏРЅРёРё?
+--' Скриптовое положение у тела
+--' мы уже находимся в необходимом состоянии?
 class "eva_state_mgr_animstate" (property_evaluator)
 function eva_state_mgr_animstate:__init(name, st) super (nil, name)
 	self.st = st
@@ -9,7 +9,7 @@ function eva_state_mgr_animstate:evaluate()
 	return state_lib.states[self.st.target_state].animstate == self.st.animstate.states.current_state
 end
 
---' Р—Р°РЅСЏР»Рё Р»Рё РјС‹ СЃРµР№С‡Р°СЃ РєР°РєРѕРµ С‚Рѕ СЃРєСЂРёРїС‚РѕРІРѕРµ РїРѕР»РѕР¶РµРЅРёРµ С‚РµР»Р°
+--' Заняли ли мы сейчас какое то скриптовое положение тела
 class "eva_state_mgr_animstate_play_now" (property_evaluator)
 function eva_state_mgr_animstate_play_now:__init(name, st) super (nil, name)
 	self.st = st
@@ -18,7 +18,7 @@ function eva_state_mgr_animstate_play_now:evaluate()
 	return self.st.animstate.states.current_state ~= nil
 end
 
---' РњС‹ РЅРµ РЅР°С…РѕРґРёРјСЃСЏ РЅРё РІ РєР°РєРѕРј СЃРєСЂРёРїС‚РѕРІРѕРј РїРѕР»РѕР¶РµРЅРёРё С‚РµР»Р°
+--' Мы не находимся ни в каком скриптовом положении тела
 class "eva_state_mgr_animstate_idle_now" (property_evaluator)
 function eva_state_mgr_animstate_idle_now:__init(name, st) super (nil, name)
 	self.st = st
@@ -28,7 +28,7 @@ function eva_state_mgr_animstate_idle_now:evaluate()
 end
 
 
---' РњС‹ РЅР°С‡Р°Р»Рё РѕС‚С‹РіСЂС‹РІР°С‚СЊ Р°РЅРёРјР°С†РёСЋ Рё Р¶РґРµРј РєРѕР»Р»Р±РµРєР° РѕС‚ РЅРµРµ
+--' Мы начали отыгрывать анимацию и ждем коллбека от нее
 class "eva_state_mgr_animstate_locked" (property_evaluator)
 function eva_state_mgr_animstate_locked:__init(name, st) super (nil, name)
 	self.st = st
@@ -37,8 +37,8 @@ function eva_state_mgr_animstate_locked:evaluate()
 --	if self.st.fast_set == true then
 --		return false
 --	end
-	
-	return self.st.animstate.states.anim_marker ~= nil and self.st.animstate.states.anim_marker ~= 3  -- MARKER_IDLE 
+
+	return self.st.animstate.states.anim_marker ~= nil and self.st.animstate.states.anim_marker ~= 3  -- MARKER_IDLE
 end
 
 
@@ -46,14 +46,14 @@ end
 
 
 
---' РРіСЂР°РµРј РІС…РѕРґРЅСѓСЋ Р°РЅРёРјР°С†РёСЋ
+--' Играем входную анимацию
 class "act_state_mgr_animstate_start" (action_base)
 function act_state_mgr_animstate_start:__init(name, st) super (nil, name)
 	self.st = st
 end
 function act_state_mgr_animstate_start:initialize()
 	action_base.initialize(self)
-	
+
 	self.st.animstate:set_state(state_lib.states[self.st.target_state].animstate)
 	self.st.animstate:set_control()
 end
@@ -65,14 +65,14 @@ function act_state_mgr_animstate_start:finalize()
 end
 
 
---' РРіСЂР°РµРј РІС‹С…РѕРґРЅСѓСЋ Р°РЅРёРјР°С†РёСЋ
+--' Играем выходную анимацию
 class "act_state_mgr_animstate_stop" (action_base)
 function act_state_mgr_animstate_stop:__init(name, st) super (nil, name)
 	self.st = st
 end
 function act_state_mgr_animstate_stop:initialize()
 	action_base.initialize(self)
-	
+
 	self.st.animstate:set_state(nil, self.st.fast_set or state_lib.states[self.st.target_state].fast_set)
 	self.st.animstate:set_control()
 end

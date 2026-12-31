@@ -1,0 +1,49 @@
+[logic]
+active = sr_idle@wait_for_actor
+
+[sr_idle@wait_for_actor]
+on_actor_inside = {-yan_labx16_switcher_primary_off} sr_idle@check_conditions, {+yan_labx16_switcher_primary_off} sr_idle@nil
+
+[sr_idle@check_conditions]
+on_info = {=get_start_time_elapsed_ge(172800) =is_day -actor_is_sleeping -yan_stalker_sakharov_psi_helmet_upgrade !is_faction_enemy_to_actor(ecolog) -yan_labx16_switcher_primary_off !has_task(faction_base_defense_zombie)} sr_idle@decide
+on_actor_outside = sr_idle@wait_for_actor
+
+[sr_idle@decide]
+on_info = sr_idle@wait_for_sakharov %=give_task(faction_base_defense_zombie) =start_surge +yantar_faction_base_defense_quest_started%
+
+[sr_idle@wait_for_sakharov]
+on_timer = 5000 | sr_idle@spawn1 %=yan_saharov_message(about_storm)%
+
+[sr_idle@spawn1]
+on_info = {!is_actor_surge_immuned} %=actor_surge_immuned(true)%
+on_info2 = sr_idle@spawn2 %=create_squad(yan_faction_base_defense_zombi_in_sci_base1:yan_smart_terrain_6_2)  =teleport_squad(yan_faction_base_defense_zombi_in_sci_base1:yan_smart_terrain_6_2_zombied_wave_spawn_point)%
+
+[sr_idle@spawn2]
+on_info = {+yan_faction_base_defense_zombi_wave_1_killed} sr_idle@spawn3 %=create_squad(yan_faction_base_defense_zombi_in_sci_base2:yan_smart_terrain_5_5) =teleport_squad(yan_faction_base_defense_zombi_in_sci_base2:yan_smart_terrain_5_5_zombied_wave_spawn_point)%
+
+[sr_idle@spawn3]
+on_info = {+yan_faction_base_defense_zombi_wave_2_killed} sr_idle@spawn4 %=create_squad(yan_faction_base_defense_zombi_in_sci_base3:yan_smart_terrain_4_4) =teleport_squad(yan_faction_base_defense_zombi_in_sci_base3:yan_smart_terrain_4_4_zombied_wave_spawn_point)%
+
+[sr_idle@spawn4]
+on_info = {+yan_faction_base_defense_zombi_wave_3_killed} sr_idle@spawn5 %=create_squad(yan_faction_base_defense_zombi_in_sci_base4:yan_smart_terrain_6_2) =teleport_squad(yan_faction_base_defense_zombi_in_sci_base4:yan_smart_terrain_6_2_zombied_wave_spawn_point)%
+
+[sr_idle@spawn5]
+on_info = {+yan_faction_base_defense_zombi_wave_4_killed} sr_idle@spawn6 %=create_squad(yan_faction_base_defense_zombi_in_sci_base5:yan_smart_terrain_5_5) =teleport_squad(yan_faction_base_defense_zombi_in_sci_base5:yan_smart_terrain_5_5_zombied_wave_spawn_point)%
+
+[sr_idle@spawn6]
+on_info = {+yan_faction_base_defense_zombi_wave_5_killed} sr_idle@wait_for_end %=create_squad(yan_faction_base_defense_zombi_in_sci_base6:yan_smart_terrain_4_4) =teleport_squad(yan_faction_base_defense_zombi_in_sci_base6:yan_smart_terrain_4_4_zombied_wave_spawn_point)%
+
+[sr_idle@wait_for_end]
+on_info = {+yan_faction_base_defense_zombi_wave_6_killed} sr_idle@pda_message %=stop_surge =actor_surge_immuned(false) +faction_base_defense_zombie_killed +faction_base_defense_2nd_zombie_killed%
+
+[sr_idle@pda_message]
+on_info = {+yan_stalker_sakharov_offer_free_upgrade} sr_idle@final
+on_timer = 4000 | {-yan_stalker_sakharov_offer_free_upgrade} sr_idle@final %=yan_saharov_message(free_upgrade) +yan_stalker_sakharov_offer_free_upgrade%
+
+[sr_idle@final]
+on_timer = 2000 | sr_idle@timer %-yantar_faction_base_defense_quest_started%
+
+[sr_idle@timer]
+on_game_timer = 172800 | sr_idle@wait_for_actor %-yan_faction_base_defense_zombi_wave_1_killed -yan_faction_base_defense_zombi_wave_2_killed -yan_faction_base_defense_zombi_wave_3_killed -yan_faction_base_defense_zombi_wave_4_killed -yan_faction_base_defense_zombi_wave_5_killed -yan_faction_base_defense_zombi_wave_6_killed -yan_smart_terrain_zombie_to_base -faction_base_defense_zombie_killed -faction_base_defense_2nd_zombie_killed%
+
+[sr_idle@nil]

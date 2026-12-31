@@ -1,0 +1,172 @@
+--[[
+************************************************************
+					xr_eat_medkit
+by Alundaio original by Rulix
+************************************************************
+--]]
+local eating = {}
+local enabled
+local sys_ini = system_ini()
+
+function on_game_start()
+	local ini = ini_file("ai_tweaks\\xr_eat_medkit.ltx")
+	enabled = ini:r_bool_ex("plugin","enable",false)
+	if not (enabled) then ini = nil return end
+	RegisterScriptCallback("npc_on_update",npc_update)
+
+	local sect = "plugin"
+	--eating.exc_comms = alun_utils.parse_list(ini,sect,"excluded_communities",true)
+	eating.ic = ini:r_bool_ex(sect,"in_combat",false)
+	eating.oc = ini:r_bool_ex(sect,"out_combat",false)
+	eating.max_h = (ini:r_float_ex(sect,"medkit_health") or 50)/100
+	eating.min_b = ini:r_float_ex(sect,"bandage_bleeding") or 0.2
+	eating.medkits = alun_utils.parse_list(ini,sect,"medkits")
+	eating.bandages = alun_utils.parse_list(ini,sect,"bandages")
+	eating.medkit_delay = {}
+	eating.bandage_delay = {}
+	local ranks = alun_utils.get_rank_list()
+	for k,v in ipairs(ranks) do
+		eating.medkit_delay[v] = alun_utils.parse_list(ini,v,"medkit_delay")
+		eating.bandage_delay[v] = alun_utils.parse_list(ini,v,"bandage_delay")
+	end
+	ini = nil
+end
+
+function npc_update(npc,st)
+	if not (enabled) then
+		return
+	end
+
+	if not (npc:alive()) then 
+		return 
+	end 
+	
+	if not (st.eat_medkit) then
+		st.eat_medkit = eat_medkit(npc,st)
+	else
+		local comm = npc:character_community()
+		if (comm == "trader" or comm == "zombied") then
+			return
+		end
+
+		st.eat_medkit:update(npc)
+	end
+end
+
+class "eat_medkit"
+function eat_medkit:__init(object,storage)
+	self.st = storage
+	self.rank = ranks.get_obj_rank_name(object)
+end
+
+function eat_medkit:update(npc)
+	local stage = self.stage or 0
+	local tg = time_global()
+
+	if (stage == 0) then
+		if (IsWounded(npc)) then 
+			self.bandage_item = nil		
+			self.medkit_item = nil
+			self.timer = nil
+			return
+		end 
+		
+		local enemy = npc:best_enemy()
+		if (eating.oc and not eating.ic and enemy) or (eating.ic and not eating.oc and not enemy) then
+			self.bandage_item = nil		
+			self.medkit_item = nil
+			self.timer = nil
+			return
+		end
+
+		if (npc.bleeding > eating.min_b) then
+			for i=1, #eating.bandages do
+				local bandage = npc:object(eating.bandages[i])
+				if (bandage) then
+					local delay = eating.bandage_delay[self.rank] or {10000,15000}
+					local d_min = delay[1]
+					local d_max = delay[2]
+					self.timer = tg + math.random(d_min,d_max)
+					self.bandage_item = eating.bandages[i]
+					self.stage = 1
+					-- printf("init bandage: %s [%s]", npc:name(), npc.bleeding)
+					-- printf("bandage_delay_min: %s, bandage_delay_max: %s", d_min, d_max)
+					return
+				end
+			end
+		end
+		if (npc.health < eating.max_h) then
+			for i=1, #eating.medkits do
+				local medkit = npc:object(eating.medkits[i])
+				if (medkit) then
+					local delay = eating.medkit_delay[self.rank] or {10000,15000}
+					local d_min = delay[1]
+					local d_max = delay[2]					
+					self.timer = tg + math.random(d_min,d_max)
+					self.medkit_item = eating.medkits[i]
+					self.stage = 1
+					-- printf("init medkit: %s [%s]", npc:name(), npc.health)
+					-- printf("medkit_delay_min: %s, medkit_delay_max: %s", d_min, d_max)
+					return
+				end
+			end
+		end		
+	elseif (stage == 1) then
+		if (IsWounded(npc)) then
+			self.bandage_item = nil		
+			self.medkit_item = nil		
+			self.timer = nil
+			self.stage = 0
+			return
+		end
+		if (self.timer and tg > self.timer) then
+			if (self.bandage_item) then
+				local banda = npc:object(self.bandage_item)
+				if banda then
+					consume_bandage(npc,banda)
+					-- printf("%s [%s]: Used bandage supplies",npc:name(),npc:character_name())
+				end	
+			elseif (self.medkit_item) then
+				local med = npc:object(self.medkit_item)
+				if med then
+					consume_medkit(npc,med)
+					-- printf("%s [%s]: Used medkit supplies",npc:name(),npc:character_name())
+				end			
+			end
+			self.bandage_item = nil
+			self.medkit_item = nil			
+			self.timer = nil
+			self.stage = 0
+		end
+	end
+end
+
+function consume_bandage(npc,bandage)
+	local bs = bandage:section()
+	npc:eat(bandage)
+	-- printf("use bandage: %s [%s]", npc:name(), npc.bleeding)
+	local base_time = sys_ini:r_float_ex(bs,"boost_time") or 1
+	local health_restore = sys_ini:r_float_ex(bs,"boost_health_restore") or 0
+	local bleeding_restore = sys_ini:r_float_ex(bs,"boost_bleeding_restore") or 0
+	if (health_restore) then
+		npc.health = health_restore*base_time*15
+	end
+	if (bleeding_restore) then
+		npc.bleeding = bleeding_restore*base_time*15
+	end
+end
+
+function consume_medkit(npc,medkit)
+	local ms = medkit:section()
+	npc:eat(medkit)
+	-- printf("use medkit: %s [%s]", npc:name(), npc.health)
+	local base_time = sys_ini:r_float_ex(ms,"boost_time") or 1
+	local health_restore = sys_ini:r_float_ex(ms,"boost_health_restore") or 0
+	local bleeding_restore = sys_ini:r_float_ex(ms,"boost_bleeding_restore") or 0
+	if (health_restore) then
+		npc.health = health_restore*base_time*10
+	end
+	if (bleeding_restore) then
+		npc.bleeding = bleeding_restore*base_time*10
+	end
+end

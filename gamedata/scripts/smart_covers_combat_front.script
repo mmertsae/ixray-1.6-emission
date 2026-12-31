@@ -8,21 +8,21 @@ function get_smart_cover()
 	return {
 			need_weapon = true,
 			loopholes = {
-				-- РљСЂР°СѓС‡
+				-- Крауч
 				smart_covers_loophole_crouch_front_left.get_loophole	("crouch_front_left",	vector():set(-1,	0,	-0.7)),
 				smart_covers_loophole_crouch_front.get_loophole			("crouch_front",		vector():set(-1,	0,	0)),
 				smart_covers_loophole_crouch_front_right.get_loophole	("crouch_front_right",	vector():set(-1,	0,	0.7)),
 
-				-- РЎС‚РѕСЏ
+				-- Стоя
 				smart_covers_loophole_stand_front_left.get_loophole		("stand_front_left",	vector():set(-1,	0,	-0.7)),
 				smart_covers_loophole_stand_front_right.get_loophole	("stand_front_right",	vector():set(-1,	0,	0.7)),
 
-				-- Р›РµР¶Р°
+				-- Лежа
 			},
 
 
 			transitions = {
-			--' РђРЅРёРјР°С†РёРё РІС…РѕРґР° РІ Р±РѕР№РЅРёС†С‹
+			--' Анимации входа в бойницы
 			{
 				vertex0 = "",
 				vertex1 = "crouch_front_left",
@@ -116,7 +116,7 @@ function get_smart_cover()
 			},
 
 
-			--' РђРЅРёРјР°С†РёРё РїРµСЂРµС…РѕРґР°.
+			--' Анимации перехода.
 			{
 				vertex0 = "crouch_front",
 				vertex1 = "crouch_front_left",
@@ -478,7 +478,7 @@ function get_smart_cover()
 							}
 			},
 
-			--' РђРЅРёРјР°С†РёРё РІС‹С…РѕРґР° РёР· Р±РѕР№РЅРёС†.
+			--' Анимации выхода из бойниц.
 			{
 				vertex0 = "crouch_front_left",
 				vertex1 = "",

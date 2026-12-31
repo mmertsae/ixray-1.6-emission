@@ -1,117 +1,523 @@
 <?xml version="1.0" encoding="windows-1251" ?>
 <string_table>
-	<string id="csky_heavy_outfit_name">
-		<text>CS-3a body armor</text>
+
+	<!-- BANDIT -->
+	<string id="bandit_novice_outfit_name">
+		<text>Black leather jacket</text>
 	</string>
-	<string id="dolg_heavy_outfit_name">
-		<text>PSZ-9d Duty Armor</text>
+	<string id="bandit_novice_outfit_description">
+		<text>Bandit's traditional outfit. Provides the wearer with minimal protection against harmful effects - though it falls far short in the harsh conditions of the Zone.</text>
 	</string>
+
+	<string id="trenchcoat_outfit_name">
+		<text>Leather trench coat</text>
+	</string>
+	<string id="trenchcoat_outfit_description">
+		<text>A regular black leather trench coat. Has no special purpose other than to keep the wearer warm at night or protect him from a blind dog bite. Although the trench coat is not particularly comfortable, it is often used by bandits in the Zone - possibly due to its "cool" appearance.</text>
+	</string>
+
+	<string id="trenchcoat_outfit_brown_name">
+		<text>Veteran trench coat</text>
+	</string>
+	<string id="trenchcoat_outfit_brown_description">
+		<text>A simple leather trench coat with sewn-in armor plates - the outfit of choice for shady veterans. The protection still leaves much to be desired, but it looks damn good!</text>
+	</string>
+
+	<string id="bandit_outfit_name">
+		<text>Bandit suit</text>
+	</string>
+	<string id="bandit_outfit_description">
+		<text>Outfit of choice for the Mercenary faction, recently "liberated" by bandits. An extremely stripped-down, bandit-style version of this suit providing reduced protection across the board, while being not only less costly but also much easier to get ahold of.</text>
+	</string>
+
+	<string id="bandit_heavy_outfit_name">
+		<text>Bandit armored suit</text>
+	</string>
+	<string id="bandit_heavy_outfit_description">
+		<text>An upgraded version of the common bandit body armor. The vest incorporates the PSZ-9a series military body armor and many other upgrades to protect the wearer against anomalies and radiation.</text>
+	</string>
+
+	<string id="bandit_exo_outfit_name">
+		<text>Bandit exoskeleton</text>
+	</string>
+	<string id="bandit_exo_outfit_description">
+		<text>A standard exoskeleton modified by bandits to use lighter materials, which overall has reduced the weight of the suit. It is equipped with a second-generation night vision device and grants the wearer the ability to sprint.</text>
+	</string>
+
+	<!-- CLEAR SKY -->
+	<string id="csky_novice_outfit_name">
+		<text>Clear Sky leather jacket</text>
+	</string>
+
+	<string id="cs_light_outfit_name">
+		<text>CS-1 suit</text>
+	</string>
+	<string id="cs_light_outfit_description">
+		<text>Standard Clear Sky equipment. The suit offers limited protection against anomalies and other hazards, but is light and comfortable enough.</text>
+	</string>
+
+	<string id="cs_outfit_name">
+		<text>CS-2 suit</text>
+	</string>
+	<string id="cs_outfit_description">
+		<text>This suit was designed for search operations in areas with low anomalous activity. The use of high-quality materials improves its resistance to wear and tear.</text>
+	</string>
+
+	<string id="cs_heavy_outfit_name">
+		<text>CS-3a armored suit</text>
+	</string>
+	<string id="cs_heavy_outfit_description">
+		<text>This armored suit was developed for research expeditions. Special material treatments increase its resistance to anomalous effects. It has a high potential for upgrades.</text>
+	</string>
+
+	<string id="cs_heavy_2_outfit_name">
+		<text>CS-3b armored suit</text>
+	</string>
+	<string id="cs_heavy_2_outfit_description">
+		<text>Standard equipment of Clear Sky assault squads. A tactical helmet, military body armor, and an aramid-fabric suit with special treatment provide solid protection for the wearer. Equipped with a first-generation night vision device.</text>
+	</string>
+
+	<string id="cs_exo_outfit_name">
+		<text>Clear Sky exoskeleton</text>
+	</string>
+	<string id="cs_exo_outfit_description">
+		<text>Light exoskeleton of the Clear Sky faction. Reduced weight comes at the cost of protection, but this is offset by an additional built-in two-compartment artifact container. Equipped with a first-generation night vision device.</text>
+	</string>
+
+	<string id="cs_scientific_outfit_name">
+		<text>Clear Sky scientific suit</text>
+	</string>
+	<string id="cs_scientific_outfit_description">
+		<text>Clear Sky faction suit with a closed-cycle breathing system. The suit is relatively light and provides a high level of anomaly protection. Equipped with a second-generation night vision device.</text>
+	</string>
+
+	<string id="cs_stalker_outfit_name">
+		<text>Clear Sky Sunrise suit</text>
+	</string>
+	<string id="cs_stalker_outfit_description">
+		<text>Sunrise suit in the colors of the Clear Sky faction. Popular for its simplicity and upgrade potential.</text>
+	</string>
+
+	<!-- DUTY -->
+	<string id="dolg_novice_outfit_name">
+		<text>Duty leather jacket</text>
+	</string>
+
+	<string id="dolg_scientific_outfit_name">
+		<text>Duty scientific suit</text>
+	</string>
+	<string id="dolg_scientific_outfit_description">
+		<text>A wonderful protective suit for the Zone, mostly appreciated because it combines both excellent anomaly and bulletproofing qualities. It incorporates the PSZ-9d suit, a closed-cycle breathing system and an integrated system of anomalous field suppression. It provides quality bullet and splinter protection and is equipped with a third-generation night vision device.</text>
+	</string>
+
 	<string id="dolg_outfit_name">
-		<text>PS5-M Universal Protection</text>
+		<text>Duty suit</text>
 	</string>
+	<string id="dolg_outfit_description">
+		<text>This modern version of the Duty bodysuit is better suited for stalkers who are used to or prefer lightweight suits. Unlike the PSZ series, this suit also provides good protection against anomalies.</text>
+	</string>
+
+	<string id="dolg_heavy_outfit_name">
+		<text>Duty armored suit</text>
+	</string>
+	<string id="dolg_heavy_outfit_description">
+		<text>This early model of the Duty bodysuit is based on the Spetsnaz PSZ-9 body armor and modified for use in the Zone. The suit is capable of stopping a rifle bullet, however this level of protection comes at the cost of its weight, bulkiness and virtually non-existent anomaly protection. The suit can be upgraded with a special combat support system.</text>
+	</string>
+
+	<string id="dolg_radiation_outfit_name">
+		<text>Duty heavy armored suit</text>
+	</string>
+	<string id="dolg_radiation_outfit_description">
+		<text>One of the best personal protective sets. It consists of three components - a tactical helmet, a heavy armored vest, and a reinforced suit. The vest is made of multiple thick Kevlar layers and can be upgraded with titanium or steel plates. Equipped with a second-generation night vision device.</text>
+	</string>
+
+	<string id="dolg_exo_outfit_name">
+		<text>Duty exoskeleton</text>
+	</string>
+	<string id="dolg_exo_outfit_description">
+		<text>Duty's exoskeleton uses heavier materials to improve bullet resistance over that of others. This version of the exoskeleton, though heavy, makes one feel like a tank. The only drawback is the weak anomaly protection provided by the armor. Equipped with a second-generation night vision device.</text>
+	</string>
+
+	<!-- ECOLOGIST -->
+	<string id="ecolog_outfit_orange_name">
+		<text>SSP-99 protection suit</text>
+	</string>
+	<string id="ecolog_outfit_orange_description">
+		<text>The SSP-99 chemical protection suit is specially designed by the Ecologists for use in the Zone. The suit has an integrated air-filtering and air-conditioning system; it is also heat- and electricity-resistant and provides good protection from radiation and anomalies. It is not designed for combat, so it provides little bullet and splinter protection.</text>
+	</string>
+
+	<string id="ecolog_outfit_green_name">
+		<text>SSP-99M protection suit</text>
+	</string>
+	<string id="ecolog_outfit_green_description">
+		<text>The SSP-99M chemical protection suit is specially designed for scientific expeditions into the Zone. The SSP-99M is a high-quality modified SSP-99 suit. It provides increased body protection from bullets and splinters, as it was designed for guards working with scientific expeditions.</text>
+	</string>
+
+	<string id="ecologist_guard_outfit_name">
+		<text>Ecologist guard suit</text>
+	</string>
+	<string id="ecologist_guard_outfit_description">
+		<text>A successful combination of rubberized fabric and solid ceramic-organic armor panels. Built on the stalker Sunrise suit for scientific personnel.</text>
+	</string>
+
+	<string id="ecologist_guard_nbc_outfit_name">
+		<text>Ecologist guard NBC suit</text>
+	</string>
+	<string id="ecologist_guard_nbc_outfit_description">
+		<text>The Ecologist NBC suit version. Equipped with a GP-5 gas mask adapted for use with a closed-cycle breathing system. Serves as a budget alternative to expensive research suits.</text>
+	</string>
+
+	<!-- FREEDOM -->
+	<string id="svoboda_novice_outfit_name">
+		<text>Freedom leather jacket</text>
+	</string>
+
+	<string id="svoboda_light_outfit_name">
+		<text>Wind of Freedom</text>
+	</string>
+	<string id="svoboda_light_outfit_description">
+		<text>This lightweight Freedom bodysuit's fabric is treated with "Horizon", a special solution developed by the faction by trial and error to increase resistance to anomalies.</text>
+	</string>
+	
+	<string id="svoboda_outfit_name">
+		<text>Guardian of Freedom</text>
+	</string>
+	<string id="svoboda_outfit_description">
+		<text>A modern Freedom model more suitable to new stalker recruits who are used to simpler suits. Unlike the PSZ series, this variation provides decent protection from anomalies and minimal protection from bullets.</text>
+	</string>
+
+	<string id="svoboda_heavy_outfit_name">
+		<text>Sentinel of Freedom</text>
+	</string>
+	<string id="svoboda_heavy_outfit_description">
+		<text>This stalker bodysuit with reinforced body armor made by Freedom craftsmen represents a good compromise between combat and anomaly protection. The built-in body armor comprises armor plating and ten Kevlar layers, capable of stopping a pistol bullet. The suit uses the relatively expensive Sovereign compound for anomaly protection.</text>
+	</string>
+
+	<string id="svoboda_radiation_outfit_name">
+		<text>Freedom armored suit</text>
+	</string>
+	<string id="svoboda_radiation_outfit_description">
+		<text>One of the best personal protective sets. It consists of three components - a tactical helmet, a heavy armored vest, and a reinforced suit. The vest is made of multiple thick Kevlar layers and can be upgraded with titanium or steel plates. Equipped with a first-generation night vision device.</text>
+	</string>
+
+	<string id="svoboda_exo_outfit_name">
+		<text>Freedom exoskeleton</text>
+	</string>
+	<string id="svoboda_exo_outfit_description">
+		<text>An upgraded version of a regular exoskeleton. The use of lighter materials allowed the designers to reduce the suit's weight and with Freedom's usual trademark of high-quality anomaly protection, the only thing that suffers is its overall armor and impact. Allows the wearer to sprint and is equipped with a first-generation night vision device.</text>
+	</string>
+
+	<string id="svoboda_scientific_outfit_name">
+		<text>Freedom scientific suit</text>
+	</string>
+	<string id="svoboda_scientific_outfit_description">
+		<text>Produced by Freedom especially for research in the Zone. The closed-cycle breathing system and specially treated materials provide excellent protection against harmful radiation and anomalous effects. However, the built-in body armor isn't the best and can break somewhat easily, so it is not suitable for active hostilities. Equipped with a second-generation night vision device.</text>
+	</string>
+
+	<!-- LONER -->
+	<string id="novice_outfit_name">
+		<text>Leather jacket</text>
+	</string>
+	<string id="novice_outfit_description">
+		<text>A standard leather jacket, nothing special. The leather offers minor protection against wild animal claws, but is completely useless against anomalies and radiation.</text>
+	</string>
+
+	<string id="stalker_outfit_name">
+		<text>Sunrise suit</text>
+	</string>
+	<string id="stalker_outfit_description">
+		<text>This DIY stalker bodysuit is a combination of twin-layered rubberized cloth with Plexiglas lining and built-in body armor. Despite the fact that the body armor is often strained by anything beyond even pistol bullets, the suit enjoys great popularity due to its low cost and modification potential.</text>
+	</string>
+
+	<string id="radiation_outfit_name">
+		<text>Armored suit</text>
+	</string>
+	<string id="radiation_outfit_description">
+		<text>One of the best personal protective sets. It consists of three components - a tactical helmet, a heavy armored vest, and a reinforced suit. The vest is made of multiple thick Kevlar layers and can be upgraded with titanium or steel plates. Equipped with a first-generation night vision device.</text>
+	</string>
+
 	<string id="exo_outfit_name">
 		<text>Exoskeleton</text>
 	</string>
-	<string id="military_outfit_name">
-		<text>Bulat armored suit</text>
+	<string id="exo_outfit_description">
+		<text>An experimental sample of an exoskeleton that was never mass-produced due to extraordinary cost and design flaws. Despite this, it is in demand due to its ability to take on the weight of all carried equipment, and therefore small batches are made in underground facilities outside of Ukraine. Allows the wearer to sprint and is equipped with a first-generation night vision device.</text>
 	</string>
-	<string id="mp_exo_outfit_description">
-		<text>This exoskeleton provides outstanding protection against bullet and fragmentation damage at the cost of mobility.  Vulnerable to armor-piercing rounds.</text>
+
+	<string id="nbc_outfit_name">
+		<text>NBC suit</text>
 	</string>
-	<string id="mp_exo_outfit_name">
-		<text>Exoskeleton</text>
+	<string id="nbc_outfit_description">
+		<text>The NBC suit is an advanced version of the standard Sunrise suit. It is composed of a CBRN suit with a Kevlar vest. Features a field-made closed-cycle breathing system with GP-5 gas mask.</text>
 	</string>
-	<string id="mp_military_outfit_description">
-		<text>A military armored suit made for assault operations. Provides outstanding protection against full metal jacket rounds and fragmentation damage without reducing the wearer's mobility. Vulnerable to armor-piercing rounds.</text>
-	</string>
-	<string id="mp_military_outfit_name">
-		<text>Military armored suit</text>
-	</string>
-	<string id="novice_outfit_description">
-		<text>A regular black leather trench coat. Has no special purpose other than to keep the wearer warm at night or protect him from a blind dog bite. Although the trench coat is not particularly comfortable, it is often used by bandits in the Zone - either because it allows them to hide in the dark or simply due to its "cool" appearance.</text>
-	</string>
-	<string id="novice_outfit_name">
-		<text>Leather trench coat</text>
-	</string>
+
 	<string id="scientific_outfit_name">
-		<text>SEVA bodysuit</text>
+		<text>SEVA suit</text>
 	</string>
+	<string id="scientific_outfit_description">
+		<text>This suit, produced by one of Kiev's Defense Research Institutes, is a great alternative to home-made stalker suits. The anomaly and radiation protection system is second to none. Fully upgradeable, this bodysuit is the equipment of choice for many experienced stalkers. Equipped with a second-generation night vision device.</text>
+	</string>
+
+	<string id="scientific_heavy_outfit_name">
+		<text>Heavy SEVA suit</text>
+	</string>
+	<string id="scientific_heavy_outfit_description">
+		<text>A modified SEVA suit with heavier emphasis on body armor. The anomaly protection features have slightly suffered due to this change of priorities. Equipped with a second-generation night vision device.</text>
+	</string>
+
+	<string id="exo_proto_outfit_name">
+		<text>Sunrise field-made exoskeleton</text>
+	</string>
+	<string id="exo_proto_outfit_description">
+		<text>A standard Sunrise bodysuit fitted into an old military-grade exoskeleton. Offers the same amount of protection as a standard Sunrise, but with greatly increased carrying capacity, while also allowing the wearer to sprint. Where the hell did you find this?</text>
+	</string>
+
+	<!-- MERCENARY -->
+	<string id="merc_scientific_outfit_name">
+		<text>Mercenary scientific suit</text>
+	</string>
+	<string id="merc_scientific_outfit_description">
+		<text>Suit for mercenaries who often work in or near anomalous areas. Features a closed-cycle protection system with a built-in anomalous field suppression system. It provides good protection from bullets and shrapnel, but not enough for large-scale hostilities. Equipped with a second-generation night vision device.</text>
+	</string>
+
+	<string id="merc_outfit_name">
+		<text>Mercenary suit</text>
+	</string>
+	<string id="merc_outfit_description">
+		<text>Outfit of choice for the Mercenary faction. Its design is based on the suit used by the special forces of Western armies. Due to a special treatment of the fabric, the armor has a strengthened stability during the physical movement of its plates.</text>
+	</string>
+
+	<string id="merc_radiation_outfit_name">
+		<text>Mercenary armored suit</text>
+	</string>
+	<string id="merc_radiation_outfit_description">
+		<text>One of the best personal protective sets. It consists of three components - a tactical helmet, a heavy armored vest, and a reinforced suit. The vest is made of multiple thick Kevlar layers and can be upgraded with titanium or steel plates. Equipped with a second-generation night vision device.</text>
+	</string>
+
+	<string id="merc_exo_outfit_name">
+		<text>Merc exoskeleton</text>
+	</string>
+	<string id="merc_exo_outfit_description">
+		<text>An experimental sample of the exoskeleton often worn by veterans of the Mercenary faction. Repainted in the faction's typical colors. Equipped with a second-generation night vision device.</text>
+	</string>
+
+	<!-- MONOLITH -->
+	<string id="monolith_scientific_outfit_name">
+		<text>Monolith scientific suit</text>
+	</string>
+	<string id="monolith_scientific_outfit_description">
+		<text>The Monolith scientific suit includes a flak vest of unknown origin and also features unique modifications for greater resistance to radiation. The anomaly protection system has been upgraded to match the SEVA bodysuit. Equipped with a second-generation night vision device.</text>
+	</string>
+
+	<string id="monolith_outfit_name">
+		<text>Monolith suit</text>
+	</string>
+	<string id="monolith_outfit_description">
+		<text>Standard body armor worn by the Monolith faction. While many variants exist to improve their scientific or combat abilities, this model is the most basic.</text>
+	</string>
+
+	<string id="monolith_radiation_outfit_name">
+		<text>Monolith armored suit</text>
+	</string>
+	<string id="monolith_radiation_outfit_description">
+		<text>One of the best personal protective sets. It consists of three components - a tactical helmet, a heavy armored vest, and a reinforced suit. The vest is made of multiple thick Kevlar layers and can be upgraded with titanium or steel plates. Equipped with a first-generation night vision device.</text>
+	</string>
+
+	<string id="monolith_exo_outfit_name">
+		<text>Monolith exoskeleton</text>
+	</string>
+	<string id="monolith_exo_outfit_description">
+		<text>Painted in Monolith colors, this exoskeleton includes a flak vest of unknown origin and also features unique modifications creating a slight resistance to radiation. Equipped with a first-generation night vision device.</text>
+	</string>
+
+	<string id="monolith_nbc_outfit_name">
+		<text>Monolith NBC suit</text>
+	</string>
+	<string id="monolith_nbc_outfit_description">
+		<text>The Monolith NBC suit version. Equipped with a GP-5 gas mask adapted for use with a closed-cycle breathing system and provides the wearer with a fairly high level of anomaly protection.</text>
+	</string>
+
+	<!-- SOLDIER -->
+	<string id="soldier_outfit_name">
+		<text>Soldier uniform</text>
+	</string>
+	<string id="soldier_outfit_description">
+		<text>A poor protective outfit contracted by government bureaucrats outsourcing to the lowest bidder. It slightly increases bullet, shrapnel and bite protection. For the soldiers serving in the Zone, it is as good as walking naked amidst rifle bullets and anomalies.</text>
+	</string>
+
 	<string id="specops_outfit_name">
-		<text>Berill-5M armored suit</text>
+		<text>Soldier suit</text>
 	</string>
+	<string id="specops_outfit_description">
+		<text>This item comprises military PS5 series body armor with beryllium coating modified for use in the Zone. Designed for assault operations in highly radioactive areas, it is ineffective in areas of high anomalous activity. The suit makes its way to stalkers through the military, who exchange it for loot.</text>
+	</string>
+
+	<string id="military_outfit_name">
+		<text>Soldier armored suit</text>
+	</string>
+	<string id="military_outfit_description">
+		<text>This modern military armored suit is designed for assault operations in anomalous areas. It comprises a PSZ-12p heavy military armored suit, built-in compensation suit, and an anomalous protection bodysuit. The armor provides excellent protection against bullet and fragmentation damage, without greatly reducing the wearer's mobility.</text>
+	</string>
+
+	<string id="commander_outfit_name">
+		<text>Soldier commander armored suit</text>
+	</string>
+	<string id="commander_outfit_description">
+		<text>This Skat-9M bulletproof military suit is designed for assault operations in areas of anomalous activity. It includes a PSZ-12p heavy military bulletproof suit and an integrated compensation suit. It provides perfect protection from bullets and splinters and it doesn't decrease the soldier's mobility. It has a balanced system of anomaly protection.</text>
+	</string>
+
+	<string id="military_exo_outfit_name">
+		<text>Military exoskeleton</text>
+	</string>
+	<string id="military_exo_outfit_description">
+		<text>The Military variant of the exoskeleton uses heavier materials to improve bullet resistance. This version of the exoskeleton, though heavy, makes one feel like a tank. The only drawback is the weak anomaly protection provided. Allows the wearer to sprint and is equipped with a second-generation night vision device.</text>
+	</string>
+
+	<!-- HELMET -->
 	<string id="st_helm_battle">
 		<text>Sphere M12 helmet</text>
 	</string>
 	<string id="st_helm_battle_descr">
-		<text>An aluminum/titanium helmet with a cloth exterior that comes with pockets for additional steel armor pieces and an armor face mask. Sphere M12 is normally used as part of a combination that includes PSZ series Spetsnaz body armor. Quite popular in the Zone thanks to its respirator and built-in first generation night vision device, as well as providing the maximum head protection possible. Comes with electronics slots.</text>
+		<text>An aluminum/titanium helmet with a cloth exterior that comes with pockets for additional steel armor pieces and an armored face mask. The Sphere M12 is normally used as part of a combination that includes PSZ series Spetsnaz body armor. Quite popular in the Zone thanks to its respirator and built-in second-generation night vision device, as well as providing the maximum head protection possible.</text>
 	</string>
+
 	<string id="st_helm_hardhat">
 		<text>Steel helmet</text>
 	</string>
 	<string id="st_helm_hardhat_descr">
 		<text>A desperately outdated steel army helmet without any additions. Provides no protection against anomalies or radiation, but can deflect bullets. This helmet was never particularly popular in the Zone, except for use in brief armed conflicts between factions.</text>
 	</string>
+
 	<string id="st_helm_protective">
 		<text>Screen helmet</text>
 	</string>
 	<string id="st_helm_protective_descr">
-		<text>A light helmet with an airtight visor intended for protection from anomalies. Judging by the design, the helmet is made by the same Defense Research Institutes as the SEVA bodysuit. Its intended use may very well be in combination with military suits for operations in highly anomalous areas. </text>
+		<text>A light helmet with an airtight visor intended for protection against anomalies. Judging by the design, the helmet is made by the same Defense Research Institutes as the SEVA suit. Its intended use may very well be in combination with military suits for operations in highly anomalous areas.</text>
 	</string>
+
 	<string id="st_helm_respirator">
 		<text>Gas mask</text>
 	</string>
 	<string id="st_helm_respirator_descr">
 		<text>A regular plastic and rubber gas mask, used for filtering air for radioactive particles and poisonous substances. Widely used by rookies and veterans of all factions due to its universal functionality. Does not provide any physical protection.</text>
 	</string>
+
+	<string id="st_helm_respirator_mask">
+		<text>Respirator</text>
+	</string>
+	<string id="st_helm_respirator_mask_descr">
+		<text>A regular plastic and rubber respirator, used to protect the wearer from inhaling harmful dusts, fumes, vapors or gases. Widely used by rookies and veterans of all factions due to its universal functionality. Does not provide any physical protection.</text>
+	</string>
+
+	<string id="st_helm_respirator_old">
+		<text>Old gas mask</text>
+	</string>
+	<string id="st_helm_respirator_old_descr">
+		<text>A regular plastic and rubber gas mask, used for filtering air for radioactive particles and poisonous substances. This older model is still widely used by rookies and veterans of all factions due to its universal functionality and cheap price. Does not provide any physical protection.</text>
+	</string>
+
+	<string id="st_helm_respirator_s10">
+		<text>S10 gas mask</text>
+	</string>
+	<string id="st_helm_respirator_s10_descr">
+		<text>The S10 CBRN Respirator is a military gas mask that was formerly used within all branches of the British Armed Forces. Widely used by mercenaries in the Zone.</text>
+	</string>
+
 	<string id="st_helm_tactic">
 		<text>Tactical helmet</text>
 	</string>
 	<string id="st_helm_tactic_descr">
-		<text>A Western model of a tactical helmet that lacks camouflage. It is not known how it made its way into the Zone. The helmet is designed to provide a squad leader with strategic superiority over the enemy via its many scanners and satellite communications devices, which have not been installed in this particular helmet. Comes with multi-layered Kevlar protection and armored elements to protect electronic components. Includes a respirator and a first generation night vision device.</text>
+		<text>A Western model of a tactical helmet, it is not known how it made its way into the Zone. The helmet is designed to provide a squad leader with strategic superiority over the enemy via its many scanners and satellite communications devices, which have not been installed in this particular helmet. Comes with multi-layered Kevlar protection and armored elements to protect electronic components. Includes a respirator and a first-generation night vision device.</text>
 	</string>
-	<string id="stalker_outfit_name">
-		<text>Sunrise bodysuit</text>
+
+	<string id="st_helm_tactic_2">
+		<text>Tactical M12 helmet</text>
 	</string>
-	<string id="svoboda_heavy_outfit_name">
-		<text>Freedom Guard bodysuit</text>
+	<string id="st_helm_tactic_2_descr">
+		<text>An aluminum/titanium helmet with an armor face mask and a cloth exterior that comes with pockets for additional steel armor pieces providing the maximum head protection possible. The Tactical M12 is normally used as part of a combination that includes PSZ series Spetsnaz body armor. It is quite rare in the Zone thanks to its limited production. It comes with a built-in second-generation night vision device.</text>
 	</string>
-	<string id="svoboda_light_outfit_description">
-		<text>This lightweight stalker bodysuit is made by Freedom craftsmen. The suit's fabric is treated with Horizon, a special solution developed by the faction by trial and error to increase resistance to anomalies. Like the Sunrise suit, the Wind of Freedom comes with built-in body armor and artifact containers.</text>
+
+	<!-- MISC -->
+	<string id="stalker_outfit_prizrak_name">
+		<text>Ghost's Sunrise suit</text>
 	</string>
-	<string id="svoboda_light_outfit_name">
-		<text>Wind of Freedom bodysuit</text>
+	<string id="stalker_outfit_prizrak_description">
+		<text>This is an enhanced version of the Sunrise suit. Extended anomalous exposure has altered the molecular structure of the suit's fabric, generating a field that enhances physiological stability and accelerates wound healing. The suit belonged to a stalker known as Ghost.</text>
 	</string>
-	<string id="dolg_outfit_description">
-		<text>This modern version of the Duty bodysuit is better suited for stalker recruits who are used to lightweight suits. Unlike the PSZ series, this suit provides good protection against anomalies while also being capable of stopping a pistol bullet. The suit cannot be modified with an artifact container, but may be upgraded with a combat support system instead.</text>
+
+	<string id="bar_guard_outfit_name">
+		<text>Bar guard uniform</text>
 	</string>
-	<string id="military_outfit_description">
-		<text>This modern military armored suit is designed for assault operations in anomalous areas. Comprises a PSZ-12p heavy military armored suit, built-in compensation suit, and an anomalous protection bodysuit. The armor provides excellent protection against bullet and fragmentation damage, without greatly reducing the wearer's mobility. Does not come with an artifact container.</text>
+	<string id="bar_guard_outfit_description">
+		<text>The uniform used by guards in and around the 100 Rads bar. Its design is based on the outfit used by mercenaries around the Zone. Due to a special treatment of the fabric, the armor has much strengthened stability to offset the physical movement of its plates. Its protective properties are slightly better than those of the PSZ-7 military bulletproof suits.</text>
 	</string>
-	<string id="mp_scientific_outfit_description">
-		<text>This bodysuit, intended for conducting research in the Zone, combines a closed-cycle respiratory module and an external isolation coating, resulting in excellent protection from anomalies. Due to poor protection from physical impact, the suit is not a good defense against bullet and fragmentation damage. Comes with a built-in artifact transportation container.</text>
+
+	<string id="halo_outfit_name">
+		<text>Enhanced Assault Armor "Mjolnir"</text>
 	</string>
-	<string id="scientific_outfit_description">
-		<text>This suit, produced by one of Kiev's Defense Research Institutes, is a great alternative to homemade stalker suits. While its built-in body armor can only stop a pistol round, the anomaly and radiation protection system is second to none. Fully upgradeable and boasting two built-in artifact containers, this bodysuit is the equipment of choice for many experienced stalkers.</text>
+	<string id="halo_outfit_description">
+		<text>Enhanced Assault Armor "Mjolnir" (Generation 2) - a system-wide extensive update of the "Mjolnir" armor created after the end of the Human-Covenant War. Equipped with a third-generation night vision device.</text>
 	</string>
-	<string id="specops_outfit_description">
-		<text>This item comprises military PS5 series body armor with beryllium sputter modified for use in the Zone. Designed for assault operations in highly radioactive areas, it is ineffective in areas of high anomalous activity. The suit makes its way to stalkers through the military, who exchange it for loot. Does not come with an artifact container.</text>
+
+	<string id="isg_outfit_name">
+		<text>UNISG outfit</text>
 	</string>
-	<string id="stalker_outfit_description">
-		<text>This DIY stalker bodysuit is a combination of a bodysuit of twin-layered rubberized cloth with plexiglass lining and built-in body armor. Despite the fact that the body armor is incapable of protecting the wearer from even pistol bullets, the suit enjoys great popularity due to its low cost and modification potential. Comes with built-in artifact containers.</text>
+	<string id="isg_outfit_description">
+		<text>This bodysuit combines twin-layered rubberized cloth with Plexiglas lining and built-in body armor. Created specifically for members of the now defunct United Nations International Scientific Group, this suit is modeled after the popular Sunrise suit.</text>
 	</string>
-	<string id="svoboda_heavy_outfit_description">
-		<text>This stalker bodysuit with reinforced body armor made by Freedom craftsmen represents a good compromise between combat and anomaly protection. The built-in body armor comprises armor plating and ten Kevlar layers, capable of stopping a pistol bullet. The suit uses the relatively expensive Sovereign compound for anomaly protection. Comes with an artifact container.</text>
+
+	<string id="isg_scientific_outfit_name">
+		<text>UNISG SEVA suit</text>
 	</string>
-	<string id="dolg_heavy_outfit_description">
-		<text>This early model of the Duty bodysuit is the Spetsnaz PSZ-9 body armor modified for the Zone. The suit is capable of stopping a rifle bullet, however, this level of protection comes at the cost of its weight, bulkiness and virtually non-existent anomaly protection. The suit cannot be modified with an artifact container, but may be upgraded with a combat support system.</text>
+	<string id="isg_scientific_outfit_description">
+		<text>A suit once worn by brave UNISG scientists who ventured into the Zone's most anomalous areas. It provides good protection from bullets and shrapnel, but not enough for large-scale hostilities. Equipped with a third-generation night vision device.</text>
 	</string>
-	<string id="csky_heavy_outfit_description">
-		<text>Once used as standard by Clear Sky assault squads, after the faction’s elimination this armor serves as a reminder that even an excellent protective bodysuit cannot guarantee you safety this side of the perimeter. The armor is capable of stopping a pistol bullet, while the wearer is also well protected from anomalies. Comes with a built-in artifact container.</text>
+
+	<string id="st_helm_facemask">
+		<text>Mask</text>
 	</string>
-	<string id="exo_outfit_description">
-		<text>An experimental sample of a military exoskeleton. Was never mass-produced due to extraordinary cost and some design flaws. Despite this, it is in demand due to its ability to take on the weight of all carried equipment, and therefore small batches are made in underground facilities outside Ukraine. Comes with a built-in artifact container.</text>
+	<string id="st_helm_facemask_descr">
+		<text>A piece of cloth for covering one's mouth. Protects wearer from inhaling dust. You should probably invest in a respirator.</text>
 	</string>
-	<string id="mp_scientific_outfit_name">
-		<text>SEVA bodysuit</text>
+
+	<string id="exo_uniq_outfit_name">
+		<text>Exoskeleton "Titan"</text>
 	</string>
+
+	<string id="exo_uniq_outfit_description">
+		<text>The name speaks for itself: this is the best protection in the Zone against any physical impact, and it is in no way inferior to the SEVA series of suits in terms of protection against anomalous effects. Its appearance immediately reveals that it combines the features of the SKAT-9M and Exoskeleton suits, as well as the M12 tactical helmet. Of course, it also has its drawbacks: it is rare, expensive, and costly to repair. Only a few people have access to this suit, and even fewer have the opportunity to purchase it. Allows the wearer to sprint and is equipped with a third-generation night vision device.</text>
+	</string>
+
+	<string id="ecolog_outfit_uniq_name">
+		<text>SSP-100M "Universal"</text>
+	</string>
+
+	<string id="ecolog_outfit_uniq_description">
+		<text>A unique protective suit that incorporates the best qualities of the SEVA-M and SSP-99M suits. Outwardly, it is very similar to the SEVA series of suits, but has a number of differences. It is extremely difficult to obtain such a suit for several reasons: high cost and complexity of production, as well as the significant time required for manufacturing. It is not known for certain who exactly is behind the creation of this suit, but one thing is certain: its creator has "golden hands" and perfectly understands the essence of a "universal research" suit. Few people have access to this suit, and only a handful have the opportunity to purchase it. Equipped with a third-generation night vision device.</text>
+	</string>
+	
+	<string id="st_max_weight">
+		<text>Total carry weight</text>
+	</string>
+	<string id="st_max_artefact">
+		<text>Total artifact containers</text>
+	</string>	
+	<string id="st_max_restore_health">
+		<text>Health restoration</text>
+	</string>	
+	<string id="st_nightvision">
+		<text>Installed NVD</text>
+	</string>
+	<string id="st_nightvision_1">
+		<text>1st generation</text>
+	</string>
+	<string id="st_nightvision_2">
+		<text>2nd generation</text>
+	</string>
+	<string id="st_nightvision_3">
+		<text>3rd generation</text>
+	</string>
+	<string id="st_nightvision_none">
+		<text>none</text>
+	</string>	
+
 </string_table>

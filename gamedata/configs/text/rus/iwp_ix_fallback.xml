@@ -1,0 +1,1396 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+<string id="st_dyn_news_gossip_buy_1_1">
+		<text>Я думаю, %s меня наколол. %s по такой цене - это вообще охренеть!</text>
+	</string>
+<string id="st_dyn_news_gossip_buy_1_2">
+		<text>Когда %s обновит ассортимент товаров? %s есть хотя бы у других торговцев?</text>
+	</string>
+<string id="st_dyn_news_gossip_buy_1_3">
+		<text>Если кто не в курсе - %s сегодня в хорошем настроении. %s по вполне приемлемой цене.</text>
+	</string>
+<string id="st_dyn_news_gossip_buy_1_4">
+		<text>Я разорюсь, если %s поднимет цены.</text>
+	</string>
+<string id="st_dyn_news_gossip_buy_2_1">
+		<text>%s сегодня по слишком высокой цене... Вот невезуха.</text>
+	</string>
+<string id="st_dyn_news_gossip_buy_2_2">
+		<text>%s где-нибудь есть в продаже? %s сказал, что у него нет.</text>
+	</string>
+<string id="st_dyn_news_gossip_buy_2_3">
+		<text>Чёрт... %s сегодня мне не по карману.</text>
+	</string>
+<string id="st_dyn_news_gossip_buy_2_4">
+		<text>%s! Вот это находка! И даже не надейтесь найти мой тайник.</text>
+	</string>
+<string id="st_af-drops_descr">
+		<text>Формируется аномалией «Жарка» при высоких температурах. Внешне выглядит как почерневшее каплевидное образование с глянцевой поверхностью, покрытое трещинами.</text>
+	</string>
+<string id="mutant_chimera_cogot_description">
+		<text>Зуб из пасти химеры. Как известно, химеры меняют зубы на протяжении всей своей жизни, из-за чего их часто находят сломанными или изношенными и не особо ценят.</text>
+	</string>
+<string id="mutant_chimera_cogot">
+		<text>Зуб химеры</text>
+	</string>
+<string id="mutant_controller_brain_description">
+		<text>Мозг контролёра высоко развит и наделён способностью овладевать умами других существ. Именно поэтому он так ценится учёными. Можно продать гораздо дороже, чем любой другой трофей.</text>
+	</string>
+<string id="mutant_controller_brain">
+		<text>Мозг контролёра</text>
+	</string>
+<string id="csky_light_novice_outfit_name">
+		<text>Бронежилет ЧН-1</text>
+	</string>
+<string id="csky_light_novice_outfit_description">
+		<text>Стандартная экипировка штурмовых отрядов «Чистого неба». Достаточно эффективно защищает от пистолетных пуль и осколков. Неэффективен против аномальных и других воздействий. Снабжён встроенным контейнером для артефактов.</text>
+	</string>
+<string id="csky_light_outfit_name">
+		<text>Бронежилет ЧН-2</text>
+	</string>
+<string id="csky_light_outfit_description">
+		<text>Данный бронежилет разрабатывался для проведения поисковых операций в областях с низкой аномальной активностью. Использование довольно качественных материалов повысило устойчивость к износу. Снабжён контейнером для артефактов.</text>
+	</string>
+<string id="csky_medium_outfit_name">
+		<text>Бронежилет ЧН-3а</text>
+	</string>
+<string id="csky_medium_outfit_description">
+		<text>Данный бронекостюм разрабатывался для проведения исследовательских экспедиций, поэтому снабжён двумя контейнерами для артефактов. Также использование специальной пропитки материалов повысило устойчивость к аномальным воздействиям.</text>
+	</string>
+<string id="csky_heavy_outfit_name">
+		<text>Бронежилет ЧН-3б</text>
+	</string>
+<string id="csky_heavy_outfit_description">
+		<text>Штатная экипировка штурмовых отрядов «Чистого неба». Бронежилет способен остановить пистолетную пулю, комбинезон из арамидной ткани с особой пропиткой обеспечивает хорошую защиту от аномальных воздействий. Снабжён встроенным контейнером для артефактов.</text>
+	</string>
+<string id="ecolog_outfit_orn_name">
+		<text>Комбинезон ССП-99 «Эколог»</text>
+	</string>
+<string id="ecolog_outfit_orn_description">
+		<text>Защитный костюм ССП-99 создан для работы в условиях Зоны. Используется экспедициями учёных и сотрудничающих с ними сталкеров-экологов. Встроенная система фильтрации воздуха и кондиционирования. Не рассчитан на ведение боевых действий, поэтому не обеспечивает надежной защиты от пуль или осколков. Оснащается двумя контейнерами для артефактов.</text>
+	</string>
+<string id="ecolog_outfit_grn_name">
+		<text>Защитный комбинезон ССП-99М</text>
+	</string>
+<string id="ecolog_outfit_grn_description">
+		<text>Высококачественный модифицированный вариант комбинезона ССП-99. Добавлены керамико-органопластиковые бронепанели для защиты торса от пулевых и осколочных повреждений. Предназначен для экипировки охраны научных экспедиций. Оснащается двумя контейнерами для артефактов.</text>
+	</string>
+<string id="svoboda_heavy_outfit_2_name">
+    		<text>ПС4-5М «Свобода» М2</text>
+  	</string>
+<string id="svoboda_heavy_outfit_2_description">
+    		<text>Модернизированная версия комбинезона Свободы. Средний армейский бронежилет плюс накладные усиливающие циркониевые элементы дают неплохую защиту от автоматных пуль и осколков на различных дистанциях. Материал костюма состоит из двух слоёв: специально обработанной кожи и арамидной ткани «Twaron». Даёт некоторую защиту от различных аномальных воздействий и радиации. Оснащен контейнером для артефактов.</text>
+  	</string>
+<string id="merc_novice_outfit_name">
+		<text>Форма рекрута</text>
+	</string>
+<string id="monolith_novice_outfit_name">
+		<text>Одеяние послушника</text>
+	</string>
+<string id="banditmerc_outfit_name">
+		<text>Бандитский комбинезон</text>
+	</string>
+<string id="banditmerc_outfit_description">
+		<text>Трофейный или украденный со складов комбинезон наёмников. Бандитский вариант данного костюма быстрее изнашивается, предоставляя менее адекватную защиту по всем характеристикам, однако, стоит намного дешевле, да и овладеть им гораздо проще.</text>
+	</string>
+<string id="military_novice_outfit_name">
+		<text>Обмундирование призывника</text>
+	</string>
+<string id="st_helm_m40">
+		<text>Противогаз М40</text>
+	</string>
+<string id="st_helm_m40_descr">
+		<text>Данный противогаз - результат программы разработки преемника защитных масок серии М-17, возвращающийся к стандартной конструкции с внешним боковым расположением фильтров. Основное нововведение - фильтр может устанавливаться как слева, так и справа. Снабжён питьевой системой. Неэффективен при недостатке кислорода и в присутствии аммиака. Не защищает от аномальной активности, однако имеет неплохую пулестойкость. Часто идет в комплекте с комбинезонами наёмников.</text>
+	</string>
+<string id="ammo-11.43x23-fmj">
+		<text>Патроны .45 ACP</text>
+	</string>
+<string id="ammo-11.43x23-fmj_descr">
+		<text>Патрон калибра .45 с оболочечной пулей остаётся популярным уже более сотни лет. Тяжёлая пуля при относительно слабом пороховом заряде летит с не слишком большой скоростью, но обладает значительным останавливающим действием.</text>
+	</string>
+<string id="ammo-11.43x23-fmj_s">
+		<text>.45 ACP</text>
+	</string>
+<string id="ammo-11.43x23-hydro">
+		<text>Патроны .45 ACP Hydroshock</text>
+	</string>
+<string id="ammo-11.43x23-hydro_descr">
+		<text>Нестандартный тип патрона для калибра .45 ACP - полуоболочечная пуля с экспансивной выемкой и стальным сердечником. Этой комбинации полуоболочечной экспансивной и бронебойной пуль свойственны как все достоинства, так и все недостатки обоих типов.</text>
+	</string>
+<string id="ammo-11.43x23-hydro_s">
+		<text>.45 Hydro</text>
+	</string>
+<string id="ammo-12x70-buck">
+		<text>Патроны 12х70 дробь</text>
+	</string>
+<string id="ammo-12x70-buck_descr">
+		<text>Обычный патрон 12-го калибра, снаряжённый дробью диаметром 6 мм. На близких дистанциях обладает огромным убойным и останавливающим действием. Предназначен для стрельбы только из гладкоствольного оружия.</text>
+	</string>
+<string id="ammo-12x70-buck_s">
+		<text>12х70 др</text>
+	</string>
+<string id="ammo-12x76-zhekan">
+		<text>Патроны 12x76 жекан</text>
+	</string>
+<string id="ammo-12x76-zhekan_descr">
+		<text>Патрон 12-го калибра с безоболочечной пулей. Обычно используется для охоты на крупных животных, но подходит и для других целей: его тяжёлая пуля не пробивает, а фактически продавливает бронежилеты.</text>
+	</string>
+<string id="ammo-12x76-zhekan_s">
+		<text>12x76 жк</text>
+	</string>
+<string id="ammo-5.45x39-ap">
+		<text>Патроны 5,45x39 мм БП</text>
+	</string>
+<string id="ammo-5.45x39-ap_descr">
+		<text>Армейский патрон калибра 5,45x39 мм 7Н22 с бронебойной пулей используется в автоматических винтовках многих стран - участниц Варшавского договора. Внутри пули находится бронебойный сердечник из твёрдого сплава. Эффективен против бронежилетов.</text>
+	</string>
+<string id="ammo-5.45x39-ap_s">
+		<text>5,45x39 БП</text>
+	</string>
+<string id="ammo-5.45x39-fmj">
+		<text>Патроны 5,45x39 мм</text>
+	</string>
+<string id="ammo-5.45x39-fmj_descr">
+		<text>Патрон калибра 5,45x39 мм 7Н10 с пулей повышенной пробиваемости используется в автоматических винтовках многих стран - участниц Варшавского договора. Благодаря уменьшению импульса отдачи и увеличению дальности полета пули, обеспечивает более высокую точность боя в сравнении со старым патроном калибра 7,62 мм.</text>
+	</string>
+<string id="ammo-5.45x39-fmj_s">
+		<text>5,45x39</text>
+	</string>
+<string id="ammo-5.56x45-ap">
+		<text>Патроны 5,56x45 мм AP</text>
+	</string>
+<string id="ammo-5.56x45-ap_descr">
+		<text>НАТОвский патрон калибра 5,56х45 мм c повышенной пробивающей способностью, известный под индексом SS190/М855. Эффективен против бронежилетов. Широко используется в стрелковом оружии армий и спецслужб стран Запада.</text>
+	</string>
+<string id="ammo-5.56x45-ap_s">
+		<text>5,56х45 AP</text>
+	</string>
+<string id="ammo-5.56x45-ss190">
+		<text>Патроны 5,56х45 мм</text>
+	</string>
+<string id="ammo-5.56x45-ss190_descr">
+		<text>Малоимпульсный НАТОвский патрон калибра 5,56х45 мм, разработанный для ведения прицельного огня очередями. Известен под индексом SS109. Обладает прекрасными баллистическими характеристиками.</text>
+	</string>
+<string id="ammo-5.56x45-ss190_s">
+		<text>5,56х45</text>
+	</string>
+<string id="ammo-7.62x54-7h14">
+		<text>Патроны 7,62x54 мм 7H14</text>
+	</string>
+<string id="ammo-7.62x54-7h14_descr">
+		<text>Специально разработанный снайперский патрон калибра 7,62 мм. Пуля оснащена стальным сердечником. В сравнении со стандартным патроном того же калибра обладает улучшенными баллистическими характеристиками и повышенной пробивающей способностью.</text>
+	</string>
+<string id="ammo-7.62x54-7h14_s">
+		<text>7,62x54 7H1</text>
+	</string>
+<string id="ammo-7.62x54-ap">
+		<text>Патроны 7,62x54 мм ПП</text>
+	</string>
+<string id="ammo-7.62x54-ap_descr">
+		<text>Недорогой стандартный патрон калибра 7,62 мм. В силу конструктивных особенностей мало подходит для снайперских винтовок и используется в качестве боепитания пулемёта ПКМ.</text>
+	</string>
+<string id="ammo-7.62x54-ap_s">
+		<text>7,62x54 ПП</text>
+	</string>
+<string id="ammo-9x18-fmj">
+		<text>Патроны 9х18 мм</text>
+	</string>
+<string id="ammo-9x18-fmj_descr">
+		<text>Под металлической оболочкой пули этого боеприпаса скрыты стальной сердечник и свинцовая рубашка. Обладает хорошим останавливающим действием, однако малоэффективен против бронежилетов.</text>
+	</string>
+<string id="ammo-9x18-fmj_s">
+		<text>9х18</text>
+	</string>
+<string id="ammo-9x18-pmm">
+		<text>Патроны 9х18 мм +P+</text>
+	</string>
+<string id="ammo-9x18-pmm_descr">
+		<text>Патрон с пулей повышенного останавливающего действия, где европейская маркировка +Р+ обозначает «очень высокое давление в стволе». По сравнению с обычным патроном скорость пули увеличена на треть. Малоэффективен против бронежилетов.</text>
+	</string>
+<string id="ammo-9x18-pmm_s">
+		<text>9х18 +P+</text>
+	</string>
+<string id="ammo-9x19-fmj">
+		<text>Патроны 9х19 мм FMJ</text>
+	</string>
+<string id="ammo-9x19-fmj_descr">
+		<text>Стандартный патрон калибра 9х19 мм с оболочечной пулей. Обладает хорошими баллистическими характеристиками и при этом недорог в изготовлении, что и обусловило широкое его распространение. Малоэффективен против бронежилетов.</text>
+	</string>
+<string id="ammo-9x19-fmj_s">
+		<text>9х19 FMJ</text>
+	</string>
+<string id="ammo-9x19-pbp">
+		<text>Патроны 9x19 мм JHP</text>
+	</string>
+<string id="ammo-9x19-pbp_descr">
+		<text>Полуоболочечная пуля с экспансивной выемкой имеет высокое останавливающее действие и не склонна к рикошетам. Используется в основном как «полицейский» боеприпас и в гражданском оружии индивидуальной защиты. Малоэффективен против бронежилетов.</text>
+	</string>
+<string id="ammo-9x19-pbp_s">
+		<text>9x19 JHP</text>
+	</string>
+<string id="ammo-9x39-ap">
+		<text>Патроны 9x39 мм СП-6</text>
+	</string>
+<string id="ammo-9x39-ap_descr">
+		<text>Дозвуковой «автоматный» патрон СП-6 оснащён полуоболочечной пулей с частично открытым сердечником из закалённой стали. Требует использования глушителя для обеспечения бесшумной стрельбы. Распространён в некоторых странах - участницах Варшавского договора. Эффективен против бронежилетов.</text>
+	</string>
+<string id="ammo-9x39-ap_s">
+		<text>9x39 СП-6</text>
+	</string>
+<string id="ammo-9x39-pab9">
+		<text>Патроны 9х39 мм СП-5</text>
+	</string>
+<string id="ammo-9x39-pab9_descr">
+		<text>Дозвуковой «снайперский» патрон СП-5 оснащён пулей с биметаллической оболочкой. Полость позади стального сердечника заполнена свинцом. Требует использования глушителя для обеспечения бесшумной стрельбы. Распространён в некоторых странах - участницах Варшавского договора.</text>
+	</string>
+<string id="ammo-9x39-pab9_s">
+		<text>9х39 мм СП-5</text>
+	</string>
+<string id="ammo-gauss">
+		<text>Аккумуляторы</text>
+	</string>
+<string id="ammo-m209">
+		<text>Граната M203</text>
+	</string>
+<string id="ammo-m209_descr">
+		<text>Граната подствольного гранатомёта М203 калибром 40 мм. Радиус эффективной зоны поражения осколками составляет около 5 м. Также возможно использование в интегрированном гранатомёте комплекса FN F2000.</text>
+	</string>
+<string id="ammo-m209_s">
+		<text>M203</text>
+	</string>
+<string id="ammo-og-7b">
+		<text>Граната ОГ-7B</text>
+	</string>
+<string id="ammo-og-7b_descr">
+		<text>Осколочно-фугасная противопехотная граната. При помощи пусковой установки РПГ-7 позволяет поражать укрывшегося противника на расстоянии, превышающем дальность броска ручной гранаты.</text>
+	</string>
+<string id="ammo-og-7b_s">
+		<text>ОГ-7B</text>
+	</string>
+<string id="ammo-vog-25">
+		<text>Граната ВОГ-25</text>
+	</string>
+<string id="ammo-vog-25_descr">
+		<text>Осколочная граната подствольного гранатомёта ГП-25 «Костёр»; используется также в комплексе «ОЦ-14 Гроза» и гранатомёте «РГ-6». Радиус эффективной зоны поражения осколками составляет около 5 м.</text>
+	</string>
+<string id="ammo-vog-25_s">
+		<text>ВОГ-25</text>
+	</string>
+<string id="st_wpn_spas12_m2">
+		<text>СПАС-АВТ</text>
+	</string>
+<string id="st_wpn_spas12_m2_descr">
+		<text>Производится только в мастерских группировки «Долг». Данное оружие предназначено для борьбы с большими скоплениями монстров. Доработанный механизм подачи патрона обеспечивает высокую скорострельность, а ёмкость магазина увеличена до 10 патронов. Для снаряжения используются боеприпасы калибра 12х70.</text>
+	</string>
+<string id="ammo-gauss_cardan">
+		<text>Кустарные батареи</text>
+	</string>
+<string id="ammo-gauss_descr">
+		<text>Энергетические элементы, использующие в качестве источника энергии капсулированный фрагмент артефакта «Вспышка». Изготовлены в заводских условиях при помощи высокотехнологичного оборудования.</text>
+	</string>
+<string id="ammo-gauss_cardan_descr">
+		<text>Энергетические элементы пониженной ёмкости, использующие в качестве источника энергии капсулированный фрагмент артефакта «Вспышка». Пониженная ёмкость обусловлена кустарными условиями изготовления элементов.</text>
+	</string>
+<string id="st_mm_faction_back">
+		<text>Назад</text>
+	</string>
+<string id="st_mm_faction_submit">
+		<text>Начать</text>
+	</string>
+<string id="st_mm_faction_rand">
+		<text>Случайно</text>
+	</string>
+<string id="st_mm_faction_random_location">
+		<text>Произвольное место старта</text>
+	</string>
+<string id="st_mm_faction_money">
+		<text>Деньги</text>
+	</string>
+<string id="st_mm_faction_equipment">
+		<text>Снаряжение</text>
+	</string>
+<string id="st_mm_faction_relations">
+		<text>Отношения</text>
+	</string>
+<string id="agr_smart_terrain_1_6_army_trader_stalker_task_3_finish">
+		<text>Выдающаяся работа! Командир будет доволен.</text>
+	</string>
+<string id="bandit_companion_task_1_start_dialog_1">
+		<text>Ну, чё стоишь? Давай веди, ёпта, меня в натуре уже заманало тут сидеть. Тока ты, главное, води там, где зверья побольше и на шухере стой, пока мы трофеи собираем. Долю свою после дела получишь.</text>
+	</string>
+<string id="bandit_companion_task_1_start_dialog_2">
+		<text>Ну, какого мы тут телимся? У меня уже кулаки чешутся, веди давай!</text>
+	</string>
+<string id="bandit_companion_task_1_complete">
+		<text>Ладно, маладца, нормалёк сработал. Вот твоя доля.</text>
+	</string>
+<string id="bandit_companion_task_1_actor_reply">
+		<text>Ага, бывай.</text>
+	</string>
+<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_4_name">
+		<text>Мокруха</text>
+	</string>
+<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_4_text">
+		<text>Зуб просил найти и устранить цель.</text>
+	</string>
+<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_4_about">
+		<text>Дельце тут одно подвернулось, как раз для тебя. Тут один шнырь суетится сильно. Авторитет пытается заработать. Базар гнилой ведёт за глаза перед братвой, опустить меня тужится, а такое западло у братвы не по понятиям. Скопытишь чушкана этого - с пустыми руками не уйдёшь. Чё б там кто не ботал, а Зуб за базар отвечает! Получишь за работу очень неплохой куш... Только скопытить его надо по-тихому, без кипеша.</text>
+	</string>
+<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_4_finish">
+		<text>Хорошо, ты добрался до этого чушкаря! Без базара. Держи деньги.</text>
+	</string>
+<string id="cit_killers_merc_trader_stalker_task_2_finish">
+		<text>Отличная работа, боец.</text>
+	</string>
+<string id="esc_2_12_stalker_nimble_task_1_name">
+		<text>Найти %s</text>
+	</string>
+<string id="esc_2_12_stalker_nimble_task_1_text">
+		<text>Шустрый попросил достать ему определенное оружие. Оно должно быть в хорошем состоянии, иначе клиент не станет его покупать.</text>
+	</string>
+<string id="esc_2_12_stalker_nimble_task_1_about">
+		<text>В общем, есть один клиент, который ищет определённое оружие, и мне нужен кто-то, кто сможет его достать. Если интересует, могу рассказать подробности. Ну так что?</text>
+	</string>
+<string id="esc_2_12_stalker_nimble_task_1_fetch_about">
+		<text>В общем, есть один клиент, который ищет определённое оружие, и мне нужен кто-то, кто сможет его достать. %s... Вот что мне нужно, но запомни: состояние оружия должно быть отличным. Клиент заплатил немалые деньги, и я не думаю, что ему понравится какой-нибудь ржавый кусок дерьма, который клинит через выстрел. Получишь большой процент от его суммы, если сделаешь все как надо. Возвращайся, когда найдешь.</text>
+	</string>
+<string id="esc_2_12_stalker_nimble_task_1_fetch_finish">
+		<text>Отлично, то, что надо! Я уверен, клиент будет доволен. Держи, как обещал.</text>
+	</string>
+<string id="jup_b19_freedom_yar_task_1_dm_query">
+		<text>Я принёс сообщение.</text>
+	</string>
+<string id="jup_b220_trapper_task_2_finish">
+		<text>Спасибо, сталкер. Вот твоя награда:</text>
+	</string>
+<string id="jup_b220_trapper_task_4_name">
+		<text>%s. Добыть трофей</text>
+	</string>
+<string id="jup_b220_trapper_task_4_text">
+		<text>%s - за этот трофей Зверобой хорошо заплатит.</text>
+	</string>
+<string id="jup_b220_trapper_task_4_about">
+		<text>У меня есть заказ на определенного типа трофеи. Интересно?</text>
+	</string>
+<string id="jup_b220_trapper_task_4_fetch_about">
+		<text>А заказ, значит, не простой. %s. Я заплачу.</text>
+	</string>
+<string id="jup_b220_trapper_task_4_fetch_finish">
+		<text>Ага, ещё одна угроза устранена и новое украшение для лагеря. Молодец!</text>
+	</string>
+<string id="mar_base_stalker_barmen_task_2_finish">
+		<text>Чёрт возьми, спасибо! Уж теперь-то они к нам долго не сунутся! Держи свою награду.</text>
+	</string>
+<string id="mar_base_stalker_barmen_task_3_name">
+		<text>Охота на дичь</text>
+	</string>
+<string id="mar_base_stalker_barmen_task_3_text">
+		<text>%s - добыть и принести Наливайко, чтобы ему было чем кормить бойцов.</text>
+	</string>
+<string id="mar_base_stalker_barmen_task_3_about">
+		<text>Если ты неплохо стреляешь и не боишься мутантов, у меня есть для тебя работа. Интересует?</text>
+	</string>
+<string id="mar_base_stalker_barmen_task_3_fetch_about">
+		<text>Запасы еды на исходе, а мне же нужно чем-то ребят кормить. Кое-кто время от времени приносит мне одну-две туши мутантов, но в последнее время что-то никто не хочет охотиться. Так что, если ты не занят, и тебя интересует эта работа, будь добр, не откажи. %s - сейчас это было бы очень кстати. Главное запомни: адреналин, выделяющийся из-за чрезмерного волнения животного, делает мясо жестким. Да и чем меньше крови во время убийства, тем вкуснее мясо. Так что стреляй осторожнее, ладно?</text>
+	</string>
+<string id="mar_base_stalker_barmen_task_3_fetch_finish">
+		<text>Отлично, а ты таки неплохой охотник! Вот твое вознаграждение:</text>
+	</string>
+<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_3_finish">
+		<text>Отлично! Вот - то, что я обещал:</text>
+	</string>
+<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_5_name">
+		<text>%s для Лукаша</text>
+	</string>
+<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_5_text">
+		<text>%s. Лукаш попросил найти в безупречном состоянии. Возвратитесь к нему, когда найдёте.</text>
+	</string>
+<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_5_about">
+		<text>«Долг» к югу от нас, с севера пути перекрывает «Монолит». Мы буквально отрезаны от наших поставщиков. Оружие изнашивается, а нам нужно где-то брать новое. Поможешь с этим?</text>
+	</string>
+<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_5_fetch_about">
+		<text>«Долг» к югу от нас, с севера пути перекрывает «Монолит». Мы буквально отрезаны от наших поставщиков. Оружие изнашивается, а нам нужно где-то брать новое. Поможешь с этим? %s - то, что сейчас нужно. Если ты сможешь найти такое оружие в отличном состоянии - я хорошо заплачу.</text>
+	</string>
+<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_5_fetch_finish">
+		<text>Спасибо за ствол. Вот платеж, как я и обещал.</text>
+	</string>
+<string id="pri_monolith_monolith_trader_stalker_task_3_fetch_about">
+		<text>Мы наращиваем мощь каждый день. Но нам нужно больше оружия для достижения наших целей. Ты должен найти новое оружие для нас. %s - то, чего нам сейчас не хватает. Принеси, когда найдёшь.</text>
+	</string>
+<string id="pri_monolith_monolith_trader_stalker_task_3_fetch_finish">
+		<text>Это хорошо. Братья гордятся тобой.</text>
+	</string>
+<string id="zat_a2_stalker_barmen_task_1_finish">
+		<text>Ха-ха! Хорошо сделано, сталкер! Вот, держи от Бороды!</text>
+	</string>
+<string id="zat_a2_stalker_barmen_task_2_name">
+		<text>Отыскать артефакт %s для Бороды</text>
+	</string>
+<string id="zat_a2_stalker_barmen_task_2_text">
+		<text>Надо найти артефакт %s. Борода обещает неплохо за него заплатить.</text>
+	</string>
+<string id="zat_a2_stalker_barmen_task_2_about">
+		<text>Я обычно не покупаю артефакты у сталкеров... Но тут поступил срочный заказ, клиента не хотелось бы подвести. Сможешь достать кое-что для меня?</text>
+	</string>
+<string id="zat_a2_stalker_barmen_task_2_fetch_about">
+		<text>Я обычно не покупаю артефакты у сталкеров... Но тут поступил срочный заказ, клиента не хотелось бы подвести. Сможешь достать кое-что для меня? Слушай, я ищу артефакт %s. Видел где-нибудь? Если найдёшь - я хорошо заплачу.</text>
+	</string>
+<string id="zat_a2_stalker_barmen_task_2_fetch_finish">
+		<text>Хорошая работа, сталкер! Выпей, я плачу!</text>
+	</string>
+<string id="zat_a2_stalker_barmen_task_3_name">
+		<text>Дипломатия</text>
+	</string>
+<string id="zat_a2_stalker_barmen_task_3_text">
+		<text>Убедить военного коменданта прекратить поиски сталкера.</text>
+	</string>
+<string id="zat_a2_stalker_barmen_task_3_about">
+		<text>Видишь того парня в углу? Спецназ СБУ ищет его. Он скрывается здесь уже в течение нескольких недель. Говорят, что он прошёл через Выжигатель, чтобы оторваться от них. Я не знаю, как он выжил. Хотя  теперь он, похоже, не совсем в ладах с головой. Во всяком случае, ты можешь помочь бедняге. Я случайно узнал, где находится командир, который хочет поймать его. Может быть, ты сможешь убедить его оставить парня в покое?</text>
+	</string>
+<string id="zat_a2_stalker_barmen_task_3_finish">
+		<text>А, ты убил его! Мужик, ты просто прирождённый дипломат! Сегодня для тебя всё бесплатно!</text>
+	</string>
+<string id="zat_a2_reach_base_name">
+		<text>Безопасное место: добраться до «Скадовска»</text>
+	</string>
+<string id="zat_a2_reach_base_text">
+		<text>В Зоне относительно безопасно только в крупных лагерях. Имеет смысл добраться до ближайшего из них - «Скадовска».</text>
+	</string>
+<string id="zat_b100_guide_maps_01_name">
+		<text>Карты местности: найти заинтересованных</text>
+	</string>
+<string id="zat_b100_guide_maps_02_name">
+		<text>Карты местности: предложить Лоцману</text>
+	</string>
+<string id="zat_b100_guide_maps_02_text">
+		<text>Карты местности между Затоном и «Юпитером» предположительно могут заинтересовать Лоцмана, местного проводника.</text>
+	</string>
+<string id="zat_b100_heli_2_crash_name">
+		<text>«Скат-2»: исследовать место падения</text>
+	</string>
+<string id="zat_b100_heli_2_crash_text">
+		<text>Исследовать место падения вертолёта «Скат-2».</text>
+	</string>
+<string id="zat_b101_heli_5_crash_name">
+		<text>«Скат-5»: исследовать место падения</text>
+	</string>
+<string id="zat_b101_heli_5_crash_name_02">
+		<text>«Скат-5»: найти причину перегорания электроники</text>
+	</string>
+<string id="zat_b101_heli_5_crash_name_03">
+		<text>Отряд «Скат»: найти источник разрядов, поразивших два вертолёта</text>
+	</string>
+<string id="zat_b101_heli_5_crash_text">
+		<text>Исследовать место падения вертолёта «Скат-5».</text>
+	</string>
+<string id="zat_b101_heli_5_crash_text_02">
+		<text>Нужно выяснить источник мощного электрического разряда, поразившего вертолёт «Скат-5».</text>
+	</string>
+<string id="zat_b101_heli_5_crash_text_03">
+		<text>Необходимо найти причину, по которой сгорела электроника вертолётов «Скат-4» и «Скат-5». При обследовании выяснилось, что обе машины были поражены мощным электрическим разрядом.</text>
+	</string>
+<string id="zat_b103_merc_bring_supplies_name">
+		<text>Припасы: достать еду для наёмников</text>
+	</string>
+<string id="zat_b103_merc_bring_supplies_text">
+		<text>Отряд наёмников, расположившийся в цехах подстанции, просит принести им припасы - общим числом шесть банок консервов, палок колбасы или батонов.</text>
+	</string>
+<string id="zat_b103_merc_supplies_got_name">
+		<text>Припасы: отнести еду наёмникам</text>
+	</string>
+<string id="zat_b103_merc_supplies_got_text">
+		<text>Необходимо отнести собранные припасы наёмникам, расположившимся в цехах подстанции.</text>
+	</string>
+<string id="zat_b103_toolkit_2_substation_workshop_name">
+		<text>Инструменты: обследовать цеха подстанции</text>
+	</string>
+<string id="zat_b103_toolkit_2_substation_workshop_text">
+		<text>Поговаривают, что в цехах подстанции могут быть инструменты. Возможно, там найдутся и такие, которые нужны технику.</text>
+	</string>
+<string id="zat_b106_find_chimera_name">
+		<text>Охота на химеру: найти мутанта, пока он спит</text>
+	</string>
+<string id="zat_b106_find_chimera_text">
+		<text>Нужно найти химеру, пока она не проснулась.</text>
+	</string>
+<string id="zat_b106_found_soroka_name">
+		<text>В поисках Сороки: сообщить Гонте</text>
+	</string>
+<string id="zat_b106_found_soroka_text">
+		<text>Похоже, что Сорока - сталкер, который подставил группу Гонты, - обнаружен. Сейчас он вступил в группировку «Свобода» и называет себя Флинт.</text>
+	</string>
+<string id="zat_b106_kill_chimera_name">
+		<text>Охота на химеру: убить мутанта</text>
+	</string>
+<string id="zat_b106_kill_chimera_text">
+		<text>Химера проснулась. Нужно убить её, пока есть такая возможность.</text>
+	</string>
+<string id="zat_b106_meet_with_gonta_at_night_name">
+		<text>Охота на химеру: встретиться с Гонтой в баре в три часа ночи</text>
+	</string>
+<string id="zat_b106_meet_with_gonta_at_night_text">
+		<text>Надо встретиться с Гонтой перед рассветом, чтобы вместе с его группой выйти охотиться на химеру.</text>
+	</string>
+<string id="zat_b106_receipt_reward_name">
+		<text>Охота на химеру: сообщить Зверобою</text>
+	</string>
+<string id="zat_b106_receipt_reward_text">
+		<text>Нужно сообщить сталкеру по кличке Зверобой об успешной охоте на химеру - он должен выдать награду.</text>
+	</string>
+<string id="zat_b106_search_soroka_name">
+		<text>В поисках Сороки: найти сталкера</text>
+	</string>
+<string id="zat_b106_search_soroka_text">
+		<text>Сталкер по кличке Сорока подставил группу Гонты под нападение химеры. Ребята просят найти подонка.</text>
+	</string>
+<string id="zat_b107_evacuation_jupiter_name">
+		<text>Места эвакуации: проверить точку Б205</text>
+	</string>
+<string id="zat_b107_evacuation_jupiter_text">
+		<text>На найденной в одном из вертолётов карте были отмечены точки эвакуации. Нужно проверить, появлялись ли военные в точке Б205.</text>
+	</string>
+<string id="zat_b107_evacuation_pripyat_1_name">
+		<text>Места эвакуации: проверить точку Б28</text>
+	</string>
+<string id="zat_b107_evacuation_pripyat_1_text">
+		<text>На карте, найденной в одном из вертолётов, отмечены точки эвакуации. Нужно проверить, появлялись ли военные в точке Б28.</text>
+	</string>
+<string id="zat_b107_evacuation_pripyat_2_name">
+		<text>Место эвакуации: найти координаты точки Б28</text>
+	</string>
+<string id="zat_b107_evacuation_pripyat_2_text">
+		<text>На записи, сохранившейся в чёрном ящике одного из вертолётов группы «Скат», командир группы указывает место сбора - так называемая точка эвакуации Б28. Необходимо определить её координаты.</text>
+	</string>
+<string id="zat_b107_evacuation_pripyat_3_name">
+		<text>Место эвакуации: добраться до точки Б28</text>
+	</string>
+<string id="zat_b107_evacuation_pripyat_3_text">
+		<text>Точка сбора, где должны были собраться военные, находится в Припяти. Нужно найти способ добраться туда.</text>
+	</string>
+<string id="zat_b107_evacuation_zaton_name">
+		<text>Места эвакуации: проверить точку Б2</text>
+	</string>
+<string id="zat_b107_evacuation_zaton_text">
+		<text>На найденной в одном из вертолётов карте были отмечены точки эвакуации. Нужно проверить, появлялись ли военные в точке эвакуации Б2.</text>
+	</string>
+<string id="zat_b14_bring_strange_object_name">
+		<text>Странное явление: принести артефакт Бороде</text>
+	</string>
+<string id="zat_b14_bring_strange_object_text">
+		<text>Источником странного свечения был не менее странный артефакт. Он явно заинтересует Бороду.</text>
+	</string>
+<string id="zat_b14_learn_about_strange_occurrence_by_stalkers_name">
+		<text>Странное явление: расспросить сталкеров про артефакт</text>
+	</string>
+<string id="zat_b14_learn_about_strange_occurrence_by_stalkers_text">
+		<text>Возможно, сталкеры что-то знают про странный артефакт, или подскажут того, кто может знать. Стоит с ними поговорить.</text>
+	</string>
+<string id="zat_b14_learn_about_strange_occurrence_name">
+		<text>Странное явление: найти источник свечения на земснаряде</text>
+	</string>
+<string id="zat_b14_learn_about_strange_occurrence_text">
+		<text>На земснаряде было замечено необычное даже для Зоны свечение. Борода просит определить его источник.</text>
+	</string>
+<string id="zat_b14_take_artefact_name">
+		<text>Странное явление: взять артефакт</text>
+	</string>
+<string id="zat_b14_take_artefact_text">
+		<text>Источник странного свечения - не менее странный артефакт. Стоит взять его с собой.</text>
+	</string>
+<string id="zat_b14_tell_svyaznoy_about_all_name">
+		<text>Странное явление: рассказать Бороде об артефакте</text>
+	</string>
+<string id="zat_b14_tell_svyaznoy_about_all_text">
+		<text>Источником странного свечения был не менее странный артефакт. Стоит рассказать об этом Бороде, даже если самого артефакта при себе нет.</text>
+	</string>
+<string id="zat_b20_cross_the_teleport_name">
+		<text>Путь на плато: прыгнуть в аномалию</text>
+	</string>
+<string id="zat_b20_cross_the_teleport_text">
+		<text>Похоже, путь на плато лежит через аномалию. Необходимо в неё прыгнуть.</text>
+	</string>
+<string id="zat_b20_find_the_teleport_name">
+		<text>Путь на плато: найти личный ход Ноя</text>
+	</string>
+<string id="zat_b20_find_the_teleport_text">
+		<text>В КПК Ноя упоминался какой-то «личный ход» на плато. Необходимо обнаружить эту дорогу.</text>
+	</string>
+<string id="zat_b20_plato_talk_to_noah_name">
+		<text>Путь на плато: узнать дорогу у Ноя</text>
+	</string>
+<string id="zat_b20_plato_talk_to_noah_text">
+		<text>Говорят, что сталкер по кличке Ной знает путь на плато. Необходимо узнать эту дорогу.</text>
+	</string>
+<string id="zat_b22_bring_proof_name">
+		<text>Исчезновение сталкеров: принести доказательства вины Тремора</text>
+	</string>
+<string id="zat_b22_bring_proof_text">
+		<text>Надо отнести КПК с записями Тремора на «Скадовск» и показать Бороде. Из записей понятно, что в исчезновении сталкеров виновен медик.</text>
+	</string>
+<string id="zat_b22_find_proof_name">
+		<text>Исчезновение сталкеров: найти доказательства вины Тремора</text>
+	</string>
+<string id="zat_b22_find_proof_text">
+		<text>Нужно определить, не оставил ли Тремор каких-либо свидетельств своей вины в исчезновении сталкеров.</text>
+	</string>
+<string id="zat_b28_heli_3_crash_name">
+		<text>«Скат-3»: исследовать место падения</text>
+	</string>
+<string id="zat_b28_heli_3_crash_text">
+		<text>Исследовать место падения вертолёта «Скат-3».</text>
+	</string>
+<string id="zat_b29_simple_bring_text_1">
+		<text>Нужно принести артефакт по заданию Бороды. Однако время форы уже вышло, теперь конкуренты тоже ищут заказ.</text>
+	</string>
+<string id="zat_b29_simple_bring_text_2">
+		<text>Нужно принести артефакт для Бороды. Не стоит забывать, что конкуренты тоже пытаются выполнить этот заказ.</text>
+	</string>
+<string id="zat_b29_simple_bring_text_3">
+		<text>Нужно принести артефакт для Бороды, однако сигнал от другой группы свидетельствует, что они уже нашли нужный. Есть возможность отследить сигнал и опередить конкурентов.</text>
+	</string>
+<string id="zat_b29_simple_bring_text_4">
+		<text>Нужно принести артефакт для Бороды, однако другая группа уже выполнила заказ. Теперь за артефакт удастся выручить только половину цены.</text>
+	</string>
+<string id="zat_b29_simple_bring_text_5">
+		<text>Нужно принести артефакт по заданию Бороды.</text>
+	</string>
+<string id="zat_b29_simple_bring_title_16">
+		<text>Артефакты на заказ: принести артефакт «Грави»</text>
+	</string>
+<string id="zat_b29_simple_bring_title_17">
+		<text>Артефакты на заказ: принести артефакт «Глаз»</text>
+	</string>
+<string id="zat_b29_simple_bring_title_18">
+		<text>Артефакты на заказ: принести артефакт «Пузырь»</text>
+	</string>
+<string id="zat_b29_simple_bring_title_19">
+		<text>Артефакты на заказ: принести артефакт «Пустышка»</text>
+	</string>
+<string id="zat_b29_simple_bring_title_20">
+		<text>Артефакты на заказ: принести артефакт «Золотая Рыбка»</text>
+	</string>
+<string id="zat_b29_simple_bring_title_21">
+		<text>Артефакты на заказ: принести артефакт «Пламя»</text>
+	</string>
+<string id="zat_b29_simple_bring_title_22">
+		<text>Артефакты на заказ: принести артефакт «Светляк»</text>
+	</string>
+<string id="zat_b29_simple_bring_title_23">
+		<text>Артефакты на заказ: принести артефакт «Снежинка»</text>
+	</string>
+<string id="zat_b29_simple_find_text_1">
+		<text>Нужно найти артефакт по заданию Бороды, но время форы вышло. Теперь конкуренты тоже ищут заказ.</text>
+	</string>
+<string id="zat_b29_simple_find_text_2">
+		<text>Нужно найти артефакт по заданию Бороды. Не стоит забывать, что конкуренты тоже ищут заказ.</text>
+	</string>
+<string id="zat_b29_simple_find_text_3">
+		<text>Нужно найти артефакт по заданию Бороды, однако пришел сигнал от другой группы - они уже нашли артефакт. Есть возможность отследить сигнал и опередить конкурентов.</text>
+	</string>
+<string id="zat_b29_simple_find_text_4">
+		<text>Нужно найти артефакт по заданию Бороды, но другая группа уже выполнила заказ. Теперь можно получить только половину цены за артефакт.</text>
+	</string>
+<string id="zat_b29_simple_find_text_5">
+		<text>Нужно найти артефакт по заданию Бороды.</text>
+	</string>
+<string id="zat_b29_simple_find_title_16">
+		<text>Артефакты на заказ: найти артефакт «Грави»</text>
+	</string>
+<string id="zat_b29_simple_find_title_17">
+		<text>Артефакты на заказ: найти артефакт «Глаз»</text>
+	</string>
+<string id="zat_b29_simple_find_title_18">
+		<text>Артефакты на заказ: найти артефакт «Пузырь»</text>
+	</string>
+<string id="zat_b29_simple_find_title_19">
+		<text>Артефакты на заказ: найти артефакт «Пустышка»</text>
+	</string>
+<string id="zat_b29_simple_find_title_20">
+		<text>Артефакты на заказ: найти артефакт «Золотая Рыбка»</text>
+	</string>
+<string id="zat_b29_simple_find_title_21">
+		<text>Артефакты на заказ: найти артефакт «Пламя»</text>
+	</string>
+<string id="zat_b29_simple_find_title_22">
+		<text>Артефакты на заказ: найти артефакт «Светляк»</text>
+	</string>
+<string id="zat_b29_simple_find_title_23">
+		<text>Артефакты на заказ: найти артефакт «Снежинка»</text>
+	</string>
+<string id="zat_b30_compass_to_barmen_task_find_name">
+		<text>«Компас»: найти Ноя и узнать, где можно достать этот редкий артефакт</text>
+	</string>
+<string id="zat_b30_compass_to_barmen_task_find_text">
+		<text>Необходимо найти Ноя на старой барже и узнать, где можно достать редкий артефакт «Компас». Борода уже давно ищет этот артефакт и готов хорошо заплатить за него.</text>
+	</string>
+<string id="zat_b30_compass_to_barmen_task_give_name">
+		<text>«Компас»: принести артефакт Бороде</text>
+	</string>
+<string id="zat_b30_compass_to_sultan_task_find_name">
+		<text>«Компас»: узнать у Ноя, где можно добыть артефакт</text>
+	</string>
+<string id="zat_b30_compass_to_sultan_task_find_text">
+		<text>Султан хочет перехватить артефакт, который ищет Борода. Нужно найти Ноя на старой барже и узнать, где можно добыть артефакт.</text>
+	</string>
+<string id="zat_b30_compass_to_sultan_task_give_name">
+		<text>«Компас»: принести артефакт Султану</text>
+	</string>
+<string id="zat_b30_compass_to_sultan_task_give_text">
+		<text>Артефакт, который дал Ной, и есть тот самый «Компас», нужный Султану.</text>
+	</string>
+<string id="zat_b30_percent_task_name">
+		<text>Тёмный бизнес: получить от Бороды проценты</text>
+	</string>
+<string id="zat_b30_percent_task_text">
+		<text>Имеет смысл забрать у Бороды причитающийся процент с его доходов.</text>
+	</string>
+<string id="zat_b30_sultan_task_1_name">
+		<text>Заманчивый бизнес: поговорить с Султаном</text>
+	</string>
+<string id="zat_b30_sultan_task_1_text">
+		<text>Торговец Сыч считает, что Борода не выполняет условия сделки, и советует обратится за помощью к местному авторитету - Султану.</text>
+	</string>
+<string id="zat_b30_sultan_task_2_name">
+		<text>Тёмный бизнес: забрать детекторы у сталкеров</text>
+	</string>
+<string id="zat_b30_sultan_task_2_text">
+		<text>Необходимо любым способом отобрать прототипы детекторов у сталкеров, которые ищут артефакты для Бороды. Когда Борода лишится детекторов, ему придётся согласиться на условия Султана.</text>
+	</string>
+<string id="zat_b30_sultan_task_3_name">
+		<text>Тёмный бизнес: поговорить с Султаном</text>
+	</string>
+<string id="zat_b30_sultan_task_3_text">
+		<text>Борода уже лишился детекторов. Нужно прийти к Султану и узнать, решил ли он проблему с другими поставщиками Бороды.</text>
+	</string>
+<string id="zat_b30_sultan_task_4_name">
+		<text>Тёмный бизнес: заставить Бороду работать на Султана</text>
+	</string>
+<string id="zat_b30_sultan_task_4_text">
+		<text>Теперь Борода не сможет вести дела самостоятельно: у него нет ни поставщиков, ни детекторов. Нужно заставить его работать на Султана.</text>
+	</string>
+<string id="zat_b30_sultan_task_6_name">
+		<text>Тёмный бизнес: узнать о нынешних делах Бороды</text>
+	</string>
+<string id="zat_b30_sultan_task_6_text">
+		<text>Необходимо узнать, какими делами в данный момент занимается Борода. Это поможет перекрыть каналы его поставок.</text>
+	</string>
+<string id="zat_b30_sultan_task_7_name">
+		<text>Тёмный бизнес: забрать второй детектор у сталкеров</text>
+	</string>
+<string id="zat_b30_sultan_task_7_text">
+		<text>Необходимо любым способом отобрать прототипы детекторов у сталкеров, которые ищут артефакты для Бороды. Когда Борода лишится детекторов, ему придётся согласиться на условия Султана.</text>
+	</string>
+<string id="zat_b30_task_1_name">
+		<text>Заманчивый бизнес: принести Гарину три детектора «Велес»</text>
+	</string>
+<string id="zat_b30_task_1_text">
+		<text>Торговец Сыч предложил участвовать в одном прибыльном деле. Для этого надо найти три детектора «Велес», отнести их в бункер учёных и отдать Гарину.</text>
+	</string>
+<string id="zat_b30_task_2_name">
+		<text>Заманчивый бизнес: дождаться получения детекторов Сычом</text>
+	</string>
+<string id="zat_b30_task_2_text">
+		<text>Гарин взял детекторы и сказал, что сам переправит их Сычу обратно. Необходимо подождать, пока Гарин поработает с детекторами, а потом узнать у Сыча результаты.</text>
+	</string>
+<string id="zat_b30_task_3_name">
+		<text>Заманчивый бизнес: поговорить с Сычом</text>
+	</string>
+<string id="zat_b30_task_3_text">
+		<text>Торговец Сыч по рации передал, что у него возникли проблемы, и попросил зайти к нему.</text>
+	</string>
+<string id="zat_b30_task_4_name">
+		<text>Заманчивый бизнес: убедить Бороду следовать договоренности</text>
+	</string>
+<string id="zat_b30_task_4_text">
+		<text>Торговец Сыч считает что Борода не выполняет условия сделки. Необходимо поговорить с Бородой и вынудить того придерживаться договорённостей.</text>
+	</string>
+<string id="zat_b30_task_5_name">
+		<text>Заманчивый бизнес: потребовать долю у Сыча</text>
+	</string>
+<string id="zat_b30_task_5_text">
+		<text>Борода не признаёт, что должен Сычу. Необходимо выяснить, кто из торговцев прав, и потребовать у провинившегося свою долю.</text>
+	</string>
+<string id="zat_b33_zaporojec_text_01">
+		<text>Сталкер Коряга просит раздобыть контейнер с его вещами. Контейнер он спрятал в старый «Запорожец», но после землетрясения машина провалилась в разлом. Сам Коряга опасается спускаться вниз: там водятся снорки.</text>
+	</string>
+<string id="zat_b33_zaporojec_text_02">
+		<text>Контейнер Коряги получен. Теперь нужно отнести его владельцу и по-честному разделить содержимое.</text>
+	</string>
+<string id="zat_b38_den_of_the_bloodsucker_inform_stalkers_name">
+		<text>Логово кровососов: рассказать сталкерам</text>
+	</string>
+<string id="zat_b38_den_of_the_bloodsucker_inform_stalkers_text">
+		<text>Нужно сообщить сталкерам о логове кровососов, обнаруженном под ВНЗ «Круг».</text>
+	</string>
+<string id="zat_b38_den_of_the_bloodsucker_tell_barman_about_all_name">
+		<text>Логово кровососов: рассказать Бороде</text>
+	</string>
+<string id="zat_b38_den_of_the_bloodsucker_tell_barman_about_all_text">
+		<text>Необходимо рассказать Бороде о логове кровососов, обнаруженном под ВНЗ «Круг»: он знает, что предпринять для безопасности сталкеров.</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_clean_den_of_the_bloodsucker_name">
+		<text>Исчезновение сталкеров: следовать за Глухарем</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_clean_den_of_the_bloodsucker_text">
+		<text>Глухарь просит обследовать вместе с ним заброшенное здание ВНЗ. Он заметил кровососов и хочет проверить, нет ли тут охотника.</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_deal_with_medic_name">
+		<text>Исчезновение сталкеров: разобраться, что произошло</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_deal_with_medic_text">
+		<text>Кажется, Тремор не так уж безобиден. Нужно разобраться, что здесь произошло.</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_find_cop_near_port_krans_name">
+		<text>Исчезновение сталкеров: найти Глухаря</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_find_cop_near_port_krans_text">
+		<text>Глухарь зачем-то пошёл к портовым кранам - возможно, что-то узнал про пропавших сталкеров. Нужно поискать его там.</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_find_out_where_is_cop_name">
+		<text>Исчезновение сталкеров: разузнать, где Глухарь</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_find_out_where_is_cop_text">
+		<text>Глухаря нет на его привычном месте. Стоит спросить у Бороды, куда тот отправился.</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_find_to_be_missing_hunter_name">
+		<text>Исчезновение сталкеров: найти пропавшего охотника</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_find_to_be_missing_hunter_text">
+		<text>Глухарь просил помочь в поисках пропавшего охотника, который искал логово кровососов. Судя по имеющимся сведениям, именно кровососы причастны ко всем недавним исчезновениям сталкеров.</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_get_out_from_den_of_the_bloodsucker_name">
+		<text>Исчезновение сталкеров: выбраться из логова кровососов</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_get_out_from_den_of_the_bloodsucker_text">
+		<text>В подвале обнаружилось логово кровососов, причём твари находятся в состоянии странного оцепенения. Нужно выбраться отсюда - и при этом очень желательно не шуметь.</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_meet_cop_24h_past_name">
+		<text>Исчезновение сталкеров: встретиться с Глухарём</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_meet_cop_24h_past_text">
+		<text>Пожалуй, стоит встретится с Глухарём и поговорить о дальнейших поисках охотника.</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_meet_cop_later_name">
+		<text>Исчезновение сталкеров: встретиться с Глухарём позже</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_meet_cop_later_text">
+		<text>В здании не оказалось никаких следов Данилы-охотника. Однако Глухарь, кажется, озадачен тем, что удалось обнаружить внутри ВНЗ; он просит встретится с ним позже - хочет разузнать какие-то детали.</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_meet_ment_name">
+		<text>Исчезновение сталкеров: встретиться с Глухарём</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_meet_ment_text">
+		<text>В месте, указанном Глухарём, был только мёртвый кровосос и никаких следов охотника Данилы. Но сам Глухарь, очевидно, нашёл что-то интересное и просит присоединиться к нему.</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_tell_barmen_about_medic_text">
+		<text>Как выяснилось, в исчезновении сталкеров виноваты не кровососы, а Тремор - медик со «Скадовска».</text>
+	</string>
+<string id="zat_b3_get_tools_1_2_name">
+		<text>Инструменты: принести инструменты Кардану</text>
+	</string>
+<string id="zat_b3_get_tools_1_2_text">
+		<text>Кардан просил найти два набора инструментов: один для тонкой работы, другой для грубой. Техник заплатит за инструмент и, кроме того, сможет проводить сложную модернизацию оружия или бронежилета.</text>
+	</string>
+<string id="zat_b3_get_tools_1_3_name">
+		<text>Инструменты: принести инструменты Кардану</text>
+	</string>
+<string id="zat_b3_get_tools_1_3_text">
+		<text>Кардан просил найти два набора инструментов: один для грубой работы, другой для калибровки. Техник заплатит за инструмент и, кроме того, сможет проводить сложную модернизацию оружия или бронежилета.</text>
+	</string>
+<string id="zat_b3_get_tools_1_name">
+		<text>Инструменты: принести инструменты Кардану</text>
+	</string>
+<string id="zat_b3_get_tools_1_text">
+		<text>Кардан просил найти набор инструментов для грубой работы. Техник заплатит за инструмент и, кроме того, сможет проводить сложную модернизацию оружия или бронежилета.</text>
+	</string>
+<string id="zat_b3_get_tools_2_3_name">
+		<text>Инструменты: принести инструменты Кардану</text>
+	</string>
+<string id="zat_b3_get_tools_2_3_text">
+		<text>Кардан просил найти два набора инструментов: один для тонкой работы, другой для калибровки. Техник заплатит за инструмент и, кроме того, сможет проводить сложную модернизацию оружия или бронежилета.</text>
+	</string>
+<string id="zat_b3_get_tools_2_name">
+		<text>Инструменты: принести инструменты Кардану</text>
+	</string>
+<string id="zat_b3_get_tools_2_text">
+		<text>Кардан просил найти набор инструментов для тонкой работы. Техник заплатит за инструмент и, кроме того, сможет проводить сложную модернизацию оружия или бронежилета.</text>
+	</string>
+<string id="zat_b3_get_tools_3_name">
+		<text>Инструменты: принести инструменты Кардану</text>
+	</string>
+<string id="zat_b3_get_tools_3_text">
+		<text>Кардан просил найти набор инструментов для калибровки. Техник заплатит за инструмент и, кроме того, сможет проводить сложную модернизацию оружия или бронежилета.</text>
+	</string>
+<string id="zat_b3_mechanic_toolkit_search_name">
+		<text>Инструменты: принести инструменты Кардану</text>
+	</string>
+<string id="zat_b3_mechanic_toolkit_search_text">
+		<text>Кардан просил найти три набора инструментов: для грубой работы, для тонкой работы плюс набор для калибровки. Техник заплатит за инструмент и, кроме того, сможет проводить сложную модернизацию оружия или бронежилета.</text>
+	</string>
+<string id="zat_b40_reconnoitre_merc_camp_01_name">
+		<text>Лагерь наёмников: забрать любую найденную информацию</text>
+	</string>
+<string id="zat_b40_reconnoitre_merc_camp_01_text">
+		<text>Торговец Сыч обещал хорошо заплатить за любой носитель информации, найденный в лагере наёмников на станции переработки отходов. Его интересуют планы наёмников.</text>
+	</string>
+<string id="zat_b40_reconnoitre_merc_camp_02_name">
+		<text>Лагерь наёмников: унести с собой любую найденную информацию</text>
+	</string>
+<string id="zat_b40_reconnoitre_merc_camp_02_text">
+		<text>Торговец Сыч обещал хорошо заплатить за любой носитель информации, найденный в лагере наёмников на станции переработки отходов. Его интересуют планы наёмников.</text>
+	</string>
+<string id="zat_b44_tech_buddies_barge_name">
+		<text>Три товарища: узнать о судьбе Баржи</text>
+	</string>
+<string id="zat_b44_tech_buddies_barge_text">
+		<text>Кардан просил передать извинения своему товарищу - сталкеру по кличке Баржа. Они разругались, и тот ушёл в неизвестном направлении.</text>
+	</string>
+<string id="zat_b44_tech_buddies_both_name">
+		<text>Три товарища: узнать о судьбе Баржи и Шутника</text>
+	</string>
+<string id="zat_b44_tech_buddies_both_text">
+		<text>Кардан просил передать извинения своим товарищам - сталкерам Барже и Шутнику. После ссоры ребята ушли в неизвестном направлении.</text>
+	</string>
+<string id="zat_b44_tech_buddies_joker_name">
+		<text>Три товарища: узнать о судьбе Шутника</text>
+	</string>
+<string id="zat_b44_tech_buddies_joker_text">
+		<text>Кардан просил передать извинения своему товарищу - сталкеру по кличке Шутник. Они разругались, и тот ушёл в неизвестном направлении.</text>
+	</string>
+<string id="zat_b51_nimble_items_get_order_name">
+		<text>Особый заказ: забрать товар</text>
+	</string>
+<string id="zat_b51_nimble_items_get_order_text">
+		<text>Заказ доставлен, необходимо забрать его у Шустрого.</text>
+	</string>
+<string id="zat_b51_nimble_items_wait_order_name">
+		<text>Особый заказ: ожидать доставки</text>
+	</string>
+<string id="zat_b51_nimble_items_wait_order_text">
+		<text>Заказ сделан. Нужно подождать, пока Шустрый достанет товар.</text>
+	</string>
+<string id="zat_b52_reputation_find_snag_name">
+		<text>Репутация: найти Корягу</text>
+	</string>
+<string id="zat_b52_reputation_find_snag_text">
+		<text>Нужно найти Корягу и заставить его прикусить язык. Шустрый никогда не торговал краденым, а вот Коряга, скорее всего, здорово привык врать. В последний раз его видели у портовых кранов - возможно, он всё ещё там.</text>
+	</string>
+<string id="zat_b52_reputation_find_snag_text_2">
+		<text>Нужно найти Корягу и заставить его прикусить язык. У портовых кранов Коряги нет - но, возможно, бандиты знают, где он.</text>
+	</string>
+<string id="zat_b52_reputation_find_snag_text_3">
+		<text>Нужно найти Корягу и заставить его прикусить язык. Кажется, бандиты замешаны в этом деле и знают, где искать Корягу.</text>
+	</string>
+<string id="zat_b52_reputation_find_snag_text_4">
+		<text>Нужно найти Корягу и заставить его прикусить язык. Пока нет никаких зацепок относительно его местонахождения.</text>
+	</string>
+<string id="zat_b52_reputation_find_snag_text_5">
+		<text>Нужно найти Корягу и заставить его прикусить язык. Судя по КПК, найденному у одного из бандитов, Корягу ищут люди Султана. Однако где именно его искать, не известно.</text>
+	</string>
+<string id="zat_b52_reputation_know_there_snog_name">
+		<text>Репутация: узнать, куда пропал Коряга</text>
+	</string>
+<string id="zat_b52_reputation_know_there_snog_text">
+		<text>На прежнем месте Коряги нет. Следует расспросить местных - возможно, кто-то видел, куда он делся.</text>
+	</string>
+<string id="zat_b52_reputation_know_there_snog_text_2">
+		<text>Нужно найти Корягу и заставить его прикусить язык. На прежнем месте его нет. Возможно, Султан знает, где найти Корягу.</text>
+	</string>
+<string id="zat_b52_reputation_know_there_snog_text_3">
+		<text>Нужно найти Корягу и заставить его прикусить язык. На прежнем месте Коряги нет; возможно, Борода знает что-нибудь.</text>
+	</string>
+<string id="zat_b52_reputation_tell_snag_name">
+		<text>Репутация: поговорить с Корягой</text>
+	</string>
+<string id="zat_b52_reputation_tell_snag_text">
+		<text>Нужно найти Корягу и заставить его прикусить язык. Шустрый никогда не торговал краденым, а вот Коряга, скорее всего, здорово привык врать.</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_destroy_lair_name">
+		<text>Логово кровососов: найти вентиляционную шахту</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_destroy_lair_text">
+		<text>Найти вентиляционную шахту, чтобы пустить отравляющий газ в логово кровососов.</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_find_gas_name">
+		<text>Логово кровососов: найти отравляющий газ</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_find_gas_text">
+		<text>Для уничтожения логова необходим отравляющий газ. Сыч должен знать, где такую штуку можно найти.</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_find_gas_text_2">
+		<text>Для уничтожения логова необходим отравляющий газ. Сыч утверждает, что баллоны с газом должны иметься в брошенной военной автоколонне.</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_get_gas_name">
+		<text>Логово кровососов: найти ключи для контейнера</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_get_gas_text">
+		<text>В найденной документации упоминаются ключи к контейнеру с газовым баллоном. Необходимо их найти.</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_open_gas_box_name">
+		<text>Логово кровососов: найти способ открыть контейнер с газовым баллоном</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_open_gas_box_text">
+		<text>Контейнер, в котором хранится баллон с газом, закрыт. Необходимо найти способ открыть его.</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_place_gas_name">
+		<text>Логово кровососов: установить газовый баллон</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_place_gas_text">
+		<text>Установить газовый баллон в систему вентиляции подвалов ВНЗ. Газ, проникнув через вентиляционную шахту, заполнит подвалы и уничтожит кровососов.</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_tell_stalkers_about_destroy_lair_name">
+		<text>Логово кровососов: сообщить Бороде об уничтожении логова</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_tell_stalkers_about_destroy_lair_text">
+		<text>Имеет смысл сообщить Бороде о том, что логово кровососов уничтожено и «Скадовск» теперь вне опасности.</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_twist_vintil_name">
+		<text>Логово кровососов: повернуть вентиль</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_twist_vintil_text">
+		<text>Повернуть вентиль, чтобы ядовитый газ проник через вентиляционную шахту в подвалы, где находится логово кровососов.</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_wait_destroy_name">
+		<text>Логово кровососов: выждать, пока подействует газ</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_wait_destroy_text">
+		<text>Надо убедится, что газ попал в логово и все кровососы уничтожены.</text>
+	</string>
+<string id="zat_b5_come_to_bandits_name">
+		<text>Сделка: встретиться с бандитами возле лесничества</text>
+	</string>
+<string id="zat_b5_come_to_bandits_text">
+		<text>Султан попросил поучаствовать в сделке с одним барыгой. Надо сопроводить людей Султана к месту встречи и прикрывать их на случай непредвиденных обстоятельств.</text>
+	</string>
+<string id="zat_b5_come_to_dealer_name">
+		<text>Сделка: встретиться с торговцем</text>
+	</string>
+<string id="zat_b5_come_to_dealer_text">
+		<text>Сыч предложил работу - охранять какого-то торговца во время сделки. Очевидно, сделка имеет сомнительный характер и в процессе могут возникнуть неприятности.</text>
+	</string>
+<string id="zat_b5_come_to_stalkers_name">
+		<text>Сделка: встретиться со сталкерами возле лесничества</text>
+	</string>
+<string id="zat_b5_come_to_stalkers_text">
+		<text>Встретиться со сталкерами возле лесничества и помочь им предотвратить сделку между бандитами и продавцом оружия.</text>
+	</string>
+<string id="zat_b5_cover_dealer_name">
+		<text>Сделка: охранять торговца</text>
+	</string>
+<string id="zat_b5_cover_dealer_text">
+		<text>По словам торговца, задача проста: охранять его во время сделки.</text>
+	</string>
+<string id="zat_b5_intercept_talking_name">
+		<text>Сделка: подслушать разговор</text>
+	</string>
+<string id="zat_b5_intercept_talking_text">
+		<text>Сталкеры хотят подслушать разговор между бандитами и торговцем оружием.</text>
+	</string>
+<string id="zat_b5_kill_dealer_name">
+		<text>Сделка: предотвратить покупку оружия</text>
+	</string>
+<string id="zat_b5_kill_dealer_text">
+		<text>Надо любым способом предотвратить сделку между бандитами и барыгой.</text>
+	</string>
+<string id="zat_b5_kill_stalkers_name">
+		<text>Сделка: убрать свидетелей</text>
+	</string>
+<string id="zat_b5_kill_stalkers_text">
+		<text>Сделка с барыгой сорвалась. Нужно убрать всех свидетелей.</text>
+	</string>
+<string id="zat_b5_protect_dealer_name">
+		<text>Сделка: защитить торговца</text>
+	</string>
+<string id="zat_b5_protect_dealer_text">
+		<text>Необходимо защитить торговца. Кроме того, он приказал убрать всех свидетелей сделки, в том числе и собственных клиентов.</text>
+	</string>
+<string id="zat_b5_search_body_name">
+		<text>Сделка: обыскать торговца</text>
+	</string>
+<string id="zat_b5_search_body_text">
+		<text>У торговца могла остаться важная информация. Нужно её забрать - может пригодиться.</text>
+	</string>
+<string id="zat_b5_secure_bandits_name">
+		<text>Сделка: прикрывать бандитов во время сделки</text>
+	</string>
+<string id="zat_b5_secure_bandits_text">
+		<text>Пока бандиты будут договариваться с барыгой, надо быть начеку и, в случае чего, прикрыть их.</text>
+	</string>
+<string id="zat_b5_speak_dealer_name">
+		<text>Сделка: поговорить с торговцем</text>
+	</string>
+<string id="zat_b5_speak_dealer_text">
+		<text>Условия сделки с торговцем выполнены, остаётся забрать награду.</text>
+	</string>
+<string id="zat_b5_talk_barmen_name">
+		<text>Сделка: получить награду у Бороды</text>
+	</string>
+<string id="zat_b5_talk_barmen_text">
+		<text>Борода обещал награду, если сделка между бандитами и барыгой будет сорвана. Поскольку теперь сделка наверняка не состоится, можно отправляться за наградой.</text>
+	</string>
+<string id="zat_b5_talk_to_sultan_name">
+		<text>Сделка: поговорить с главарём бандитов</text>
+	</string>
+<string id="zat_b5_talk_to_sultan_text">
+		<text>Надо сообщить главарю бандитов о готовности принять участие в сделке.</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_name">
+		<text>Наезд: решить, что предпринять</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_raiders_name">
+		<text>Наезд: напасть на сталкеров</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_stalkers_reward_name">
+		<text>Наезд: получить награду</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_stalkers_reward_text">
+		<text>Нападение на лагерь отбито, можно поговорить со сталкерами и получить награду. Скорее всего, сталкерам пришлось бы туго, если бы они не были предупреждены о нападении.</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_text">
+		<text>Группа сталкеров решила превратиться в банду и грабить своих же вчерашних коллег. Пора решать как быть: принять участие в наезде, предупредить будущих жертв или не вмешиваться?</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_wait_name">
+		<text>Наезд: дождаться назначенного времени</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_time_name">
+		<text>Наезд: дождаться подходящего момента</text>
+	</string>
+<string id="zat_b33_zaporojec_name">
+		<text>Недоступный тайник: принести Коряге контейнер</text>
+	</string>
+<string id="zat_b5_talk_stalkers_name">
+		<text>Сделка: поговорить с лидером отряда сталкеров</text>
+	</string>
+<string id="zat_b5_talk_stalkers_text">
+		<text>Сделка сорвана, торговец оружием мёртв. Необходимо поговорить с лидером отряда сталкеров</text>
+	</string>
+<string id="zat_b38_disappearance_stalkers_tell_barmen_about_medic_name">
+		<text>Исчезновение сталкеров: рассказать на «Скадовске» о том, что произошло</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_open_container_text">
+		<text>Необходимо открыть контейнер найденными ключами и достать из него баллон с отравляющим газом</text>
+	</string>
+<string id="zat_b57_den_of_the_bloodsucker_open_container_name">
+		<text>Логово кровососов: достать газовый баллон из контейнера</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_backstab_name">
+		<text>Наезд: атаковать грабителей</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_backstab_text">
+		<text>Надо напасть на грабителей со спины, чтобы помочь сталкерам отразить нападение.</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_meet_name">
+		<text>Наезд: встретиться с грабителями</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_raiders_text">
+		<text>Участвовать с грабителями в нападении на лагерь сталкеров.</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_stalkers_name">
+		<text>Наезд: влиться в ряды грабителей</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_stalkers_text">
+		<text>Сталкеры попросили помочь им отразить атаку грабителей. Нужно влиться в ряды грабителей, тогда во время нападения можно будет спокойно напасть на них со спины.</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_meet_text">
+		<text>Грабители должны ждать возле «Шевченко». Нужно будет с ними встретится, чтобы участвовать в наезде на сталкеров.</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_wait_text">
+		<text>Дождаться времени встречи с грабителями: те хотят напасть на лагерь сталкеров поздно ночью, в темноте. Условленное место встречи - «Шевченко».</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_raiders_reward_name">
+		<text>Наезд: поговорить с грабителями</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_raiders_reward_text">
+		<text>Нападение на сталкеров прошло успешно. Теперь надо переговорить с подельниками.</text>
+	</string>
+<string id="zat_b7_stalkers_raiders_time_text">
+		<text>Необходимо дождаться момента, когда грабители будут отвлечены наездом. Тогда можно будет ударить им в спину, чтобы помочь сталкерам на «Шевченко».</text>
+	</string>
+<string id="zat_b30_sultan_task_8_name">
+		<text>Тёмный бизнес: начать работать на Бороду</text>
+	</string>
+<string id="zat_b30_sultan_task_8_text">
+		<text>Чтобы отобрать прототипы детекторов у сталкеров, работающих на Бороду, необходимо влиться в их ряды. Это позволит разведать лагерь конкурентов</text>
+	</string>
+<string id="zat_b33_zaporojec_text_03">
+		<text>Необходимо взять контейнер и отнести его владельцу.</text>
+	</string>
+<string id="zat_b100_guide_maps_01_text">
+		<text>В бортовом компьютере вертолёта «Скат-2» были карты местности между Затоном и «Юпитером». Стоит найти того, кому эти карты могут понадобиться.</text>
+	</string>
+<string id="zat_b20_ask_a_stalkers_name">
+		<text>Путь на плато: расспросить сталкеров</text>
+	</string>
+<string id="zat_b20_ask_a_stalkers_text">
+		<text>Судя по всему, на плато не удастся попасть прямым путём. Необходимо расспросить местных сталкеров о других возможных путях.</text>
+	</string>
+<string id="zat_b30_compass_to_barmen_task_give_text">
+		<text>Полученный у Ноя артефакт и есть тот самый «Компас», что нужен Бороде.</text>
+	</string>
+<string id="pda_btn_encyclopedia_title">
+		<text>Справочник сталкера</text>
+	</string>
+<string id="pda_btn_encyclopedia_notify">
+		<text>Статья недоступна</text>
+	</string>
+<string id="pda_btn_encyclopedia_locked">
+		<text>
+			Вы ещё не разблокировали эту статью.\n
+			\n Статьи могут быть разблокированы следующим образом:\n
+			\n• Поиск и использование карт памяти.
+		</text>
+	</string>
+<string id="ui_st_zat_b104_zombied">
+		<text>Затон. Лесопилка</text>
+	</string>
+<string id="ui_st_cit_bandits">
+		<text>МГ. Заброшенная школа</text>
+	</string>
+<string id="ui_st_mil_smart_terrain_7_4">
+		<text>АС. Брошенный хутор</text>
+	</string>
+<string id="ui_st_rad_antenna_monolith">
+		<text>Радар. Выжигатель Мозгов</text>
+	</string>
+<string id="ui_st_pri_monolith">
+		<text>Припять. ДК «Энергетик»</text>
+	</string>
+<string id="ui_st_ros_smart_stalker_killers1">
+		<text>Дикая Территория</text>
+	</string>
+<string id="ui_st_jup_a12">
+		<text>Юпитер. Склад контейнеров</text>
+	</string>
+<string id="ui_st_trc_sim_20">
+		<text>Восточный КПП (Кладбище Техники)</text>
+	</string>
+<string id="ui_st_val_smart_terrain_1_2">
+		<text>ТД. Завод над Х-18</text>
+	</string>
+<string id="ui_st_agr_smart_terrain_4_4">
+		<text>Завод «Агропром»</text>
+	</string>
+<string id="ui_st_jup_b41">
+		<text>Янов. Бункер учёных</text>
+	</string>
+<string id="ui_st_mar_smart_terrain_base">
+		<text>Болото. База «Чистого Неба»</text>
+	</string>
+<string id="ui_st_jup_b19">
+		<text>Юпитер. Копачи</text>
+	</string>
+<string id="ui_st_bar_visitors">
+		<text>Бар «100 Рентген»</text>
+	</string>
+<string id="ui_st_mar_smart_terrain_10_5">
+		<text>Болота. Механизаторский двор</text>
+	</string>
+<string id="ui_st_bar_dolg_bunker">
+		<text>Росток. База «Долга»</text>
+	</string>
+<string id="ui_st_mil_smart_terrain_7_7">
+		<text>Военные Склады</text>
+	</string>
+<string id="ui_st_val_smart_terrain_7_4">
+		<text>ТД. Северная фабрика</text>
+	</string>
+<string id="ui_st_pri_b302">
+		<text>Окраины Припяти</text>
+	</string>
+<string id="ui_st_aes_smart_terrain_monolit_blockpost4">
+		<text>Чернобыльская АЭС</text>
+	</string>
+<string id="ui_st_zat_b40_smart_terrain">
+		<text>Затон. Станция переработки отходов</text>
+	</string>
+<string id="ui_st_mar_smart_terrain_5_8">
+		<text>Болото. Насосная станция</text>
+	</string>
+<string id="ui_st_pri_b36_smart_terrain">
+		<text>Окраины Припяти. Речной порт</text>
+	</string>
+<string id="ui_st_esc_smart_terrain_2_12">
+		<text>Кордон. Деревня новичков</text>
+	</string>
+<string id="ui_st_agr_smart_terrain_1_6_near_2">
+		<text>НИИ «Агропром»</text>
+	</string>
+<string id="ui_st_yan_smart_terrain_6_4">
+		<text>Янтарь. Лагерь учёных</text>
+	</string>
+<string id="ui_st_zat_stalker_base_smart">
+		<text>Сухогруз «Скадовск»</text>
+	</string>
+<string id="ui_st_esc_smart_terrain_3_16">
+		<text>Кордон. Южный блокпост</text>
+	</string>
+<string id="ui_st_cit_killers">
+		<text>Мёртвый Город. Магазин</text>
+	</string>
+<string id="ui_st_gar_smart_terrain_3_5">
+		<text>Свалка. Депо</text>
+	</string>
+<string id="ui_st_jup_b203">
+		<text>Юпитер. Подземка венткомплекса</text>
+	</string>
+<string id="ui_st_agr_u_bandits">
+		<text>Подземелья «Агропрома»</text>
+	</string>
+<string id="ui_st_mar_smart_terrain_3_3">
+		<text>Болота. Лодочная станция</text>
+	</string>
+<string id="ui_st_mar_smart_terrain_4_5">
+		<text>Болота. Брошенная деревня</text>
+	</string>
+<string id="ui_st_jup_a6">
+		<text>Станция «Янов»</text>
+	</string>
+<string id="kb_mouse_left">
+		<text>ЛКМ</text>
+	</string>
+<string id="kb_mouse_right">
+		<text>ПКМ</text>
+	</string>
+<string id="kb_mouse_middle">
+		<text>СКМ</text>
+	</string>
+<string id="kb_mouse_4">
+		<text>Мышь 4</text>
+	</string>
+<string id="kb_mouse_5">
+		<text>Мышь 5</text>
+	</string>
+<string id="renderer_r1">
+		<text>Статичное освещение</text>
+	</string>
+<string id="renderer_r2a">
+		<text>Динам. освещение объектов</text>
+	</string>
+<string id="renderer_r2">
+		<text>Полное динамич. освещение</text>
+	</string>
+<string id="renderer_r2.5">
+		<text>Улучш. полное освещение</text>
+	</string>
+<string id="renderer_r3">
+		<text>Ул. полное освещение (DX10)</text>
+	</string>
+<string id="renderer_r4">
+		<text>Ул. полное освещение (DX11)</text>
+	</string>
+<string id="ui_mm_fullscreen">
+		<text>Полный экран</text>
+	</string>
+<string id="st_cap_check_hardcore_aim">
+		<text>Меткие НПС</text>
+	</string>
+<string id="ui_mm_sleep_deprived">
+		<text>Недосыпание</text>
+	</string>
+<string id="ui_mm_actor_hud">
+		<text>Динамический HUD</text>
+	</string>
+<string id="ui_mm_hardcore_ai_aim">
+		<text>Меткие НПС</text>
+	</string>
+</string_table>

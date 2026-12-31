@@ -45,16 +45,12 @@ time					 = 60
 random_min               = 20.0    ; величина случайно направленного импульса пропорционально массе нового объекта
 random_hit_imp           = 30.0     ; величина случайно направленного импульса пропорционально разрушающему хиту
 ;ref_bone                 =         ; кость из по которой определяется скорость для частей у который связь не задана, по умолчанию рут
-imp_transition_factor    = 1.0     ; фактор с которым прикладывается хит по исходному объекту ко всем частям
+imp_transition_factor    = 1.0     ; фактор с которым прикладывается хит по исходному объекту ко всем частям 
 lv_transition_factor     = 2.0     ; коэффициент передачи линейной скорости
 av_transition_factor     = 2.0     ; коэффициент передачи угловой скорости
 
 ;-------------------------------------------------------------------------------
 [explosion]
-hit_power_critical			= 0.0, 0.0, 0.0, 0.0
-k_hit_critical				= 0
-frag_hit_critical			= 0
-
 blast					= 2
 blast_r					= 15
 blast_impulse			= 350
@@ -77,7 +73,13 @@ fragment_tracer_max_length	= 3
 explode_duration    		= 50			;подолжительность взрыва (с)
 
 ;звуки
-snd_explode 			= weapons\heli_explosion
+snd_explode                                        = heli_explode_sounds
+
+[heli_explode_sounds]
+snd_1_layer             						   = weapons\explosions_helicopter
+snd_2_layer             						   = weapons\explosions_helicopter_distant
+snd_3_layer             						   = weapons\explosions_helicopter_far
+
 ;wallmarks
 wallmark_section		= explosion_marks
 

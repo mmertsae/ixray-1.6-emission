@@ -1,0 +1,1095 @@
+;---------------------------------------------------------------------------------------------
+;       BASE
+;---------------------------------------------------------------------------------------------
+[outfit_exo_base]
+full_icon_name                           = npc_icon_exo_outfit
+GroupControlSection                      = spawn_group
+discovery_dependency                     =
+class                                    = EQU_STLK ;Change to E_STLK if you want to use se_item.se_outfit script binding
+cform                                    = skeleton
+
+ef_equipment_type                        = 5
+
+inv_grid_width                           = 2
+inv_grid_height                          = 3
+
+slot                                     = 6
+
+additional_inventory_weight              = 30 ; +max_walk_weight
+additional_inventory_weight2             = 30
+
+default_to_ruck                          = false
+glass_present                            = true
+helmet_avaliable                         = false
+sprint_allowed                           = false
+is_exo                                   = true
+block_bloodsucker                        = true
+
+immunities_sect                          = sect_exo_outfit_immunities
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0540 ; 27% - защита от ожогов
+shock_protection                         = 0.2160 ; 27% - защита от ударов электричеством
+radiation_protection                     = 0.0081 ; 27% - защита от радиации
+chemical_burn_protection                 = 0.0540 ; 27% - защита от хим.ожогов
+telepatic_protection                     = 0.0500 ; 50% - защита от пси-воздействия
+strike_protection                        = 0.3100 ; 62% - защита от ударов
+explosion_protection                     = 0.3100 ; 62% - защита от взрывов
+wound_protection                         = 0.3100 ; 62% - защита от кровотечения
+
+upgrades                                 = up_gr_firstab_exo_outfit, up_gr_seconab_exo_outfit, up_gr_thirdab_exo_outfit, up_gr_fourtab_exo_outfit, up_gr_fifthab_exo_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_exo_outfit
+
+character_portrait                       = ui_inGame2_neutral_4
+
+[sect_exo_outfit_immunities] ; коэффициенты иммунитета самого костюма, т.е. насколько он повреждается от различных воздействий
+burn_immunity                            = 0.03
+strike_immunity                          = 0.005
+shock_immunity                           = 0.06
+wound_immunity                           = 0.02
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.04
+explosion_immunity                       = 0.025
+fire_wound_immunity                      = 0.02
+
+[sect_exo_outfit_immunities_add] ; увеличивает коэффициенты прочности костюма при апгрейде
+burn_immunity                            = -0.011
+strike_immunity                          = -0.001
+shock_immunity                           = -0.015
+wound_immunity                           = -0.007
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = -0.011
+explosion_immunity                       = -0.009
+fire_wound_immunity                      = -0.007
+
+
+;---------------------------------------------------------------------------------------------
+;       EXOSKELETON
+;---------------------------------------------------------------------------------------------
+[exo_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_exo_outfit
+$spawn                                   = "outfit\exo_outfit"
+visual                                   = dynamics\outfit\exo_outfit
+actor_visual                             = actors\stalker_neutral\stalker_neutral_4.ogf
+npc_visual                               = actors\stalker_neutral\stalker_neutral_4.ogf
+player_hud_section                       = actor_hud_exo
+
+inv_name                                 = exo_outfit_name
+inv_name_short                           = exo_outfit_name
+description                              = exo_outfit_description
+
+inv_weight                               = 25.00
+
+inv_grid_x                               = 14
+inv_grid_y                               = 15
+upgr_icon_x                              = 334
+upgr_icon_y                              = 450
+upgr_icon_width                          = 303
+upgr_icon_height                         = 159
+
+cost                                     = 190000
+
+artefact_count                           = 1
+
+sprint_allowed                           = true
+
+nightvision_sect                         = effector_nightvision_1
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0540 ; 27% - защита от ожогов
+shock_protection                         = 0.2160 ; 27% - защита от ударов электричеством
+radiation_protection                     = 0.0081 ; 27% - защита от радиации
+chemical_burn_protection                 = 0.0540 ; 27% - защита от хим.ожогов
+telepatic_protection                     = 0.0500 ; 50% - защита от пси-воздействия
+strike_protection                        = 0.3100 ; 62% - защита от ударов
+explosion_protection                     = 0.3100 ; 62% - защита от взрывов
+wound_protection                         = 0.3100 ; 62% - защита от кровотечения
+
+hit_fraction_actor                       = 0.30 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 2.50
+power_loss                               = 1.10
+
+upgrades                                 = up_gr_firstab_exo_outfit, up_gr_seconab_exo_outfit, up_gr_thirdab_exo_outfit, up_gr_fourtab_exo_outfit, up_gr_fifthab_exo_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_exo_outfit
+
+character_portrait                       = ui_inGame2_neutral_4
+
+
+;---------------------------------------------------------------------------------------------
+;       BANDIT EXOSKELETON
+;---------------------------------------------------------------------------------------------
+[bandit_exo_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_exo_outfit
+$spawn                                   = "outfit\bandit_exo_outfit"
+visual                                   = dynamics\outfit\bandit_exo_outfit
+actor_visual                             = actors\stalker_bandit\stalker_bandit_exo.ogf
+npc_visual                               = actors\stalker_bandit\stalker_bandit_exo.ogf
+player_hud_section                       = actor_hud_bandit_exo
+
+inv_name                                 = bandit_exo_outfit_name
+inv_name_short                           = bandit_exo_outfit_name
+description                              = bandit_exo_outfit_description
+
+inv_weight                               = 22.50
+
+inv_grid_x                               = 2
+inv_grid_y                               = 36
+upgr_icon_x                              = 2500
+upgr_icon_y                              = 0
+upgr_icon_width                          = 350
+upgr_icon_height                         = 200
+
+cost                                     = 180000
+
+artefact_count                           = 0
+
+sprint_allowed                           = true
+
+nightvision_sect                         = effector_nightvision_2
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0440 ; 22%
+shock_protection                         = 0.1760 ; 22%
+radiation_protection                     = 0.0066 ; 22%
+chemical_burn_protection                 = 0.0440 ; 22%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.2900 ; 58%
+explosion_protection                     = 0.2900 ; 58%
+wound_protection                         = 0.2900 ; 58%
+
+hit_fraction_actor                       = 0.30 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_bandit_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 2.50
+power_loss                               = 1.05
+
+upgrades                                 = up_gr_firstab_bandit_exo_outfit, up_gr_seconab_bandit_exo_outfit, up_gr_thirdab_bandit_exo_outfit, up_gr_fourtab_bandit_exo_outfit, up_gr_fifthab_bandit_exo_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_military_exo_outfit
+
+character_portrait                       = ui_inGame2_merc_4
+
+
+;---------------------------------------------------------------------------------------------
+;		CLEAR SKY EXOSKELETON
+;---------------------------------------------------------------------------------------------
+[cs_exo_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_exo_outfit
+$spawn                                   = "outfit\cs_exo_outfit"
+visual                                   = dynamics\outfit\cs_exo_outfit
+actor_visual                             = actors\stalker_nebo\stalker_nebo_exo_1.ogf
+npc_visual                               = actors\stalker_nebo\stalker_nebo_exo_1.ogf
+player_hud_section                       = actor_hud_cs_exo
+
+inv_name                                 = cs_exo_outfit_name
+inv_name_short                           = cs_exo_outfit_name
+description                              = cs_exo_outfit_description
+
+inv_weight                               = 22.50
+
+inv_grid_x         						 = 16
+inv_grid_y         						 = 37
+upgr_icon_x                              = 938
+upgr_icon_y                              = 1000
+upgr_icon_width                          = 296
+upgr_icon_height                         = 154
+
+cost                                     = 180000
+
+artefact_count                           = 2
+
+sprint_allowed                           = false
+
+nightvision_sect                         = effector_nightvision_1
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0440 ; 22%
+shock_protection                         = 0.1760 ; 22%
+radiation_protection                     = 0.0066 ; 22%
+chemical_burn_protection                 = 0.0440 ; 22%
+telepatic_protection                     = 0.0600 ; 60%
+strike_protection                        = 0.2900 ; 58%
+explosion_protection                     = 0.2900 ; 58%
+wound_protection                         = 0.2900 ; 58%
+
+hit_fraction_actor                       = 0.35 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_cs_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 2.50
+power_loss                               = 1.05
+
+upgrades                                 = up_gr_firstab_cs_exo_outfit, up_gr_seconab_cs_exo_outfit, up_gr_thirdab_cs_exo_outfit, up_gr_fourtab_cs_exo_outfit, up_gr_fifthab_cs_exo_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_monolith_exo_outfit
+
+character_portrait						 = ui_inGame2_csky_exo
+
+
+;---------------------------------------------------------------------------------------------
+;       DUTY EXOSKELETON
+;---------------------------------------------------------------------------------------------
+[dolg_exo_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_exo_outfit
+$spawn                                   = "outfit\duty_exo_outfit"
+visual                                   = dynamics\outfit\dolg_exo_outfit
+actor_visual                             = actors\stalker_dolg\stalker_dolg_4.ogf
+npc_visual                               = actors\stalker_dolg\stalker_dolg_4.ogf
+player_hud_section                       = actor_hud_dolg_exo
+
+inv_name                                 = dolg_exo_outfit_name
+inv_name_short                           = dolg_exo_outfit_name
+description                              = dolg_exo_outfit_description
+
+inv_weight                               = 30.0
+
+inv_grid_x                               = 2
+inv_grid_y                               = 15
+upgr_icon_x                              = 1242
+upgr_icon_y                              = 670
+upgr_icon_width                          = 304
+upgr_icon_height                         = 159
+
+cost                                     = 190000
+
+artefact_count                           = 0
+
+sprint_allowed                           = false
+
+nightvision_sect                         = effector_nightvision_2
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0440 ; 22%
+shock_protection                         = 0.1760 ; 22%
+radiation_protection                     = 0.0066 ; 22%
+chemical_burn_protection                 = 0.0440 ; 22%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.3500 ; 70%
+explosion_protection                     = 0.3500 ; 70%
+wound_protection                         = 0.3500 ; 70%
+
+hit_fraction_actor                       = 0.25 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_duty_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 2.50
+power_loss                               = 1.15
+
+upgrades                                 = up_gr_firstab_dolg_exo_outfit, up_gr_seconab_dolg_exo_outfit, up_gr_thirdab_dolg_exo_outfit, up_gr_fourtab_dolg_exo_outfit, up_gr_fifthab_dolg_exo_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_dolg_exo_outfit
+
+character_portrait                       = ui_inGame2_Dolg_4
+
+
+;---------------------------------------------------------------------------------------------
+;       FREEDOM EXOSKELETON
+;---------------------------------------------------------------------------------------------
+[svoboda_exo_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_exo_outfit
+$spawn                                   = "outfit\freedom_exo_outfit"
+visual                                   = dynamics\outfit\freedom_exo_outfit
+actor_visual                             = actors\stalker_freedom\stalker_freedom_4.ogf
+npc_visual                               = actors\stalker_freedom\stalker_freedom_4.ogf
+player_hud_section                       = actor_hud_freedom_exo
+
+inv_name                                 = svoboda_exo_outfit_name
+inv_name_short                           = svoboda_exo_outfit_name
+description                              = svoboda_exo_outfit_description
+
+inv_weight                               = 20.00
+
+inv_grid_x                               = 12
+inv_grid_y                               = 18
+upgr_icon_x                              = 935
+upgr_icon_y                              = 670
+upgr_icon_width                          = 304
+upgr_icon_height                         = 159
+
+cost                                     = 190000
+
+artefact_count                           = 1
+
+sprint_allowed                           = true
+
+nightvision_sect                         = effector_nightvision_1
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0640 ; 32%
+shock_protection                         = 0.2560 ; 32%
+radiation_protection                     = 0.0096 ; 32%
+chemical_burn_protection                 = 0.0640 ; 32%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.2900 ; 58%
+explosion_protection                     = 0.2900 ; 58%
+wound_protection                         = 0.2900 ; 58%
+
+hit_fraction_actor                       = 0.35 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_freedom_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 2.50
+power_loss                               = 1.00
+
+upgrades                                 = up_gr_firstab_svoboda_exo_outfit, up_gr_seconab_svoboda_exo_outfit, up_gr_thirdab_svoboda_exo_outfit, up_gr_fourtab_svoboda_exo_outfit, up_gr_fifthab_svoboda_exo_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_svoboda_exo_outfit
+
+character_portrait                       = ui_inGame2_Freedom_4
+
+
+;---------------------------------------------------------------------------------------------
+;       MERCENARY EXOSKELETON
+;---------------------------------------------------------------------------------------------
+[merc_exo_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_exo_outfit
+$spawn                                   = "outfit\merc_exo_outfit"
+visual                                   = dynamics\outfit\merc_exo_outfit
+actor_visual                             = actors\stalker_merc\stalker_merc_4.ogf
+npc_visual                               = actors\stalker_merc\stalker_merc_4.ogf
+player_hud_section                       = actor_hud_merc_exo
+
+inv_name                                 = merc_exo_outfit_name
+inv_name_short                           = merc_exo_outfit_name
+description                              = merc_exo_outfit_description
+
+inv_weight                               = 25.00
+
+inv_grid_x                               = 16
+inv_grid_y                               = 17
+upgr_icon_x                              = 1550
+upgr_icon_y                              = 670
+upgr_icon_width                          = 304
+upgr_icon_height                         = 159
+
+cost                                     = 190000
+
+artefact_count                           = 1
+
+sprint_allowed                           = false
+
+nightvision_sect                         = effector_nightvision_2
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0540 ; 27% - защита от ожогов
+shock_protection                         = 0.2160 ; 27% - защита от ударов электричеством
+radiation_protection                     = 0.0081 ; 27% - защита от радиации
+chemical_burn_protection                 = 0.0540 ; 27% - защита от хим.ожогов
+telepatic_protection                     = 0.0500 ; 50% - защита от пси-воздействия
+strike_protection                        = 0.3100 ; 62% - защита от ударов
+explosion_protection                     = 0.3100 ; 62% - защита от взрывов
+wound_protection                         = 0.3100 ; 62% - защита от кровотечения
+
+hit_fraction_actor                       = 0.25 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_merc_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 2.50
+power_loss                               = 1.10
+
+upgrades                                 = up_gr_firstab_merc_exo_outfit, up_gr_seconab_merc_exo_outfit, up_gr_thirdab_merc_exo_outfit, up_gr_fourtab_merc_exo_outfit, up_gr_fifthab_merc_exo_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_military_exo_outfit
+
+character_portrait                       = ui_inGame2_merc_4
+
+
+;---------------------------------------------------------------------------------------------
+;       MONOLITH EXOSKELETON
+;---------------------------------------------------------------------------------------------
+[monolith_exo_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_exo_outfit
+$spawn                                   = "outfit\monolith_exo_outfit"
+visual                                   = dynamics\outfit\monolith_exo_outfit
+actor_visual                             = actors\stalker_monolith\stalker_monolith_4.ogf
+npc_visual                               = actors\stalker_monolith\stalker_monolith_4.ogf
+player_hud_section                       = actor_hud_monolith_exo
+
+inv_name                                 = monolith_exo_outfit_name
+inv_name_short                           = monolith_exo_outfit_name
+description                              = monolith_exo_outfit_description
+
+inv_weight                               = 25.00
+
+inv_grid_x                               = 4
+inv_grid_y                               = 36
+upgr_icon_x                              = 1540
+upgr_icon_y                              = 510
+upgr_icon_width                          = 304
+upgr_icon_height                         = 159
+
+cost                                     = 200000
+
+artefact_count                           = 2
+
+sprint_allowed                           = false
+
+nightvision_sect                         = effector_nightvision_1
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0540 ; 27% - защита от ожогов
+shock_protection                         = 0.2160 ; 27% - защита от ударов электричеством
+radiation_protection                     = 0.0096 ; 32% - защита от радиации
+chemical_burn_protection                 = 0.0540 ; 27% - защита от хим.ожогов
+telepatic_protection                     = 0.0500 ; 50% - защита от пси-воздействия
+strike_protection                        = 0.3100 ; 62% - защита от ударов
+explosion_protection                     = 0.3100 ; 62% - защита от взрывов
+wound_protection                         = 0.3100 ; 62% - защита от кровотечения
+
+hit_fraction_actor                       = 0.30 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_monolith_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 2.50
+power_loss                               = 1.10
+
+upgrades                                 = up_gr_firstab_monolith_exo_outfit, up_gr_seconab_monolith_exo_outfit, up_gr_thirdab_monolith_exo_outfit, up_gr_fourtab_monolith_exo_outfit, up_gr_fifthab_monolith_exo_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_monolith_exo_outfit
+
+character_portrait                       = ui_inGame2_monolit_4
+
+
+;---------------------------------------------------------------------------------------------
+;       SOLDIER EXOSKELETON
+;---------------------------------------------------------------------------------------------
+[military_exo_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_exo_outfit
+$spawn                                   = "outfit\military_exo_outfit"
+visual                                   = dynamics\outfit\military_exo_outfit
+actor_visual                             = actors\stalker_soldier\stalker_military_exo.ogf
+npc_visual                               = actors\stalker_soldier\stalker_military_exo.ogf
+player_hud_section                       = actor_hud_military_exo
+
+inv_name                                 = military_exo_outfit_name
+inv_name_short                           = military_exo_outfit_name
+description                              = military_exo_outfit_description
+
+inv_weight                               = 30.00
+
+inv_grid_x                               = 0
+inv_grid_y                               = 36
+upgr_icon_x                              = 1870
+upgr_icon_y                              = 1021
+upgr_icon_width                          = 304
+upgr_icon_height                         = 159
+
+cost                                     = 200000
+
+artefact_count                           = 1
+
+sprint_allowed                           = true
+
+nightvision_sect                         = effector_nightvision_2
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0440 ; 22%
+shock_protection                         = 0.1760 ; 22%
+radiation_protection                     = 0.0066 ; 22%
+chemical_burn_protection                 = 0.0440 ; 22%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.3300 ; 66%
+explosion_protection                     = 0.3300 ; 66%
+wound_protection                         = 0.3300 ; 66%
+
+hit_fraction_actor                       = 0.25 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_military_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 2.50
+power_loss                               = 1.15
+
+upgrades                                 = up_gr_firstab_military_exo_outfit, up_gr_seconab_military_exo_outfit, up_gr_thirdab_military_exo_outfit, up_gr_fourtab_military_exo_outfit, up_gr_fifthab_military_exo_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_military_exo_outfit
+
+character_portrait                       = ui_inGame2_monolit_4
+
+
+;---------------------------------------------------------------------------------------------
+;       HEAVY ARMOURED SUIT
+;---------------------------------------------------------------------------------------------
+[radiation_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_exo_outfit
+$spawn                                   = "outfit\radiation_outfit"
+visual                                   = dynamics\outfit\stalker_rad_outfit
+actor_visual                             = actors\stalker_neutral\stalker_neutral_3.ogf
+npc_visual                               = actors\stalker_neutral\stalker_neutral_3.ogf
+player_hud_section                       = actor_hud_radiation
+
+inv_name                                 = radiation_outfit_name
+inv_name_short                           = radiation_outfit_name
+description                              = radiation_outfit_description
+
+inv_weight                               = 17.50
+
+inv_grid_x                               = 6
+inv_grid_y                               = 36
+upgr_icon_x                              = 935
+upgr_icon_y                              = 509
+upgr_icon_width                          = 298
+upgr_icon_height                         = 156
+
+additional_inventory_weight              = 0
+additional_inventory_weight2             = 0
+
+cost                                     = 120000
+
+artefact_count                           = 1
+
+sprint_allowed                           = true
+is_exo                                   = false
+block_bloodsucker                        = false
+
+nightvision_sect                         = effector_nightvision_1
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0540 ; 27% - защита от ожогов
+shock_protection                         = 0.2160 ; 27% - защита от ударов электричеством
+radiation_protection                     = 0.0081 ; 27% - защита от радиации
+chemical_burn_protection                 = 0.0540 ; 27% - защита от хим.ожогов
+telepatic_protection                     = 0.0500 ; 50% - защита от пси-воздействия
+strike_protection                        = 0.3100 ; 62% - защита от ударов
+explosion_protection                     = 0.3100 ; 62% - защита от взрывов
+wound_protection                         = 0.3100 ; 62% - защита от кровотечения
+
+hit_fraction_actor                       = 0.30 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.80
+power_loss                               = 1.10
+
+upgrades                                 = up_gr_firstab_rad_outfit, up_gr_seconab_rad_outfit, up_gr_thirdab_rad_outfit, up_gr_fourtab_rad_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_rad_outfit
+
+character_portrait                       = ui_inGame2_neutral_3
+
+
+;---------------------------------------------------------------------------------------------
+;       CLEAR SKY HEAVY ARMOURED SUIT
+;---------------------------------------------------------------------------------------------
+[cs_heavy_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_svoboda_heavy_outfit
+$spawn                                   = "outfit\cs_heavy_outfit"
+visual                                   = dynamics\outfit\cs_heavy_outfit
+actor_visual                             = actors\stalker_nebo\stalker_nebo_b
+npc_visual                               = actors\stalker_nebo\stalker_nebo_b
+player_hud_section                       = actor_hud_cs3b
+
+inv_name                                 = cs_heavy_2_outfit_name
+inv_name_short                           = cs_heavy_2_outfit_name
+description                              = cs_heavy_2_outfit_description
+
+inv_weight                               = 15.00
+
+inv_grid_x                               = 18
+inv_grid_y                               = 30
+upgr_icon_x                              = 1850
+upgr_icon_y                              = 349
+upgr_icon_width                          = 300
+upgr_icon_height                         = 153
+
+additional_inventory_weight              = 0
+additional_inventory_weight2             = 0
+
+cost                                     = 108000
+
+artefact_count                           = 1
+
+sprint_allowed                           = true
+is_exo                                   = false
+block_bloodsucker                        = false
+
+nightvision_sect                         = effector_nightvision_1
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0540 ; 27%
+shock_protection                         = 0.2160 ; 27%
+radiation_protection                     = 0.0081 ; 27%
+chemical_burn_protection                 = 0.0540 ; 27%
+telepatic_protection                     = 0.0600 ; 60%
+strike_protection                        = 0.2900 ; 58%
+explosion_protection                     = 0.2900 ; 58%
+wound_protection                         = 0.2900 ; 58%
+
+hit_fraction_actor                       = 0.35 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_cs_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.80
+power_loss                               = 0.90
+
+upgrades                                 = up_gr_firstab_cs_rad_outfit, up_gr_seconab_cs_rad_outfit, up_gr_thirdab_cs_rad_outfit, up_gr_fourtab_cs_rad_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_rad_outfit
+
+character_portrait                       = ui_inGame2_csky_5_2
+
+
+;---------------------------------------------------------------------------------------------
+;       HEAVY DUTY ARMOURED SUIT
+;---------------------------------------------------------------------------------------------
+[dolg_radiation_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_dolg_outfit
+$spawn                                   = "outfit\dolg_radiation_outfit"
+visual                                   = dynamics\outfit\duty_rad_outfit
+actor_visual                             = actors\stalker_dolg\stalker_dolgexo_4.ogf
+npc_visual                               = actors\stalker_dolg\stalker_dolgexo_4.ogf
+player_hud_section                       = actor_hud_duty_radiation
+
+inv_name                                 = dolg_radiation_outfit_name
+inv_name_short                           = dolg_radiation_outfit_name
+description                              = dolg_radiation_outfit_description
+
+inv_weight                               = 20.00
+
+inv_grid_x                               = 10
+inv_grid_y                               = 37
+upgr_icon_x                              = 1858
+upgr_icon_y                              = 676
+upgr_icon_width                          = 290
+upgr_icon_height                         = 153
+
+additional_inventory_weight              = 0
+additional_inventory_weight2             = 0
+
+cost                                     = 120000
+
+artefact_count                           = 0
+
+sprint_allowed                           = true
+is_exo                                   = false
+block_bloodsucker                        = false
+
+nightvision_sect                         = effector_nightvision_2
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0440 ; 22%
+shock_protection                         = 0.1760 ; 22%
+radiation_protection                     = 0.0066 ; 22%
+chemical_burn_protection                 = 0.0440 ; 22%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.3500 ; 70%
+explosion_protection                     = 0.3500 ; 70%
+wound_protection                         = 0.3500 ; 70%
+
+hit_fraction_actor                       = 0.25 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_duty_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.80
+power_loss                               = 1.20
+
+upgrades                                 = up_gr_firstab_dolg_rad_outfit, up_gr_seconab_dolg_rad_outfit, up_gr_thirdab_dolg_rad_outfit, up_gr_fourtab_dolg_rad_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_dolg_rad_outfit
+
+character_portrait                       = ui_inGame2_Dolg_4e
+
+
+;---------------------------------------------------------------------------------------------
+;       HEAVY FREEDOM ARMOURED SUIT
+;---------------------------------------------------------------------------------------------
+[svoboda_radiation_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_svoboda_heavy_outfit
+$spawn                                   = "outfit\svoboda_radiation_outfit"
+visual                                   = dynamics\outfit\freedom_rad_outfit
+actor_visual                             = actors\stalker_freedom\stalker_freedom5a.ogf
+npc_visual                               = actors\stalker_freedom\stalker_freedom5a.ogf
+player_hud_section                       = actor_hud_freedom_radiation
+
+inv_name                                 = svoboda_radiation_outfit_name
+inv_name_short                           = svoboda_radiation_outfit_name
+description                              = svoboda_radiation_outfit_description
+
+inv_weight                               = 15
+
+inv_grid_x                               = 12
+inv_grid_y                               = 37
+upgr_icon_x                              = 1861
+upgr_icon_y                              = 842
+upgr_icon_width                          = 298
+upgr_icon_height                         = 157
+
+additional_inventory_weight              = 0
+additional_inventory_weight2             = 0
+
+cost                                     = 120000
+
+artefact_count                           = 1
+
+sprint_allowed                           = true
+is_exo                                   = false
+block_bloodsucker                        = false
+
+nightvision_sect                         = effector_nightvision_1
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0640 ; 32%
+shock_protection                         = 0.2560 ; 32%
+radiation_protection                     = 0.0096 ; 32%
+chemical_burn_protection                 = 0.0640 ; 32%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.2900 ; 58%
+explosion_protection                     = 0.2900 ; 58%
+wound_protection                         = 0.2900 ; 58%
+
+hit_fraction_actor                       = 0.35 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_freedom_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.50
+power_loss                               = 1.00
+
+upgrades                                 = up_gr_firstab_svoboda_rad_outfit, up_gr_seconab_svoboda_rad_outfit, up_gr_thirdab_svoboda_rad_outfit, up_gr_fourtab_svoboda_rad_outfit,
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_svoboda_rad_outfit
+
+character_portrait                       = ui_inGame2_Freedom_5
+
+
+;---------------------------------------------------------------------------------------------
+;       HEAVY MERC ARMOURED SUIT
+;---------------------------------------------------------------------------------------------
+[merc_radiation_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_killer_outfit
+$spawn                                   = "outfit\merc_heavy_outfit"
+visual                                   = dynamics\outfit\killer_rad_outfit
+actor_visual                             = actors\stalker_merc\stalker_mercexo_4
+npc_visual                               = actors\stalker_merc\stalker_mercexo_4
+player_hud_section                       = actor_hud_merc_radiation
+
+inv_name                                 = merc_radiation_outfit_name
+inv_name_short                           = merc_radiation_outfit_name
+description                              = merc_radiation_outfit_description
+
+inv_weight                               = 15.00
+
+inv_grid_x                               = 14
+inv_grid_y                               = 37
+upgr_icon_x                              = 1857
+upgr_icon_y                              = 507
+upgr_icon_width                          = 293
+upgr_icon_height                         = 157
+
+additional_inventory_weight              = 0
+additional_inventory_weight2             = 0
+
+cost                                     = 132000
+
+artefact_count                           = 1
+
+sprint_allowed                           = true
+is_exo                                   = false
+block_bloodsucker                        = false
+
+nightvision_sect                         = effector_nightvision_2
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0540 ; 27%
+shock_protection                         = 0.2160 ; 27%
+radiation_protection                     = 0.0081 ; 27%
+chemical_burn_protection                 = 0.0540 ; 27%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.3100 ; 62%
+explosion_protection                     = 0.3100 ; 62%
+wound_protection                         = 0.3100 ; 62%
+
+hit_fraction_actor                       = 0.25 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_merc_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.80
+power_loss                               = 1.10
+
+upgrades                                 = up_gr_firstab_merc_rad_outfit, up_gr_seconab_merc_rad_outfit, up_gr_thirdab_merc_rad_outfit, up_gr_fourtab_merc_rad_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_merc_rad_outfit
+
+character_portrait                       = ui_inGame2_merc_4a
+
+
+;---------------------------------------------------------------------------------------------
+;       HEAVY MONOLITH ARMOURED SUIT
+;---------------------------------------------------------------------------------------------
+[monolith_radiation_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_monolit_outfit
+$spawn                                   = "outfit\monolith_radiation_outfit"
+visual                                   = dynamics\outfit\monolith_rad_outfit
+actor_visual                             = actors\stalker_monolith\stalker_monolith_3.ogf
+npc_visual                               = actors\stalker_monolith\stalker_monolith_3.ogf
+player_hud_section                       = actor_hud_monolith_radiation
+
+inv_name                                 = monolith_radiation_outfit_name
+inv_name_short                           = monolith_radiation_outfit_name
+description                              = monolith_radiation_outfit_description
+
+inv_weight                               = 17.50
+
+inv_grid_x                               = 8
+inv_grid_y                               = 36
+upgr_icon_x                              = 1240
+upgr_icon_y                              = 509
+upgr_icon_width                          = 296
+upgr_icon_height                         = 157
+
+additional_inventory_weight              = 0
+additional_inventory_weight2             = 0
+
+cost                                     = 132000
+
+artefact_count                           = 2
+
+sprint_allowed                           = true
+is_exo                                   = false
+block_bloodsucker                        = false
+
+nightvision_sect                         = effector_nightvision_1
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0540 ; 27%
+shock_protection                         = 0.2160 ; 27%
+radiation_protection                     = 0.0096 ; 32%
+chemical_burn_protection                 = 0.0540 ; 27%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.3100 ; 62%
+explosion_protection                     = 0.3100 ; 62%
+wound_protection                         = 0.3100 ; 62%
+
+hit_fraction_actor                       = 0.30 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_monolith_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.80
+power_loss                               = 1.10
+
+upgrades                                 = up_gr_firstab_monolith_rad_outfit, up_gr_seconab_monolith_rad_outfit, up_gr_thirdab_monolith_rad_outfit, up_gr_fourtab_monolith_rad_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_monolith_rad_outfit
+
+character_portrait                       = ui_inGame2_monolit_3
+
+
+;---------------------------------------------------------------------------------------------
+;       FIELD-MADE EXOSKELETON
+;---------------------------------------------------------------------------------------------
+[exo_proto_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_exo_outfit
+$spawn                                   = "outfit\exo_proto_outfit"
+visual                                   = dynamics\outfit\exo_proto_outfit
+actor_visual                             = actors\stalker_neutral\stalker_neutral_exo_proto.ogf
+npc_visual                               = actors\stalker_neutral\stalker_neutral_exo_proto.ogf
+player_hud_section                       = actor_hud_exo_proto
+
+inv_name                                 = exo_proto_outfit_name
+inv_name_short                           = exo_proto_outfit_name
+description                              = exo_proto_outfit_description
+
+inv_weight                               = 15.00
+
+inv_grid_x                               = 24
+inv_grid_y                               = 34
+upgr_icon_x                              = 624
+upgr_icon_y                              = 1150
+upgr_icon_width                          = 302
+upgr_icon_height                         = 157
+
+additional_inventory_weight              = 20
+additional_inventory_weight2             = 20
+
+cost                                     = 72000
+
+artefact_count                           = 1
+
+glass_present                            = false
+helmet_avaliable                         = true
+sprint_allowed                           = true
+is_exo                                   = false
+is_exo_proto                             = true
+block_bloodsucker                        = false
+
+immunities_sect                          = sect_exo_proto_outfit_immunities
+
+; LOW RESISTANCE
+burn_protection                          = 0.0440 ; 22% - защита от ожогов
+shock_protection                         = 0.1760 ; 22% - защита от ударов электричеством
+radiation_protection                     = 0.0066 ; 22% - защита от радиации
+chemical_burn_protection                 = 0.0440 ; 22% - защита от хим.ожогов
+telepatic_protection                     = 0.0    ; 0% -  защита от пси-воздействия
+strike_protection                        = 0.2100 ; 42% - защита от ударов
+explosion_protection                     = 0.2100 ; 42% - защита от взрывов
+wound_protection                         = 0.2100 ; 42% - защита от кровотечения
+
+hit_fraction_actor                       = 0.60 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_exo_proto ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.80
+power_loss                               = 0.85
+
+upgrades                                 = up_gr_firstab_exo_proto_outfit, up_gr_seconab_exo_proto_outfit, up_gr_thirdab_exo_proto_outfit, up_gr_fourtab_exo_proto_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_exo_proto_outfit
+
+character_portrait                       = ui_inGame2_neutral_2_mask
+
+[sect_exo_proto_outfit_immunities] ; коэффициенты иммунитета самого костюма, т.е. насколько он повреждается от различных воздействий
+burn_immunity                            = 0.045    ; поломка от воздействия огня
+strike_immunity                          = 0.0      ; поломка от грави-аномалий, грави-ударов псевдогиганта, падений с высоты
+shock_immunity                           = 0.04     ; поломка от поражения электричеством
+wound_immunity                           = 0.04     ; поломка от ударов ножом, клыков и когтей мутантов
+radiation_immunity                       = 0.0      ; поломка от радиации
+telepatic_immunity                       = 0.0      ; поломка от пси-воздействия
+chemical_burn_immunity                   = 0.045    ; поломка от химического воздействия
+explosion_immunity                       = 0.045    ; поломка от взрывов и осколков
+fire_wound_immunity                      = 0.045    ; поломка от огнестрельного оружия
+
+[sect_exo_proto_outfit_immunities_add] ; увеличивает коэффициенты прочности костюма при апгрейде
+burn_immunity                            = -0.02
+strike_immunity                          = 0.0
+shock_immunity                           = -0.01
+wound_immunity                           = -0.02
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = -0.02
+explosion_immunity                       = -0.0125
+fire_wound_immunity                      = -0.0175
+
+
+;---------------------------------------------------------------------------------------------
+;		UNIQ EXOSKELETON
+;---------------------------------------------------------------------------------------------
+[exo_uniq_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_exo_outfit
+$spawn                                   = "outfit\exo_uniq_outfit"
+visual                                   = dynamics\outfit\exoup_outfit
+actor_visual                             = actors\stalker_neutral\stalker_exoup.ogf
+npc_visual                               = actors\stalker_neutral\stalker_exoup.ogf
+player_hud_section                       = actor_hud_uniq_exo
+
+inv_name                                 = exo_uniq_outfit_name
+inv_name_short                           = exo_uniq_outfit_name
+description                              = exo_uniq_outfit_description
+
+inv_weight                               = 25.0
+
+inv_grid_x         						 = 38
+inv_grid_y         						 = 36
+upgr_icon_x                              = 1550
+upgr_icon_y                              = 1210
+upgr_icon_width                          = 300
+upgr_icon_height                         = 160
+
+cost                                     = 550000
+
+artefact_count                           = 5
+
+sprint_allowed                           = true
+
+power_restore_speed                      = 0.0085
+
+nightvision_sect                         = effector_nightvision_3
+
+immunities_sect                          = sect_exo_uniq_outfit_immunities
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1040 ; 52%
+shock_protection                         = 0.4160 ; 52%
+radiation_protection                     = 0.0156 ; 52%
+chemical_burn_protection                 = 0.1040 ; 52%
+telepatic_protection                     = 0.0800 ; 80%
+strike_protection                        = 0.4000 ; 80%
+explosion_protection                     = 0.4000 ; 80%
+wound_protection                         = 0.4000 ; 80%
+
+hit_fraction_actor                       = 0.10 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_uniq_exo ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 2.25
+power_loss                               = 0.80
+
+upgrades                                 =
+installed_upgrades                       =
+upgrade_scheme                           =
+
+character_portrait						 = ui_inGame2_exo_uniq
+
+[sect_exo_uniq_outfit_immunities] ; коэффициенты иммунитета самого костюма, т.е. насколько он повреждается от различных воздействий
+burn_immunity                            = 0.02
+strike_immunity                          = 0.0025
+shock_immunity                           = 0.03
+wound_immunity                           = 0.01
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.02
+explosion_immunity                       = 0.02
+fire_wound_immunity                      = 0.015
+
+
+;---------------------------------------------------------------------------------------------
+;       HALO OUTFIT
+;---------------------------------------------------------------------------------------------
+[halo_outfit]:outfit_exo_base
+full_icon_name                           = npc_icon_exo_outfit
+$spawn                                   = "outfit\halo_outfit"
+visual                                   = dynamics\outfit\halo_outfit
+actor_visual                             = actors\stalker_admin\halo.ogf
+npc_visual                               = actors\stalker_admin\halo.ogf
+player_hud_section                       = actor_hud_halo
+
+inv_name                                 = halo_outfit_name
+inv_name_short                           = halo_outfit_name
+description                              = halo_outfit_description
+
+inv_weight                               = 35.00
+
+inv_grid_x                               = 32
+inv_grid_y                               = 37
+upgr_icon_x                              = 5179
+upgr_icon_y                              = 340
+upgr_icon_width                          = 300
+upgr_icon_height                         = 157
+
+additional_inventory_weight              = 45
+additional_inventory_weight2             = 45
+
+cost                                     = 7300000
+
+artefact_count                           = 5
+
+sprint_allowed                           = true
+is_exo                                   = false
+
+power_restore_speed                      = 0.0085
+
+nightvision_sect                         = effector_nightvision_3
+
+immunities_sect                          = sect_halo_immunities
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1500 ; 75%
+shock_protection                         = 0.6000 ; 75%
+radiation_protection                     = 0.0225 ; 75%
+chemical_burn_protection                 = 0.1500 ; 75%
+telepatic_protection                     = 0.0750 ; 75%
+strike_protection                        = 0.3100 ; 62%
+explosion_protection                     = 0.3100 ; 62%
+wound_protection                         = 0.3100 ; 62%
+
+hit_fraction_actor                       = 0.30 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_halo_outfit ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.20
+power_loss                               = 0.80
+
+upgrades                                 =
+installed_upgrades                       =
+upgrade_scheme                           =
+
+character_portrait                       = ui_inGame2_soldier_exo
+
+[sect_halo_immunities] ; коэффициенты иммунитета самого костюма, т.е. насколько он повреждается от различных воздействий
+burn_immunity                            = -0.001
+strike_immunity                          = 0.0
+shock_immunity                           = -0.001
+wound_immunity                           = -0.001
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = -0.001
+explosion_immunity                       = -0.001
+fire_wound_immunity                      = -0.001

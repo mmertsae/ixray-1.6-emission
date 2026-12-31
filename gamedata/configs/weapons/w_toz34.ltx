@@ -1,241 +1,295 @@
-[wpn_toz34]:identity_immunities,weapon_probability,default_weapon_params
-GroupControlSection			= spawn_group
-$spawn                   = "weapons\toz-34"              ; option for Level Editor
-$npc			 			= on				; option for Level Editor
-$prefetch 		 			= 8
-scheduled                	= off              ; option for ALife Simulator
-cform                    	= skeleton
-class                    	= WP_BM16
-description          		= st_wpn_toz34_descr
-ef_main_weapon_type			= 1
-ef_weapon_type				= 9
+[wpn_toz34]:weapon_probability,default_weapon_params,wpn_toz34_sounds
+$npc                                               = on
+$prefetch                                          = 8
+$spawn                                             = "weapons\toz-34"
+ammo_class                                         = ammo_12x70_buck, ammo_12x76_zhekan
+ammo_current                                       = 12
+ammo_elapsed                                       = 2
+ammo_limit                                         = 14
+ammo_mag_size                                      = 2
+ammo_mag_size_ui                                   = 2
+use_31_cartridge								   = false
+animation_slot                                     = 3
+bullet_speed                                       = 388
+block_bore										   = true
+cam_return										   = 0
+cam_relax_speed         						   = 12.0		;СЃРєРѕСЂРѕСЃС‚СЊ РІРѕР·РІСЂР°С‚Р° РІ РёСЃС…РѕРґРЅРѕРµ РїРѕР»РѕР¶РµРЅРёРµ
+cam_relax_speed_ai      						   = 360
+cam_dispersion          						   = 4.2 	;СѓРІРµР»РёС‡РµРЅРёСЏ СѓРіР»Р° (РІ РіСЂР°РґСѓСЃР°С…) СЃ РєР°Р¶РґС‹Рј РІС‹СЃС‚СЂРµР»РѕРј
+cam_dispersion_inc								   = 2.7 	;СѓРІРµР»РёС‡РµРЅРёe cam_dispersion СЃ РєР°Р¶РґС‹Рј РІС‹СЃС‚СЂРµР»РѕРј
+cam_dispersion_frac								   = 1.5 	;СЃС‚РІРѕР» Р±СѓРґРµС‚ РїРѕРґС‹РјР°С‚СЊСЃСЏ РЅР° cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
+cam_max_angle									   = 50 		;РјР°РєСЃРёРјР°Р»СЊРЅС‹Р№ СѓРіРѕР» РѕС‚РґР°С‡Рё
+cam_max_angle_horz								   = 50 		;(degree) maximum shot horizontal degree
+cam_step_angle_horz								   = 2.6 	;(degree) size of step camera moved in horizontal position while shooting
+cform                                              = skeleton
+class                                              = WP_BM16
+condition_queue_shot_dec                           = 0.00125
+condition_shot_dec                                 = 0.00125
+control_inertion_factor                            = 1.25f
+cost                                               = 3200
+crosshair_inertion                                 = 6.0
+description                                        = st_wpn_toz34_descr
+ef_main_weapon_type                                = 1
+ef_weapon_type                                     = 9
+fire_dispersion_base                               = 0.2
+fire_dispersion_condition_factor                   = 2
+fire_distance                                      = 155
+fire_modes                                         = 2, 1
+fire_point                                         = 0.0, 0.168, 0.84
+fire_point2                                        = 0.0, 0.168, 0.84
+flame_particles                                    = weapons\new_effects\shtg_bm16
+grenade_launcher_status                            = 0
+GroupControlSection                                = spawn_group
+hand_dependence                                    = 1
+hit_type                                           = fire_wound
+holder_fov_modifier                                = 1.0
+holder_range_modifier                              = 1.0
+hud                                                = wpn_toz34_hud
+installed_upgrades                                 = 
+inv_grid_height                                    = 2
+inv_grid_width                                     = 6
+inv_grid_x                                         = 46
+inv_grid_y                                         = 8
+inv_name                                           = st_wpn_toz34
+inv_name_short                                     = st_wpn_toz34
+inv_weight                                         = 3.2
+kill_msg_height                                    = 23
+kill_msg_width                                     = 97
+kill_msg_x                                         = 127
+kill_msg_y                                         = 82
+light_color                                        = 0.6,0.5,0.3
+light_disabled                                     = false
+light_range                                        = 7.0
+light_time                                         = 0.07
+light_var_color                                    = 0.1
+light_var_range                                    = 0.7
+max_radius                                         = 40
+min_radius                                         = 0
+misfire_end_condition                              = 0.1
+misfire_end_prob                                   = 0.03
+misfire_probability                                = 0.005
+misfire_start_condition                            = 0.6
+misfire_start_prob                                 = 0.002
+change_misfire_mag								   = false
+orientation                                        = 0, 30, 0
+PDM_disp_base 									   = 1.1
+PDM_disp_vel_factor 							   = 1.7
+PDM_disp_accel_factor 							   = 1.7
+PDM_disp_crouch	 								   = 1.0
+PDM_disp_crouch_no_acc 							   = 1.0
+ph_mass                                            = 3
+position                                           = -0.025,-0.11,0.06
+reload_dof                                         = 0.0, 0.5, 5, 3.5
+reload_empty_dof                                   = 0.0, 0.5, 5, 4.8
+rpm                                                = 1000
+rpm_empty_click                                    = 200
+scheduled                                          = off
+scope_status                                       = 0
+;scope_zoom_factor                                  = 100
+scopes 											   = none
+parent_section  								   = wpn_toz34
+shell_point                                        = 0.0, 0.183, 0.07
+silencer_status                                    = 0
+single_handed                                      = 0
+slot                                               = 2
+smoke_particles                                    = weapons\generic_weapon_riffle
+startup_ammo                                       = 10
+strap_bone0                                        = bip01_spine2
+strap_bone1                                        = bip01_spine1
+strap_orientation                                  = -15,-9,110
+strap_position                                     = -0.26,-0.11,0.15
+upgr_icon_height                                   = 150
+upgr_icon_width                                    = 350
+upgr_icon_x                                        = 1000
+upgr_icon_y                                        = 1900
+upgrade_scheme                                     = upgrade_scheme_toz34
+upgrades                                           = up_gr_firstab_toz34, up_gr_seconab_toz34, up_gr_thirdab_toz34
+visual                                             = dynamics\weapons\wpn_toz34\wpn_toz34.ogf
+weapon_class                                       = shotgun
+zoom_cam_relax_speed        					   = 8.0    ; scope & ironsight
+zoom_cam_relax_speed_ai     					   = 120.75
+zoom_cam_dispersion         					   = 3.5
+zoom_cam_dispersion_inc     					   = 2.0
+zoom_cam_dispersion_frac    					   = 1.3
+zoom_cam_max_angle          					   = 50.0
+zoom_cam_max_angle_horz     					   = 50.0
+zoom_cam_step_angle_horz    					   = 2.1
+zoom_dof                                           = 0.5, 1.0, 180
+zoom_enabled                                       = true
+zoom_rotate_time                                   = 0.156250
 
-;-----------------------------------------------------------------------------
-cost            = 1200
-weapon_class	= shotgun
-inv_weight     	= 3.1
+reload_time 									   = 3.2
+reload_empty_time 								   = 4.0
+end_showing_time								   = 0.7
 
-upgrades                = up_gr_firstab_toz34, up_gr_seconab_toz34, up_gr_thirdab_toz34
-installed_upgrades      =
-upgrade_scheme          = upgrade_scheme_toz34
+use_mag_scheme 									   = true
+mag_bone_type_0 								   = bullet_red, bullet1_red, shell_red, shell1_red
+mag_bone_type_1 								   = bullet_blue, bullet1_blue, shell_blue, shell1_blue
+ammochange_time									   = 1.5
 
-;--TTX----------------------------------------------------------------------------
-hit_power       = 0.52, 0.52, 0.52, 0.52
-hit_impulse     = 100
-hit_type 		= fire_wound
-fire_distance           = 100
-bullet_speed         	= 240 ;начальная скорость пули
-rpm                     = 1000
-
-hud                        = wpn_toz34_hud
-
-misfire_probability        = 0.005 ;вероятность осечки при максимальном износе  !!!old - now not working
-;изношенность, при которой появляется шанс осечки
-misfire_start_condition		= 0.6
-;изношеность при которой шанс осечки становится константным
-misfire_end_condition		= 0.1
-;шанс осечки при изношености больше чем misfireStartCondition
-misfire_start_prob	     	= 0.002
-;шанс осечки при изношености больше чем misfireEndCondition
-misfire_end_prob	     	= 0.03
-;увеличение изношености при одиночном выстреле
-condition_shot_dec      	= 0.0045
-;увеличение изношености при выстреле очередью
-condition_queue_shot_dec	= 0.0045
-
-tri_state_reload			= off
-
-ammo_elapsed		 		= 2
-ammo_mag_size      			= 2
-ammo_class		 			= ammo_12x70_buck, ammo_12x76_zhekan
-
-;---дисперсия---------------------------------------------------------------------------
-;базовая дисперсия
-fire_dispersion_base    = 0.2  ;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
-control_inertion_factor = 1.5f
-crosshair_inertion		= 7.5
-
-;отдача
-cam_return				= 1
-cam_relax_speed         = 5.0 ;скорость возврата в исходное положение
-cam_relax_speed_ai      = 360
-cam_dispersion          = 5.0 ;увеличения угла (в градусах) с каждым выстрелом
-cam_dispersion_inc      = 5.0 ;увеличениe cam_dispersion с каждым выстрелом
-cam_dispersion_frac		= 0.7	;ствол будет подыматься на cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
-cam_max_angle        	= 10.0 ;максимальный угол отдачи
-cam_max_angle_horz      = 10.0   ;(degree) maximum shot horizontal degree
-cam_step_angle_horz     = 1.0 ;(degree) size of step camera moved in horizontal position while shooting
-
-PDM_disp_base 				= 0.5
-PDM_disp_vel_factor 		= 1.7
-PDM_disp_accel_factor 		= 1.7
-PDM_disp_crouch	 			= 1.0
-PDM_disp_crouch_no_acc 		= 1.0
-
-zoom_cam_relax_speed        = 5.0    ; scope & ironsight
-zoom_cam_relax_speed_ai     = 120.75
-zoom_cam_dispersion         = 3.0
-zoom_cam_dispersion_inc     = 3.0
-zoom_cam_dispersion_frac    = 0.7
-zoom_cam_max_angle          = 10.0
-zoom_cam_max_angle_horz     = 10.0
-zoom_cam_step_angle_horz    = 1.0
-
-fire_dispersion_condition_factor = 1.5	;увеличение дисперсии в процентах при максимальном износе
-
-;---DOF-------------------------------------------------------------------------
-zoom_dof				= 0.5, 1.0, 180
-;reload_dof				= 0.0, 0.5, 5, 3.2
-;-------------------------------------------------------------------------------
-holder_range_modifier	= 1.0               ; во сколько раз увеличивается eye_range
-holder_fov_modifier		= 1.0              ; во сколько раз увеличивается eye_fov
-
-min_radius               	= 0
-max_radius               	= 50
-
-hit_probability_gd_novice	= 0.80
-hit_probability_gd_stalker	= 0.80
-hit_probability_gd_veteran	= 0.80
-hit_probability_gd_master	= 0.80
-
-;-------------------------------------------------------------------------------
-position                   = -0.023, -0.14, 0.00 ;-0.026, -0.117, 0.0
-orientation                = 0, 30, 0      ;значение устанавливается в градусах
-
-shell_point      = 0.0, 0.183, 0.07
-fire_point       = 0.0, 0.168, 0.755
-fire_point2      = 0.0, 0.168, 0.755
-
-hand_dependence = 1
-single_handed	= 0
-
-slot 			= 2		; // secondary
-animation_slot  = 3     ; type of the animation that will be used
-
-inv_name    	= st_wpn_toz34
-inv_name_short 	= st_wpn_toz34
-
-inv_grid_width  = 6
-inv_grid_height	= 1
-inv_grid_x		= 12
-inv_grid_y      = 2
-
-upgr_icon_x			= 9
-upgr_icon_y			= 815
-upgr_icon_width		= 286
-upgr_icon_height   	= 95
-
-kill_msg_x       = 127
-kill_msg_y       = 82
-kill_msg_width   = 97
-kill_msg_height  = 23
-
-flame_particles		   	= weapons\generic_weapon05
-smoke_particles		   	= weapons\generic_shoot_00
-rpm_empty_click 	   	= 200
-
-;--STRAP PARAMETERS-----------------------------------------------------------------
-;под мишкой
-strap_position             = -0.26,-0.11,0.15         ; position (offset) and orientation of the weapon when it is strapped
-strap_orientation      		= -15,-9,110				; (3rd person view in degrees)
-strap_bone0					= bip01_spine2
-strap_bone1					= bip01_spine1
-
-startup_ammo             	= 10
-visual                   	= dynamics\weapons\wpn_toz34\wpn_toz34.ogf
-
-light_color		 			= 0.6,0.5,0.3
-light_range		 			= 6.0
-light_var_color		 		= 0.05
-light_var_range		 		= 0.5
-light_time 		 			= 0.2
-
-ph_mass			 			= 3
-
-;addons
-scope_status				= 0
-silencer_status				= 0
-grenade_launcher_status		= 0
-
-zoom_enabled				= true
-scope_zoom_factor	    	= 55
-
-;звуки
-snd_draw						= weapons\generic_draw
-snd_holster					= weapons\generic_holster
-snd_shoot         		= weapons\n_toz34_shot
-snd_empty					= weapons\generic_empty
-snd_reload					= weapons\toz34_reload
-snd_shoot_duplet  		= weapons\n_toz34_shot
-
-snd_shoot_1             = weapons\n_toz34_shot
-snd_reload_1            = weapons\toz34_reload_one
-snd_close_weapon			= weapons\spas12_close
-snd_add_cartridge			= weapons\w1300_load		;was gen_grenload
-snd_open_weapon			= weapons\spas12_close
+use_device_anims 								   = true
 
 [wpn_toz34_hud]:hud_base
-zoom_hide_crosshair				= true
+aim_hud_offset_pos								   = -0.007000,0.011500,0.009000
+aim_hud_offset_pos_16x9							   = -0.007000,0.011500,0.009000
+aim_hud_offset_rot								   = 0.001750,0.001250,0.000000
+aim_hud_offset_rot_16x9							   = 0.001750,0.001250,0.000000
+anm_bore_0                                         = toz34_idle
+anm_bore_1                                         = toz34_idle
+anm_bore_2                                         = toz34_idle
+anm_hide_0                                         = toz34_holster
+anm_hide_1                                         = toz34_holster
+anm_hide_2                                         = toz34_holster
+anm_idle_0                                         = toz34_idle
+anm_idle_1                                         = toz34_idle
+anm_idle_2                                         = toz34_idle
+anm_idle_aim_0                                     = toz34_idle_aim
+anm_idle_aim_1                                     = toz34_idle_aim
+anm_idle_aim_2                                     = toz34_idle_aim
+anm_idle_moving_0                                  = toz34_moving
+anm_idle_moving_1                                  = toz34_moving
+anm_idle_moving_2                                  = toz34_moving
+anm_idle_aim_moving_0                              = toz34_moving_aim
+anm_idle_aim_moving_1                              = toz34_moving_aim
+anm_idle_aim_moving_2                              = toz34_moving_aim
+anm_idle_moving_slow_0                             = toz34_moving_slow
+anm_idle_moving_slow_1	                           = toz34_moving_slow
+anm_idle_moving_slow_2	                           = toz34_moving_slow
+anm_idle_moving_crouch_0                           = toz34_crouch
+anm_idle_moving_crouch_1                           = toz34_crouch
+anm_idle_moving_crouch_2                           = toz34_crouch
+anm_reload_misfire_1                               = toz34_misfire, misfire_empty
+anm_reload_misfire_2                               = toz34_misfire, misfire
+anm_reload_1                                       = toz34_reload, reload
+anm_reload_2                                       = toz34_reload_empty, reload_empty
+anm_shot_1                                         = toz34_shoot_last
+anm_shot_2                                         = toz34_shoot
+anm_shots_when_aim_1				   			   = toz34_shoot_aim
+anm_shots_when_aim_2				   			   = toz34_shoot_aim
+anm_show_0                                         = toz34_draw
+anm_show_1                                         = toz34_draw
+anm_show_2                                         = toz34_draw
 
-hands_position				= -0.144001,-0.129499,0.039500
-hands_orientation			= 0.399970,0.399999,-2.000002
+anm_sprint_start_2         				           = toz34_sprint_start
+anm_sprint_idle_2         				           = toz34_sprint
+anm_sprint_end_2         					       = toz34_sprint_end
 
-hands_position_16x9				= -0.147500,-0.138500,-0.004000
-hands_orientation_16x9			= 0.500000,1.350000,-5.150002
+anm_sprint_start_1         				           = toz34_sprint_start
+anm_sprint_idle_1         				           = toz34_sprint
+anm_sprint_end_1         					       = toz34_sprint_end
 
-item_position				= -0.001402,0.000506,0.000837
-item_orientation			= -200.454514,152.486038,-179.781982
+anm_sprint_start_0         					   	   = toz34_sprint_start
+anm_sprint_idle_0         					   	   = toz34_sprint
+anm_sprint_end_0         					   	   = toz34_sprint_end
 
-shell_point							= 0,0,0
-shell_dir                     = 0.0, 1.0, 0.0
-shell_bone							= wpn_body
+anm_ammochange_1                                   = toz34_reload_empty, ammochange_1
+anm_ammochange_2                                   = toz34_reload_empty, ammochange_2
 
-fire_point							= 0, 0.026, 0.893
-fire_bone                     = wpn_body
+anm_switch_device_0                                = toz34_flash
+anm_gasmask_0                                      = toz34_clear
 
-attach_place_idx					= 0
-item_visual               		= dynamics\weapons\wpn_toz34\wpn_toz34_hud.ogf
+anm_switch_device_1                                = toz34_flash
+anm_gasmask_1                                      = toz34_clear
 
-anm_show_0                    = toz_draw
-anm_show_1                    = toz_draw
-anm_show_2                    = toz_draw
+anm_switch_device_2                                = toz34_flash
+anm_gasmask_2                                      = toz34_clear
 
-anm_hide_0		            		= toz_holster
-anm_hide_1		            		= toz_holster
-anm_hide_2		            		= toz_holster
+attach_place_idx                                   = 0
+fire_bone                                          = wpn_body
+fire_point                                         = 0.000000,0.007700,0.510401
+hands_orientation                                  = 0,0,0
+hands_orientation_16x9                             = 0,0,0
+hands_position					   				   = 0.007100,0.045275,-0.113899
+hands_position_16x9				   				   = 0.007100,0.045275,-0.113899
+item_orientation                                   = 0,0,0
+item_position                                      = 0,0,0
+item_visual                                        = dynamics\weapons\wpn_toz34\wpn_toz34_hud.ogf
+shell_bone                                         = wpn_body
+shell_dir                                          = 0.0, 1.0, 0.0
+shell_point                                        = 0,0,0
+zoom_hide_crosshair                                = true
 
-anm_idle_0		            	= toz_idle
-anm_idle_1		            	= toz_idle
-anm_idle_2		            	= toz_idle
+anim_aim_start 									   = aim_start_toz34, 1, 1, 0.14, 0.15
+anim_aim_idle  									   = aim_idle_toz34, 1, 1, 0.2, 0.2
+anim_aim_end   									   = aim_end_toz34, 1, 1, 0.14, 0.15
+; IX-Ray HUD aliases
+anm_idle_sprint_0 = toz34_sprint
+anm_idle_sprint_1 = toz34_sprint
+anm_idle_sprint_2 = toz34_sprint
+anm_idle_sprint_end_0 = toz34_sprint_end
+anm_idle_sprint_end_1 = toz34_sprint_end
+anm_idle_sprint_end_2 = toz34_sprint_end
+anm_idle_sprint_start_0 = toz34_sprint_start
+anm_idle_sprint_start_1 = toz34_sprint_start
+anm_idle_sprint_start_2 = toz34_sprint_start
+anm_shots_aim_1 = toz34_shoot_aim
+anm_shot_aim_1 = toz34_shoot_aim
+anm_shots_aim_2 = toz34_shoot_aim
+anm_shot_aim_2 = toz34_shoot_aim
 
-anm_idle_aim_0			         = toz_idle_aim
-anm_idle_aim_1			         = toz_idle_aim
-anm_idle_aim_2			         = toz_idle_aim
+[wpn_toz34_hunter]:wpn_toz34
+ammo_class                                         = ammo_12x76_zhekan
+cam_return										   = 0
+cam_relax_speed         						   = 14.0		;СЃРєРѕСЂРѕСЃС‚СЊ РІРѕР·РІСЂР°С‚Р° РІ РёСЃС…РѕРґРЅРѕРµ РїРѕР»РѕР¶РµРЅРёРµ
+cam_relax_speed_ai      						   = 360
+cam_dispersion          						   = 4.0 	;СѓРІРµР»РёС‡РµРЅРёСЏ СѓРіР»Р° (РІ РіСЂР°РґСѓСЃР°С…) СЃ РєР°Р¶РґС‹Рј РІС‹СЃС‚СЂРµР»РѕРј
+cam_dispersion_inc								   = 2.3 	;СѓРІРµР»РёС‡РµРЅРёe cam_dispersion СЃ РєР°Р¶РґС‹Рј РІС‹СЃС‚СЂРµР»РѕРј
+cam_dispersion_frac								   = 1.3 	;СЃС‚РІРѕР» Р±СѓРґРµС‚ РїРѕРґС‹РјР°С‚СЊСЃСЏ РЅР° cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
+cam_max_angle									   = 50 		;РјР°РєСЃРёРјР°Р»СЊРЅС‹Р№ СѓРіРѕР» РѕС‚РґР°С‡Рё
+cam_max_angle_horz								   = 50 		;(degree) maximum shot horizontal degree
+cam_step_angle_horz								   = 2.3 	;(degree) size of step camera moved in horizontal position while shooting
+cost                                               = 8500
+control_inertion_factor                            = 1.2f
+crosshair_inertion                                 = 9
+description                                        = st_wpn_toz34_hunter_descr
+fire_distance                                      = 215
+fire_dispersion_base                               = 0.18
+hud                                                = wpn_toz34_hunter_hud
+hit_probability_gd_novice                          = 0.40
+hit_probability_gd_stalker                         = 0.50
+hit_probability_gd_veteran                         = 0.60
+hit_probability_gd_master                          = 0.70
+max_radius                                         = 70
+min_radius                                         = 0
+scope_status                                       = 1
+scopes 											   = none
+parent_section  								   = wpn_toz34_hunter
+scope_zoom_factor								   = 17.1
+3d_zoom_factor									   = 75
+3d_fov											   = 0.166
+scope_texture                                      = wpn_crosshair_pu
+scope_inertion_factor							   = 3.5
+inv_grid_height                                    = 2
+inv_grid_width                                     = 6
+inv_grid_x                                         = 30
+inv_grid_y                                         = 18
+inv_name                                           = st_wpn_toz34_hunter
+inv_name_short                                     = st_wpn_toz34_hunter
+visual                                       	   = dynamics\weapons\wpn_toz34\wpn_toz34_hunter.ogf
+zoom_cam_relax_speed        					   = 10.0    ; scope & ironsight
+zoom_cam_relax_speed_ai     					   = 120.75
+zoom_cam_dispersion         					   = 2.5
+zoom_cam_dispersion_inc     					   = 1.5
+zoom_cam_dispersion_frac    					   = 1.0
+zoom_cam_max_angle          					   = 50.0
+zoom_cam_max_angle_horz     					   = 50.0
+zoom_cam_step_angle_horz    					   = 1.5
+zoom_rotate_time                                   = 0.153846
+installed_upgrades                                 = up_firsta_toz34, up_firstc_toz34, up_firstf_toz34
 
-anm_idle_moving_0		         = toz_idle_moving
-anm_idle_moving_1		         = toz_idle_moving
-anm_idle_moving_2		         = toz_idle_moving
+use_mag_scheme 									   = false
 
-anm_idle_sprint_0		         = toz_idle_sprint
-anm_idle_sprint_1		         = toz_idle_sprint
-anm_idle_sprint_2		         = toz_idle_sprint
+[wpn_toz34_hunter_hud]:wpn_toz34_hud
+aim_hud_offset_pos_16x9							   = -0.007200,-0.018700,-0.075000
+aim_hud_offset_rot_16x9							   = 0,0,0
+aim_hud_offset_pos								   = -0.007200,-0.018700,-0.075000
+aim_hud_offset_rot								   = 0,0,0
+item_visual                                        = dynamics\weapons\wpn_toz34\wpn_toz34_hunter_hud.ogf
+anm_shots_when_aim_1				   			   = toz34_shoot_scope
+anm_shots_when_aim_2				   			   = toz34_shoot_scope
+; IX-Ray HUD aliases
+anm_shots_aim_1 = toz34_shoot_scope
+anm_shot_aim_1 = toz34_shoot_scope
+anm_shots_aim_2 = toz34_shoot_scope
+anm_shot_aim_2 = toz34_shoot_scope
 
-anm_reload_1				= toz_reload_l
-anm_reload_2				= toz_reload_lr
-
-anm_shot_1				= toz_shoot
-anm_shot_2				= toz_shoot
-
-anm_bore_0								= toz_idle_bore
-anm_bore_1								= toz_idle_bore
-anm_bore_2								= toz_idle_bore
-
-aim_hud_offset_pos				= -0.084500,0.024000,0.026000
-aim_hud_offset_rot				= -0.002500,-0.000000,0.095000
-
-aim_hud_offset_pos_16x9				= -0.072000,0.030000,-0.008500
-aim_hud_offset_rot_16x9				= 0.015000,-0.000000,-0.007500
-
-;-----------------------------------------------------------------------------
-; Уникальные
-;-----------------------------------------------------------------------------

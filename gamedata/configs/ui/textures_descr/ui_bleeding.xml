@@ -1,0 +1,17 @@
+<w>
+    <file name="hud\bleeding\bleeding">
+		<texture id="ui_bleeding" x="0" y="0" width="2048" height="1024" stretch="1"/>
+	</file>
+	
+    <file name="hud\bleeding\bleeding1">
+		<texture id="ui_bleeding1" x="0" y="0" width="2048" height="1024" stretch="1"/>
+	</file>
+	
+    <file name="hud\bleeding\bleeding2">
+		<texture id="ui_bleeding2" x="0" y="0" width="2048" height="1024" stretch="1"/>
+	</file>
+	
+    <file name="hud\vignette">
+		<texture id="ui_vignette" x="0" y="0" width="512" height="256" stretch="1"/>
+	</file>
+</w>

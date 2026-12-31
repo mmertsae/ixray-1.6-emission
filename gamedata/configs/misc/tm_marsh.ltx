@@ -1,0 +1,363 @@
+;--------------------------------------------------------------------------------------------------
+; DELIVER PDA FOR CLEAR SKY TRADER TASK-
+
+[mar_base_owl_stalker_trader_task_1]
+icon = ui_inGame2_PD_Torgovets_informatsiey
+prior = 2
+storyline = false
+title = mar_base_owl_stalker_trader_task_1_name
+descr = mar_base_owl_stalker_trader_task_1_text
+job_descr = mar_base_owl_stalker_trader_task_1_about
+target_functor = mar_base_owl_stalker_trader_task_target
+precondition = {=!is_faction_enemy_to_actor(dolg) =!is_faction_enemy_to_actor(stalker) -mar_base_owl_stalker_trader_task_1_complete} true, false
+on_complete = %+mar_base_owl_stalker_trader_task_1_complete%
+on_init = %=give_actor(mar_base_owl_stalker_trader_task_1_pda)%
+can_cancel = false
+
+;--------------------------------------------------------------------------------------------------
+; DESTROY HELICOPTER FOR CLEAR SKY TRADER TASK-
+
+[mar_base_owl_stalker_trader_task_2]
+icon = ui_inGame2_Evakuatsiya
+prior = 2
+storyline = false
+title = mar_base_owl_stalker_trader_task_2_name
+descr = mar_base_owl_stalker_trader_task_2_text
+job_descr = mar_base_owl_stalker_trader_task_2_about
+target_functor = mar_base_owl_stalker_trader_task_target
+precondition = {=is_faction_enemy_to_actor(army) -mar_base_owl_stalker_trader_discount_1 =heli_exist_on_level =heli_enabled =bar_actor_rank_professional} true, false
+on_complete = %+mar_base_owl_stalker_trader_discount_1 =complete_task_inc_goodwill(75:csky)%
+can_cancel = false
+
+;--------------------------------------------------------------------------------------------------
+; ESCORT SCIENTISTS FOR CLEAR SKY TRADER TASK-
+
+[mar_base_owl_stalker_trader_task_3]
+icon = ui_iconsTotal_new_yan_find_scientist_semenov
+prior = 2
+storyline = false
+title = mar_base_owl_stalker_trader_task_3_name
+descr = mar_base_owl_stalker_trader_task_3_text
+job_descr = mar_base_owl_stalker_trader_task_3_about
+task_complete_descr = mar_base_owl_stalker_trader_task_3_finish
+target_functor = mar_base_owl_stalker_trader_task_target
+repeat_timeout = 86400
+on_init = %=setup_companion_task(ecolog_companion_task_1:mar_smart_terrain_base) =setup_task_target_anomaly -ecolog_companion_task_1_started -ecolog_companion_task_1_force_started%
+on_complete = %=complete_task_inc_goodwill(50:csky:ecolog) =reward_stash_items(true) =remove_special_task_squad(ecolog_companion_task_1) =reset_task_target_anomaly =reward_random_item(af_ameba_slug:af_dummy_glassbeads:af_fireball:af_soul:af_rusty_kristall:af_dummy_battery:detector_advanced)%
+on_fail = %=remove_special_task_squad(ecolog_companion_task_1) =reset_task_target_anomaly%
+on_cancel = %=remove_special_task_squad(ecolog_companion_task_1) =reset_task_target_anomaly%
+precondition = {!squad_exist(ecolog_companion_task_1)} true, false
+condlist_0 = {!squad_exist(ecolog_companion_task_1)} fail
+
+;--------------------------------------------------------------------------------------------------
+; FIND RARE ARTEFACT FOR CLEAR SKY TRADER TASK-
+
+[mar_base_owl_stalker_trader_task_4]
+icon = ui_inGame2_D_gonets_pravosudiya
+prior = 5
+storyline = false
+title = mar_base_owl_stalker_trader_task_4_name
+title_functor = general_fetch_task
+descr = mar_base_owl_stalker_trader_task_4_text
+descr_functor = general_fetch_task
+job_descr = mar_base_owl_stalker_trader_task_4_about
+fetch_descr = mar_base_owl_stalker_trader_task_4_fetch_about
+task_complete_descr = mar_base_owl_stalker_trader_task_4_fetch_finish
+fetch_func = %=setup_artefact_health_fetch_task(mar_base_owl_stalker_trader_task_4_fetch)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 172800
+on_complete = %=complete_task_inc_goodwill(50:csky) =reward_stash_items(true) =reward_item_cost_mult_and_remove(mar_base_owl_stalker_trader_task_4_fetch:1.25) =inc_task_stage(mar_base_owl_stalker_trader_task_4)%
+precondition = {=geologist_functor} true, false
+
+;--------------------------------------------------------------------------------------------------
+; ASSAULT BANDIT OR MILITARY TERRITORY FOR CLEAR SKY LEADER TASK-
+
+[mar_smart_terrain_base_stalker_leader_marsh_task_1]
+icon = ui_iconsTotal_new_capture_smart
+prior = 10
+storyline = false
+title = mar_smart_terrain_base_stalker_leader_marsh_task_1_name
+descr = mar_smart_terrain_base_stalker_leader_marsh_task_1_text
+job_descr = mar_smart_terrain_base_stalker_leader_marsh_task_1_about
+task_complete_descr = mar_smart_terrain_base_stalker_leader_marsh_task_1_finish
+
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = army, bandit
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=find_smart_under_faction_control_new(mar_smart_terrain_base_stalker_leader_marsh_task_1_id:army:bandit)%
+on_complete = %=complete_task_inc_goodwill(50:csky) =reward_random_money(2000:2500) =reward_stash_ammo(true) =inc_task_stage(mar_smart_terrain_base_stalker_leader_marsh_task_1) =pstor_reset(mar_smart_terrain_base_stalker_leader_marsh_task_1_id) =pstor_reset(mar_smart_terrain_base_stalker_leader_marsh_task_1_target_id)%
+on_fail = %=pstor_reset(mar_smart_terrain_base_stalker_leader_marsh_task_1_id) =pstor_reset(mar_smart_terrain_base_stalker_leader_marsh_task_1_target_id)%
+on_cancel = %=pstor_reset(mar_smart_terrain_base_stalker_leader_marsh_task_1_id) =pstor_reset(mar_smart_terrain_base_stalker_leader_marsh_task_1_target_id)%
+precondition = {=is_faction_enemy_to_actor(army) =is_faction_enemy_to_actor(bandit) =all_avail_smart_stayed_squad_count_ge_by_faction(1:nil:false:army:bandit)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; HEAD HUNTING FOR CLEAR SKY LEADER TASK-
+
+[mar_smart_terrain_base_stalker_leader_marsh_task_2]
+icon = ui_iconsTotal_new_gar_help_dymon
+prior = 60
+storyline = false
+title = mar_smart_terrain_base_stalker_leader_marsh_task_2_name
+title_functor = general_fetch_task
+descr = mar_smart_terrain_base_stalker_leader_marsh_task_2_text
+descr_functor = general_fetch_task
+job_descr = mar_smart_terrain_base_stalker_leader_marsh_task_2_about
+task_complete_descr = mar_smart_terrain_base_stalker_leader_marsh_task_2_fetch_finish
+fetch_descr = mar_smart_terrain_base_stalker_leader_marsh_task_2_fetch_about
+fetch_func = %=setup_generic_fetch_task_random(mar_smart_terrain_base_stalker_leader_marsh_task_2_fetch:10:12:bandit_patch)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:csky) =reward_stash(true) =reward_and_remove(mar_smart_terrain_base_stalker_leader_marsh_task_2_fetch:2.0) =inc_task_stage(mar_smart_terrain_base_stalker_leader_marsh_task_2) =reward_random_item(ammo_5.45x39_ap:ammo_7.62x39_ap:ammo_9x39_ap) =reward_random_item(ammo_9x21:ammo_5.45x39_ap:ammo_7.62x39_ap)%
+precondition = {=is_faction_enemy_to_actor(bandit)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; HUNT MUTANTS FOR CLEAR SKY BARMEN TASK-
+
+[mar_base_stalker_barmen_task_1]
+icon = ui_iconsTotal_new_gar_kill_boars
+prior = 30
+storyline = false
+title = mar_base_stalker_barmen_task_1_name
+descr = mar_base_stalker_barmen_task_1_text
+job_descr = mar_base_stalker_barmen_task_1_about
+task_complete_descr = mar_base_stalker_barmen_task_1_finish
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = monster
+stage_complete = 1
+repeat_timeout = 86400
+on_init = %=find_smart_under_faction_control_new(mar_base_stalker_barmen_task_1_id:monster)%
+on_complete = %=complete_task_inc_goodwill(50:csky) =reward_random_money(2000:2250) =reward_stash_ammo(true) =inc_task_stage(mar_base_stalker_barmen_task_1) =pstor_reset(mar_base_stalker_barmen_task_1_id) =pstor_reset(mar_base_stalker_barmen_task_1_target_id) =reward_random_item(ammo_12x70_buck:ammo_12x76_zhekan) =reward_random_item(bandage:medkit)%
+on_fail = %=pstor_reset(mar_base_stalker_barmen_task_1_id) =pstor_reset(mar_base_stalker_barmen_task_1_target_id)%
+on_cancel = %=pstor_reset(mar_base_stalker_barmen_task_1_id) =pstor_reset(mar_base_stalker_barmen_task_1_target_id)%
+precondition = {=all_avail_smart_stayed_squad_count_ge_by_faction(1:nil:false:monster)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND MUTANT MEAT FOR CLEAR SKY BARMEN TASK-
+
+[mar_base_stalker_barmen_task_2]
+icon = ui_iconsTotal_new_artefacts
+prior = 40
+storyline = false
+title = mar_base_stalker_barmen_task_2_name
+title_functor = general_fetch_task
+descr = mar_base_stalker_barmen_task_2_text
+descr_functor = general_fetch_task
+job_descr = mar_base_stalker_barmen_task_2_about
+fetch_descr = mar_base_stalker_barmen_task_2_fetch_about
+fetch_func = %=setup_generic_fetch_task_random(mar_base_stalker_barmen_task_2_fetch:4:6:mutant_part_boar_chop:mutant_part_dog_meat:mutant_part_flesh_meat:mutant_part_psevdodog_meat:mutant_part_krovosos_meat:mutant_part_boar_chop_cook:mutant_part_dog_meat_cook:mutant_part_flesh_meat_cook:mutant_part_psevdodog_meat_cook:mutant_part_krovosos_meat_cook)%
+stage_complete = 1
+repeat_timeout = 86400
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = mar_base_stalker_barmen_task_2_fetch_finish
+on_complete = %=complete_task_inc_goodwill(50:csky) =reward_stash(true) =reward_and_remove(mar_base_stalker_barmen_task_2_fetch:1.5) =inc_task_stage(mar_base_stalker_barmen_task_2)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 1 TOOLKIT FOR CLEAR SKY MECHANIC TASK-
+
+[mar_base_stalker_tech_task_1]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = mar_base_stalker_tech_task_1_name
+title_functor = general_fetch_task
+descr = mar_base_stalker_tech_task_1_text
+descr_functor = general_fetch_task
+job_descr = mar_base_stalker_tech_task_1_about
+fetch_descr = mar_base_stalker_tech_task_1_fetch_about
+fetch_func = %=setup_generic_fetch_task(mar_base_stalker_tech_task_1_fetch:1:itm_repairkit_tier_1)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = mar_base_stalker_tech_task_1_fetch_finish
+on_complete = %+mar_base_stalker_tech_upgrade_tier_1 =complete_task_inc_goodwill(25:csky) =reward_item_cost_mult_and_remove(mar_base_stalker_tech_task_1_fetch:0.7) =inc_task_stage(mar_base_stalker_tech_task_1)%
+precondition = {-mar_base_stalker_tech_upgrade_tier_1} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 2 TOOLKIT FOR CLEAR SKY MECHANIC TASK-
+
+[mar_base_stalker_tech_task_2]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = mar_base_stalker_tech_task_2_name
+title_functor = general_fetch_task
+descr = mar_base_stalker_tech_task_2_text
+descr_functor = general_fetch_task
+job_descr = mar_base_stalker_tech_task_2_about
+fetch_descr = mar_base_stalker_tech_task_2_fetch_about
+fetch_func = %=setup_generic_fetch_task(mar_base_stalker_tech_task_2_fetch:1:itm_repairkit_tier_2)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = mar_base_stalker_tech_task_2_fetch_finish
+on_complete = %+mar_base_stalker_tech_upgrade_tier_2 =complete_task_inc_goodwill(50:csky) =reward_item_cost_mult_and_remove(mar_base_stalker_tech_task_2_fetch:0.7) =inc_task_stage(mar_base_stalker_tech_task_2)%
+precondition = {+mar_base_stalker_tech_upgrade_tier_1 -mar_base_stalker_tech_upgrade_tier_2} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 3 TOOLKIT FOR CLEAR SKY MECHANIC TASK-
+
+[mar_base_stalker_tech_task_3]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = mar_base_stalker_tech_task_3_name
+title_functor = general_fetch_task
+descr = mar_base_stalker_tech_task_3_text
+descr_functor = general_fetch_task
+job_descr = mar_base_stalker_tech_task_3_about
+fetch_descr = mar_base_stalker_tech_task_3_fetch_about
+fetch_func = %=setup_generic_fetch_task(mar_base_stalker_tech_task_3_fetch:1:itm_repairkit_tier_3)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = mar_base_stalker_tech_task_3_fetch_finish
+on_complete = %+mar_base_stalker_tech_upgrade_tier_3 =complete_task_inc_goodwill(75:csky) =reward_item_cost_mult_and_remove(mar_base_stalker_tech_task_3_fetch:0.7) =inc_task_stage(mar_base_stalker_tech_task_3)%
+precondition = {+mar_base_stalker_tech_upgrade_tier_2 -mar_base_stalker_tech_upgrade_tier_3} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND DETECTORS FOR CLEAR SKY MECHANIC TASK-
+
+[mar_base_stalker_tech_task_4]
+icon = ui_inGame2_Find_detectors
+prior = 50
+storyline = false
+title = mar_base_stalker_tech_task_4_name
+title_functor = general_fetch_task
+descr = mar_base_stalker_tech_task_4_text
+descr_functor = general_fetch_task
+job_descr = mar_base_stalker_tech_task_4_about
+fetch_descr = mar_base_stalker_tech_task_4_fetch_about
+fetch_func = %=setup_generic_fetch_task_random(mar_base_stalker_tech_task_4_fetch:2:3:detector_simple:detector_advanced)%
+stage_complete = 1
+repeat_timeout = 86400
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = mar_base_stalker_tech_task_4_fetch_finish
+on_complete = %=complete_task_inc_goodwill(50:csky) =reward_stash_addons(true) =reward_and_remove(mar_base_stalker_tech_task_4_fetch:0.55) =inc_task_stage(mar_base_stalker_tech_task_4)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND ANOMALY DETECTORS FOR CLEAR SKY MECHANIC TASK-
+
+[mar_base_stalker_tech_task_5]
+icon = ui_inGame2_Gipoteza
+prior = 50
+storyline = false
+title = mar_base_stalker_tech_task_5_name
+title_functor = general_fetch_task
+descr = mar_base_stalker_tech_task_5_text
+descr_functor = general_fetch_task
+job_descr = mar_base_stalker_tech_task_5_about
+fetch_descr = mar_base_stalker_tech_task_5_fetch_about
+fetch_func = %=setup_generic_fetch_task(mar_base_stalker_tech_task_5_fetch:5:jup_b32_scanner_device_prectine)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = mar_base_stalker_tech_task_5_fetch_finish
+on_complete = %+marsh_base_stalker_tech_scanner_complete =complete_task_inc_goodwill(100:csky) =reward_stash_outfits(true) =reward_and_remove(mar_base_stalker_tech_task_5_fetch:0.45) =inc_task_stage(mar_base_stalker_tech_task_5)%
+precondition = {-marsh_base_stalker_tech_scanner_complete} true, false
+on_init = %+mar_base_stalker_tech_dialog_sakharov%
+
+;--------------------------------------------------------------------------------------------------
+; FIND DOCTOR TASK-
+
+[mar_find_doctor_task]
+icon = ui_iconsTotal_new_doctor_meet
+prior = 109
+storyline = true
+title = mar_doctor_task
+target = mar_smart_terrain_doc_doctor
+descr = mar_doctor_task_0
+condlist_0 = {+mar_doctor_found} complete
+
+;--------------------------------------------------------------------------------------------------
+; DOCTOR PRIPYAT TASK-
+
+[cit_doctor_task]
+icon = ui_iconsTotal_new_yan_find_scientist
+prior = 102
+storyline = true
+title = cit_doctor_task
+target = {+cit_jail_doctor_pryp_task -pri_actor_in_hotel} pri_hotel_zone, {+pri_actor_in_hotel -pri_actor_in_hiding_place} pri_decoder_room_door, {+pri_actor_in_hiding_place} pri_decoder_room_door
+descr = {+cit_jail_doctor_pryp_task -pri_actor_in_hotel} cit_doctor_task_1, {+pri_actor_in_hotel -pri_actor_in_hiding_place} cit_doctor_task_2, {+pri_actor_in_hiding_place -pri_monolith_decoder_got} cit_doctor_task_3
+condlist_0 = {+pri_monolith_decoder_got} complete
+
+;--------------------------------------------------------------------------------------------------
+; DOCTOR LAB TASKS-
+
+[main_1_search_agr_ug]
+icon = ui_iconsTotal_new_esc_blockpost_case_to_trader
+prior = 108
+storyline = true
+title = st_main_1_search_agr_ug_name
+descr = st_main_1_search_agr_ug_text
+target = agr_space_restrictor_to_agr_ug_1
+condlist_0 = {=actor_has_item(main_story_1_quest_case)} complete
+on_complete = %+main_1_search_agr_ug_task_done =reward_rank(250)%, {+main_1_search_agr_ug_task_done +main_2_search_labx18_task_done +main_3_search_labx16_task_done +main_4_search_labx10_task_done +main_5_search_labx8_task_done +main_6_search_jup_ug_task_done +main_7_search_mon_con_task_done} %+warlab_password_info =give_task(sar_warlab) =give_task(sar_monolith_destroy)%
+
+[main_2_search_labx18]
+icon = ui_iconsTotal_new_dar_codedoor_2
+prior = 107
+storyline = true
+title = st_main_2_search_labx18_name
+descr = st_main_2_search_labx18_text
+target = val_space_restrictor_to_labx18
+condlist_0 = {=actor_has_item(main_story_2_lab_x18_documents)} complete
+on_complete = %+main_2_search_labx18_task_done =reward_rank(300)%, {+main_1_search_agr_ug_task_done +main_2_search_labx18_task_done +main_3_search_labx16_task_done +main_4_search_labx10_task_done +main_5_search_labx8_task_done +main_6_search_jup_ug_task_done +main_7_search_mon_con_task_done} %+warlab_password_info =give_task(sar_warlab) =give_task(sar_monolith_destroy)%
+
+[main_3_search_labx16]
+icon = ui_iconsTotal_new_yan_find_vasilyev_task
+prior = 106
+storyline = true
+title = st_main_3_search_labx16_name
+descr = st_main_3_search_labx16_text
+target = yan_space_restrictor_to_x16
+condlist_0 = {=actor_has_item(main_story_3_lab_x16_documents)} complete
+on_complete = %+main_3_search_labx16_task_done%, {+main_1_search_agr_ug_task_done +main_2_search_labx18_task_done +main_3_search_labx16_task_done +main_4_search_labx10_task_done +main_5_search_labx8_task_done +main_6_search_jup_ug_task_done +main_7_search_mon_con_task_done +pri_monolith_decoder_got +pri_documents_warlab_task} %+warlab_password_info =give_task(sar_warlab) =give_task(sar_monolith_destroy)%
+
+[main_4_search_labx10]
+icon = ui_iconsTotal_new_bar_darklab_documents
+prior = 105
+storyline = true
+title = st_main_4_search_labx10_name
+descr = st_main_4_search_labx10_text
+target = rad_space_restrictor_to_bunker
+condlist_0 = {=actor_has_item(main_story_4_lab_x10_documents)} complete
+on_complete = %+main_4_search_labx10_task_done%, {+main_1_search_agr_ug_task_done +main_2_search_labx18_task_done +main_3_search_labx16_task_done +main_4_search_labx10_task_done +main_5_search_labx8_task_done +main_6_search_jup_ug_task_done +main_7_search_mon_con_task_done +pri_monolith_decoder_got +pri_documents_warlab_task} %+warlab_password_info =give_task(sar_warlab) =give_task(sar_monolith_destroy)%
+
+[main_5_search_labx8]
+icon = ui_inGame2_Laboratoriya_X8
+prior = 104
+storyline = true
+title = st_main_5_search_labx8_name
+descr = st_main_5_search_labx8_text
+target = pri_space_restrictor_to_labx8
+condlist_0 = {=actor_has_item(main_story_5_lab_x8_documents)} complete
+on_complete = %+main_5_search_labx8_task_done =reward_rank(350)%, {+main_1_search_agr_ug_task_done +main_2_search_labx18_task_done +main_3_search_labx16_task_done +main_4_search_labx10_task_done +main_5_search_labx8_task_done +main_6_search_jup_ug_task_done +main_7_search_mon_con_task_done +pri_monolith_decoder_got +pri_documents_warlab_task} %+warlab_password_info =give_task(sar_warlab) =give_task(sar_monolith_destroy)%
+
+[main_6_search_jup_ug]
+icon = ui_iconsTotal_new_agroprom_get_military_documents
+prior = 103
+storyline = true
+title = st_main_6_search_jup_ug_name
+descr = st_main_6_search_jup_ug_text
+target = jupiter_space_restrictor_to_jupiter_ug
+condlist_0 = {=actor_has_item(main_story_6_jup_ug_documents)} complete
+on_complete = %+main_6_search_jup_ug_task_done =reward_rank(400)%, {+main_1_search_agr_ug_task_done +main_2_search_labx18_task_done +main_3_search_labx16_task_done +main_4_search_labx10_task_done +main_5_search_labx8_task_done +main_6_search_jup_ug_task_done +main_7_search_mon_con_task_done +pri_monolith_decoder_got +pri_documents_warlab_task} %+warlab_password_info =give_task(sar_warlab) =give_task(sar_monolith_destroy)%
+
+[main_7_search_mon_con]
+icon = ui_iconsTotal_new_sar_warlab
+prior = 101
+storyline = true
+title = st_main_7_search_mon_con_name
+descr = st_main_7_search_mon_con_text
+target = aes2_space_restrictor_to_secret_lab
+condlist_0 = {=actor_has_item(main_story_7_mon_con_documents)} complete
+on_complete = %+main_7_search_mon_con_task_done%, {+main_1_search_agr_ug_task_done +main_2_search_labx18_task_done +main_3_search_labx16_task_done +main_4_search_labx10_task_done +main_5_search_labx8_task_done +main_6_search_jup_ug_task_done +main_7_search_mon_con_task_done +pri_monolith_decoder_got +pri_documents_warlab_task} %+warlab_password_info =give_task(sar_warlab) =give_task(sar_monolith_destroy)%

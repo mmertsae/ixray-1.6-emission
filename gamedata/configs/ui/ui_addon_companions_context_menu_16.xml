@@ -1,0 +1,67 @@
+<w>
+	<move_wait x="575" y="391" width="180" height="43" stretch="1">
+		<text x="0" y="2.5" align="c" font="letterica18">OK</text>
+		<text_color>
+			<e r="255" g="255" b="255" a="150"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>
+		<auto_static width="180" height="43" stretch="1">
+			<texture x="1" y="0" width="245" height="41">ui\ui_addon_companion_menu</texture>
+		</auto_static>
+	</move_wait>
+	
+	<stealth_stopStealth x="270" y="391" width="180" height="43" stretch="1">
+		<text x="0" y="2.5" align="c" font="letterica18">OK</text>
+		<text_color>
+			<e r="255" g="255" b="255" a="150"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>
+		<auto_static width="180" height="43" stretch="1">
+			<texture x="248" y="0" width="245" height="41">ui\ui_addon_companion_menu</texture>
+		</auto_static>
+	</stealth_stopStealth>
+		
+	<far_close x="425" y="446.5" width="180" height="43" stretch="1">
+		<text x="0" y="2.5" align="c" font="letterica18">OK</text>
+		<text_color>
+			<e r="255" g="255" b="255" a="150"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>
+		<auto_static width="180" height="43" stretch="1">
+			<texture x="1" y="42" width="245" height="41">ui\ui_addon_companion_menu</texture>
+		</auto_static>
+	</far_close>
+	
+	<aggressive_ignoreCombatButHelpActor x="575" y="334" width="180" height="43" stretch="1">
+		<text x="0" y="2.5" align="c" font="letterica18">OK</text>
+		<text_color>
+			<e r="255" g="255" b="255" a="150"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>
+		<auto_static width="180" height="43" stretch="1">
+			<texture x="248" y="0" width="245" height="41">ui\ui_addon_companion_menu</texture>
+		</auto_static>
+	</aggressive_ignoreCombatButHelpActor>
+	
+	<ignoreCombat_ignoreCombatButHelpActor x="270" y="334" width="180" height="43" stretch="1">
+		<text x="0" y="2.5" align="c" font="letterica18">OK</text>
+		<text_color>
+			<e r="255" g="255" b="255" a="150"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>
+		<auto_static width="180" height="43" stretch="1">
+			<texture x="1" y="0" width="245" height="41">ui\ui_addon_companion_menu</texture>
+		</auto_static>
+	</ignoreCombat_ignoreCombatButHelpActor>
+		
+	<lootCorpses_ignoreCorpses x="425" y="278" width="180" height="43" stretch="1">
+		<text x="0" y="2.5" align="c" font="letterica18">OK</text>
+		<text_color>
+			<e r="255" g="255" b="255" a="150"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>
+		<auto_static width="180" height="43" stretch="1">
+			<texture x="1" y="42" width="245" height="41">ui\ui_addon_companion_menu</texture>
+		</auto_static>
+	</lootCorpses_ignoreCorpses>
+</w>

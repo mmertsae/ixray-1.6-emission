@@ -1,0 +1,68 @@
+local enable = true
+local ini = system_ini()
+local box_name = "sar_inventory_box"
+local info_portion_allow_spawn = "story_mode_disabled" -- тут инфопорция для разблокировки спавна в стеш если нет порции указанной ниже
+local info_portion_disable_spawn = "sar_inventory_box_lock" -- тут инфопорция блокировки стеша от повторного спавна
+
+local items_section = {
+	"monolith_exo_outfit",
+	-- "kolbasa",
+	-- "conserva",
+	-- "snickers",
+}
+
+function on_game_start()
+	RegisterScriptCallback("physic_object_on_use_callback", physic_object_on_use_callback)
+end
+
+function physic_object_on_use_callback(box_gobj, who)
+	if not enable then
+		return
+	end
+
+	if not db.actor then
+		return
+	end
+	
+	if who and who:id() and db.actor:id() ~= who:id() then
+		return
+	end
+	
+	if not box_gobj then
+		return
+	end
+	
+	local id = box_gobj:id()
+	if not id then
+		return
+	end
+	
+	if not IsInvbox(box_gobj) then
+		return
+	end
+	
+	-- if not has_alife_info(info_portion_allow_spawn) then --можно ставить свои условия
+	if (character_community(db.actor) == "actor_monolith") or (character_community(db.actor) == "actor_zombied") then --можно ставить свои условия
+		return
+	end
+
+	if has_alife_info(info_portion_disable_spawn) then
+		return
+	end
+	
+	local sobj = alife():object(id)
+	if sobj and sobj.id and sobj:name() == box_name then
+		for k, section in pairs(items_section) do
+			spawn_in_box(section, box_gobj)
+		end
+		db.actor:give_info_portion(info_portion_disable_spawn)
+	end
+end
+
+function spawn_in_box(section, box_gobj)
+	if ini:section_exist(section) then
+		alife():create(section, box_gobj:position(), box_gobj:level_vertex_id(), box_gobj:game_vertex_id(), box_gobj:id())
+	else
+		printf("! Error Spawn in tressure " .. box_name .. " missing item section:" .. section)
+	end
+end

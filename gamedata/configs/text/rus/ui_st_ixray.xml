@@ -18,12 +18,6 @@
 	<string id="st_discord_level">
 		<text>Уровень:</text>
 	</string>
-	<string id="quicksave">
-		<text>быстрое сохранение</text>
-	</string>
-	<string id="autosave">
-		<text>автоматическое сохранение</text>
-	</string>
 	<string id="ui_mm_r_actor_shadow">
 		<text>Тень от протагониста</text>
 	</string>
@@ -44,12 +38,6 @@
 	</string>
 	<string id="ui_mm_vid_scale">
 		<text>Масштаб визуализации</text>
-	</string>
-	<string id="fxaa">
-		<text>FXAA</text>
-	</string>
-	<string id="smaa">
-		<text>SMAA</text>
 	</string>
 	<string id="taa">
 		<text>TAA</text>
@@ -203,9 +191,6 @@
 	</string>
 	<string id="Ultra">
 		<text>ультра</text>
-	</string>
-	<string id="st_proc">
-		<text>%</text>
 	</string>
 	<string id="st_parse">
 		<text>разобрать</text>
@@ -396,12 +381,6 @@
 	<string id="st_track_opt_on">
 		<text>вкл.</text>
 	</string>
-	<string id="st_undress_backpack">
-		<text>снять рюкзак</text>
-	</string>
-	<string id="st_dress_backpack">
-		<text>надеть рюкзак</text>
-	</string>
 	<string id="ui_mm_bobbing_factor">
 		<text>Сила качания камеры</text>
 	</string>
@@ -413,9 +392,6 @@
 	</string>
 	<string id="ui_mm_wpn_aim_toggle">
 		<text>Прицеливание по клику</text>
-	</string>
-	<string id="kb_clear_gasmask">
-		<text>Протирание маски</text>
 	</string>
 	<string id="ui_mm_r4_use_gasmask">
 		<text>Эффект маски стекла</text>
@@ -979,10 +955,7 @@
 		<text>Пистолет</text>
 	</string>
 	<string id="kb_cam_2">
-		<text>Смена перспективы</text>
-	</string>
-	<string id="ui_mm_fov">
-		<text>Угол обзора</text>
+		<text>Вид от 2-го лица</text>
 	</string>
 	<string id="ui_mm_bloom_amount">
 		<text>Интенсивность Bloom</text>
@@ -1029,4 +1002,46 @@
 	<string id="procedural">
 		<text>Процедурные</text>
 	</string>
+	<string id="iwp_opt_fov"><text>Поле зрения</text></string>
+	<string id="iwp_opt_hud_fov"><text>HUD FOV</text></string>
+	<string id="iwp_opt_ads_fov"><text>FOV в прицеле</text></string>
+	<string id="iwp_body_default"><text>Из конфигурации</text></string>
+	<string id="iwp_body_none"><text>Выключена</text></string>
+	<string id="iwp_body_all"><text>Включена</text></string>
+	<string id="iwp_hint_g_dead_body_collision"><text>Столкновения персонажей с телами. Настройка применяется к новым физическим телам. По умолчанию действует параметр DeadBodyRagdoll.</text></string>
+	<string id="iwp_hint_g_breath_toggle"><text>Удерживайте назначенную клавишу (по умолчанию левый Alt) в прицеле, чтобы уменьшить покачивание. Расходует выносливость.</text></string>
+	<string id="iwp_hint_mode_crosshair"><text>Стандартный прицел остаётся в центре. Коллизия учитывает препятствия перед стволом. Инерция следует за направлением ствола.</text></string>
+	<string id="iwp_hint_type_crosshair"><text>Выберите обычное перекрестие, точку или один из двух компактных вариантов.</text></string>
+	<string id="iwp_hint_language"><text>Язык текста и интерфейса игры.</text></string>
+	<string id="iwp_hint_fov"><text>Угол обзора камеры в градусах. При равных значениях угол прицеливания меняется вместе с ним.</text></string>
+	<string id="iwp_hint_hud_fov"><text>Угол обзора рук и оружия. Действует и при прицеливании.</text></string>
+	<string id="iwp_hint_ads_fov"><text>Угол обзора при прицеливании без оптического увеличения. Для синхронизации выставьте значение обычного FOV.</text></string>
+	<string id="iwp_hint_g_bobbing_factor"><text>Сила покачивания камеры при движении.</text></string>
+	<string id="iwp_hint_g_hit_slowmo"><text>Замедление движения при попадании по персонажу.</text></string>
+	<string id="iwp_hint_wpn_aim_toggle"><text>Прицеливание переключается нажатием кнопки вместо удержания.</text></string>
+	<string id="iwp_hint_g_crouch_toggle"><text>Приседание переключается нажатием кнопки вместо удержания.</text></string>
+	<string id="iwp_hint_rs_fps_show"><text>Показывает частоту кадров.</text></string>
+	<string id="iwp_hint_hud_minimap"><text>Показывает мини-карту в игровом интерфейсе.</text></string>
+	<string id="iwp_hint_hud_hide_quick_slots"><text>Скрывает панели быстрого доступа на экране.</text></string>
+	<string id="iwp_hint_g_3d_scopes"><text>Отдельное изображение в линзе поддерживаемых прицелов. Увеличивает нагрузку на видеокарту.</text></string>
+	<string id="iwp_hint_snd_volume_eff"><text>Громкость звуков окружения и эффектов.</text></string>
+	<string id="iwp_hint_snd_volume_shooting"><text>Громкость выстрелов.</text></string>
+	<string id="iwp_hint_snd_volume_music"><text>Громкость музыки.</text></string>
+	<string id="iwp_hint_snd_device"><text>Устройство вывода звука.</text></string>
+	<string id="iwp_hint_g_dynamic_music"><text>Меняет музыку в зависимости от происходящего в игре.</text></string>
+	<string id="iwp_hint_snd_efx"><text>Включает пространственные эффекты звука в поддерживаемых локациях.</text></string>
+	<string id="iwp_hint_renderer"><text>Режим отрисовки мира. От него зависит доступность расширенных параметров графики.</text></string>
+	<string id="iwp_hint__preset"><text>Применяет набор настроек качества графики.</text></string>
+	<string id="iwp_hint_vid_mode"><text>Разрешение изображения игры в пикселях.</text></string>
+	<string id="iwp_hint_rs_v_sync"><text>Синхронизирует вывод кадров с частотой обновления монитора.</text></string>
+	<string id="iwp_hint_rs_c_brightness"><text>Общая яркость изображения.</text></string>
+	<string id="iwp_hint_rs_c_contrast"><text>Разница между светлыми и тёмными участками.</text></string>
+	<string id="iwp_hint_rs_c_gamma"><text>Яркость полутонов изображения.</text></string>
+	<string id="iwp_hint_rs_fullscreen"><text>Переключает полноэкранный и оконный режимы.</text></string>
+	<string id="iwp_hint_r__detail_radius"><text>Дальность отображения травы.</text></string>
+	<string id="iwp_hint_rs_vis_distance"><text>Дальность видимости объектов.</text></string>
+	<string id="iwp_hint_r__geometry_lod"><text>Детализация удалённых объектов.</text></string>
+	<string id="iwp_hint_r_aa"><text>Метод сглаживания краёв объектов.</text></string>
+	<string id="iwp_hint_r4_hud_shadows"><text>Тени на оружии и руках персонажа.</text></string>
+	<string id="iwp_hint_mouse_sens"><text>Чувствительность камеры к движению мыши.</text></string>
 </string_table>

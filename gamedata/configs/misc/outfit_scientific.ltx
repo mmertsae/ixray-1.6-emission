@@ -1,0 +1,1129 @@
+;---------------------------------------------------------------------------------------------
+;       BASE
+;---------------------------------------------------------------------------------------------
+[outfit_scientific_base]
+full_icon_name                           = npc_icon_scientific_outfit
+GroupControlSection                      = spawn_group
+discovery_dependency                     =
+class                                    = EQU_STLK ;Change to E_STLK if you want to use se_item.se_outfit script binding
+cform                                    = skeleton
+
+ef_equipment_type                        = 2
+
+inv_grid_width                           = 2
+inv_grid_height                          = 3
+
+slot                                     = 6
+
+additional_inventory_weight              = 0 ; +max_walk_weight
+additional_inventory_weight2             = 0
+
+default_to_ruck                          = false
+glass_present                            = true
+helmet_avaliable                         = false
+sprint_allowed                           = true
+
+immunities_sect                          = sect_scientific_outfit_immunities
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1040 ; 52% - защита от ожогов
+shock_protection                         = 0.4160 ; 52% - защита от ударов электричеством
+radiation_protection                     = 0.0156 ; 52% - защита от радиации
+chemical_burn_protection                 = 0.1040 ; 52% - защита от хим.ожогов
+telepatic_protection                     = 0.0500 ; 50% - защита от пси-воздействия
+strike_protection                        = 0.1900 ; 38% - защита от ударов
+explosion_protection                     = 0.1900 ; 38% - защита от взрывов
+wound_protection                         = 0.1900 ; 38% - защита от кровотечения
+
+upgrades                                 = up_gr_firstab_scientific_outfit, up_gr_seconab_scientific_outfit, up_gr_thirdab_scientific_outfit, up_gr_fourtab_scientific_outfit, up_gr_fifthab_scientific_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_scientific_outfit
+
+character_portrait                       = ui_inGame2_neutral_nauchniy
+
+[sect_scientific_outfit_immunities] ; коэффициенты иммунитета самого костюма, т.е. насколько он повреждается от различных воздействий
+burn_immunity                            = 0.03     ; поломка от воздействия огня
+strike_immunity                          = 0.0      ; поломка от грави-аномалий, грави-ударов псевдогиганта, падений с высоты
+shock_immunity                           = 0.01     ; поломка от поражения электричеством
+wound_immunity                           = 0.04     ; поломка от ударов ножом, клыков и когтей мутантов
+radiation_immunity                       = 0.0      ; поломка от радиации
+telepatic_immunity                       = 0.0      ; поломка от пси-воздействия
+chemical_burn_immunity                   = 0.03     ; поломка от химического воздействия
+explosion_immunity                       = 0.04     ; поломка от взрывов и осколков
+fire_wound_immunity                      = 0.04     ; поломка от огнестрельного оружия
+
+[sect_scientific_outfit_immunities_add] ; увеличивает коэффициенты прочности костюма при апгрейде
+burn_immunity                            = -0.007
+strike_immunity                          = 0.0
+shock_immunity                           = -0.002
+wound_immunity                           = -0.01
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = -0.007
+explosion_immunity                       = -0.008
+fire_wound_immunity                      = -0.006
+
+
+;---------------------------------------------------------------------------------------------
+;       SEVA SUIT
+;---------------------------------------------------------------------------------------------
+[scientific_outfit]:outfit_scientific_base
+full_icon_name                           = npc_icon_scientific_outfit
+$spawn                                   = "outfit\scientific_outfit"
+visual                                   = dynamics\outfit\scientific_outfit
+actor_visual                             = actors\stalker_neutral\stalker_neutral_nauchniy.ogf
+npc_visual                               = actors\stalker_neutral\stalker_neutral_nauchniy.ogf
+player_hud_section                       = actor_hud_loner_seva
+
+inv_name                                 = scientific_outfit_name
+inv_name_short                           = scientific_outfit_name
+description                              = scientific_outfit_description
+
+inv_weight                               = 11.50
+
+inv_grid_x                               = 6
+inv_grid_y                               = 18
+upgr_icon_x                              = 646
+upgr_icon_y                              = 172
+upgr_icon_width                          = 285
+upgr_icon_height                         = 159
+
+cost                                     = 96000
+
+artefact_count                           = 2
+
+nightvision_sect                         = effector_nightvision_2
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1040 ; 52% - защита от ожогов
+shock_protection                         = 0.4160 ; 52% - защита от ударов электричеством
+radiation_protection                     = 0.0156 ; 52% - защита от радиации
+chemical_burn_protection                 = 0.1040 ; 52% - защита от хим.ожогов
+telepatic_protection                     = 0.0500 ; 50% - защита от пси-воздействия
+strike_protection                        = 0.1900 ; 38% - защита от ударов
+explosion_protection                     = 0.1900 ; 38% - защита от взрывов
+wound_protection                         = 0.1900 ; 38% - защита от кровотечения
+
+hit_fraction_actor                       = 0.55 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_seva ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.50
+power_loss                               = 0.80
+
+upgrades                                 = up_gr_firstab_scientific_outfit, up_gr_seconab_scientific_outfit, up_gr_thirdab_scientific_outfit, up_gr_fourtab_scientific_outfit, up_gr_fifthab_scientific_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_scientific_outfit
+
+character_portrait                       = ui_inGame2_neutral_nauchniy
+
+
+;---------------------------------------------------------------------------------------------
+;       CLEAR SKY SEVA SUIT
+;---------------------------------------------------------------------------------------------
+[cs_scientific_outfit]:outfit_scientific_base
+full_icon_name                           = npc_icon_scientific_outfit
+$spawn                                   = "outfit\cs_scientific_outfit"
+visual                                   = dynamics\outfit\cs_scientific_outfit
+actor_visual                             = actors\stalker_nebo\stalker_nebo_seva_2.ogf
+npc_visual                               = actors\stalker_nebo\stalker_nebo_seva_2.ogf
+player_hud_section                       = actor_hud_cs_seva
+
+inv_name                                 = cs_scientific_outfit_name
+inv_name_short                           = cs_scientific_outfit_name
+description                              = cs_scientific_outfit_description
+
+inv_weight                               = 10.50
+
+inv_grid_x                               = 6
+inv_grid_y                               = 33
+upgr_icon_x                              = 2506
+upgr_icon_y                              = 550
+upgr_icon_width                          = 294
+upgr_icon_height                         = 159
+
+cost                                     = 96000
+
+artefact_count                           = 2
+
+nightvision_sect                         = effector_nightvision_2
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1160 ; 58%
+shock_protection                         = 0.4640 ; 58%
+radiation_protection                     = 0.0174 ; 58%
+chemical_burn_protection                 = 0.1160 ; 58%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.1700 ; 34%
+explosion_protection                     = 0.1700 ; 34%
+wound_protection                         = 0.1700 ; 34%
+
+hit_fraction_actor                       = 0.60 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_cs_seva ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.50
+power_loss                               = 0.80
+
+upgrades                                 = up_gr_firstab_cs_scientific_outfit, up_gr_seconab_cs_scientific_outfit, up_gr_thirdab_cs_scientific_outfit, up_gr_fourtab_cs_scientific_outfit, up_gr_fifthab_cs_scientific_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_scientific_outfit
+
+character_portrait                       = ui_inGame2_csky_nauchniy
+
+
+;---------------------------------------------------------------------------------------------
+;       DUTY SEVA SUIT
+;---------------------------------------------------------------------------------------------
+[dolg_scientific_outfit]:outfit_scientific_base
+full_icon_name                           = npc_icon_dolg_scientific_outfit
+$spawn                                   = "outfit\dolg_scientific_outfit"
+visual                                   = dynamics\outfit\dolg_scientific_outfit
+actor_visual                             = actors\stalker_dolg\stalker_dolg_1.ogf
+npc_visual                               = actors\stalker_dolg\stalker_dolg_1.ogf
+player_hud_section                       = actor_hud_duty_seva
+
+inv_name                                 = dolg_scientific_outfit_name
+inv_name_short                           = dolg_scientific_outfit_name
+description                              = dolg_scientific_outfit_description
+
+inv_weight                               = 13.00
+
+inv_grid_x                               = 4
+inv_grid_y                               = 33
+upgr_icon_x                              = 930
+upgr_icon_y                              = 172
+upgr_icon_width                          = 285
+upgr_icon_height                         = 159
+
+cost                                     = 100000
+
+artefact_count                           = 0
+
+nightvision_sect                         = effector_nightvision_3
+
+immunities_sect                          = sect_dolg_scientific_outfit_immunities
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.0920 ; 46%
+shock_protection                         = 0.3680 ; 46%
+radiation_protection                     = 0.0138 ; 46%
+chemical_burn_protection                 = 0.0920 ; 46%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.2500 ; 50%
+explosion_protection                     = 0.2500 ; 50%
+wound_protection                         = 0.2500 ; 50%
+
+hit_fraction_actor                       = 0.45 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_duty_seva ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.50
+power_loss                               = 0.85
+
+upgrades                                 = up_gr_firstab_dolg_scientific_outfit, up_gr_seconab_dolg_scientific_outfit, up_gr_thirdab_dolg_scientific_outfit, up_gr_fourtab_dolg_scientific_outfit, up_gr_fifthab_dolg_scientific_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_dolg_scientific_outfit
+
+character_portrait                       = ui_inGame2_Dolg_1
+
+[sect_dolg_scientific_outfit_immunities]
+burn_immunity                            = 0.032
+strike_immunity                          = 0.0
+shock_immunity                           = 0.011
+wound_immunity                           = 0.037
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.032
+explosion_immunity                       = 0.037
+fire_wound_immunity                      = 0.032
+
+[sect_dolg_scientific_outfit_immunities_add]
+burn_immunity                            = -0.0075
+strike_immunity                          = 0.0
+shock_immunity                           = -0.002
+wound_immunity                           = -0.0095
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = -0.0075
+explosion_immunity                       = -0.0075
+fire_wound_immunity                      = -0.0055
+
+
+;---------------------------------------------------------------------------------------------
+;       FREEDOM SEVA SUIT
+;---------------------------------------------------------------------------------------------
+[svoboda_scientific_outfit]:outfit_scientific_base
+full_icon_name                           = npc_icon_scientific_outfit
+$spawn                                   = "outfit\svoboda_scientific_outfit"
+visual                                   = dynamics\outfit\svoboda_scientific_outfit
+actor_visual                             = actors\stalker_freedom\stalker_free_0.ogf
+npc_visual                               = actors\stalker_freedom\stalker_free_0.ogf
+player_hud_section                       = actor_hud_freedom_seva
+
+inv_name                                 = svoboda_scientific_outfit_name
+inv_name_short                           = svoboda_scientific_outfit_name
+description                              = svoboda_scientific_outfit_description
+
+inv_weight                               = 10.00
+
+inv_grid_x                               = 2
+inv_grid_y                               = 33
+upgr_icon_x                              = 1560
+upgr_icon_y                              = 840
+upgr_icon_width                          = 285
+upgr_icon_height                         = 159
+
+cost                                     = 100000
+
+artefact_count                           = 2
+
+nightvision_sect                         = effector_nightvision_2
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1160 ; 58%
+shock_protection                         = 0.4640 ; 58%
+radiation_protection                     = 0.0174 ; 58%
+chemical_burn_protection                 = 0.1160 ; 58%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.1700 ; 34%
+explosion_protection                     = 0.1700 ; 34%
+wound_protection                         = 0.1700 ; 34%
+
+hit_fraction_actor                       = 0.60 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_freedom_seva ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.50
+power_loss                               = 0.75
+
+upgrades                                 = up_gr_firstab_svoboda_scientific_outfit, up_gr_seconab_svoboda_scientific_outfit, up_gr_thirdab_svoboda_scientific_outfit, up_gr_fourtab_svoboda_scientific_outfit, up_gr_fifthab_svoboda_scientific_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_dolg_scientific_outfit
+
+character_portrait                       = ui_inGame2_freedom_0
+
+
+;---------------------------------------------------------------------------------------------
+;       ISG SEVA SUIT
+;---------------------------------------------------------------------------------------------
+[isg_scientific_outfit]:outfit_scientific_base
+full_icon_name                           = npc_icon_scientific_outfit
+$spawn                                   = "outfit\isg_scientific_outfit"
+visual                                   = dynamics\outfit\isg_scientific_outfit
+actor_visual                             = actors\stalker_oon\stalker_oon_1.ogf
+npc_visual                               = actors\stalker_oon\stalker_oon_1.ogf
+player_hud_section                       = actor_hud_isg_seva
+
+inv_name                                 = isg_scientific_outfit_name
+inv_name_short                           = isg_scientific_outfit_name
+description                              = isg_scientific_outfit_description
+
+inv_weight                               = 11.50
+
+inv_grid_x                               = 8
+inv_grid_y                               = 33
+upgr_icon_x                              = 630
+upgr_icon_y                              = 793
+upgr_icon_width                          = 281
+upgr_icon_height                         = 159
+
+cost                                     = 108000
+
+artefact_count                           = 2
+
+nightvision_sect                         = effector_nightvision_3
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1040 ; 52%
+shock_protection                         = 0.4160 ; 52%
+radiation_protection                     = 0.0156 ; 52%
+chemical_burn_protection                 = 0.1040 ; 52%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.2100 ; 42%
+explosion_protection                     = 0.2100 ; 42%
+wound_protection                         = 0.2100 ; 42%
+
+hit_fraction_actor                       = 0.50 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_isg_seva ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.50
+power_loss                               = 0.80
+
+upgrades                                 = up_gr_firstab_isg_scientific_outfit, up_gr_seconab_isg_scientific_outfit, up_gr_thirdab_isg_scientific_outfit, up_gr_fourtab_isg_scientific_outfit, up_gr_fifthab_isg_scientific_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_scientific_outfit
+
+character_portrait                       = ui_inGame2_monolit_1
+
+
+;---------------------------------------------------------------------------------------------
+;       MERC SEVA SUIT
+;---------------------------------------------------------------------------------------------
+[merc_scientific_outfit]:outfit_scientific_base
+full_icon_name                           = npc_icon_scientific_outfit
+$spawn                                   = "outfit\merc_scientific_outfit"
+visual                                   = dynamics\outfit\killer_scientific_outfit
+actor_visual                             = actors\stalker_merc\stalker_mercenary3.ogf
+npc_visual                               = actors\stalker_merc\stalker_mercenary3.ogf
+player_hud_section                       = actor_hud_merc_seva
+
+inv_name                                 = merc_scientific_outfit_name
+inv_name_short                           = merc_scientific_outfit_name
+description                              = merc_scientific_outfit_description
+
+inv_weight                               = 11.50
+
+inv_grid_x                               = 0
+inv_grid_y                               = 33
+upgr_icon_x                              = 2500
+upgr_icon_y                              = 350
+upgr_icon_width                          = 300
+upgr_icon_height                         = 200
+
+cost                                     = 104000
+
+artefact_count                           = 2
+
+nightvision_sect                         = effector_nightvision_2
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1040 ; 52%
+shock_protection                         = 0.4160 ; 52%
+radiation_protection                     = 0.0156 ; 52%
+chemical_burn_protection                 = 0.1040 ; 52%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.2100 ; 42%
+explosion_protection                     = 0.2100 ; 42%
+wound_protection                         = 0.2100 ; 42%
+
+hit_fraction_actor                       = 0.50 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_merc_seva ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.50
+power_loss                               = 0.80
+
+upgrades                                 = up_gr_firstab_merc_scientific_outfit, up_gr_seconab_merc_scientific_outfit, up_gr_thirdab_merc_scientific_outfit, up_gr_fourtab_merc_scientific_outfit, up_gr_fifthab_merc_scientific_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_scientific_outfit
+
+character_portrait                       = ui_inGame2_mercenary3
+
+
+;---------------------------------------------------------------------------------------------
+;       MONOLITH SEVA SUIT
+;---------------------------------------------------------------------------------------------
+[monolith_scientific_outfit]:outfit_scientific_base
+full_icon_name                           = npc_icon_scientific_outfit
+$spawn                                   = "outfit\monolith_scientific_outfit"
+visual                                   = dynamics\outfit\monolith_scientific_outfit
+actor_visual                             = actors\stalker_monolith\stalker_monolith_1.ogf
+npc_visual                               = actors\stalker_monolith\stalker_monolith_1.ogf
+player_hud_section                       = actor_hud_monolith_seva
+
+inv_name                                 = monolith_scientific_outfit_name
+inv_name_short                           = monolith_scientific_outfit_name
+description                              = monolith_scientific_outfit_description
+
+inv_weight                               = 11.50
+
+inv_grid_x                               = 4
+inv_grid_y                               = 18
+upgr_icon_x                              = 1225
+upgr_icon_y                              = 171
+upgr_icon_width                          = 285
+upgr_icon_height                         = 159
+
+cost                                     = 100000
+
+artefact_count                           = 2
+
+nightvision_sect                         = effector_nightvision_2
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1040 ; 52%
+shock_protection                         = 0.4160 ; 52%
+radiation_protection                     = 0.0174 ; 58%
+chemical_burn_protection                 = 0.1040 ; 52%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.1900 ; 38%
+explosion_protection                     = 0.1900 ; 38%
+wound_protection                         = 0.1900 ; 38%
+
+hit_fraction_actor                       = 0.55 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_monolith_seva ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.50
+power_loss                               = 0.80
+
+upgrades                                 = up_gr_firstab_monolith_scientific_outfit, up_gr_seconab_monolith_scientific_outfit, up_gr_thirdab_monolith_scientific_outfit, up_gr_fourtab_monolith_scientific_outfit, up_gr_fifthab_monolith_scientific_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_scientific_outfit
+
+character_portrait                       = ui_inGame2_monolit_1
+
+
+;---------------------------------------------------------------------------------------------
+;       SEVA HEAVY SUIT
+;---------------------------------------------------------------------------------------------
+[scientific_heavy_outfit]:outfit_scientific_base
+full_icon_name                           = npc_icon_scientific_outfit
+$spawn                                   = "outfit\scientific_heavy_outfit"
+visual                                   = dynamics\outfit\scientific_heavy_outfit
+actor_visual                             = actors\stalker_neutral\stalker_neutral_nauchni4.ogf
+npc_visual                               = actors\stalker_neutral\stalker_neutral_nauchni4.ogf
+player_hud_section                       = actor_hud_heavy_seva
+
+inv_name                                 = scientific_heavy_outfit_name
+inv_name_short                           = scientific_heavy_outfit_name
+description                              = scientific_heavy_outfit_description
+
+inv_weight                               = 13.00
+
+inv_grid_x                               = 22
+inv_grid_y                               = 34
+upgr_icon_x                              = 2523
+upgr_icon_y                              = 1032
+upgr_icon_width                          = 292
+upgr_icon_height                         = 168
+
+cost                                     = 100000
+
+artefact_count                           = 1
+
+nightvision_sect                         = effector_nightvision_2
+
+immunities_sect                          = sect_heavy_scientific_outfit_immunities
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1040 ; 52%
+shock_protection                         = 0.4160 ; 52%
+radiation_protection                     = 0.0156 ; 52%
+chemical_burn_protection                 = 0.1040 ; 52%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.2300 ; 46%
+explosion_protection                     = 0.2300 ; 46%
+wound_protection                         = 0.2300 ; 46%
+
+hit_fraction_actor                       = 0.50 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_heavy_seva ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.50
+power_loss                               = 0.85
+
+upgrades                                 = up_gr_firstab_scientific_heavy_outfit, up_gr_seconab_scientific_heavy_outfit, up_gr_thirdab_scientific_heavy_outfit, up_gr_fourtab_scientific_heavy_outfit, up_gr_fifthab_scientific_heavy_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_scientific_outfit
+
+character_portrait                       = ui_inGame2_neutral_nauchniy
+
+[sect_heavy_scientific_outfit_immunities]
+burn_immunity                            = 0.032
+strike_immunity                          = 0.0
+shock_immunity                           = 0.011
+wound_immunity                           = 0.037
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.032
+explosion_immunity                       = 0.037
+fire_wound_immunity                      = 0.032
+
+[sect_heavy_scientific_outfit_immunities_add]
+burn_immunity                            = -0.0075
+strike_immunity                          = 0.0
+shock_immunity                           = -0.002
+wound_immunity                           = -0.0095
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = -0.0075
+explosion_immunity                       = -0.0075
+fire_wound_immunity                      = -0.0055
+
+
+;---------------------------------------------------------------------------------------------
+;       ECOLOGIST PROTECTION SUIT
+;---------------------------------------------------------------------------------------------
+[ecolog_outfit_orange]:outfit_scientific_base
+full_icon_name                           = npc_icon_ecolog_outfit
+$spawn                                   = "outfit\ecolog_outfit_orange"
+visual                                   = dynamics\outfit\ecolog_outfit_orange
+actor_visual                             = actors\stalker_ecologist\stalker_ecolog.ogf
+npc_visual                               = actors\stalker_ecologist\stalker_ecolog.ogf
+player_hud_section                       = actor_hud_ecologist_ssp99
+
+inv_name                                 = ecolog_outfit_orange_name
+inv_name_short                           = ecolog_outfit_orange_name
+description                              = ecolog_outfit_orange_description
+
+inv_weight                               = 6.00
+
+inv_grid_x                               = 12
+inv_grid_y                               = 15
+upgr_icon_x                              = 1253
+upgr_icon_y                              = 1011
+upgr_icon_width                          = 282
+upgr_icon_height                         = 173
+
+cost                                     = 100000
+
+artefact_count                           = 2
+
+immunities_sect                          = sect_ecolog_orange_outfit_immunities
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1340 ; 67%
+shock_protection                         = 0.5360 ; 67%
+radiation_protection                     = 0.0201 ; 67%
+chemical_burn_protection                 = 0.1460 ; 73%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.1100 ; 22%
+explosion_protection                     = 0.1100 ; 22%
+wound_protection                         = 0.1100 ; 22%
+
+hit_fraction_actor                       = 0.70 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_ecolog_outfit ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.20
+power_loss                               = 0.60
+
+upgrades                                 = up_gr_firstab_ecolog_light_outfit, up_gr_seconab_ecolog_light_outfit, up_gr_thirdab_ecolog_light_outfit, up_gr_fourtab_ecolog_light_outfit, up_gr_fifthab_ecolog_light_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_ecolog_outfit
+
+character_portrait                       = ui_inGame2_ecolog_orange
+
+[sect_ecolog_orange_outfit_immunities]
+burn_immunity                            = 0.025
+strike_immunity                          = 0.0
+shock_immunity                           = 0.008
+wound_immunity                           = 0.05
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.025
+explosion_immunity                       = 0.05
+fire_wound_immunity                      = 0.05
+
+[sect_ecolog_orange_outfit_immunities_add]
+burn_immunity                            = -0.006
+strike_immunity                          = 0.0
+shock_immunity                           = -0.0015
+wound_immunity                           = -0.01
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = -0.006
+explosion_immunity                       = -0.01
+fire_wound_immunity                      = -0.01
+
+
+;---------------------------------------------------------------------------------------------
+;       ECOLOGIST PROTECTION SUIT (GREEN)
+;---------------------------------------------------------------------------------------------
+[ecolog_outfit_green]:outfit_scientific_base
+full_icon_name                           = npc_icon_ecolog_outfit
+$spawn                                   = "outfit\ecolog_outfit_green"
+visual                                   = dynamics\outfit\ecolog_outfit_green
+actor_visual                             = actors\stalker_ecologist\stalker_ecolog_military.ogf
+npc_visual                               = actors\stalker_ecologist\stalker_ecolog_military.ogf
+player_hud_section                       = actor_hud_ecologist_ssp99m
+
+inv_name                                 = ecolog_outfit_green_name
+inv_name_short                           = ecolog_outfit_green_name
+description                              = ecolog_outfit_green_description
+
+inv_weight                               = 7.50
+
+inv_grid_x                               = 10
+inv_grid_y                               = 15
+upgr_icon_x                              = 1243
+upgr_icon_y                              = 830
+upgr_icon_width                          = 301
+upgr_icon_height                         = 176
+
+cost                                     = 120000
+
+artefact_count                           = 2
+
+immunities_sect                          = sect_ecolog_green_outfit_immunities
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1340 ; 67%
+shock_protection                         = 0.5360 ; 67%
+radiation_protection                     = 0.0201 ; 67%
+chemical_burn_protection                 = 0.1340 ; 67%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.1400 ; 28%
+explosion_protection                     = 0.1400 ; 28%
+wound_protection                         = 0.1400 ; 28%
+
+hit_fraction_actor                       = 0.65 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_ecolog_heavy_outfit ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.20
+power_loss                               = 0.65
+
+upgrades                                 = up_gr_firstab_ecolog_heavy_outfit, up_gr_seconab_ecolog_heavy_outfit, up_gr_thirdab_ecolog_heavy_outfit, up_gr_fourtab_ecolog_heavy_outfit, up_gr_fifthab_ecolog_heavy_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_ecolog_outfit
+
+character_portrait                       = ui_inGame2_ecolog_green
+
+[sect_ecolog_green_outfit_immunities]
+burn_immunity                            = 0.025
+strike_immunity                          = 0.0
+shock_immunity                           = 0.008
+wound_immunity                           = 0.045
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.025
+explosion_immunity                       = 0.045
+fire_wound_immunity                      = 0.045
+
+[sect_ecolog_green_outfit_immunities_add]
+burn_immunity                            = -0.006
+strike_immunity                          = 0.0
+shock_immunity                           = -0.0015
+wound_immunity                           = -0.009
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = -0.006
+explosion_immunity                       = -0.009
+fire_wound_immunity                      = -0.009
+
+
+;---------------------------------------------------------------------------------------------
+;       ECOLOGIST PROTECTION SUIT (BLUE)
+;---------------------------------------------------------------------------------------------
+[ecolog_outfit_blue]:outfit_scientific_base
+full_icon_name                           = npc_icon_ecolog_outfit
+$spawn                                   = "outfit\ecolog_outfit_blue"
+visual                                   = dynamics\outfit\ecolog_outfit_blue
+actor_visual                             = actors\stalker_ecologist\stalker_ecolog_blue.ogf
+npc_visual                               = actors\stalker_ecologist\stalker_ecolog_blue.ogf
+player_hud_section                       = actor_hud_ecologist_blue
+
+inv_name                                 = ecolog_outfit_orange_name
+inv_name_short                           = ecolog_outfit_orange_name
+description                              = ecolog_outfit_orange_description
+
+inv_weight                               = 6.00
+
+inv_grid_x                               = 26
+inv_grid_y                               = 37
+upgr_icon_x                              = 1251
+upgr_icon_y                              = 1205
+upgr_icon_width                          = 287
+upgr_icon_height                         = 177
+
+cost                                     = 100000
+
+artefact_count                           = 2
+
+immunities_sect                          = sect_ecolog_blue_outfit_immunities
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1340 ; 67%
+shock_protection                         = 0.5840 ; 73%
+radiation_protection                     = 0.0201 ; 67%
+chemical_burn_protection                 = 0.1340 ; 67%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.1100 ; 22%
+explosion_protection                     = 0.1100 ; 22%
+wound_protection                         = 0.1100 ; 22%
+
+hit_fraction_actor                       = 0.70 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_ecolog_outfit ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.20
+power_loss                               = 0.60
+
+upgrades                                 = up_gr_firstab_ecolog_light_blue_outfit, up_gr_seconab_ecolog_light_blue_outfit, up_gr_thirdab_ecolog_light_blue_outfit, up_gr_fourtab_ecolog_light_blue_outfit, up_gr_fifthab_ecolog_light_blue_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_ecolog_outfit
+
+character_portrait                       = ui_inGame2_ecolog_blue
+
+[sect_ecolog_blue_outfit_immunities]
+burn_immunity                            = 0.025
+strike_immunity                          = 0.0
+shock_immunity                           = 0.008
+wound_immunity                           = 0.05
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.025
+explosion_immunity                       = 0.05
+fire_wound_immunity                      = 0.05
+
+[sect_ecolog_blue_outfit_immunities_add]
+burn_immunity                            = -0.006
+strike_immunity                          = 0.0
+shock_immunity                           = -0.0015
+wound_immunity                           = -0.01
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = -0.006
+explosion_immunity                       = -0.01
+fire_wound_immunity                      = -0.01
+
+
+;---------------------------------------------------------------------------------------------
+;       ECOLOGIST PROTECTION SUIT (WHITE)
+;---------------------------------------------------------------------------------------------
+[ecolog_outfit_white]:outfit_scientific_base
+full_icon_name                           = npc_icon_ecolog_outfit
+$spawn                                   = "outfit\ecolog_outfit_white"
+visual                                   = dynamics\outfit\ecolog_outfit_white
+actor_visual                             = actors\stalker_ecologist\stalker_ecolog_white.ogf
+npc_visual                               = actors\stalker_ecologist\stalker_ecolog_white.ogf
+player_hud_section                       = actor_hud_ecologist_white
+
+inv_name                                 = ecolog_outfit_orange_name
+inv_name_short                           = ecolog_outfit_orange_name
+description                              = ecolog_outfit_orange_description
+
+inv_weight                               = 6.00
+
+inv_grid_x                               = 24
+inv_grid_y                               = 37
+upgr_icon_x                              = 946
+upgr_icon_y                              = 1203
+upgr_icon_width                          = 286
+upgr_icon_height                         = 175
+
+cost                                     = 100000
+
+artefact_count                           = 2
+
+immunities_sect                          = sect_ecolog_white_outfit_immunities
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1460 ; 73%
+shock_protection                         = 0.5360 ; 67%
+radiation_protection                     = 0.0201 ; 67%
+chemical_burn_protection                 = 0.1340 ; 67%
+telepatic_protection                     = 0.0500 ; 50%
+strike_protection                        = 0.1100 ; 22%
+explosion_protection                     = 0.1100 ; 22%
+wound_protection                         = 0.1100 ; 22%
+
+hit_fraction_actor                       = 0.70 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_ecolog_outfit ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.20
+power_loss                               = 0.60
+
+upgrades                                 = up_gr_firstab_ecolog_light_white_outfit, up_gr_seconab_ecolog_light_white_outfit, up_gr_thirdab_ecolog_light_white_outfit, up_gr_fourtab_ecolog_light_white_outfit, up_gr_fifthab_ecolog_light_white_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_ecolog_outfit
+
+character_portrait                       = ui_inGame2_ecolog_white
+
+[sect_ecolog_white_outfit_immunities]
+burn_immunity                            = 0.025
+strike_immunity                          = 0.0
+shock_immunity                           = 0.008
+wound_immunity                           = 0.05
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.025
+explosion_immunity                       = 0.05
+fire_wound_immunity                      = 0.05
+
+[sect_ecolog_white_outfit_immunities_add]
+burn_immunity                            = -0.006
+strike_immunity                          = 0.0
+shock_immunity                           = -0.0015
+wound_immunity                           = -0.01
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = -0.006
+explosion_immunity                       = -0.01
+fire_wound_immunity                      = -0.01
+
+
+;---------------------------------------------------------------------------------------------
+;       NBC OUTFIT
+;---------------------------------------------------------------------------------------------
+[nbc_outfit]:outfit_scientific_base
+full_icon_name                           = npc_icon_protection_outfit
+$spawn                                   = "outfit\nbc_outfit"
+visual                                   = dynamics\outfit\stalker_outfit
+actor_visual                             = actors\stalker_neutral\stalker_neutral_2_gp5.ogf
+npc_visual                               = actors\stalker_neutral\stalker_neutral_2_gp5.ogf
+player_hud_section                       = actor_hud_nbc
+
+inv_name                                 = nbc_outfit_name
+inv_name_short                           = nbc_outfit_name
+description                              = nbc_outfit_description
+
+inv_weight                               = 11.00
+
+inv_grid_x                               = 10
+inv_grid_y                               = 34
+upgr_icon_x                              = 2171
+upgr_icon_y                              = 8
+upgr_icon_width                          = 311
+upgr_icon_height                         = 162
+
+cost                                     = 60000
+
+artefact_count                           = 1
+
+immunities_sect                          = sect_nbc_outfit_immunities
+
+; LOW RESISTANCE
+burn_protection                          = 0.0800 ; 40%
+shock_protection                         = 0.3200 ; 40%
+radiation_protection                     = 0.0120 ; 40%
+chemical_burn_protection                 = 0.0800 ; 40%
+telepatic_protection                     = 0.0
+strike_protection                        = 0.1900 ; 38%
+explosion_protection                     = 0.1900 ; 38%
+wound_protection                         = 0.1900 ; 38%
+
+hit_fraction_actor                       = 0.55 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_nbc_outfit ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.50
+power_loss                               = 0.75
+
+upgrades                                 = up_gr_firstab_nbc_outfit, up_gr_seconab_nbc_outfit, up_gr_thirdab_nbc_outfit, up_gr_fourtab_nbc_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_nbc_outfit
+
+character_portrait                       = ui_inGame2_neutral_2_gp5
+
+[sect_nbc_outfit_immunities]
+burn_immunity                            = 0.045    ; поломка от воздействия огня
+strike_immunity                          = 0.0      ; поломка от грави-аномалий, грави-ударов псевдогиганта, падений с высоты
+shock_immunity                           = 0.02     ; поломка от поражения электричеством
+wound_immunity                           = 0.04     ; поломка от ударов ножом, клыков и когтей мутантов
+radiation_immunity                       = 0.0      ; поломка от радиации
+telepatic_immunity                       = 0.0      ; поломка от пси-воздействия
+chemical_burn_immunity                   = 0.045    ; поломка от химического воздействия
+explosion_immunity                       = 0.04     ; поломка от взрывов и осколков
+fire_wound_immunity                      = 0.05     ; поломка от огнестрельного оружия
+
+[sect_nbc_outfit_immunities_add]
+burn_immunity                            = -0.02
+strike_immunity                          = 0.0
+shock_immunity                           = -0.01
+wound_immunity                           = -0.02
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = -0.02
+explosion_immunity                       = -0.015
+fire_wound_immunity                      = -0.02
+
+
+;---------------------------------------------------------------------------------------------
+;       ECOLOGIST NBC OUTFIT
+;---------------------------------------------------------------------------------------------
+[cs_nbc_outfit]:outfit_scientific_base
+full_icon_name                           = npc_icon_protection_outfit
+$spawn                                   = "outfit\cs_nbc_outfit"
+visual                                   = dynamics\outfit\ecolog_guard_outfit
+actor_visual                             = actors\stalker_ecologist\stalker_ecolog_guard_gp5.ogf
+npc_visual                               = actors\stalker_ecologist\stalker_ecolog_guard_gp5.ogf
+player_hud_section                       = actor_hud_cs_nbc
+
+inv_name                                 = ecologist_guard_nbc_outfit_name
+inv_name_short                           = ecologist_guard_nbc_outfit_name
+description                              = ecologist_guard_nbc_outfit_description
+
+inv_weight                               = 11.00
+
+inv_grid_x                               = 12
+inv_grid_y                               = 34
+upgr_icon_x                              = 2179
+upgr_icon_y                              = 340
+upgr_icon_width                          = 300
+upgr_icon_height                         = 157
+
+cost                                     = 60000
+
+artefact_count                           = 2
+
+immunities_sect                          = sect_ecologist_guard_nbc_outfit_immunities
+
+; LOW RESISTANCE
+burn_protection                          = 0.0800 ; 40%
+shock_protection                         = 0.3200 ; 40%
+radiation_protection                     = 0.0120 ; 40%
+chemical_burn_protection                 = 0.0800 ; 40%
+telepatic_protection                     = 0.0
+strike_protection                        = 0.1900 ; 38%
+explosion_protection                     = 0.1900 ; 38%
+wound_protection                         = 0.1900 ; 38%
+
+hit_fraction_actor                       = 0.55 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_nbc_outfit ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.50
+power_loss                               = 0.75
+
+upgrades                                 = up_gr_firstab_ecolog_guard_nbc_outfit, up_gr_seconab_ecolog_guard_nbc_outfit, up_gr_thirdab_ecolog_guard_nbc_outfit, up_gr_fourtab_ecolog_guard_nbc_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_ecolog_guard_nbc_outfit
+
+character_portrait                       = ui_inGame2_csky_gp5
+
+[sect_ecologist_guard_nbc_outfit_immunities]
+burn_immunity                            = 0.045
+strike_immunity                          = 0.0
+shock_immunity                           = 0.02
+wound_immunity                           = 0.04
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.045
+explosion_immunity                       = 0.04
+fire_wound_immunity                      = 0.05
+
+[sect_ecologist_guard_nbc_outfit_immunities_add]
+burn_immunity                            = -0.02
+strike_immunity                          = 0.0
+shock_immunity                           = -0.01
+wound_immunity                           = -0.02
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = -0.02
+explosion_immunity                       = -0.015
+fire_wound_immunity                      = -0.02
+
+
+;---------------------------------------------------------------------------------------------
+;       MONOLITH NBC OUTFIT
+;---------------------------------------------------------------------------------------------
+[monolith_nbc_outfit]:outfit_scientific_base
+full_icon_name                           = npc_icon_protection_outfit
+$spawn                                   = "outfit\monolith_nbc_outfit"
+visual                                   = dynamics\outfit\monolith_outfit
+actor_visual                             = actors\stalker_monolith\stalker_monolith2_gp5.ogf
+npc_visual                               = actors\stalker_monolith\stalker_monolith2_gp5.ogf
+player_hud_section                       = actor_hud_monolith_nbc
+
+inv_name                                 = monolith_nbc_outfit_name
+inv_name_short                           = monolith_nbc_outfit_name
+description                              = monolith_nbc_outfit_description
+
+inv_weight                               = 11.00
+
+inv_grid_x                               = 14
+inv_grid_y                               = 34
+upgr_icon_x                              = 2178
+upgr_icon_y                              = 181
+upgr_icon_width                          = 300
+upgr_icon_height                         = 155
+
+cost                                     = 65000
+
+artefact_count                           = 2
+
+immunities_sect                          = sect_monolith_nbc_outfit_immunities
+
+; LOW RESISTANCE
+burn_protection                          = 0.0800 ; 40%
+shock_protection                         = 0.3200 ; 40%
+radiation_protection                     = 0.0138 ; 46%
+chemical_burn_protection                 = 0.0800 ; 40%
+telepatic_protection                     = 0.0
+strike_protection                        = 0.1900 ; 38%
+explosion_protection                     = 0.1900 ; 38%
+wound_protection                         = 0.1900 ; 38%
+
+hit_fraction_actor                       = 0.55 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_nbc_outfit ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.50
+power_loss                               = 0.75
+
+upgrades                                 = up_gr_firstab_monolith_nbc_outfit, up_gr_seconab_monolith_nbc_outfit, up_gr_thirdab_monolith_nbc_outfit, up_gr_fourtab_monolith_nbc_outfit
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_nbc_outfit
+
+character_portrait                       = ui_inGame2_monolith2_gp5
+
+[sect_monolith_nbc_outfit_immunities]
+burn_immunity                            = 0.045
+strike_immunity                          = 0.0
+shock_immunity                           = 0.02
+wound_immunity                           = 0.04
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.045
+explosion_immunity                       = 0.04
+fire_wound_immunity                      = 0.05
+
+[sect_monolith_nbc_outfit_immunities_add]
+burn_immunity                            = -0.02
+strike_immunity                          = 0.0
+shock_immunity                           = -0.01
+wound_immunity                           = -0.02
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = -0.02
+explosion_immunity                       = -0.015
+fire_wound_immunity                      = -0.02
+
+
+;---------------------------------------------------------------------------------------------
+;		SSP-100M ECOLOGIST PROTECTION SUIT (UNIQ)
+;---------------------------------------------------------------------------------------------
+[ecolog_outfit_uniq]:outfit_scientific_base
+full_icon_name                           = npc_icon_scientific_outfit
+$spawn                                   = "outfit\ecolog_outfit_uniq"
+visual                                   = dynamics\outfit\sevassp_outfit
+actor_visual                             = actors\stalker_neutral\stalker_sevassp.ogf
+npc_visual                               = actors\stalker_neutral\stalker_sevassp.ogf
+player_hud_section                       = actor_hud_ecologist_uniq
+
+inv_name                                 = ecolog_outfit_uniq_name
+inv_name_short                           = ecolog_outfit_uniq_name
+description                              = ecolog_outfit_uniq_description
+
+inv_weight                               = 12.0
+
+inv_grid_x                               = 30
+inv_grid_y                               = 37
+upgr_icon_x                              = 1850
+upgr_icon_y                              = 1200
+upgr_icon_width                          = 300
+upgr_icon_height                         = 200
+
+cost                                     = 350000
+
+artefact_count                           = 5
+
+nightvision_sect                         = effector_nightvision_3
+
+power_restore_speed                      = 0.0085
+
+immunities_sect                          = sect_ecolog_uniq_outfit_immunities
+
+; MEDIUM RESISTANCE
+burn_protection                          = 0.1600 ; 80%
+shock_protection                         = 0.6400 ; 80%
+radiation_protection                     = 0.0240 ; 80%
+chemical_burn_protection                 = 0.1600 ; 80%
+telepatic_protection                     = 0.0800 ; 80%
+strike_protection                        = 0.2500 ; 50%
+explosion_protection                     = 0.2500 ; 50%
+wound_protection                         = 0.2500 ; 50%
+
+hit_fraction_actor                       = 0.40 ; реальноая пулестойкость игрока
+bones_koeff_protection                   = actor_armor_seva_uniq ; пулестойкость отображаемая в меню
+
+control_inertion_factor                  = 1.50
+power_loss                               = 0.50
+
+upgrades                                 =
+installed_upgrades                       =
+upgrade_scheme                           =
+
+character_portrait						 = ui_inGame2_mercenary3
+
+[sect_ecolog_uniq_outfit_immunities] ;коэффициенты иммунитета самого костюма
+burn_immunity                            = 0.03
+strike_immunity                          = 0.0
+shock_immunity                           = 0.01
+wound_immunity                           = 0.03
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.03
+explosion_immunity                       = 0.03
+fire_wound_immunity                      = 0.03

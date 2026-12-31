@@ -8,8 +8,11 @@ visual					= monsters\snork\snork
 corpse_visual			= monsters\snork\snork_dead
 icon					= ui_npc_monster_snork
 
-Spawn_Inventory_Item_Section = mutant_snork_leg
-Spawn_Inventory_Item_Probability = 0.0
+spawn_phantom 		= m_phantom_snork
+can_spawn_phantom 	= false
+
+;Spawn_Inventory_Item_Section = mutant_snork_leg
+;Spawn_Inventory_Item_Probability = 0.0
 
 ;------------------------------------------------------------------------
 ; Influences
@@ -35,13 +38,13 @@ radiation_pp_highest_at		= 	0.02
 ;---OFFLINE ALIFE------------------------------------------------------------------
 Scheduled						= on			; option for ALife Simulator
 Human		     				= off			; option for ALife Simulator
-Health							= 300			; option for ALife Simulator
+Health							= 3500			; option for ALife Simulator
 MinSpeed						= 1.0			; option for ALife Simulator
 MaxSpeed						= 5.0			; option for ALife Simulator
 going_speed						= 3;4.5			; option for ALife Simulator
 current_level_going_speed		= 3;2					; option for ALife Simulator
 search_speed					= 1.5			; option for ALife Simulator
-MaxHealthValue					= 300			; range [0..200]
+
 smart_terrain_choose_interval	= 00:15:00
 ;-----------------------------------------------------------------------------------
 
@@ -139,7 +142,7 @@ jump_min_distance		= 2.0
 jump_max_distance		= 7.0
 jump_max_angle			= 0.6
 jump_max_height			= 13.5
-jump_auto_aim_factor		= 0.3
+jump_auto_aim_factor		= 0.1
 
 
 ;-------------------------------------------------------------------------
@@ -215,12 +218,12 @@ killer_clsids			= Z_MINCER,Z_GALANT,ZS_BFUZZ,ZS_MBALD,ZS_GALAN,ZS_MINCE
 
 
 ;Frequency of sounds to be played
-idle_sound_delay		= 300000
+idle_sound_delay		= 60000
 eat_sound_delay			= 3000
 attack_sound_delay		= 4000
 
 sound_distant_idle			= monsters\snork\snork_idle_
-distant_idle_sound_delay	= 80000
+distant_idle_sound_delay	= 200000
 distant_idle_sound_range	= 100.0
 
 SoundThreshold						= 0.02             ; range [0..1]
@@ -229,7 +232,7 @@ max_hear_dist						= 60
 ;-------------------------------------------------------------------------
 ; Other Stuff (refactoring needed)
 ;-------------------------------------------------------------------------
-material				= creatures\medium
+material				= creatures\human
 DynamicObjectsCount		= 32
 
 attack_effector			= m_snork_attack_effector
@@ -239,10 +242,10 @@ critical_wound_decrease_quant	= 0.
 
 LegsCount				= 2
 
-DayTime_Begin			= 0			; эрўрыр фэ  фы  ьюэёЄЁр
-DayTime_End				= 21		; ъюэхЎ фэ  фы  ьюэёЄЁр
-Min_Satiety				= 0.4		; ьшэ. эюЁьр ёvЄюёЄш (ьхэ№°х - єцх уюыюфэvщ)
-Max_Satiety				= 1.0		; ьръё. эюЁьр ёvЄюёЄш (сюы№°х - юўхэ№ ёvЄvщ)
+DayTime_Begin			= 3			; эрўрыр фэ  фы  ьюэёЄЁр
+DayTime_End				= 22		; ъюэхЎ фэ  фы  ьюэёЄЁр
+Min_Satiety				= 0.00055		; ьшэ. эюЁьр ёvЄюёЄш (ьхэ№°х - єцх уюыюфэvщ)
+Max_Satiety				= 0.9		; ьръё. эюЁьр ёvЄюёЄш (сюы№°х - юўхэ№ ёvЄvщ)
 
 distance_to_corpse		= 1.2		; фшёЄ. фю ЄЁєяр, яЁш ъюЄюЁющ юэ яхЁхїюфшЄ т ёюёЄю эшх хфv
 
@@ -260,7 +263,7 @@ protections_sect 			= snork_protections
 ; Vision
 ;-------------------------------------------------------------------------
 eye_fov						= 110	;140
-eye_range					= 50	;50
+eye_range					= 100	;50
 
 vision_free_section			= snork_vision_free
 vision_danger_section		= snork_vision_danger
@@ -269,29 +272,30 @@ vision_danger_section		= snork_vision_danger
 ; иначе возникают артефакты с потерей видимости при переходе от денжера во фри.
 
 [snork_vision_free]
-min_view_distance   		= 0.4				; коэффициент, который множится на eye_range, в зависимости от угла
-max_view_distance	 		= 1.0				; коэффициент, который множится на eye_range, в зависимости от угла
-visibility_threshold	 	= 100.0				; значение, при достижении суммой которого объект считается видимым
-always_visible_distance 	= 0.2
-time_quant					= 0.001
-decrease_value				= 0.01				; значение, на которое уменьшается вес, если объект попал в фрустум, но отсёкся по каким-то причинам
-velocity_factor		     	= 0.5
-luminocity_factor			= 0.5 				; фактор освещения (только для Актёра)
-transparency_threshold		= 0.25
+min_view_distance   		= 0.4				; min range of cone based on eye_range
+max_view_distance	 		= 0.7				; max range of cone based on eye_range
+visibility_threshold	 	= 25				;Threshold in which object becomes visible based on factors
+always_visible_distance 	= 0					;Distance object is always considered visible (float)
+time_quant					= 0.005				;step increment to for sight calculations
+decrease_value				= 0.1 				;Decrease over time to overall threshold
+velocity_factor		     	= 0.6				;Higher value = greater bonus to detection speed when target is moving (depended on movement speed)
+luminocity_factor			= 0.8				;Low value = easier to see at night
+transparency_threshold	 	= 0.3 			    ;Low value = easier to see through objects
+still_visible_time          = 0 				;The time (milliseconds) that the object is still considered visible , even if it is not in the frustum (u32)
 
 [snork_vision_danger]
-min_view_distance   		= 0.4				; коэффициент, который множится на eye_range, в зависимости от угла
-max_view_distance	 		= 1.0				; коэффициент, который множится на eye_range, в зависимости от угла
-visibility_threshold	 	= 100.0				; значение, при достижении суммой которого объект считается видимым
-always_visible_distance 	= 0.2
-time_quant					= 0.001
-decrease_value				= 0.01				; значение, на которое уменьшается вес, если объект попал в фрустум, но отсёкся по каким-то причинам
-velocity_factor		     	= 0.5
-luminocity_factor			= 0.5 				; фактор освещения (только для Актёра)
-transparency_threshold		= 0.25
-
+min_view_distance   		= 0.4				; min range of cone based on eye_range
+max_view_distance	 		= 1.0				; max range of cone based on eye_range
+visibility_threshold	 	= 25				;Threshold in which object becomes visible based on factors
+always_visible_distance 	= 0					;Distance object is always considered visible (float)
+time_quant					= 0.0055			;step increment to for sight calculations
+decrease_value				= 0.1				;Decrease over time to overall threshold
+velocity_factor		     	= 1.0				;Higher value = greater bonus to detection speed when target is moving (depended on movement speed)
+luminocity_factor			= 0.8				;Low value = easier to see at night
+transparency_threshold	 	= 0.3				;Low value = easier to see through objects (if greater then 1 then enemies are blind)
+still_visible_time          = 0					;The time (milliseconds) that the object is still considered visible , even if it is not in the frustum (u32)
 [snork_protections]
-skin_armor = 0.5
+
 hit_fraction_monster = 0.3
 
 ;=================================================================================
@@ -336,13 +340,26 @@ ce_power			= 2.5; 2.0			; power
 ;-------------------------------------------------------------------------------------------------------------
 ;	anim			| Cycles | time1 | power1 | time2 | power2 | time3 | power3 | time4 | power4 |
 ;-------------------------------------------------------------------------------------------------------------
-stand_walk_fwd_0 	=	  1,    0.01,   1,		 0.5,     0.7,    0.15,   1.0,     0.5,   1.0
-stand_walk_damaged_0=  	  1,	0.2,    1,	     0.25,    0.7,    0.5,    1.0,     0.7,   1.0
-stand_run_0		 	=  	  1,	0.01,   1,	     0.05,    0.7,    0.2,    1.0,     0.2,   0.2
-stand_run_damaged_0	=	  1,	0.2,    1,	     0.25,    0.7,    0.7,    1.0,     0.7,   1.0
-stand_steal_0		=	  1,	0.2,    1,	     0.25,    0.7,    0.7,    1.0,     0.7,   1.0
-;stand_drag_0		=	  1,	0.2,    1,	     0.25,    0.7,    0.7,    1.0,     0.7,   1.0
-
+stand_walk_fwd_0 		= 1,    0.40,   0.4,    0.97,    0.5,    0.42,    0.4,    0.93,    0.5
+stand_walk_damaged_0 	= 1,    0.38,   0.5,    0.62,    0.5,    0.32,    0.65,   0.00,    0.0
+stand_run_0 			= 1,    0.77,   0.8,    0.70,    0.75,   0.47,    0.75,   0.60,    0.7
+stand_run_damaged_0 	= 1,    0.87,   0.8,    0.57,    0.75,   0.30,    0.85,   0.00,    0.0
+stand_steal_0 			= 3,    0.53,   0.35,   0.01,    0.35,   0.40,    0.35,   0.90,    0.3
+stand_drag_0 			= 1,    0.00,   0.0,    0.00,    0.0,    1.00,    0.1,    0.95,    0.1
+stand_run_look_left_0 	= 1,    0.77,   0.7,    0.70,    0.65,   0.47,    0.7,    0.60,    0.65
+stand_run_look_right_0 	= 1,    0.77,   0.65,   0.70,    0.6,    0.47,    0.65,   0.60,    0.6
+stand_turn_ls_0 		= 1,    0.85,   0.3,    0.95,    0.25,   0.80,    0.27,   0.80,    0.25
+stand_turn_rs_0 		= 1,    0.80,   0.3,    0.90,    0.22,   0.80,    0.25,   0.80,    0.27
+stand_attack_0 			= 1,    0.95,   0.6,    0.00,    0.0,    0.83,    0.6,    0.00,    0.0
+stand_attack_1 			= 1,    0.30,   0.6,    0.89,    0.55,   0.97,    0.52,   0.00,    0.57
+stand_attack_2_1 		= 1,    0.97,   0.55,   0.97,    0.55,   0.22,    0.47,   0.97,    0.52
+stand_attack_2_2 		= 1,    0.97,   0.47,   0.97,    0.5,    0.22,    0.55,   0.97,    0.42
+stand_run_attack_left_0 = 1,    0.97,   0.75,   0.97,    0.72,   0.22,    0.65,   0.97,    0.68
+stand_run_attack_right_0= 1,    0.97,   0.65,   0.97,    0.62,   0.22,    0.6,    0.97,    0.7
+stand_check_corpse_0 	= 1,    0.23,   0.25,   0.86,    0.22,   0.96,    0.2,    0.16,    0.2
+stand_look_around_0 	= 1,    0.09,   0.2,    0.05,    0.15,   0.54,    0.12,   0.64,    0.22
+stand_scared_0 			= 1,    0.05,   0.1,    0.09,    0.2,    0.90,    0.3,    0.97,    0.1
+stand_threaten_0 		= 1,    0.50,   0.1,    1.00,    0.3,    0.81,    0.15,   0.07,    0.10
 
 ;===========================================================================
 ; IMMUNITIES
@@ -351,12 +368,12 @@ stand_steal_0		=	  1,	0.2,    1,	     0.25,    0.7,    0.7,    1.0,     0.7,   1
 burn_immunity			= 0.8								;коэффициенты иммунитета
 strike_immunity			= 0.8
 shock_immunity			= 0.8
-wound_immunity			= 0.8	;0.75	;1.0
+wound_immunity			= 0.5
 radiation_immunity		= 0.01	;0.5
 telepatic_immunity		= 1.0
 chemical_burn_immunity	= 0.8
-explosion_immunity		= 0.8
-fire_wound_immunity		= 1.0
+explosion_immunity		= 0.5
+fire_wound_immunity		= 0.5
 
 
 ;*********************************************************************************
@@ -364,8 +381,8 @@ fire_wound_immunity		= 1.0
 ;*********************************************************************************
 [snork_weak]:m_snork_e
 $spawn				= "monsters\snorks\snork_01_weak"
-visual				= monsters\snork\snork
-corpse_visual			= monsters\snork\snork_dead
+visual				= monsters\snork\snork4
+corpse_visual			= monsters\snork\snorkdead4
 icon				= ui_npc_monster_snork
 panic_threshold		= 0.5
 rank				= 8
@@ -373,18 +390,20 @@ immunities_sect		= snork_immunities_weak
 attack_params		= snork_attack_params_weak
 spec_rank			= weak
 community			= snork
+MaxHealthValue					= 0.8			; range [0..200]
 
+skin_armor = 0.4
 
 [snork_immunities_weak]
 burn_immunity			= 0.4								;коэффициенты иммунитета
 strike_immunity			= 0.4
 shock_immunity			= 0.4
-wound_immunity			= 0.8
+wound_immunity			= 0.55
 radiation_immunity		= 0.0
 telepatic_immunity		= 0.0
 chemical_burn_immunity	= 0.4
 explosion_immunity		= 0.4
-fire_wound_immunity		= 1.0
+fire_wound_immunity		= 0.55
 
 [snork_attack_params_weak]
 ;---------------------------------------------------------------------------------------------------------------------------------------------
@@ -397,18 +416,41 @@ stand_attack_2_1 =	  	0.30,		0.7,			70,        0.0, 1.0, 2.0,		-1.8, 1.8, -1.8, 
 stand_run_attack_left_0  =	  	0.40,		0.6,			30,        0.0, 0.5, 0.5,		-1.8, 1.8, -1.8, 1.8,		3.5
 stand_run_attack_right_0  =	  	0.40,		0.6,			30,        0.0, 0.5, 0.5,		-1.8, 1.8, -1.8, 1.8,		3.5
 
+;*********************************************************************************
+; WEAK PROFILE 2
+;*********************************************************************************
+[snork_weak2]:m_snork_e
+$spawn				= "monsters\snorks\snork_01_weak"
+visual				= monsters\snork\snork5
+corpse_visual			= monsters\snork\snorkdead5
+icon				= ui_npc_monster_snork
+panic_threshold		= 0.5
+rank				= 8
+immunities_sect		= snork_immunities_weak
+attack_params		= snork_attack_params_weak
+spec_rank			= weak
+community			= snork
+MaxHealthValue					= 0.8			; range [0..200]
 
+skin_armor = 0.4
 
+;*********************************************************************************
+; WEAK PROFILE 3
+;*********************************************************************************
+[snork_weak3]:m_snork_e
+$spawn				= "monsters\snorks\snork_01_weak"
+visual				= monsters\snork\snork6
+corpse_visual			= monsters\snork\snorkdead6
+icon				= ui_npc_monster_snork
+panic_threshold		= 0.5
+rank				= 8
+immunities_sect		= snork_immunities_weak
+attack_params		= snork_attack_params_weak
+spec_rank			= weak
+community			= snork
+MaxHealthValue					= 0.8			; range [0..200]
 
-
-
-
-
-
-
-
-
-
+skin_armor = 0.4
 
 ;*********************************************************************************
 ; NORMAL PROFILE
@@ -424,18 +466,20 @@ immunities_sect		= snork_immunities_normal
 attack_params		= snork_attack_params_normal
 spec_rank			= normal
 community			= snork
+MaxHealthValue					= 1.0			; range [0..200]
 
+skin_armor = 0.5
 
 [snork_immunities_normal]
 burn_immunity			= 0.3								;коэффициенты иммунитета
 strike_immunity			= 0.3
 shock_immunity			= 0.3
-wound_immunity			= 0.6
+wound_immunity			= 0.45
 radiation_immunity		= 0.0
 telepatic_immunity		= 0.0
 chemical_burn_immunity	= 0.3
 explosion_immunity		= 0.3
-fire_wound_immunity		= 1.0
+fire_wound_immunity		= 0.45
 
 [snork_attack_params_normal]
 ;---------------------------------------------------------------------------------------------------------------------------------------------
@@ -447,15 +491,41 @@ stand_attack_2_1 =	  	0.30,		0.7,			70,        0.0, 1.0, 2.0,		-1.8, 1.8, -1.8, 
 stand_run_attack_left_0  =	  	0.40,		0.6,			30,        0.0, 0.5, 0.5,		-1.8, 1.8, -1.8, 1.8,		3.5
 stand_run_attack_right_0  =	  	0.40,		0.6,			30,        0.0, 0.5, 0.5,		-1.8, 1.8, -1.8, 1.8,		3.5
 
+;*********************************************************************************
+; NORMAL PROFILE 2
+;*********************************************************************************
+[snork_normal2]:m_snork_e
+$spawn				= "monsters\snorks\snork_02_normal"
+visual				= monsters\snork\snork2
+corpse_visual			= monsters\snork\snork_dead2
+icon				= ui_npc_monster_snork
+panic_threshold		= 0.2
+rank				= 9
+immunities_sect		= snork_immunities_normal
+attack_params		= snork_attack_params_normal
+spec_rank			= normal
+community			= snork
+MaxHealthValue					= 1.0			; range [0..200]
 
+skin_armor = 0.5
 
+;*********************************************************************************
+; NORMAL PROFILE 3
+;*********************************************************************************
+[snork_normal3]:m_snork_e
+$spawn				= "monsters\snorks\snork_02_normal"
+visual				= monsters\snork\snork3
+corpse_visual			= monsters\snork\snork_dead3
+icon				= ui_npc_monster_snork
+panic_threshold		= 0.2
+rank				= 9
+immunities_sect		= snork_immunities_normal
+attack_params		= snork_attack_params_normal
+spec_rank			= normal
+community			= snork
+MaxHealthValue					= 1.0			; range [0..200]
 
-
-
-
-
-
-
+skin_armor = 0.5
 
 
 ;*********************************************************************************
@@ -463,8 +533,8 @@ stand_run_attack_right_0  =	  	0.40,		0.6,			30,        0.0, 0.5, 0.5,		-1.8, 1.
 ;*********************************************************************************
 [snork_strong]:m_snork_e
 $spawn				= "monsters\snorks\snork_03_strong"
-visual				= monsters\snork\snork
-corpse_visual			= monsters\snork\snork_dead
+visual				= monsters\snork\snork3
+corpse_visual			= monsters\snork\snorkdead3
 icon				= ui_npc_monster_snork
 panic_threshold		= 0.05
 rank				= 10
@@ -472,18 +542,28 @@ immunities_sect		= snork_immunities_strong
 attack_params		= snork_attack_params_strong
 spec_rank			= strong
 community			= snork
+MaxHealthValue					= 1.33			; range [0..200]
+
+skin_armor = 0.6
+
+sound_idle				= monsters\snork\strong\snork_idle_	
+sound_aggressive		= monsters\snork\strong\snork_attack_	
+sound_attack_hit		= monsters\snork\strong\snork_attack_hit_
+sound_take_damage		= monsters\snork\strong\snork_idle_
+sound_threaten			= monsters\snork\strong\snork_attack_
+sound_panic				= monsters\snork\strong\snork_idle_
 
 
 [snork_immunities_strong]
 burn_immunity			= 0.2								;коэффициенты иммунитета
 strike_immunity			= 0.2
 shock_immunity			= 0.2
-wound_immunity			= 0.4
+wound_immunity			= 0.35
 radiation_immunity		= 0.0
 telepatic_immunity		= 0.0
 chemical_burn_immunity	= 0.2
 explosion_immunity		= 0.2
-fire_wound_immunity		= 1.0
+fire_wound_immunity		= 0.38
 
 [snork_attack_params_strong]
 ;---------------------------------------------------------------------------------------------------------------------------------------------
@@ -494,6 +574,57 @@ stand_attack_2_1 =	  	0.30,		0.8,			70,        0.0, 1.0, 2.0,		-1.8, 1.8, -1.8, 
                                                                                                                           
 stand_run_attack_left_0  =	  	0.40,		0.7,			30,        0.0, 0.5, 0.5,		-1.8, 1.8, -1.8, 1.8,		3.5
 stand_run_attack_right_0  =	  	0.40,		0.7,			30,        0.0, 0.5, 0.5,		-1.8, 1.8, -1.8, 1.8,		3.5
+
+;*********************************************************************************
+; STRONG PROFILE 2
+;*********************************************************************************
+[snork_strong2]:m_snork_e
+$spawn				= "monsters\snorks\snork_03_strong"
+visual				= monsters\snork\snork
+corpse_visual			= monsters\snork\snorkdead
+icon				= ui_npc_monster_snork
+panic_threshold		= 0.05
+rank				= 10
+immunities_sect		= snork_immunities_strong
+attack_params		= snork_attack_params_strong
+spec_rank			= strong
+community			= snork
+MaxHealthValue					= 1.33			; range [0..200]
+
+skin_armor = 0.6
+
+sound_idle				= monsters\snork\strong\snork_idle_	
+sound_aggressive		= monsters\snork\strong\snork_attack_	
+sound_attack_hit		= monsters\snork\strong\snork_attack_hit_
+sound_take_damage		= monsters\snork\strong\snork_idle_
+sound_threaten			= monsters\snork\strong\snork_attack_
+sound_panic				= monsters\snork\strong\snork_idle_
+
+;*********************************************************************************
+; STRONG PROFILE 3
+;*********************************************************************************
+[snork_strong3]:m_snork_e
+$spawn				= "monsters\snorks\snork_03_strong"
+visual				= monsters\snork\snork2
+corpse_visual			= monsters\snork\snorkdead2
+icon				= ui_npc_monster_snork
+panic_threshold		= 0.05
+rank				= 10
+immunities_sect		= snork_immunities_strong
+attack_params		= snork_attack_params_strong
+spec_rank			= strong
+community			= snork
+MaxHealthValue					= 1.33			; range [0..200]
+
+skin_armor = 0.6
+
+sound_idle				= monsters\snork\strong\snork_idle_	
+sound_aggressive		= monsters\snork\strong\snork_attack_	
+sound_attack_hit		= monsters\snork\strong\snork_attack_hit_
+sound_take_damage		= monsters\snork\strong\snork_idle_
+sound_threaten			= monsters\snork\strong\snork_attack_
+sound_panic				= monsters\snork\strong\snork_idle_
+
 
 ;=================================================================================
 ; Terrain
@@ -510,23 +641,49 @@ stand_run_attack_right_0  =	  	0.40,		0.7,			30,        0.0, 0.5, 0.5,		-1.8, 1.
 $spawn			= "monsters\snorks\snork_indoor"
 monster_type	= indoor
 community		= snork
-
+MaxHealthValue					= 1.0			; range [0..200]
 
 [snork_outdoor]:snork_weak
 $spawn			= "monsters\snorks\snork_outdoor"
 monster_type	= outdoor
 community		= snork
+MaxHealthValue					= 1.0			; range [0..200]
 
 [snork_jumper]:snork_weak
 $spawn			= "monsters\snorks\snork_jumper"
 monster_type	= outdoor
 community		= snork
+MaxHealthValue					= 1.0			; range [0..200]
 
 [snork_indoor_strong]:snork_strong
 $spawn			= "monsters\snorks\snork_indoor_strong"
+MaxHealthValue					= 1.33			; range [0..200]
 
 [snork_indoor_normal]:snork_normal
 $spawn			= "monsters\snorks\snork_indoor_normal"
+MaxHealthValue					= 1.0			; range [0..200]
 
 [snork_indoor_weak]:snork_weak
 $spawn			= "monsters\snorks\snork_indoor_weak"
+MaxHealthValue					= 0.8			; range [0..200]
+
+[snork_arena]:snork_strong
+$spawn				= "monsters\arena\snork_arena"
+panic_threshold		= 0.05
+species				= arena_monstr
+
+immunities_sect		= snork_arena_immunities
+MaxHealthValue		= 1.5			; range [0..200]
+
+skin_armor = 2.7
+
+[snork_arena_immunities]
+burn_immunity			= 0.1								;коэффициенты иммунитета
+strike_immunity			= 0.1
+shock_immunity			= 0.1
+wound_immunity			= 0.1
+radiation_immunity		= 0.0
+telepatic_immunity		= 0.0
+chemical_burn_immunity	= 0.1
+explosion_immunity		= 0.1
+fire_wound_immunity		= 0.1

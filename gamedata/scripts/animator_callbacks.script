@@ -1,0 +1,94 @@
+local param_ini = system_ini()
+
+function anabiotic_use()
+	xr_effects.disable_anabiotic(db.actor, nil)
+	level.add_cam_effector("camera_effects\\surge_02.anm", 10, false, "bind_stalker_ext.anabiotic_callback")
+	level.add_pp_effector("surge_fade_legs.ppe", 11, false)
+	give_info("anabiotic_in_process")
+	local con = get_console()
+	_G.mus_vol = con:get_float("snd_volume_music")
+	_G.amb_vol = con:get_float("snd_volume_eff")
+	con:execute("snd_volume_music 0")
+	con:execute("snd_volume_eff 0")
+end
+
+function harvest_cam_down()
+	level.add_cam_effector("camera_effects\\harvest_cam_down.anm", 80643, false, "")
+end
+
+function modify_exo_sect(section)
+	if db.actor:item_in_slot(7) then
+		local outfit_sect = db.actor:item_in_slot(7):section()
+	if param_ini:line_exist(outfit_sect, "is_exo") and param_ini:r_bool(outfit_sect, "is_exo") then
+		return param_ini:r_string(section, "exo_anim_section")
+		end
+	end
+	return section
+end
+
+function modify_exo_sect_bandage(section)
+	if db.actor:item_in_slot(7) then
+		local outfit_sect = db.actor:item_in_slot(7):section()
+	if param_ini:line_exist(outfit_sect, "is_exo_proto") and param_ini:r_bool(outfit_sect, "is_exo_proto") or param_ini:line_exist(outfit_sect, "is_exo") and param_ini:r_bool(outfit_sect, "is_exo") then
+		return param_ini:r_string(section, "exo_anim_section")
+		end
+	end
+	return section
+end
+
+function modify_fastknife_sect(section)
+    if db.actor:item_in_slot(1) then
+        return section.."_"..db.actor:item_in_slot(1):section()
+    end
+    return section
+end
+
+function modify_fastgrenade_sect(section)
+    if db.actor:item_in_slot(4) then
+        return section.."_"..db.actor:item_in_slot(4):section()
+    end
+    return section
+end
+
+function modify_harvest_knife_sect(section)
+	local knife = db.actor:item_in_slot(1)
+	local variant = knife and (section.."_"..knife:section())
+	if variant and param_ini:section_exist(variant) then
+		return variant
+	end
+	-- The bare selector does not have an anm_show or a mesh.
+	return "harvest_knife_wpn_knife"
+end
+
+function spawn_trash()
+	if db.actor == nil then
+		return
+	end
+
+    local trash_sect = param_ini:r_string(db.actor:get_hud_animator_section(), "trash_object")
+    local pos = device().cam_pos
+    local dir = device().cam_dir
+    local cd  = device().cam_dir
+    pos.y = pos.y + param_ini:r_float(trash_sect, "throw_offset_y")
+    dir:mul(param_ini:r_float(trash_sect, "throw_offset_x"))
+    if param_ini:line_exist(trash_sect, "throw_offset_z") then
+        local cd = device().cam_dir; 
+        cd:mul(param_ini:r_float(trash_sect, "throw_offset_z"))
+        dir:add(transform_dir(cd, param_ini:r_string(trash_sect, "throw_dir")))
+    end
+    alife():create(trash_sect, pos:add(dir), db.actor:level_vertex_id(), db.actor:game_vertex_id())
+end
+
+--/ Обработка дирекции
+function transform_dir(cd, dir)
+    if dir == "left" then 
+        local tmp = cd.x
+        cd.x = -cd.z
+        cd.z = tmp
+    elseif dir == "right" then
+        local tmp = cd.x
+        cd.x = cd.z
+        cd.z = -tmp
+    end
+    return cd
+end

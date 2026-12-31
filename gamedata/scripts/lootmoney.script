@@ -1,0 +1,121 @@
+--' OldSerpskiStalker, _V_O_IN_
+
+function lootmoney(npc)
+	if (npc:character_community() == "monolith" or npc:character_community() == "zombied") then 
+		return 
+	end
+	local money_k = 0.8
+	local treasure_k = 15
+	local bonus_chance = 0.45
+	if (has_alife_info("achieved_infopreneur")) then
+		money_k = money_k + 0.4
+	end	
+	if (has_alife_info("achieved_rag_and_bone")) then
+		treasure_k = treasure_k + 5
+		bonus_chance = bonus_chance + 0.2
+	end	
+	if npc:money() < 10000 then
+		local actor = db.actor
+		local money = npc:money()
+		if money ~= nil and money > 0 then
+			local deadmoney = money
+			local npc_rank = ranks.get_obj_rank_name(npc)
+			if npc_rank ~= nil then
+				if npc_rank == "novice" and deadmoney >= 400 then deadmoney = math.random(25,300) * money_k
+				elseif npc_rank == "trainee" and deadmoney >= 500 then deadmoney = math.random(50,400) * money_k
+				elseif npc_rank == "experienced" and deadmoney >= 550 then deadmoney = math.random(200,500) * money_k
+				elseif npc_rank == "professional" and deadmoney >= 600 then deadmoney = math.random(400,600) * money_k
+				elseif npc_rank == "veteran" and deadmoney >= 650 then deadmoney = math.random(400,700) * money_k
+				elseif npc_rank == "expert" and deadmoney >= 700 then deadmoney = math.random(500,800) * money_k
+				elseif npc_rank == "master" and deadmoney >= 750 then deadmoney = math.random(500,900) * money_k
+				elseif npc_rank == "legend" and deadmoney >= 800 then deadmoney = math.random(600,1000) * money_k
+			  end
+			end
+			local news_caption = strformat(game.translate_string("ui_dead_stalker"),npc:character_name())
+			local news_text = game.translate_string("ui_found_money") .. ": " .. "%c[255,255,0,0]" .. game.translate_string(tostring(deadmoney)) .." ".. "%c[default]" .. game.translate_string("ui_rub")
+				actor:give_game_news(news_caption, news_text, "ui_iconsTotal_found_money", 0, 10000)
+				actor:give_money(deadmoney)
+				npc:give_money(-money)	
+				
+			-- таблицы лута по рангу
+			local rank_stash_items = {
+				novice = {"cs_novice_outfit", "novice_outfit", "bandit_novice_outfit", "svoboda_novice_outfit", "dolg_novice_outfit", "novice_2_outfit", "sil_9x18", "sil_9x19", "helm_respirator_half"},
+				trainee = {"af_ameba_slime","af_blood","af_cristall","af_cristall_flower","af_drops","af_dummy_battery","af_dummy_glassbeads","af_electra_sparkler", "detector_simple", "trenchcoat_outfit", "army_outfit", "cs_light_novice_outfit", "helm_respirator", "helm_respirator_2"},
+				experienced = {"af_medusa","af_night_star","af_rusty_thorn","af_soul","af_cocoon","af_fonar","af_skull_miser","amk_snezhok", "rakurs", "microt1", "pu", "susat", "detector_advanced", "svoboda_light_outfit", "trenchcoat_brown_outfit", "cs_light_outfit", "sil_vityaz", "sil_pbs-4", "sil_glock"},
+				professional = {"af_ameba_slug","af_dummy_dummy","af_dummy_spring","af_electra_flash","af_electra_moonlight","af_eye","af_fireball","af_fuzz_kolobok","af_gravi","af_mincer_meat","af_rusty_kristall","af_vyvert", "rakurs", "microt1", "pu", "susat", "po4x34", "pso", "1p78", "helm_hardhat", "helm_m40", "specops_outfit", "banditmerc_outfit", "svoboda_heavy_outfit_2", "cs_stalker_outfit", "stalker_outfit", "dolg_outfit", "merc_outfit", "sil_tgp-a", "sil_nato", "sil_mp9", "sil_pbs1", "medkit_scientic", "drug_coagulant", "drug_anabiotic", "itm_repairkit_tier_1"},
+				veteran = {"af_ball","amk_cristal_drops","af_elektron","af_fountain","amk_grib_sapfir","af_kashtan","af_mincer_izumrud","af_peas","af_plenka","af_repei","af_tapeworm","af_zelonka", "rakurs", "microt1", "pu", "susat", "po4x34", "pso", "1p78", "9x39scope", "acog", "ekp", "eot", "helm_protective", "helm_tactic", "bandit_specops_outfit", "monolith_outfit", "cs_medium_outfit", "nbc_outfit", "cs_nbc_outfit", "ecolog_guard_outfit", "isg_outfit", "sil_vpo", "sil_groza", "sil_mosin", "sil_gexagon", "sil_45", "sil_nato_762", "sil_apb", "wpn_addon_grenade_launcher_groza", "medkit_scientic", "drug_coagulant", "drug_anabiotic", "itm_repairkit_tier_1", "itm_repairkit_tier_2"},
+				expert = {"af_ameba_mica","af_baloon","af_fire","af_glass","af_gold_fish","af_ice","af_rusty_sea","af_bat","amk_bud_bright","af_cell","af_chelust","af_ear", "rakurs", "microt1", "pu", "susat", "po4x34", "pso", "1p78", "9x39scope", "acog", "ekp", "eot", "okp", "ac10632", "sil_svd", "sil_9x21_sr2m", "sil_p90", "sil_57", "sil_sv98", "sil_9x21", "wpn_addon_grenade_launcher_ag36", "wpn_addon_grenade_launcher", "wpn_addon_grenade_launcher_l123a2", "wpn_addon_grenade_launcher_m203", "helm_tactic", "helm_battle", "military_outfit", "svoboda_heavy_outfit", "dolg_heavy_outfit", "cs_heavy_outfit", "detector_elite", "medkit_scientic", "drug_coagulant", "drug_anabiotic", "itm_repairkit_tier_2", "itm_repairkit_tier_3"},
+				master = {"af_fire_loop","af_gauss","af_generator","amk_ice_s","af_kislushka","af_kogot","af_moh","af_setka","af_spaika","af_star_phantom","af_sun","amk_yoyo", "rakurs", "microt1", "pso", "1p78", "9x39scope", "acog", "ekp", "eot", "okp", "ac10632", "specter", "sil_svd", "sil_9x21_sr2m", "sil_p90", "sil_57", "sil_sv98", "sil_9x21", "wpn_addon_grenade_launcher_ag36", "wpn_addon_grenade_launcher", "wpn_addon_grenade_launcher_l123a2", "wpn_addon_grenade_launcher_m203", "helm_battle", "radiation_outfit", "dolg_radiation_outfit", "svoboda_radiation_outfit", "merc_radiation_outfit", "monolith_radiation_outfit", "exo_proto_outfit", "medkit_scientic", "drug_coagulant", "drug_anabiotic", "itm_repairkit_tier_3"},
+				legend = {"af_ameba_mica","af_baloon","af_fire","af_glass","af_gold_fish","af_ice","af_rusty_sea","af_bat","amk_bud_bright","af_cell","af_chelust","af_ear","af_fire_loop","af_gauss","af_generator","amk_ice_s","af_kislushka","af_kogot","af_moh","af_setka","af_spaika","af_star_phantom","af_sun","amk_yoyo", "helm_battle", "radiation_outfit", "dolg_radiation_outfit", "svoboda_radiation_outfit", "merc_radiation_outfit", "monolith_radiation_outfit", "exo_outfit", "bandit_exo_outfit", "cs_exo_outfit", "dolg_exo_outfit", "svoboda_exo_outfit", "merc_exo_outfit", "monolith_exo_outfit", "military_exo_outfit", "itm_repairkit_tier_3"}
+			}
+
+			-- сколько предметов брать из таблицы для каждого ранга
+			local rank_item_count = {
+				novice       = {1,1},
+				trainee      = {1,1},
+				experienced  = {1,1},
+				professional = {1,1},
+				veteran      = {1,2},
+				expert       = {1,2},
+				master       = {1,2},
+				legend       = {2,2}
+			}		
+			
+			-- шанс на тайник
+			if math.random(1,100) <= treasure_k then
+				local bonus = nil
+
+				-- отдельный шанс на заполнение тайника бонусом
+				if (math.random(1,100)/100) <= bonus_chance then
+					local items = rank_stash_items[npc_rank]
+					local count_range = rank_item_count[npc_rank]
+					if items and count_range then
+						bonus = utils.get_random_items(items, count_range)
+					end
+				end
+
+				-- формируем таблицу локализованных фраз
+                local stash_endings = {}
+                for i = 1, 56 do
+                    table.insert(stash_endings, game.translate_string("st_itm_stash_of_character_" .. i))
+                end
+                
+                -- выбираем случайную фразу
+                local random_ending = stash_endings[math.random(1, #stash_endings)]
+                
+                -- формируем полное имя NPC с фракцией и случайной фразой
+                local name_full = strformat("%c[ui_orange]%s %c[default](%s)\\n \\n%c[0,155,155,255]%s", npc:character_name(), game.translate_string("actor_" .. (npc:character_community() or "stalker")), random_ending)
+                
+                -- создаём тайник
+                coc_treasure_manager.create_random_stash(nil, name_full, bonus, "treasure", false, true)
+			end
+		end
+	end
+end
+
+function lootmoney_effect(npc,corpse_npc)
+	if (npc:character_community() == "monolith" or npc:character_community() == "zombied") then 
+		return 
+	end
+	if corpse_npc:money() < 10000 then
+		local num=corpse_npc:money() 
+		if num and num >0 then 
+			local deadmoney = num
+			local gi_rank
+			gi_rank = ranks.get_obj_rank_name(corpse_npc)
+			if gi_rank ~= nil then
+				if gi_rank == "novice" and deadmoney >=40 then deadmoney=math.random(2,30)    
+				elseif gi_rank == "trainee" and deadmoney >=50 then deadmoney=math.random(5,40)  
+				elseif gi_rank == "experienced" and deadmoney >=55 then deadmoney=math.random(10,50)  
+				elseif gi_rank == "professional" and deadmoney >=60 then deadmoney=math.random(15,60) 
+				elseif gi_rank == "veteran" and deadmoney >=65 then deadmoney=math.random(20,70) 
+				elseif gi_rank == "expert" and deadmoney >=70 then deadmoney=math.random(25,80)  
+				elseif gi_rank == "master" and deadmoney >=75 then deadmoney=math.random(35,90)  
+				elseif gi_rank == "legend" and deadmoney >=80 then deadmoney=math.random(45,100)  
+				end
+			end
+			npc:give_money(deadmoney) 
+			corpse_npc:give_money(-num) 
+		end
+	end
+end

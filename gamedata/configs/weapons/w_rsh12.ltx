@@ -1,0 +1,284 @@
+[wpn_rsh12]:weapon_probability,default_weapon_params,wpn_rsh12_sounds
+$npc                                               = on
+$prefetch                                          = 8
+$spawn                                             = "weapons\rsh12"
+ammo_class                                         = ammo_12.7x55_fmj, ammo_12.7x55_ap
+ammo_current                                       = 42
+ammo_elapsed                                       = 5
+ammo_limit                                         = 48
+ammo_mag_size                                      = 5
+ammo_mag_size_ui                                   = 5
+use_31_cartridge								   = false
+animation_slot                                     = 1
+bullet_speed                                       = 290
+block_bore										   = true
+block_reload									   = true
+allow_firemode_on_empty							   = false
+change_misfire_mag								   = false
+cam_return										   = 0
+cam_relax_speed         						   = 20			
+cam_relax_speed_ai      						   = 120.75
+cam_dispersion          						   = 3.4		
+cam_dispersion_inc								   = 2.7		
+cam_dispersion_frac								   = 1.1		
+cam_max_angle									   = 60.0		
+cam_max_angle_horz								   = 50.0		
+cam_step_angle_horz								   = 2.0		
+cform                                              = skeleton
+class                                              = WP_PM
+condition_queue_shot_dec                           = 0.0006
+condition_shot_dec                                 = 0.0006
+control_inertion_factor                            = 1.1f
+cost                                               = 40000
+crosshair_inertion                                 = 4
+description                                        = st_wpn_rsh12_descr
+discovery_dependency                               = 
+ef_main_weapon_type                                = 0
+ef_weapon_type                                     = 5
+fire_dispersion_base                               = 0.25
+fire_dispersion_condition_factor                   = 7.5
+fire_distance                                      = 200
+fire_modes                                         = 1
+fire_point                                         = 0.0, 0.133, 0.22
+flame_particles				                       = weapons\new_effects\pistol_45acp
+grenade_launcher_status                            = 0
+GroupControlSection                                = spawn_group
+hand_dependence                                    = 1
+hit_type                                           = fire_wound
+hit_power                                          = 1.2, 1.2, 1.2, 1.2
+holder_fov_modifier                                = 1.00
+holder_range_modifier                              = 1.00
+hud                                                = wpn_rsh12_hud
+installed_upgrades                                 = 
+inv_grid_height                                    = 2
+inv_grid_width                                     = 2
+inv_grid_x                                         = 42
+inv_grid_y                                         = 34
+inv_name                                           = st_wpn_rsh12
+inv_name_short                                     = st_wpn_rsh12
+inv_weight                                         = 2.2
+kill_msg_height                                    = 27
+kill_msg_width                                     = 46
+kill_msg_x                                         = 194
+kill_msg_y                                         = 123
+light_color                                        = 0.6,0.5,0.3
+light_disabled                                     = false
+light_range                                        = 7.0
+light_time                                         = 0.07
+light_var_color                                    = 0.1
+light_var_range                                    = 0.7
+max_radius                                         = 100
+min_radius                                         = 0
+misfire_end_condition                              = 0.05
+misfire_end_prob                                   = 0.021
+misfire_probability                                = 0.0025
+misfire_start_condition                            = 0.5
+misfire_start_prob                                 = 0.0015
+orientation                                        = 0, 0, 0
+PDM_disp_base 									   = 1.9
+PDM_disp_vel_factor 							   = 1.5
+PDM_disp_accel_factor 							   = 1.5
+PDM_disp_crouch	 								   = 1.0
+PDM_disp_crouch_no_acc 							   = 1.0
+ph_mass                                            = 2
+position                                           = -0.018, -0.080, 0.0
+reload_dof                                         = 0.0, 0.5, 5, 3.7
+reload_empty_dof                                   = 0.0, 0.5, 5, 3.5
+rpm                                                = 55
+rpm_empty_click                                    = 150
+scheduled                                          = off
+scope_status                                       = 2
+;scope_zoom_factor                                  = 100
+scopes 											   = ac10632, eot, microt1
+parent_section  								   = wpn_rsh12
+shell_dir                                          = 0.0, 0.0, 0.4
+shell_particles                                    = weapons\fake_shells
+shell_point                                        = 0.0, 0.133, 0.047
+;silencer_bullet_speed                              = 285
+;silencer_fire_distance                             = 210
+silencer_light_color                               = 0.6,0.5,0.3
+silencer_light_range                               = 0.01
+silencer_light_time                                = 0.2
+silencer_light_var_color                           = 0.05
+silencer_light_var_range                           = 0.5
+silencer_name                                      = sil_45
+silencer_smoke_particles                           = weapons\generic_weapon_svu
+silencer_status                                    = 0
+silencer_x                                         = -25
+silencer_y                                         = -20
+single_handed                                      = 1
+slot                                               = 1;1
+smoke_particles				                       = weapons\generic_weapon_machine_gun
+startup_ammo                                       = 90
+time_to_aim                                        = 1.0
+upgr_icon_height                                   = 100
+upgr_icon_width                                    = 200
+upgr_icon_x                                        = 2100
+upgr_icon_y                                        = 450
+upgrade_scheme                                     = 
+upgrades                                           = 
+use_aim_bullet                                     = false
+visual                                             = dynamics\weapons\wpn_rsh12\wpn_rsh12.ogf
+weapon_class                                       = 
+zoom_cam_relax_speed        					   = 15
+zoom_cam_relax_speed_ai     					   = 120.75
+zoom_cam_dispersion         					   = 1.9
+zoom_cam_dispersion_inc     					   = 1.5
+zoom_cam_dispersion_frac    					   = 0.9
+zoom_cam_max_angle          					   = 50.0
+zoom_cam_max_angle_horz     					   = 25.0
+zoom_cam_step_angle_horz    					   = 1.7
+zoom_dof                                           = -1000, 1.0, 1000
+zoom_enabled                                       = true
+zoom_rotate_time                                   = 0.166667
+
+bullet_scheme_disable_reload 					   = false
+bullet_bone_name 								   = bullet
+bullets_count 									   = 5
+reload_time 									   = 1.55
+reload_empty_time 								   = 1.55
+detector_time 									   = 0.4
+ammochange_time		 							   = 1.55
+end_misfire_time								   = 0.35
+
+use_empty_click_anim 					   		   = true
+use_revolver_scheme					   		  	   = true
+
+use_device_anims = true
+
+[wpn_rsh12_hud]:hud_base
+aim_hud_offset_pos_16x9				            = -0.001300,-0.003500,0.000000
+aim_hud_offset_rot_16x9				            = 0.001000,-0.001500,0.000000
+aim_hud_offset_pos				                = -0.001300,-0.003500,0.000000
+aim_hud_offset_rot				                = 0.001000,-0.001500,0.000000
+anm_bore                                           = rsh12_idle_aim
+anm_bore_empty                                     = rsh12_idle_aim, idle_empty
+anm_hide                                           = rsh12_hide
+anm_hide_empty                                     = rsh12_hide, idle_empty
+anm_idle                                           = rsh12_idle
+anm_idle_aim                                       = rsh12_idle_aim
+anm_idle_aim_empty                                 = rsh12_idle_aim, idle_empty
+anm_idle_empty                                     = rsh12_idle, idle_empty
+anm_idle_moving_slow                               = rsh12_moving_slow
+anm_idle_moving_slow_empty                         = rsh12_moving_slow, idle_empty
+anm_idle_moving                                    = rsh12_moving
+anm_idle_moving_empty                              = rsh12_moving, idle_empty
+anm_idle_moving_crouch                             = rsh12_crouch
+anm_idle_moving_crouch_empty                       = rsh12_crouch, idle_empty
+anm_idle_aim_moving		 						   = rsh12_moving_aim
+anm_idle_aim_moving_empty						   = rsh12_moving_aim, idle_empty
+anm_sprint_start         						   = rsh12_sprint_start
+anm_sprint_idle         						   = rsh12_sprint
+anm_sprint_end         						   	   = rsh12_sprint_end
+anm_sprint_start_empty         					   = rsh12_sprint_start, idle_empty
+anm_sprint_idle_empty         					   = rsh12_sprint, idle_empty
+anm_sprint_end_empty         					   = rsh12_sprint_end, idle_empty
+anm_reload                                         = rsh12_change, change
+anm_reload_empty                                   = rsh12_reload_five, reload_five
+anm_reload_misfire								   = rsh12_revival, revival
+anm_shot_l                                         = rsh12_shoot_last, idle_empty
+anm_shots                                          = rsh12_shoot, shoot
+anm_shots_when_aim								   = rsh12_shoot_aim, shoot
+anm_shot_l_when_aim								   = rsh12_shoot_aim_last, idle_empty
+anm_show                                           = rsh12_draw
+anm_show_empty                                     = rsh12_draw, idle_empty
+anm_empty_click									   = rsh12_click, click
+
+anm_reload_4                                       = rsh12_reload_one, reload_one
+anm_reload_3                                       = rsh12_reload_two, reload_two
+anm_reload_2                                       = rsh12_reload_three, reload_three
+anm_reload_1                                       = rsh12_reload_four, reload_four
+anm_reload_0                                       = rsh12_reload_five, reload_five
+
+anm_prepare_detector                               = rsh12_hand_holster
+anm_prepare_detector_empty                         = rsh12_hand_holster, idle_empty
+anm_finish_detector                                = rsh12_hand_draw
+anm_finish_detector_empty                          = rsh12_hand_draw, idle_empty
+
+anm_switch_device                                  = rsh12_flash
+anm_gasmask                                        = rsh12_clear
+
+anm_switch_device_empty                            = rsh12_flash, idle_empty
+anm_gasmask_empty                                  = rsh12_clear, idle_empty
+
+attach_place_idx                                   = 0
+fire_bone                                          = muzzle
+fire_point                                         = 0.000000,0.000000,0.029800
+gl_hud_offset_pos                                  = 0,0,0
+gl_hud_offset_rot                                  = 0,0,0
+hands_position									   = 0.000000,-0.087600,-0.008500
+hands_orientation								   = 0.0,0.0,0.0
+hands_position_16x9								   = 0.000000,-0.087600,-0.008500
+hands_orientation_16x9							   = 0.0,0.0,0.0
+item_orientation                                   = 0,0,0
+item_position                                      = 0,0,0
+item_visual                                        = dynamics\weapons\wpn_rsh12\wpn_rsh12_hud.ogf
+lean_hud_offset_pos                                = 0,0,0
+lean_hud_offset_rot                                = 0,0,0
+shell_bone                                         = wpn_body
+shell_point                                        = 0,0,0
+zoom_hide_crosshair                                = true
+
+anim_aim_start 									   = aim_start_pistol, 1, 1, 0.12, 0.12
+anim_aim_idle  									   = aim_idle_pistol, 1, 1, 0.2, 0.2
+anim_aim_end   						        	   = aim_end_pistol, 1, 1, 0.12, 0.12
+
+anim_fakeshot									   = fakeshot_pistol, 0.7, 0.4
+
+inertion_origin_aim_offset 						   = -0.03					
+inertion_offset_LRUD_aim						   = 0.01, 0.01, 0.01, 0.01
+inertion_offset_z								   = 0
+; IX-Ray HUD aliases
+anm_idle_sprint = rsh12_sprint
+anm_idle_sprint_empty = rsh12_sprint, idle_empty
+anm_idle_sprint_end = rsh12_sprint_end
+anm_idle_sprint_end_empty = rsh12_sprint_end, idle_empty
+anm_idle_sprint_start = rsh12_sprint_start
+anm_idle_sprint_start_empty = rsh12_sprint_start, idle_empty
+anm_shot_l_aim = rsh12_shoot_aim_last, idle_empty
+anm_shots_aim = rsh12_shoot_aim, shoot
+
+[wpn_rsh12_ac10632]:wpn_rsh12
+$spawn             				= "weapons\wpn_rsh12_ac10632"
+visual					= dynamics\weapons\wpn_rsh12\wpn_rsh12_ac10632.ogf
+hud					= wpn_rsh12_ac10632_hud
+scope_x                                      = 36
+scope_y                                      = -1
+
+[wpn_rsh12_ac10632_hud]:wpn_rsh12_hud
+item_visual            	 			= dynamics\weapons\wpn_rsh12\wpn_rsh12_ac10632_hud.ogf
+
+aim_hud_offset_pos							       = -0.001000,-0.029400,-0.095000
+aim_hud_offset_pos_16x9							   = -0.001000,-0.029400,-0.095000
+aim_hud_offset_rot							       = 0,0,0 
+aim_hud_offset_rot_16x9							   = 0,0,0
+
+[wpn_rsh12_eot]:wpn_rsh12
+$spawn                                             = "weapons\wpn_rsh12_eot"
+hud													= wpn_rsh12_eot_hud
+scope_x                                      = 40
+scope_y                                      = -1
+visual												= dynamics\weapons\wpn_rsh12\wpn_rsh12_eot.ogf
+
+[wpn_rsh12_eot_hud]:wpn_rsh12_hud
+item_visual            	 							= dynamics\weapons\wpn_rsh12\wpn_rsh12_eot_hud.ogf
+
+aim_hud_offset_pos_16x9							   = -0.001400,-0.030600,-0.145000
+aim_hud_offset_pos								   = -0.001400,-0.030600,-0.145000
+aim_hud_offset_rot							       = 0,0,0 
+aim_hud_offset_rot_16x9							   = 0,0,0
+
+[wpn_rsh12_microt1]:wpn_rsh12
+$spawn                                             = "weapons\wpn_rsh12_microt1"
+hud													= wpn_rsh12_microt1_hud
+scope_x                                      = 34
+scope_y                                      = -2
+visual												= dynamics\weapons\wpn_rsh12\wpn_rsh12_micro-t1.ogf
+
+[wpn_rsh12_microt1_hud]:wpn_rsh12_hud
+item_visual            	 							= dynamics\weapons\wpn_rsh12\wpn_rsh12_micro-t1_hud.ogf
+
+aim_hud_offset_pos_16x9	                           = -0.001300,-0.032000,-0.119000
+aim_hud_offset_pos								   = -0.001300,-0.032000,-0.119000
+aim_hud_offset_rot							       = 0,0,0 
+aim_hud_offset_rot_16x9							   = 0,0,0

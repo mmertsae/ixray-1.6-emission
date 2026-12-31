@@ -1,0 +1,463 @@
+<w>
+	<!-- No images -->
+	<file name="ui\ui_console">
+		<texture id="encyclopedia_achievements_bookworm_food_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_completionist_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_down_to_earth_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_duga_free_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_geologist_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_heavy_pockets_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_infopreneur_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_mechanized_warfare_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_patriarch_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_radiotherapy_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_rag_and_bone_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_silver_or_lead_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_tourist_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_well_dressed_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_achievements_wishful_thinking_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_features_guide_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_features_companions_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_features_equipment_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_features_rank_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_features_reputation_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_features_stashes_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_features_controls_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_features_travels_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_features_repair_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_features_trade_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_features_quests_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_mutants_historic_rat_wolf_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_mutants_historic_tark_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_ai_die_to_anomalies_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_aoe_pickup_mode_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_artefact_degradation_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_delayed_repairs_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_difficulty_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_enhanced_recoil_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_hardcore_ai_aim_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_helicopter_patrols_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_localisation_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_online_exclusion_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_population_factors_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_quicksave_count_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_radio_music_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_gameplay_sleep_deprivation_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_other_azazel_mode_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_other_ironman_mode_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_other_story_mode_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_other_survival_mode_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_other_campfire_mode_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_ui_hud_dynamic_news_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_ui_hud_extended_hud_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_options_ui_hud_portrait_by_outfit_image" x="0" y="0" width="0" height="0"/>	
+		<texture id="encyclopedia_documents_agro_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_documents_x18_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_documents_x16_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_documents_x10_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_documents_x8_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_documents_jup_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_documents_mon_image" x="0" y="0" width="0" height="0"/>
+	</file>	
+		
+	<!-- Artefacts -->
+	<file name="ui\guide\encyclopedia_artifacts_1">
+		<texture id="artefacts_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_artefacts_baloon_image" x="0" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_blood_image" x="256" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_cristall_image" x="512" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_cristall_flower_image" x="768" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_dummy_battery_image" x="0" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_dummy_dummy_image" x="256" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_dummy_glassbeads_image" x="512" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_electra_flash_image" x="768" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_electra_moonlight_image" x="0" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_electra_sparkler_image" x="256" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_eye_image" x="512" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_fire_image" x="768" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_fireball_image" x="0" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_fuzz_kolobok_image" x="256" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_glass_image" x="512" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_gold_fish_image" x="768" y="768" width="256" height="256"/>
+	</file>
+
+	<file name="ui\guide\encyclopedia_artifacts_2">
+		<texture id="encyclopedia_artefacts_gravi_image" x="0" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_ice_image" x="256" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_medusa_image" x="512" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_mincer_meat_image" x="768" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_night_star_image" x="0" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_soul_image" x="256" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_vyvert_image" x="512" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_ameba_mica_image" x="768" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_ameba_slime_image" x="0" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_ameba_slug_image" x="256" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_drops_image" x="512" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_dummy_pellicle_image" x="768" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_dummy_spring_image" x="0" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_rusty_kristall_image" x="256" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_rusty_sea_urchin_image" x="512" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_rusty_thorn_image" x="768" y="768" width="256" height="256"/>
+	</file>
+
+	<file name="ui\guide\encyclopedia_artifacts_3">
+		<texture id="encyclopedia_artefacts_compass_image" x="0" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_oasis_heart_image" x="256" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_amk_bud_bright_image" x="0" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_cristal_drops_image" x="256" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_amk_grib_sapfir_image" x="512" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_amk_ice_s_image" x="768" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_amk_snezhok_image" x="0" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_amk_yoyo_image" x="256" y="768" width="256" height="256"/>
+	</file>
+
+	<file name="ui\guide\encyclopedia_artifacts_4">
+		<texture id="encyclopedia_artefacts_atom_image" x="0" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_ball_image" x="256" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_bat_image" x="512" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_black_image" x="768" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_black_angel_image" x="0" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_cell_image" x="256" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_chelust_image" x="512" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_cocoon_image" x="768" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_dragon_eye_image" x="0" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_ear_image" x="256" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_elektron_image" x="512" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_fire_loop_image" x="768" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_fonar_image" x="0" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_fountain_image" x="256" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_gauss_image" x="512" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_geliy_image" x="768" y="768" width="256" height="256"/>
+	</file>
+
+	<file name="ui\guide\encyclopedia_artifacts_5">
+		<texture id="encyclopedia_artefacts_generator_image" x="0" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_gimlet_image" x="256" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_grapes_image" x="512" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_izumrud_image" x="768" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_kashtan_image" x="0" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_kislushka_image" x="256" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_kogot_image" x="512" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_lighthouse_image" x="768" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_medallion_image" x="0" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_mincer_izumrud_image" x="256" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_moh_image" x="512" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_monolith_image" x="768" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_peas_image" x="0" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_plenka_image" x="256" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_repei_image" x="512" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_sandstone_image" x="768" y="768" width="256" height="256"/>
+	</file>
+
+	<file name="ui\guide\encyclopedia_artifacts_6">
+		<texture id="encyclopedia_artefacts_serofim_image" x="0" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_setka_image" x="256" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_signet_image" x="512" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_skull_miser_image" x="768" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_spaika_image" x="0" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_star_phantom_image" x="256" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_sun_image" x="512" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_tapeworm_image" x="768" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_vaselisk_image" x="0" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_wish_image" x="256" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_zelonka_image" x="512" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_artefacts_zhelch_image" x="768" y="512" width="256" height="256"/>
+	</file>
+	
+	<!-- Anomalies -->
+	<file name="ui\ui_console">
+		<texture id="encyclopedia_anomalies_burner_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_anomalies_comet_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_anomalies_vortex_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_anomalies_springboard_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_anomalies_whirligig_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_anomalies_fruit_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_anomalies_fuzz_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_anomalies_gas_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_anomalies_gascloud_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_anomalies_electro_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_anomalies_tesla_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_anomalies_space_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_anomalies_teleport_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_anomalies_psi_image" x="0" y="0" width="0" height="0"/>
+	</file>
+	
+	<!-- Anomalies (Other) -->
+	<file name="ui\guide\encyclopedia_anomalies_other">
+		<texture id="encyclopedia_anomalies_other_emission_image" x="0" y="256" width="512" height="256"/>
+		<texture id="encyclopedia_anomalies_other_phantom_image" x="512" y="0" width="512" height="256"/>
+		<texture id="encyclopedia_anomalies_other_psistorm_image" x="0" y="0" width="512" height="256"/>
+	</file>
+	
+	<!-- Characters -->
+	<!-- Split into multiple files to prevent loading massive textures. -->
+	<file name="ui\guide\encyclopedia_characters">
+		<texture id="encyclopedia_characters_barkeep_image" x="256" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_characters_beard_image" x="512" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_characters_cold_image" x="512" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_characters_fanatic_image" x="256" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_characters_ivan_trodnik_image" x="0" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_characters_librarian_image" x="512" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_characters_lieutenant_kirilov_image" x="768" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_characters_nimble_image" x="0" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_characters_novikov_image" x="256" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_characters_sidorovich_image" x="0" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_characters_sultan_image" x="512" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_characters_wolf_image" x="256" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_characters_kostoprav_image" x="768" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_characters_ozerskiy_image" x="0" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_characters_german_image" x="768" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_characters_garin_image" x="768" y="768" width="256" height="256"/>
+	</file>
+	
+	<file name="ui\guide\encyclopedia_characters2">
+		<texture id="encyclopedia_characters_ashot_image" x="768" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_characters_axel_image" x="768" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_characters_cardan_image" x="512" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_characters_hawaiian_image" x="512" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_characters_limpid_image" x="0" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_characters_loki_image" x="512" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_characters_major_kuznetsov_image" x="0" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_characters_olivius_image" x="256" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_characters_owl_image" x="768" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_characters_professor_kruglov_image" x="0" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_characters_professor_sakharov_image" x="256" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_characters_sergeant_spooner_image" x="256" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_characters_yar_image" x="768" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_characters_zveroboi_image" x="0" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_characters_azot_image" x="512" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_characters_diodor_image" x="256" y="512" width="256" height="256"/>
+	</file>
+
+	
+	<file name="ui\guide\encyclopedia_characters3">
+		<texture id="encyclopedia_characters_doctor_image" x="256" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_characters_gonta_image" x="0" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_characters_spore_image" x="0" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_characters_xenotech_image" x="256" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_characters_voronin_image" x="512" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_characters_petrenko_image" x="512" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_characters_gromov_image" x="768" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_characters_lukash_image" x="768" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_characters_skryuga_image" x="0" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_characters_shurup_image" x="0" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_characters_arni_image" x="256" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_characters_dushman_image" x="512" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_characters_hog_image" x="768" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_characters_noi_image" x="256" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_characters_forester_image" x="512" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_characters_propovednik_image" x="768" y="768" width="256" height="256"/>
+	</file>
+	
+	<!-- Features -->
+	<file name="ui\guide\encyclopedia_features">
+		<texture id="encyclopedia_features_map_spots_image" x="0" y="0" width="512" height="256"/>
+	</file>
+	
+	<!-- Factions, Factions (Historic) & Factions (Other) -->
+	<file name="ui\guide\encyclopedia_factions">
+		<texture id="encyclopedia_factions_bandit_image" x="0" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_factions_clear_sky_image" x="256" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_factions_duty_image" x="512" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_factions_ecologist_image" x="0" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_factions_freedom_image" x="256" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_factions_loner_image" x="512" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_factions_mercenary_image" x="0" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_factions_military_image" x="256" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_factions_monolith_image" x="512" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_factions_historic_final_day_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_factions_historic_isg_image" x="0" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_factions_historic_renegade_image" x="256" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_factions_other_zombified_image" x="512" y="768" width="256" height="256"/>
+	</file>
+	
+	<!-- Locations -->
+	<file name="ui\guide\encyclopedia_levels">
+		<texture id="encyclopedia_locations_agroprom_underground_image" x="0" y="256" width="512" height="256"/>
+		<texture id="encyclopedia_locations_army_warehouses_image" x="0" y="512" width="512" height="256"/>
+		<texture id="encyclopedia_locations_chernobyl_npp_image" x="0" y="768" width="512" height="256"/>
+		<texture id="encyclopedia_locations_dead_city_image" x="512" y="256" width="512" height="256"/>
+		<texture id="encyclopedia_locations_deserted_hospital_image" x="512" y="0" width="512" height="256"/>
+		<texture id="encyclopedia_locations_truck_cemetery_image" x="512" y="512" width="512" height="256"/>
+		<texture id="encyclopedia_locations_zaton_image" x="512" y="768" width="512" height="256"/>
+		<texture id="encyclopedia_locations_jupiter_underground_image" x="0" y="0" width="512" height="256"/>
+	</file>	
+	
+	<file name="ui\guide\encyclopedia_levels1">
+		<texture id="encyclopedia_locations_agroprom_image" x="512" y="0" width="512" height="256"/>
+		<texture id="encyclopedia_locations_cordon_image" x="0" y="256" width="512" height="256"/>
+		<texture id="encyclopedia_locations_garbage_image" x="512" y="256" width="512" height="256"/>
+		<texture id="encyclopedia_locations_jupiter_image" x="0" y="0" width="512" height="256"/>
+		<texture id="encyclopedia_locations_darkscape_image" x="0" y="512" width="512" height="256"/>
+		<texture id="encyclopedia_locations_dark_valley_image" x="512" y="512" width="512" height="256"/>
+		<texture id="encyclopedia_locations_wild_territory_image" x="0" y="768" width="512" height="256"/>
+		<texture id="encyclopedia_locations_yantar_image" x="512" y="768" width="512" height="256"/>
+	</file>
+	
+	<file name="ui\guide\encyclopedia_levels2">
+		<texture id="encyclopedia_locations_limansk_image" x="0" y="0" width="512" height="256"/>
+		<texture id="encyclopedia_locations_radar_image" x="512" y="0" width="512" height="256"/>
+		<texture id="encyclopedia_locations_red_forest_image" x="0" y="256" width="512" height="256"/>
+		<texture id="encyclopedia_locations_outskirts_image" x="0" y="512" width="512" height="256"/>
+		<texture id="encyclopedia_locations_pripyat_image" x="512" y="256" width="512" height="256"/>
+		<texture id="encyclopedia_locations_great_swamp_image" x="512" y="512" width="512" height="256"/>
+		<texture id="encyclopedia_locations_lab_x18_image" x="0" y="768" width="512" height="256"/>
+		<texture id="encyclopedia_locations_lab_x16_image" x="512" y="768" width="512" height="256"/>
+		<texture id="encyclopedia_anomalies_brain_scorcher_image" x="512" y="0" width="512" height="256"/>
+	</file>
+	
+	<file name="ui\guide\encyclopedia_levels3">
+		<texture id="encyclopedia_locations_lab_x19_image" x="0" y="256" width="512" height="256"/>
+		<texture id="encyclopedia_locations_lab_x8_image" x="512" y="0" width="512" height="256"/>
+		<texture id="encyclopedia_locations_sarcophagus_image" x="0" y="512" width="512" height="256"/>
+		<texture id="encyclopedia_locations_rostok_image" x="0" y="0" width="512" height="256"/>
+		<texture id="encyclopedia_locations_monolith_control_center_image" x="512" y="256" width="512" height="256"/>
+		<texture id="encyclopedia_locations_generators_image" x="512" y="512" width="512" height="256"/>
+		<texture id="encyclopedia_locations_warlab_image" x="0" y="768" width="512" height="256"/>
+	</file>
+	
+	<!-- Mutants -->
+	<!-- Split into multiple files to prevent loading massive textures. -->
+	<file name="ui\guide\encyclopedia_mutants">
+		<texture id="encyclopedia_mutants_blind_dog_image" x="0" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_bloodsucker_image" x="0" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_boar_image" x="0" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_burer_image" x="256" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_cat_image" x="256" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_chimera_image" x="256" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_controller_image" x="512" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_crow_image" x="512" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_flesh_image" x="512" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_poltergeist_image" x="768" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_pseudogeist_image" x="256" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_psydog_image" x="768" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_pyrogeist_image" x="768" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_rat_image" x="768" y="512" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_snork_image" x="0" y="768" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_zombie_image" x="512" y="768" width="256" height="256"/>
+	</file>
+	
+	<file name="ui\guide\encyclopedia_mutants2">
+		<texture id="encyclopedia_mutants_fracture_image" x="512" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_karlik_image" x="0" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_pseudodog_image" x="256" y="256" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_pseudogiant_image" x="256" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_mutants_tushkano_image" x="0" y="256" width="256" height="256"/>
+	</file>
+	
+	<!-- Weapons -->
+	<file name="ui\ui_actor_weapons">
+		<texture id="encyclopedia_weapons_abakan_image" x="1550" y="0" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_ak103_image" x="600" y="0" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_ak12_image" x="0" y="0" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_ak74_image" x="950" y="0" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_ak74u_image" x="1300" y="0" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_ak74u_snag_image" x="300" y="0" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_aug_image" x="300" y="150" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_aug_a3_image" x="0" y="150" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_awm_image" x="0" y="300" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_b725_image" x="900" y="1750" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_beretta_image" x="0" y="450" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_bizon_image" x="1750" y="1450" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_bm16_image" x="1350" y="1900" width="350" height="100"/>
+		<texture id="encyclopedia_weapons_colt1911_image" x="150" y="450" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_coltm45a1_image" x="300" y="450" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_deagle_image" x="450" y="450" width="300" height="100"/>
+		<texture id="encyclopedia_weapons_dvl_10_image" x="1000" y="150" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_grenade_f1_image" x="2150" y="650" width="100" height="100"/>
+		<texture id="encyclopedia_weapons_fiveseven_image" x="750" y="450" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_fn2000_image" x="950" y="300" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_fort_image" x="1050" y="450" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_fort_snag_image" x="900" y="450" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_g28_image" x="1400" y="1450" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_g36_image" x="1550" y="300" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_g36_nimble_image" x="1550" y="1750" width="400" height="150"/>
+		<texture id="encyclopedia_weapons_galil_image" x="1250" y="1750" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_gauss_image" x="1350" y="150" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_glock_image" x="1200" y="450" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_glock18_image" x="1900" y="300" width="150" height="150"/>
+		<texture id="encyclopedia_weapons_groza_image" x="300" y="550" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_hpsa_image" x="1350" y="450" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_knife_image" x="600" y="1950" width="200" height="100"/>
+		<texture id="encyclopedia_weapons_knife_m9_image" x="400" y="1950" width="200" height="100"/>
+		<texture id="encyclopedia_weapons_knife_ots04_image" x="800" y="1950" width="200" height="100"/>
+		<texture id="encyclopedia_weapons_knife_extreme_image" x="0" y="1950" width="200" height="100"/>
+		<texture id="encyclopedia_weapons_knife_km2000_image" x="200" y="1950" width="200" height="100"/>
+		<texture id="encyclopedia_weapons_l85_image" x="800" y="550" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_lr300_image" x="1150" y="550" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_m249_image" x="1450" y="550" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_m320_image" x="1800" y="550" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_m700_image" x="1700" y="150" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_mdr_image" x="0" y="700" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_mosin_image" x="350" y="1600" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_mp133_image" x="850" y="700" width="400" height="150"/>
+		<texture id="encyclopedia_weapons_mp153_image" x="1250" y="700" width="400" height="150"/>
+		<texture id="encyclopedia_weapons_mp43_image" x="550" y="1300" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_mp5_image" x="350" y="700" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_mp5_nimble_image" x="600" y="700" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_mp9_image" x="700" y="1600" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_p90_image" x="1350" y="850" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_pb_image" x="1500" y="450" width="200" height="100"/>
+		<texture id="encyclopedia_weapons_pkm_image" x="1600" y="850" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_pm_image" x="1850" y="450" width="100" height="100"/>
+		<texture id="encyclopedia_weapons_pm_actor_image" x="1700" y="450" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_protecta_image" x="1100" y="850" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_protecta_nimble_image" x="0" y="1750" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_rg6_image" x="300" y="1000" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_rgd5_image" x="2050" y="650" width="100" height="100"/>
+		<texture id="encyclopedia_weapons_rgn_image" x="2050" y="550" width="100" height="100"/>
+		<texture id="encyclopedia_weapons_rgo_image" x="2150" y="550" width="100" height="100"/>
+		<texture id="encyclopedia_weapons_rgm40_image" x="550" y="1000" width="200" height="150"/>
+		<texture id="encyclopedia_weapons_rpk74_image" x="1350" y="1000" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_rpk16_image" x="1050" y="1000" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_sa58_image" x="0" y="1150" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_saiga12_image" x="650" y="1150" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_scarh_image" x="900" y="1150" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_sig220_image" x="1500" y="1600" width="300" height="100"/>
+		<texture id="encyclopedia_weapons_sig550_image" x="1250" y="1150" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_sig550_nimble_image" x="1600" y="1150" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_sks_image" x="0" y="1300" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_spas12_image" x="400" y="850" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_spas12_nimble_image" x="750" y="850" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_sr1m_image" x="1900" y="50" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_sr2m_image" x="350" y="1300" width="200" height="150"/>
+		<texture id="encyclopedia_weapons_sv98_image" x="650" y="150" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_svd_image" x="1050" y="1450" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_svu_image" x="300" y="1750" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_taurus_image" x="1150" y="1600" width="200" height="100"/>
+		<texture id="encyclopedia_weapons_toz34_image" x="1000" y="1900" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_tt33_image" x="1950" y="450" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_usas12_image" x="0" y="550" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_usp45_image" x="1900" y="900" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_usp45_nimble_image" x="1900" y="1200" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_val_image" x="1050" y="1300" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_val_nimble_image" x="1800" y="1600" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_vector_image" x="700" y="300" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_vss_image" x="1400" y="1300" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_vss_nimble_image" x="0" y="1450" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_vityaz_image" x="1750" y="1300" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_vpo101_image" x="350" y="1450" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_wa2000_image" x="700" y="1450" width="350" height="150"/>
+		<texture id="encyclopedia_weapons_walther_image" x="1350" y="1600" width="150" height="100"/>
+		<texture id="encyclopedia_weapons_wincheaster1300_image" x="1650" y="700" width="300" height="150"/>
+		<texture id="encyclopedia_weapons_wincheaster1300_trapper_image" x="0" y="850" width="400" height="150"/>
+		<texture id="encyclopedia_weapons_ash12_image" x="2300" y="0" width="250" height="150"/>
+		<texture id="encyclopedia_weapons_mts255_image" x="2550" y="0" width="400" height="100"/>
+		<texture id="encyclopedia_weapons_rsh12_image" x="2100" y="450" width="200" height="100"/>
+	</file>
+	
+	<file name="ui\ui_actor_armor">
+		<texture id="encyclopedia_weapons_rpg7_image" x="0" y="800" width="300" height="150"/>
+	</file>
+	
+	<!-- Items -->
+	<file name="ui\guide\encyclopedia_items">
+		<texture id="encyclopedia_detectors_simple_image" x="0" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_detectors_advanced_image" x="256" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_detectors_elite_image" x="512" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_detectors_scientific_image" x="768" y="0" width="256" height="256"/>
+		<texture id="encyclopedia_detectors_geiger_image" x="0" y="0" width="0" height="0"/>
+		<texture id="encyclopedia_detectors_anomaly_image" x="0" y="0" width="0" height="0"/>
+	</file>
+	
+</w>

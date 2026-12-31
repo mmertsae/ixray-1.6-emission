@@ -1,0 +1,5 @@
+[logic]
+active = sr_idle
+
+[sr_idle]
+on_info = {!bar_actor_rank_novice -bar_arena_fight_1_reward -bar_arena_fight_1_done} %+bar_arena_rank_false%, {!bar_actor_rank_trainee -bar_arena_fight_2_reward -bar_arena_fight_2_done +bar_arena_fight_1_done} %+bar_arena_rank_false%, {!bar_actor_rank_experienced -bar_arena_fight_3_reward -bar_arena_fight_3_done +bar_arena_fight_2_done} %+bar_arena_rank_false%, {!bar_actor_rank_professional -bar_arena_fight_4_reward -bar_arena_fight_4_done +bar_arena_fight_3_done} %+bar_arena_rank_false%, {!bar_actor_rank_veteran -bar_arena_fight_5_reward -bar_arena_fight_5_done +bar_arena_fight_4_done} %+bar_arena_rank_false%, {!bar_actor_rank_expert -bar_arena_fight_6_reward -bar_arena_fight_6_done +bar_arena_fight_5_done} %+bar_arena_rank_false%, {!bar_actor_rank_master -bar_arena_fight_7_reward -bar_arena_fight_7_done -bar_arena_fight_8_reward -bar_arena_fight_8_done +bar_arena_fight_6_done} %+bar_arena_rank_false%, %-bar_arena_rank_false%

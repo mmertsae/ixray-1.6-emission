@@ -5,7 +5,6 @@
 --
 -- Copyright 2004 GSC Game World
 
-
 function main()
 	super_dlg = ui_numpad.numpad()
 	super_dlg:ShowDialog(true)
@@ -100,58 +99,72 @@ function numpad:OnButton_backspace_clicked()
 	text = string.sub(text, b, e)
 
 	self.st:TextControl():SetText(text)
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 end
 
 function numpad:OnButton_c_clicked()
 	self.st:TextControl():SetText("")
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 end
 
 function numpad:OnButton_0_clicked()
 	self:AddNumber(0)
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 end
 
 function numpad:OnButton_1_clicked()
 	self:AddNumber(1)
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 end
 
 function numpad:OnButton_2_clicked()
 	self:AddNumber(2)
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 end
 
 function numpad:OnButton_3_clicked()
 	self:AddNumber(3)
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 end
 
 function numpad:OnButton_4_clicked()
 	self:AddNumber(4)
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 end
 
 function numpad:OnButton_5_clicked()
 	self:AddNumber(5)
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 end
 
 function numpad:OnButton_6_clicked()
 	self:AddNumber(6)
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 end
 
 function numpad:OnButton_7_clicked()
 	self:AddNumber(7)
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 end
 
 function numpad:OnButton_8_clicked()
 	self:AddNumber(8)
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 end
 
 function numpad:OnButton_9_clicked()
 	self:AddNumber(9)
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 end
 
 function numpad:OnButton_CANCEL_clicked()
 	self.owner:OnNumberReceive("")
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 	self:HideDialog()
 end
 
 function numpad:OnButton_OK_clicked()
+	play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 	self:HideDialog()
 	local text = self.st:TextControl():GetText()
 	self.owner:OnNumberReceive(text)
@@ -162,29 +175,40 @@ function numpad:OnKeyboard(dik, keyboard_action)  --virtual function
 
 	if keyboard_action == ui_events.WINDOW_KEY_PRESSED then
 		if dik == DIK_keys.DIK_ESCAPE then
+			play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 			self:HideDialog()
 		end
 
 		if dik == DIK_keys.DIK_0 or dik == DIK_keys.DIK_NUMPAD0 then
 			self:AddNumber(0)
+			play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 		elseif dik == DIK_keys.DIK_1 or dik == DIK_keys.DIK_NUMPAD1 then
 			self:AddNumber(1)
+			play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 		elseif dik == DIK_keys.DIK_2 or dik == DIK_keys.DIK_NUMPAD2 then
 			self:AddNumber(2)
+			play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 		elseif dik == DIK_keys.DIK_3 or dik == DIK_keys.DIK_NUMPAD3 then
 			self:AddNumber(3)
+			play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 		elseif dik == DIK_keys.DIK_4 or dik == DIK_keys.DIK_NUMPAD4 then
 			self:AddNumber(4)
+			play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 		elseif dik == DIK_keys.DIK_5 or dik == DIK_keys.DIK_NUMPAD5 then
 			self:AddNumber(5)
+			play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 		elseif dik == DIK_keys.DIK_6 or dik == DIK_keys.DIK_NUMPAD6 then
 			self:AddNumber(6)
+			play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 		elseif dik == DIK_keys.DIK_7 or dik == DIK_keys.DIK_NUMPAD7 then
 			self:AddNumber(7)
+			play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 		elseif dik == DIK_keys.DIK_8 or dik == DIK_keys.DIK_NUMPAD8 then
 			self:AddNumber(8)
+			play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 		elseif dik == DIK_keys.DIK_9 or dik == DIK_keys.DIK_NUMPAD9 then
 			self:AddNumber(9)
+			play_cache_sounds("interface\\lockdoor_key", nil, nil, false, false)
 		elseif dik == DIK_keys.DIK_BACK then
 			self:OnButton_backspace_clicked()
 		elseif dik == DIK_keys.DIK_RETURN or dik == DIK_keys.DIK_NUMPADENTER then

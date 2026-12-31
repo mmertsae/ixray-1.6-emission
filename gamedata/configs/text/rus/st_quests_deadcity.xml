@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<!--ASSAULT TERRITORY FOR MERC LEADER TASK-->
+	<string id="cit_killers_merc_trader_stalker_task_1_name">
+		<text>Зачистка территории для Душмана</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_1_text">
+		<text>Очистите область от любых враждебных элементов.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_1_about">
+		<text>%c[ui_8]Вблизи нашей дислокации обнаружено скопление враждебных сил. Мне нужны бойцы для участия в зачистке территории. Твоя задача - отправиться в указанную точку и нейтрализовать противника. Сделать нужно быстро и чётко. Всё ясно?</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_1_finish">
+		<text>Отличная работа, боец.</text>
+	</string>
+
+	<!--FIND ARTEFACT FOR MERC LEADER TASK-->
+	<string id="cit_killers_merc_trader_stalker_task_2_name">
+		<text>Найти артефакт %s для Душмана</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_2_text">
+		<text>Есть заказчик на артефакт %s. Найти и принести Душману.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_2_about">
+		<text>Заказчику нужен артефакт. Если заинтересован, скину детали на твой КПК.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_2_fetch_about">
+		<text>%c[ui_8]Поступил заказ. Нашему клиенту нужен артефакт %c[ui_orange]%s%c[ui_8], надеюсь, ты слыхал о таком? И мне плевать, где и как ты его добудешь - работа должна быть выполнена. Берёшься?</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_2_fetch_finish">
+		<text>Нашёл? Отлично. Вот твоя доля.</text>
+	</string>
+
+	<!-- ASSASSINATE STALKER FOR MERC LEADER TASK -->
+	<string id="cit_killers_merc_trader_stalker_task_3_name">
+		<text>Контракт на устранение одиночки</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_3_text">
+		<text>Необходимо найти и ликвидировать цель.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_3_about">
+		<text>%c[ui_8]Наш наниматель на днях прислал новый список заказов, и кому-то нужно всё это разгребать. Мы ведь не хотим потерять доверие клиентов, правильно? В общем, твоя задача - найти и замочить одного типа. Не важно, кто он. Если интересно - скину детали на твой КПК.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_3_finish">
+		<text>Отлично сработано. Вот твой кусок.</text>
+	</string>
+
+	<!--ASSASSINATE DUTY FOR MERC LEADER TASK-->
+	<string id="cit_killers_merc_trader_stalker_task_4_name">
+		<text>Контракт на устранение долговца</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_4_text">
+		<text>Необходимо найти и ликвидировать особую цель.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_4_about">
+		<text>%c[ui_8]Есть серьёзный заказ от важного клиента. Нужно убрать одного из людей «Долга». Всё как обычно - найти и ликвидировать. Берёшь работу?</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_4_finish">
+		<text>Оформил покойника? Отлично, клиент будет доволен!</text>
+	</string>
+
+	<!--ASSASSINATE FREEDOM FOR MERC LEADER TASK-->
+	<string id="cit_killers_merc_trader_stalker_task_5_name">
+		<text>Контракт на устранение свободовца</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_5_text">
+		<text>Необходимо найти и ликвидировать особую цель.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_5_about">
+		<text>%c[ui_8]Ещё один заказ. На этот раз - устранение одного из свободовцев. Всё должно пройти чётко, мы ведь не хотим потерять доверие заказчиков, верно? Если интересно, скину детали.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_5_finish">
+		<text>Цель ликвидирована? Отлично. Вот твоё вознаграждение.</text>
+	</string>
+
+	<!-- HEAD HUNTING FOR MERC LEADER TASK -->
+	<string id="cit_killers_merc_trader_stalker_task_6_name">
+		<text>Карательная акция</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_6_text">
+		<text>%s c убитых сталкеров враждебной группировки для Душмана.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_6_about">
+		<text>Расправится со сталкерами враждебной группировки и принести нашивки в качестве доказательства.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_6_fetch_about">
+		<text>%c[ui_8]Один из наших отрядов попал в засаду. Есть убитые. Требуется устроить карательную акцию, лучше публичную, чтобы впредь неповадно было переходить нам дорогу. %c[ui_orange]%s%c[ui_8] с десяти трупов будет доказательством эффективной работы.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_6_fetch_finish">
+		<text>Отлично, следующий раз не осмелятся связываться с нами! Вот твоё вознаграждение.</text>
+	</string>
+
+	<!-- FIND MUTANT MEAT FOR MERC LEADER TASK -->
+	<string id="cit_killers_merc_trader_stalker_task_7_name">
+		<text>Добыть мясо для Душмана</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_7_text">
+		<text>%s - добыть и принести Душману, чтобы мужики поели жареного мяса.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_7_about">
+		<text>Тут мужики жалуются, что им задолбало жрать сухой паёк. Не хочешь устроить сафари и принести свежего мяса.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_7_fetch_about">
+		<text>%c[ui_8]Тут мужики жалуются, что им задолбало жрать сухой паёк. Да я и сам не откажусь от сочного стейка с кровью! Не хочешь устроить сафари и принести свежего мяса? %c[ui_orange]%s%c[ui_8] - вполне сгодится.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_7_fetch_finish">
+		<text>Отлично - свежатина! Наконец-то что-то кроме этих дурацких консерв.</text>
+	</string>
+	
+	<!-- DESTROY HELICOPTER FOR MERC LEADER TASK -->
+	<string id="cit_killers_merc_trader_stalker_task_8_name">
+		<text>Уничтожить вертолет группировки «Монолит»</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_8_text">
+		<text>Душман поручил уничтожить вертолет группировки «Монолит» на территории Лиманска. За выполнение задачи он обещал неплохие деньги.</text>
+	</string>
+	<string id="cit_killers_merc_trader_stalker_task_8_about">
+		<text>%c[ui_8]Есть кое-что. Мы пытаемся пробиться на север, через Лиманск, но город просто кишит фанатиками, они очень плотно засели. Есть одна проблема, которая вставляет палки в колёса: операции на территории города невозможно проводить из-за вертолёта, особенно ночные. Хрен их знает, откуда у этих сумасшедших вертолёт, но он есть, и он очень сильно мешает. Сколько наших полегло, а мы всё топчемся на месте - ни пройти, ни пробиться. Сам понимаешь, уже не могу рисковать людьми, такими темпами и заказы выполнять будет некому, и к северу не пробьемся. Посодействуй нам, а? Задача непростая, но и бабки отвалю соответствующие - возьмешься сбить вертушку нахрен?</text>
+	</string>
+
+	<!-- FIND LEVEL 1 TOOLS FOR MERC MECHANIC TASK -->
+	<string id="cit_killers_merc_mechanic_stalker_task_1_name">
+		<text>Найти Хогу %s</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_1_text">
+		<text>Необходимо достать Хогу %s, чтобы он мог проводить модернизацию снаряжения 1-го уровня.</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_1_about">
+		<text>Есть предложение. Мне нужны кое-какие инструменты, сможешь принести - получишь награду. Идёт?</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_1_fetch_about">
+		<text>%c[ui_8]Отлично. Мне нужны %c[ui_orange]%s%c[ui_8]. Там должно быть всё необходимое для работы. Если достанешь - в долгу не останусь.</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_1_fetch_finish">
+		<text>Неплохо, именно то, что я искал.</text>
+	</string>
+
+	<!-- FIND LEVEL 2 TOOLS FOR MERC MECHANIC TASK -->
+	<string id="cit_killers_merc_mechanic_stalker_task_2_name">
+		<text>Найти Хогу %s</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_2_text">
+		<text>Необходимо достать Хогу %s, чтобы он мог проводить модернизацию снаряжения 2-го уровня.</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_2_about">
+		<text>Есть еще одно предложение. Тот ремнабор, что ты мне принес, конечно хорош, но в нем есть не все, что мне нужно. Сможешь найти мне набор получше?</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_2_fetch_about">
+		<text>%c[ui_8]Мне нужны %c[ui_orange]%s%c[ui_8]. Не знаю где ты его достанешь, но если найдешь - тащи.</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_2_fetch_finish">
+		<text>Спасибо. Порадовал.</text>
+	</string>
+
+	<!-- FIND LEVEL 3 TOOLS FOR MERC MECHANIC TASK -->
+	<string id="cit_killers_merc_mechanic_stalker_task_3_name">
+		<text>Найти Хогу %s</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_3_text">
+		<text>Необходимо достать Хогу %s, чтобы он мог проводить модернизацию снаряжения 3-го уровня.</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_3_about">
+		<text>Есть еще одно предложение. Тот ремнабор, что ты мне принес, конечно хорош, но в нем есть не все, что мне нужно. Сможешь найти мне набор получше?</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_3_fetch_about">
+		<text>%c[ui_8]Ты мне уже здорово помог, но мне еще нужны %c[ui_orange]%s%c[ui_8]. Если они у меня будут, то я смогу улучшить твою экипировку по высшему стандарту. Если где найдешь, то тащи суюда.</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_3_fetch_finish">
+		<text>Спасибо. Теперь у меня есть всё, что мне нужно.</text>
+	</string>
+
+	<!-- FIND WEAPON FOR MERC MECHANIC TASK -->
+	<string id="cit_killers_merc_mechanic_stalker_task_4_name">
+		<text>Найти Хогу %s</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_4_text">
+		<text>Хог попросил достать ему %s. Оружие должно быть в хорошем состоянии.</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_4_about">
+		<text>Мне необходимо кое-какое оружие для разборки на запчасти. Если интересует, могу рассказать подробности. Ну так что?</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_4_fetch_about">
+		<text>%c[ui_8]Я ищу разные стволы для работы. Сейчас нужен %c[ui_orange]%s%c[ui_8] - и чтобы был в хорошем состоянии. Найдёшь - неси мне. Если ствол будет в хреновом виде - используй %c[ui_orange]Ремнабор%c[ui_8]. А если руки кривые - помогу, но учти, это тебе влетит в копеечку.</text>
+	</string>
+	<string id="cit_killers_merc_mechanic_stalker_task_4_fetch_finish">
+		<text>Отлично! Это именно то, что я искал. Вот твоё вознаграждение.</text>
+	</string>
+
+	<!-- GET ITEM FROM STASH FOR MERC MEDIC TASK -->
+	<string id="cit_killers_merc_medic_stalker_task_1_name">
+		<text>Забрать из тайника кейс и отнести Обезболу</text>
+	</string>
+	<string id="cit_killers_merc_medic_stalker_task_1_text">
+		<text>Отправиться в указанное место, забрать кейс из тайника и принести Обезболу.</text>
+	</string>
+	<string id="cit_killers_merc_medic_stalker_task_1_about">
+		<text>%c[ui_8]Слушай сюда, дружище. Я ожидаю важный заказ, в котором кое-какие препараты... Курьер, как всегда, не смог до нас добраться - заныкал товар и переслал координаты тайника. Я заплачу, если смотаешься, заберёшь кейс и принесёшь мне его. Но заруби себе на носу - то, что внутри тебя не касается. Возьмёшься за работу?</text>
+	</string>
+	<string id="cit_killers_merc_medic_stalker_task_1_finish">
+		<text>Отлично, хорошо сработал. Держи, ты заслужил свою долю.</text>
+	</string>
+
+	<!-- ASSASSINATE BANDIT OR MILITARY FOR MERC MEDIC TASK -->
+	<string id="cit_killers_merc_medic_stalker_task_2_name">
+		<text>Завалить «крысу» для Обезбола</text>
+	</string>
+	<string id="cit_killers_merc_medic_stalker_task_2_text">
+		<text>Устранить человека, который лезет в бизнес Обезбола.</text>
+	</string>
+	<string id="cit_killers_merc_medic_stalker_task_2_about">
+		<text>%c[ui_8]Появилась ещё одна крыса, пожелавшая сунуть свой нос в мой «маленький бизнес», который я веду в Зоне. Мне нужен профессионал, способный объяснить, что любопытство бывает опасным для жизни - если ты понимаешь, о чём я. По определённым причинам я не могу подписывать на это кого-либо из наших, да и тебе, думаю, лишние деньги не помешают. Что скажешь?</text>
+	</string>
+	<string id="cit_killers_merc_medic_stalker_task_2_finish">
+		<text>Отлично сработано. Не стоило ему переходить мне дорогу. Вот как обещал.</text>
+	</string>
+
+</string_table>

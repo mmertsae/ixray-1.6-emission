@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+
+	<string id="ui_st_abandoned_sawmill">
+        <text>(Zaton) Sawmill</text>
+    </string>
+
+    <string id="ui_st_abandoned_school">
+        <text>(Dead City) Abandoned School</text>
+    </string>
+
+    <string id="ui_st_abandoned_village">
+        <text>(Army Warehouses) Abandoned Village</text>
+    </string>
+
+    <string id="ui_st_brain_scorcher">
+        <text>(Radar) Brain Scorcher</text>
+    </string>
+
+    <string id="ui_st_cultural_center">
+        <text>(Pripyat) Cultural Center</text>
+    </string>
+
+    <string id="ui_st_construction_site">
+        <text>(Wild Territory) Construction Site</text>
+    </string>
+
+    <string id="ui_st_container_warehouse">
+        <text>(Jupiter) Container Warehouse</text>
+    </string>
+
+    <string id="ui_st_eastern_checkpoint">
+        <text>(Truck Cemetery) Eastern Checkpoint</text>
+    </string>
+
+    <string id="ui_st_eastern_factory">
+        <text>(Dark Valley) Factory above X-18</text>
+    </string>
+
+    <string id="ui_st_factory_complex">
+        <text>(Agroprom) Agroprom Factory</text>
+    </string>
+
+    <string id="ui_st_hermanns_bunker">
+        <text>(Jupiter) Scientists' Bunker</text>
+    </string>
+
+    <string id="ui_st_hidden_base">
+        <text>(Great Swamp) Clear Sky Base</text>
+    </string>
+
+    <string id="ui_st_kopachy_village">
+        <text>(Jupiter) Kopachy Village</text>
+    </string>
+
+    <string id="ui_st_lodging_house">
+        <text>(Rostok) 100 Rads Bar</text>
+    </string>
+
+    <string id="ui_st_machine_yard">
+        <text>(Great Swamp) Machine Yard</text>
+    </string>
+
+    <string id="ui_st_makeshift_barracks">
+        <text>(Rostok) Duty Base</text>
+    </string>
+
+    <string id="ui_st_military_base">
+        <text>(Army Warehouses) Freedom Base</text>
+    </string>
+
+    <string id="ui_st_northern_factory">
+        <text>(Dark Valley) Northern Factory</text>
+    </string>
+
+    <string id="ui_st_hideout">
+        <text>(Outskirts) Apartment</text>
+    </string>
+
+    <string id="ui_st_power_station">
+        <text>(Chernobyl NPP) Sarcophagus Entrance</text>
+    </string>
+
+    <string id="ui_st_processing_station">
+        <text>(Zaton) Waste Processing Station</text>
+    </string>
+
+    <string id="ui_st_pumping_station">
+        <text>(Great Swamp) Pumping Station</text>
+    </string>
+
+    <string id="ui_st_river_port">
+        <text>(Outskirts) River Port</text>
+    </string>
+
+    <string id="ui_st_rookie_village">
+        <text>(Cordon) Rookie Village</text>
+    </string>
+
+    <string id="ui_st_research_institute">
+        <text>(Agroprom) Agroprom Research Institute</text>
+    </string>
+
+    <string id="ui_st_sakharovs_bunker">
+        <text>(Yantar) Scientists' Camp</text>
+    </string>
+
+    <string id="ui_st_skadovsk_shipwreck">
+        <text>(Zaton) Skadovsk Cargo Ship</text>
+    </string>
+
+    <string id="ui_st_southern_checkpoint">
+        <text>(Cordon) Southern Checkpoint</text>
+    </string>
+
+    <string id="ui_st_sports_center">
+        <text>(Dead City) Sports Center</text>
+    </string>
+
+    <string id="ui_st_train_hangar">
+        <text>(Garbage) Depot</text>
+    </string>
+
+    <string id="ui_st_tunnel_entrance">
+        <text>(Jupiter) Ventilation Complex Underground</text>
+    </string>
+
+    <string id="ui_st_tunnel_refuge">
+        <text>(Agroprom) Agroprom Underground</text>
+    </string>
+
+    <string id="ui_st_tuzla_outpost">
+        <text>(Great Swamp) Boat Station</text>
+    </string>
+
+    <string id="ui_st_village_ruins">
+        <text>(Great Swamp) Village Ruins</text>
+    </string>
+
+    <string id="ui_st_yanov_station">
+        <text>(Jupiter) Yanov Station</text>
+    </string>
+
+</string_table>

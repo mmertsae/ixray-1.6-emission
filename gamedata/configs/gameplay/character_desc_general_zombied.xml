@@ -1,0 +1,3362 @@
+    <!-- 														 -->
+    <!-- 						Zombied							 -->
+    <!-- 														 -->
+    <!--  zombied stalker novice  -->							 
+    <specific_character id="sim_default_zombied_1_default_0" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_1" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1a</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_2" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1w</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1b</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_3" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1c</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_4" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1d</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_5" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1e</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_6" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1f</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_7" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1g</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_8" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1h</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_9" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1i</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_10" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1j</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_11" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_1_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_12" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1a_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_13" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1w</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1b_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_14" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1c_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_15" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1d_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_16" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1e_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_17" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1f_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_18" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1g_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_19" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1h_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_20" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1i_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_21" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_1</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1j_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_22" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_1_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_23" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1a_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_24" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1w2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1b_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_25" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1c_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_26" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1d_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_27" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1e_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_28" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_1_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1f_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_29" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_1_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1g_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_30" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_1_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1h_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_31" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_1_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1i_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_1_default_32" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_1_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_1</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="0" max="999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied1j_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_1.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    
+    <!--  zombied stalker  -->							  
+    <specific_character id="sim_default_zombied_2_default_0" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_1" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2a</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_2" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2b</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_3" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2c</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_4" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2d</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_5" team_default="1">
+    <name>GENERATE_NAME_private</name>
+    <icon>ui_inGame2_Zombied_2_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2e</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_6" team_default="1">
+    <name>GENERATE_NAME_sergeant</name>
+    <icon>ui_inGame2_Zombied_2_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2f</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_7" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2g</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_8" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2h</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_9" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2i</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_10" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2j</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_11" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_2_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_12" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2a_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_13" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2b_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_14" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2c_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_15" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2d_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_16" team_default="1">
+    <name>GENERATE_NAME_private</name>
+    <icon>ui_inGame2_Zombied_2_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2e_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_17" team_default="1">
+    <name>GENERATE_NAME_sergeant</name>
+    <icon>ui_inGame2_Zombied_2_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2f_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_18" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2g_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_19" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2h_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_20" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2i_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_21" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2j_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_22" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_2_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_23" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2a_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_24" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2b_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_25" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2c_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_2.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_26" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2d_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_27" team_default="1">
+    <name>GENERATE_NAME_private</name>
+    <icon>ui_inGame2_Zombied_2_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2e_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_28" team_default="1">
+    <name>GENERATE_NAME_sergeant</name>
+    <icon>ui_inGame2_Zombied_2_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2f_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_29" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2g_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_30" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2h_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_31" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2i_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_2_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_32" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2j_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_33" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2k</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_34" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2k_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_35" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2k_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_36" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2l</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_37" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2l_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_38" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_2_loner</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied2l_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_39" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_5_merc</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_merecenary_2_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_40" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_5_merc2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_merecenary_2_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_41" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_5_merc2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_5_merc</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_merecenary_2_face3</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_42" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_5_merc</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_merecenary2a_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_43" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_5_merc2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_merecenary2a_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_44" team_default="1">
+    <name>GENERATE_NAME_private</name>
+    <icon>ui_inGame2_Zombied_5_merc2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_merecenary2a_face3</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_45" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_5_merc</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_merecenary2b_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_46" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_5_merc2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_merecenary2b_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_47" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_5_merc2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_merecenary2b_face3</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_48" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_5_merc</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_merecenary2c_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_49" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_5_merc2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_merecenary2c_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_50" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_5_merc2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_merecenary2c_face3</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_51" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_5_bandit2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_bandit_2_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_52" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_5_bandit</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_bandit_2_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_53" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_5_bandit</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_bandit_2_face3</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_54" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_5_bandit2</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_bandit2a_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_55" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_5_bandit</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_bandit2a_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_2_default_56" team_default="1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_inGame2_Zombied_5_bandit</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_2</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="1000" max="5999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_bandit2a_face3</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_3.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    
+    <!--  zombied soldier  -->							  
+    <specific_character id="sim_default_zombied_3_default_0" team_default="1">
+    <name>GENERATE_NAME_private</name>
+    <icon>ui_inGame2_Zombied_3</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_3</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_1" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_3_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied3a</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_2" team_default="1">
+    <name>GENERATE_NAME_lieutenant</name>
+    <icon>ui_inGame2_Zombied_3</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_3</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_3" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_3_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied3a</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_4" team_default="1">
+    <name>GENERATE_NAME_sergeant</name>
+    <icon>ui_inGame2_Zombied_3</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_3</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_5" team_default="1">
+    <name>GENERATE_NAME_private</name>
+    <icon>ui_inGame2_Zombied_3</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_3</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_6" team_default="1">
+    <name>GENERATE_NAME_private</name>
+    <icon>ui_inGame2_Zombied_3</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_3_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_7" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_3_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied3a_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_8" team_default="1">
+    <name>GENERATE_NAME_lieutenant</name>
+    <icon>ui_inGame2_Zombied_3</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_3_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_9" team_default="1">
+    <name>GENERATE_NAME_sergeant</name>
+    <icon>ui_inGame2_Zombied_3</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_3_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_10" team_default="1">
+    <name>GENERATE_NAME_private</name>
+    <icon>ui_inGame2_Zombied_3</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_3_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_11" team_default="1">
+    <name>GENERATE_NAME_private</name>
+    <icon>ui_inGame2_Zombied_3_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_3_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_12" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_3_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied3a_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_13" team_default="1">
+    <name>GENERATE_NAME_lieutenant</name>
+    <icon>ui_inGame2_Zombied_3_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_3_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_14" team_default="1">
+    <name>GENERATE_NAME_sergeant</name>
+    <icon>ui_inGame2_Zombied_3_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_3_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_3_default_15" team_default="1">
+    <name>GENERATE_NAME_private</name>
+    <icon>ui_inGame2_Zombied_3_Mask</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_3</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_3_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_4.ltx"
+        [spawn]\n
+#include "gameplay\character_items_nd_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_drugs_mil.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    
+    <!--  zombied stalker master -->									
+    <specific_character id="sim_default_zombied_4_default_0" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_4</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_1" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_merc</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4a</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_2" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_merc</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4b</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_3" team_default="1">
+    <name>GENERATE_NAME_captain</name>
+    <icon>ui_inGame2_Zombied_4_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4c</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_4" team_default="1">
+    <name>GENERATE_NAME_captain</name>
+    <icon>ui_inGame2_Zombied_4_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4d</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_5" team_default="1">
+    <name>GENERATE_NAME_captain</name>
+    <icon>ui_inGame2_Zombied_4_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4e</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_6" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4f</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_7" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4g</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_8" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_4_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_9" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_merc</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4a_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_10" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_merc</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4b_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_11" team_default="1">
+    <name>GENERATE_NAME_captain</name>
+    <icon>ui_inGame2_Zombied_4_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4c_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_12" team_default="1">
+    <name>GENERATE_NAME_captain</name>
+    <icon>ui_inGame2_Zombied_4_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4d_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_13" team_default="1">
+    <name>GENERATE_NAME_captain</name>
+    <icon>ui_inGame2_Zombied_4_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4e_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_14" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4f_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_15" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4g_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_16" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied_4_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_17" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_merc</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4a_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_18" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_merc</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4b_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_19" team_default="1">
+    <name>GENERATE_NAME_captain</name>
+    <icon>ui_inGame2_Zombied_4_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4c_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_20" team_default="1">
+    <name>GENERATE_NAME_captain</name>
+    <icon>ui_inGame2_Zombied_4_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4d_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_21" team_default="1">
+    <name>GENERATE_NAME_captain</name>
+    <icon>ui_inGame2_Zombied_4_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4e_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_22" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4f_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_23" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4g_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_24" team_default="1">
+    <name>GENERATE_NAME_captain</name>
+    <icon>ui_inGame2_Zombied_4_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4h</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_25" team_default="1">
+    <name>GENERATE_NAME_captain</name>
+    <icon>ui_inGame2_Zombied_4_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4h_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_26" team_default="1">
+    <name>GENERATE_NAME_captain</name>
+    <icon>ui_inGame2_Zombied_4_duty</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4h_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_27" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4i</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_28" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4i_face1</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <specific_character id="sim_default_zombied_4_default_29" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Zombied_4_freedom</icon>
+    <map_icon x="1" y="0" />
+    <bio />
+    <class>sim_default_zombied_4</class>
+    <community>zombied</community>
+    <snd_config>characters_voice\human_01\zombied\</snd_config>
+    <rank min="15000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <visual>actors\stalker_zombied\stalker_zombied4i_face2</visual>
+    <crouch_type>0</crouch_type>
+    <supplies>
+#include "gameplay\loadouts\zombied_tier_5.ltx"
+        [spawn]\n
+#include "gameplay\character_items_3_nl.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+    </supplies>
+#include "gameplay\character_criticals_1.xml"
+#include "gameplay\character_dialogs.xml"
+    <terrain_sect>stalker_terrain</terrain_sect>
+    </specific_character>
+    
+    <!--  test_killer  -->    
+    <specific_character id="test_killer" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_merc_2</icon>
+    <map_icon x="1" y="0" />
+    <bio>ќпытный сталкер. ƒетальна¤ информаци¤ отсутствует.</bio>
+    <class>test_killer</class>
+    <community>killer</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\stalker\</snd_config>
+    <rank>13938</rank>
+    <money min="1500" max="2500" infinitive="0" />
+    <reputation>488</reputation>
+    <visual>actors\stalker_merc\stalker_merc_2</visual>
+    <supplies>
+        [spawn] \n
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="test_silencer_character" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_merc_2</icon>
+    <map_icon x="1" y="0" />
+    <bio>ќпытный сталкер. ƒетальна¤ информаци¤ отсутствует.</bio>
+    <class>test_silencer_character</class>
+    <community>killer</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\stalker\</snd_config>
+    <rank>14794</rank>
+    <reputation>2407</reputation>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_merc\stalker_merc_2</visual>
+    <supplies>
+#include "gameplay\loadouts\killer_tier_4.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>

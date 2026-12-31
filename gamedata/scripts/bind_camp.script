@@ -2,9 +2,8 @@ function bind(obj)
 	obj:bind_object(camp_binder( obj ))
 end
 
--- РўР°Р±Р»РёС†Р°, СЃРѕРґРµСЂР¶Р°С‰Р°СЏ РєРµРјРїС‹
+-- Таблица, содержащая кемпы
 camps = {}
-CAMP_SECTION = "camp"
 
 ----------------------------------------------------------------------------------------------------
 class "camp_binder" ( object_binder )
@@ -15,34 +14,35 @@ function camp_binder:reload(section)
 end
 function camp_binder:reinit()
 	object_binder.reinit(self)
-
-	camps[self.object:id()] = { object = self.object }
 end
 function camp_binder:net_spawn(data)
 	if not object_binder.net_spawn( self,data ) then
 		return false
 	end
 
-	local ini = self.object:spawn_ini()
-
-	if ini:section_exist(CAMP_SECTION) then
-		local filename = utils.cfg_get_string(ini, CAMP_SECTION, "cfg", nil, false, "", nil)
-		if filename then
-			ini = ini_file(filename)
+	--[[ No reason for this because all camp use scripts\\camp.ltx
+	local spawn_ini = self.object:spawn_ini()
+	local filename = spawn_ini and spawn_ini:r_string_ex("camp","cfg") or "scripts\\camp.ltx"
+	if (filename) then 
+		local ini = ini_file(filename)
+		if not (ini) then 
+			printf("WARNING: camp_binder:net_spawn %s  no 'camp' section in spawn ini!",self.object:name())
+			return true
 		end
-	
-		--printf("!!!!!")
-		camps[self.object:id()].camp = sr_camp.CCampManager(self.object, ini)
+		
+		camps[self.object:id()] = { object = self.object, camp = sr_camp.CCampManager(self.object, ini) }
 	end
-
+	--]]
+	
+	camps[self.object:id()] = { object = self.object, camp = sr_camp.CCampManager(self.object) }
+	
 	return true
 end
 function camp_binder:net_destroy()
 	camps[self.object:id()] = nil
-
 	object_binder.net_destroy(self)
 end
--- РІС‹Р·С‹РІР°РµС‚СЃСЏ РёР· РѕР±РЅРѕРІР»РµРЅРёСЏ Р°РєС‚С‘СЂР°!
+-- вызывается из обновления актёра!
 function camp_binder:update(delta)
 	local cc = camps[self.object:id()]
 	if cc ~= nil then

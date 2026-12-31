@@ -1,46 +1,47 @@
 [logic@jup_a12_bandit_cashier]
-active = walker@wait
+suitable = {=check_npc_name(jup_a12_bandit_cashier)} true
 prior = 200
-on_death = death
-suitable = {=check_npc_name(jup_a12_bandit_cashier) !surge_started} true
+active = animpoint@stand
+level_spot = trader
+trade = misc\trade\trade_bandit.ltx
+can_select_weapon = false
+dont_keep_items = true
 
-[walker@wait]
-path_walk = bandit_cashier_wait_walk
-path_look = bandit_cashier_wait_look
-combat_ignore_cond = {=check_enemy_name(jup_a12_stalker_prisoner) -jup_a12_actor_enemy_to_bandits} true
-on_info = {+jup_a12_stalker_prisoner_free -jup_a12_stalker_prisoner_dead} walker@get_payment_wait
-on_info2 = {+jup_a12_stalker_prisoner_dead} walker@wait_after
-meet = no_meet
+[animpoint@stand]
+cover_name = jup_a12_bandit_cashier_smart_cover
+reach_movement = walk_noweap
+avail_animations = jup_b41_novikov_stand
+use_camp = false
+meet = meet@trader
+combat_ignore_cond = {=actor_enemy =check_enemy_name(actor)} false, true
+combat_ignore_keep_when_attacked = true
+invulnerable = {!actor_enemy} true, false
+reach_distance = 10
+gather_items_enabled = false
+help_wounded_enabled = false
+corpse_detection_enabled = false
 
-[walker@get_payment_wait]
-path_walk = bandit_cashier_get_payment_walk
-path_look = bandit_cashier_get_payment_look
-combat_ignore_cond = {=check_enemy_name(jup_a12_stalker_prisoner) -jup_a12_actor_enemy_to_bandits} true
-on_actor_dist_le_nvis = 3 | %+jup_a12_bandit_payment_started%
-on_info = {+jup_a12_bandit_payment_started -jup_a12_stalker_prisoner_dead} walker@get_payment
-on_info2 = {+jup_a12_stalker_prisoner_dead} walker@wait_after
-def_state_moving = rush
-meet = no_meet
+[animpoint@trader_stand_as_enemy]
+cover_name = cit_killers_merc_trader_smart_cover
+reach_movement = walk_noweap
+avail_animations = jup_b41_novikov_stand
+use_camp = false
+meet = meet@trader
+reach_distance = 10
+gather_items_enabled = false
+help_wounded_enabled = false
+corpse_detection_enabled = false
 
-[walker@get_payment]
-path_walk = bandit_cashier_get_payment_walk
-path_look = bandit_cashier_get_payment_look
-combat_ignore_cond = {=check_enemy_name(jup_a12_stalker_prisoner) -jup_a12_actor_enemy_to_bandits} true
-meet = meet@get_payment
-on_info = {+jup_a12_actor_did_not_pay_to_cashier} walker@wait_after %=actor_enemy%, {+jup_a12_actor_paid_to_cashier} walker@wait_after
-on_info2 = {+jup_a12_stalker_prisoner_dead} walker@wait_after
-
-[meet@get_payment]
-use = {!actor_enemy -jup_a12_actor_paid_to_cashier -jup_a12_actor_did_not_pay_to_cashier} self, false
-meet_dialog = jup_a12_bandit_payment_dialog
-trade_enable = false
+[meet@trader]
+close_snd_hello = jup_bandit_trader_meet
+close_snd_bye = jup_bandit_trader_bye
+close_anim 		= nil
+close_victim 	= nil
+far_anim 		= nil
+far_victim 		= nil
+close_distance  = 0
+far_distance 	= 0
+close_snd_distance = 3
+use = {=actor_enemy} false, true
+meet_on_talking = false
 allow_break = false
-
-[walker@wait_after]
-path_walk = bandit_cashier_wait_walk
-path_look = bandit_cashier_wait_look
-combat_ignore_cond = {=check_enemy_name(jup_a12_stalker_prisoner)} true
-meet = no_meet
-
-[death]
-on_info = {-jup_a12_actor_enemy_to_bandits +jup_a12_bandit_payment_started} %+jup_a12_bandit_cashier_dead =set_squad_neutral_to_actor(jup_a12_bandit_chief_squad) =set_squad_neutral_to_actor(jup_a12_bandit_cashier_squad) =set_squad_neutral_to_actor(jup_a12_bandit_guard_squad) =set_squad_neutral_to_actor(jup_a12_bandit_sim_squad)%, %+jup_a12_bandit_cashier_dead%

@@ -1,3 +1,6 @@
-bread = 1, prob=0.5 \n
-kolbasa = 1, prob=0.5 \n
-conserva = 1, prob=0.5 \n
+bread = 1, prob=0.2 \n
+kolbasa = 1, prob=0.2 \n
+conserva = 1, prob=0.2 \n
+flyaga = 1, prob=0.25 \n
+mineral_water = 1, prob=0.3 \n
+snickers = 1, prob=0.2 \n

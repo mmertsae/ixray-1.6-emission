@@ -1,0 +1,40 @@
+function create_bread()
+	local obj = db.actor:object("stick_bred")
+	if obj then
+		local se_itm = alife_object(obj:id())
+		if se_itm then
+			alife():release(se_itm, true)
+		end
+	end		
+	alife():create("bread",vector():set(0,0,0),0,0,0)
+end
+
+function create_kolbasa()
+	local obj = db.actor:object("stick_kolbasa")
+	if obj then
+		local se_itm = alife_object(obj:id())
+		if se_itm then
+			alife():release(se_itm, true)
+		end
+	end		
+	alife():create("kolbasa",vector():set(0,0,0),0,0,0)
+end
+
+function create_kolbasa_bread()
+	local obj = db.actor:object("stick_kolbasa_bred")
+	if obj then
+		local se_itm = alife_object(obj:id())
+		if se_itm then
+			alife():release(se_itm, true)
+		end
+	end		
+	alife():create("kolbasa",vector():set(0,0,0),0,0,0)
+	alife():create("bread",vector():set(0,0,0),0,0,0)
+end
+
+function query_kolbasa_bread()
+	local obj = db.actor:object("stick_kolbasa_bred") or db.actor:object("stick_kolbasa") or db.actor:object("stick_bred")
+	if obj ~= nil then
+		return game.translate_string("st_use")
+	end
+end

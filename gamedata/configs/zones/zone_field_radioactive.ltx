@@ -10,6 +10,12 @@ postprocess		= postprocess_rad
 ef_anomaly_type			= 3
 ef_weapon_type			= 15
 
+;----------- Zone Base        -----------------------
+idle_light_volumetric 	= false
+idle_light_shadow		= true
+pick_dof_effector		= false
+idle_light_r1			= true
+
 ;----------- Anomaly settings -----------------------
 max_start_power		= 0
 attenuation			= 0.5
@@ -41,28 +47,28 @@ shape_edge_color		= 32, 32, 32, 255
 $spawn 			= "zones\field_radioactive_weak"
 
 ;----------- Anomaly settings -----------------------
-max_start_power		= 0.015
+max_start_power		= 0.0175
 
 
 [zone_field_radioactive_average]:zone_field_radioactive
 $spawn 			= "zones\field_radioactive_average"
 
 ;----------- Anomaly settings -----------------------
-max_start_power		= 0.02
+max_start_power		= 0.035
 
 
 [zone_field_radioactive_strong]:zone_field_radioactive
 $spawn 			= "zones\field_radioactive_strong"
 
 ;----------- Anomaly settings -----------------------
-max_start_power		= 0.03
+max_start_power		= 0.07
 
 
 
 [zone_radioactive]:zone_field_radioactive
 GroupControlSection	= spawn_group_zone
 $def_sphere = 1
-class			= Z_RADIO
+class			= ZS_RADIO
 attenuation			= 0.1
 
 

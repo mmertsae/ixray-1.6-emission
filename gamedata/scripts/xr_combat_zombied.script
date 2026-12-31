@@ -1,22 +1,22 @@
 --[[----------------------------------------------------------------------------------------------------------
-Р‘РѕРµРІР°СЏ СЃС…РµРјР° Р·РѕРјР±РёСЂРѕРІР°РЅРЅС‹С… СЃС‚Р°Р»РєРµСЂРѕРІ
-Р§СѓРіР°Р№ РђР»РµРєСЃР°РЅРґСЂ
+Боевая схема зомбированных сталкеров
+Чугай Александр
 
-РЎРґРµР»Р°С‚СЊ:
-	- Р°РЅРёРјР°С†РёСЏ РїРѕРІРѕСЂРѕС‚Р°
+Сделать:
+	- анимация поворота
 ------------------------------------------------------------------------------------------------------------]]
 
-local act_shoot  = 1
-local act_danger = 2
-
 class "evaluator_combat_zombied" ( property_evaluator )
-
 function evaluator_combat_zombied:__init( name, glob_storage ) super ( nil, name )
 	self.gst = glob_storage
 end
 
 function evaluator_combat_zombied:evaluate()
-	return character_community(self.object) == "zombied"
+	if not (self.object:alive()) then 
+		return false 
+	end 
+	
+	return self.object:character_community() == "zombied"
 end
 
 --------------------------------------------------------------------------------------------------------------
@@ -33,43 +33,44 @@ end
 function action_zombie_shoot:initialize()
 	action_base.initialize( self )
 
---	self.object:set_node_evaluator      ()
---	self.object:set_path_evaluator      ()
-	self.object:set_desired_direction   ()
-	self.object:set_detail_path_type    ( move.line )
+	self.object:set_path_type(game_object.level_path)
+	self.object:set_detail_path_type(move.line)
+	self.object:set_desired_direction()
+
 	self.last_state = nil
-	local be  = self.object:best_enemy()
-	self.enemy_last_seen_pos = be:position()
-	self.enemy_last_seen_vid = be:level_vertex_id()
+	local be = self.object:best_enemy()
+	if (be) then
+		self.enemy_last_seen_pos = be:position()
+		self.enemy_last_seen_vid = be:level_vertex_id()
+	end
 	self.last_vid   = nil
 	self.valid_path = false
 	self.turn_time  = 0
-	self.st.cur_act = act_shoot
+	self.st.cur_act = 1
 
 --	xr_sound.set_sound_play(self.object:id(), "fight_enemy")
 end
 
 function action_zombie_shoot:set_state( state, be, pos )
 	self.t.look_object = be
-
 	if be then
 		self.t.look_position = self.enemy_last_seen_pos
 	else
 		self.t.look_position = pos
 	end
-
-	state_mgr.set_state( self.object, state, nil, nil, self.t )
-
-	self.last_state = state
+	state_mgr.set_state( self.object, state, nil, nil, self.t, {fast_set = true } )
 end
 
 function action_zombie_shoot:execute()
 	action_base.execute( self )
 
 	local be  = self.object:best_enemy()
+	if not (be) then 
+		return 
+	end
 	local see = self.object:see( be )
 
-	--' Р•СЃР»Рё РІРёРґРёРј РІСЂР°РіР° - С‚Рѕ Р·Р°РїРѕРјРёРЅР°РµРј РµРіРѕ РїРѕР·РёС†РёСЋ Рё РЅРѕРґСѓ
+	--' Если видим врага - то запоминаем его позицию и ноду
 	if see then
 		self.enemy_last_seen_pos = be:position()
 		self.enemy_last_seen_vid = be:level_vertex_id()
@@ -78,8 +79,10 @@ function action_zombie_shoot:execute()
 	if self.last_vid ~= self.enemy_last_seen_vid then
 		self.last_vid = self.enemy_last_seen_vid
 		self.valid_path = false
-		--' Р—Р°РїРѕРјРёРЅР°РµРј РїРѕР·РёС†РёСЋ, РєСѓРґР° РЅР°Рј РЅР°РґРѕ Р±СѓРґРµС‚ РёРґС‚Рё
-		if not self.object:accessible(self.enemy_last_seen_vid) then
+		--' Запоминаем позицию, куда нам надо будет идти
+		if (self.enemy_last_seen_vid >= 4294967295) then
+			self.enemy_last_accessible_vid, self.enemy_last_accessible_position  = self.object:level_vertex_id(), self.object:position()
+		elseif not (self.object:accessible(self.enemy_last_seen_vid)) then
 			self.enemy_last_accessible_vid, self.enemy_last_accessible_position  = self.object:accessible_nearest(level.vertex_position(self.enemy_last_seen_vid), vector())
 		else
 			self.enemy_last_accessible_vid, self.enemy_last_accessible_position  = self.enemy_last_seen_vid, self.enemy_last_seen_pos
@@ -89,7 +92,7 @@ function action_zombie_shoot:execute()
 
 	self.object:set_path_type( game_object.level_path )
 
-	--' Р•СЃР»Рё РјС‹ РґР°Р»СЊС€Рµ С‡РµРј РІ 3 РјРµС‚СЂР°С… РѕС‚ РїРѕР·РёС†РёРё, РёРґРµРј РІ РЅРµРµ.
+	--' Если мы дальше чем в 3 метрах от позиции, идем в нее.
 	if self.object:position():distance_to_sqr( self.enemy_last_accessible_position ) > 9 then
 		if self.valid_path == false then
 			self.valid_path = true
@@ -103,20 +106,19 @@ function action_zombie_shoot:execute()
 			self.hit_reaction_end_time = time_global() + 5000
 
 			self:set_state( "raid_fire", nil, self.enemy_last_seen_pos )
-
 		elseif self.hit_reaction_end_time > time_global() then
-			--' РїСЂРѕРґРѕР»Р¶Р°С‚СЊ РёРґС‚Рё Рё СЃС‚СЂРµР»СЏС‚СЊ РІ С‚РѕС‡РєСѓ, РёР· РєРѕС‚РѕСЂРѕР№ Р±С‹Р» РЅР°РЅРµСЃС‘РЅ С…РёС‚
+			--' продолжать идти и стрелять в точку, из которой был нанесён хит
 		else
 			self:set_state( "raid",      nil, self.enemy_last_seen_pos )
 		end
 		self.turn_time = 0
 	else
-		--' РЎС‚РѕРёРј РІ РїРѕР·РёС†РёРё.
+		--' Стоим в позиции.
 		if see then
 			self:set_state( "threat_fire",  be )
 			self.turn_time = 0
 		else
-			--' Р’СЂРµРјСЏ РѕС‚ РІСЂРµРјРµРЅРё РїРѕРІРѕСЂР°С‡РёРІР°РµРј РІ СЃР»СѓС‡Р°Р№РЅРѕРј РЅР°РїСЂР°РІР»РµРЅРёРё, С‚РёРїР° РѕСЃРјР°С‚СЂРёРІР°РµРјСЃСЏ.
+			--' Время от времени поворачиваем в случайном направлении, типа осматриваемся.
 			if self.was_hit then
 				self.was_hit = false
 				self.turn_time = time_global() + math.random( 5000, 7000 )
@@ -145,14 +147,14 @@ function action_zombie_shoot:finalize()
 	self.st.cur_act = nil
 end
 
--- РІС‹Р·С‹РІР°РµС‚СЃСЏ РєР°Рє РґР»СЏ action_zombie_shoot, С‚Р°Рє Рё РґР»СЏ action_zombie_go_to_danger
+-- вызывается как для action_zombie_shoot, так и для action_zombie_go_to_danger
 function action_zombie_shoot:hit_callback( obj, amount, local_direction, who, bone_index )
 	if who == nil then
 		return
 	end
-	if self.st.cur_act == act_shoot then
+	if self.st.cur_act == 1 then
 		local be = self.object and self.object:best_enemy()
-		-- РµСЃР»Рё РїРѕР»СѓС‡РёР»Рё С…РёС‚ РѕС‚ С‚РµРєСѓС‰РµРіРѕ РІСЂР°РіР°, С‚Рѕ РјС‹ Р·РЅР°РµРј, РіРґРµ РѕРЅ
+		-- если получили хит от текущего врага, то мы знаем, где он
 		if be and who:id() == be:id() then
 			self.enemy_last_seen_pos   = be:position()
 			self.enemy_last_seen_vid   = be:level_vertex_id()
@@ -183,17 +185,13 @@ function action_zombie_go_to_danger:initialize()
 	self.bdo_id      = nil
 	self.bdo_vert_id = nil
 	self.last_sent_vert_id = nil
-	self.st.cur_act = act_danger
+	self.st.cur_act = 2
 end
 
 function action_zombie_go_to_danger:set_state( state, be, pos )
-	if state ~= self.last_state then
-		self.t.look_object   = be
-		self.t.look_position = pos
-		state_mgr.set_state( self.object, state, nil, nil, self.t )
-		self.last_state = state
---		printf( "set state !!!!!!!!!!!" )
-	end
+	self.t.look_object   = be
+	self.t.look_position = pos
+	state_mgr.set_state( self.object, state, nil, nil, self.t, {fast_set = true })
 end
 
 function action_zombie_go_to_danger:execute()
@@ -203,9 +201,12 @@ function action_zombie_go_to_danger:execute()
 		self.hit_reaction_end_time = time_global() + 5000
 		self:set_state( "raid_fire", nil, self.enemy_last_seen_pos )
 	elseif self.hit_reaction_end_time > time_global() then
-		-- РїСЂРѕРґРѕР»Р¶Р°С‚СЊ РёРґС‚Рё Рё СЃС‚СЂРµР»СЏС‚СЊ РІ С‚РѕС‡РєСѓ, РёР· РєРѕС‚РѕСЂРѕР№ Р±С‹Р» РЅР°РЅРµСЃС‘РЅ С…РёС‚
+		-- продолжать идти и стрелять в точку, из которой был нанесён хит
 	else
 		local bd  = self.object:best_danger()
+		if not (bd) then
+			return
+		end
 		local bdo = bd:object()
 		if bdo and bd:type() ~= danger_object.grenade then
 			if not self.bdo_id or self.bdo_id ~= bdo:id() then
@@ -214,7 +215,7 @@ function action_zombie_go_to_danger:execute()
 			end
 			if self.bdo_vert_id ~= self.last_sent_vert_id then
 				self.last_sent_vert_id = self.bdo_vert_id
-				utils.send_to_nearest_accessible_vertex( self.object, self.bdo_vert_id )
+				self.bdo_vert_id = utils.send_to_nearest_accessible_vertex( self.object, self.bdo_vert_id )
 			end
 			self:set_state( "raid", nil, bd:position() )
 		else
@@ -228,13 +229,13 @@ function action_zombie_go_to_danger:finalize()
 	self.st.cur_act = nil
 end
 
--- РІС‹Р·С‹РІР°РµС‚СЃСЏ РєР°Рє РґР»СЏ action_zombie_shoot, С‚Р°Рє Рё РґР»СЏ action_zombie_go_to_danger
+-- вызывается как для action_zombie_shoot, так и для action_zombie_go_to_danger
 function action_zombie_go_to_danger:hit_callback( obj, amount, local_direction, who, bone_index )
 	if who == nil then
 		return
 	end
 
-	if self.st.cur_act == act_danger then
+	if self.st.cur_act == 2 then
 		local bd  = self.object:best_danger()
 		if bd then
 			local bdo = bd:object()
@@ -251,20 +252,17 @@ end
 
 --------------------------------------------------------------------------------------------------------------
 
-function add_to_binder( npc, ini, st, planner )
-	local properties  = {}
-
-	properties["state_mgr_logic_active"] 	= xr_evaluators_id.state_mgr + 4
-
-	planner:add_evaluator( xr_evaluators_id.combat_zombied_base, evaluator_combat_zombied( "combat_zombied", db.storage[npc:id()] ) )
+function add_to_binder(npc,ini,scheme,section,st,temp)
+	local manager = npc:motivation_action_manager()
+	manager:add_evaluator( xr_evaluators_id.combat_zombied_base, evaluator_combat_zombied( "combat_zombied", db.storage[npc:id()] ) )
 
 	local action = action_zombie_shoot( "action_zombie_shoot", st )
 	action:add_precondition( world_property( stalker_ids.property_alive,           true  ) )
 	action:add_precondition( world_property( xr_evaluators_id.combat_zombied_base, true  ) )
 	action:add_precondition( world_property( xr_evaluators_id.script_combat,       true  ) )
-	action:add_effect      ( world_property( stalker_ids.property_enemy,           false ) )
-	action:add_effect (world_property(properties["state_mgr_logic_active"], false))
-	planner:add_action( xr_actions_id.combat_zombied_base, action )
+	action:add_effect( world_property( stalker_ids.property_enemy,           false ) )
+	action:add_effect(world_property(xr_evaluators_id.state_mgr + 4, false))
+	manager:add_action( xr_actions_id.combat_zombied_base, action )
 
 	xr_logic.subscribe_action_for_events( npc, st, action )
 
@@ -273,9 +271,9 @@ function add_to_binder( npc, ini, st, planner )
 	action:add_precondition( world_property( xr_evaluators_id.combat_zombied_base, true  ) )
 	action:add_precondition( world_property( stalker_ids.property_enemy,           false ) )
 	action:add_precondition( world_property( stalker_ids.property_danger,          true  ) )
-	action:add_effect      ( world_property( stalker_ids.property_danger,          false ) )
-	action:add_effect (world_property(properties["state_mgr_logic_active"], false))
-	planner:add_action( xr_actions_id.combat_zombied_base + 1, action )
+	action:add_effect( world_property( stalker_ids.property_danger,          false ) )
+	action:add_effect(world_property(xr_evaluators_id.state_mgr + 4, false))
+	manager:add_action( xr_actions_id.combat_zombied_base + 1, action )
 
 	xr_logic.subscribe_action_for_events( npc, st, action )
 end

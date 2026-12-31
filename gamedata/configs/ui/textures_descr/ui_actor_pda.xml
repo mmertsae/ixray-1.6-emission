@@ -173,6 +173,8 @@
 	    <texture id="ui_inGame2_pda_Filtr_arrow_right_t" x="238" y="65" width="30" height="30" />
 	    <texture id="ui_inGame2_pda_Filtr_arrow_right_d" x="238" y="97" width="30" height="30" />
 
+	    <texture id="ui_ingame2_pda_ranking_icon_over"   x="0" y="0" width="0" height="0" />
+		
 	    <texture id="ui_inGame2_pda_ranking_icon_over_lt"   x="0" y="193" width="2" height="2" />
 	    <texture id="ui_inGame2_pda_ranking_icon_over_l"    x="0" y="195" width="2" height="2" />
 	    <texture id="ui_inGame2_pda_ranking_icon_over_lb"   x="0" y="212" width="2" height="2" />
@@ -198,6 +200,14 @@
 	    <texture id="ui_inGame2_pda_line_horizontal_e"      x="304" y="62" width="1" height="1" />
 
 	    <texture id="ui_inGame2_pda_favorite_weapon_background" x="565" y="1" width="393" height="130" />
+		
+		<texture id="ui_inGame2_pda_smallbuttons_new" x="180" y="127" width="213" height="26" />		
+		<texture id="ui_inGame2_pda_connection" x="348" y="72" width="19" height="17" />
+
+	    <!-- <texture id="ui_inGame2_rail_timeline" x="983" y="7" width="14" height="211" /> -->
+	    <texture id="ui_inGame2_rail_timeline" x="983" y="7" width="16" height="214" />
+	    <!-- <texture id="ui_inGame2_rail_timeline_shadow" x="963" y="7" width="17" height="214" /> -->
+	    <texture id="ui_inGame2_thumb_timeline" x="1013" y="7" width="5" height="52" />
 	</file>
 	<file name="ui\PDA_1">
 	    <texture id="test_monster_icon_back_1" x="574" y="319" width="395" height="202" />

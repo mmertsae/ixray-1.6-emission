@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="windows-1251" ?>
 <string_table>
+	<string id="st_ignite_fire">
+		<text>Зажечь ($$ACTION_USE$$)</text>
+	</string>
+	<string id="st_extinguish_fire">
+		<text>Потушить ($$ACTION_USE$$)\nМеню готовки ($$ACTION_CUSTOM3$$)</text>
+	</string>
 	<string id="actor_inventory_box_use">
 		<text>Открыть личный ящик ($$ACTION_USE$$)</text>
 	</string>
@@ -12,6 +18,9 @@
 	<string id="car_character_use">
 		<text>Открыть дверь ($$ACTION_USE$$)</text>
 	</string>
+	<string id="st_use_action_sit">
+		<text>Сесть ($$ACTION_USE$$)</text>
+	</string>
 	<string id="character_use">
 		<text>Говорить ($$ACTION_USE$$)</text>
 	</string>
@@ -19,7 +28,7 @@
 		<text>Обыскать труп ($$ACTION_USE$$)</text>
 	</string>
 	<string id="dead_character_use_or_drag">
-		<text>Обыскать труп ($$ACTION_USE$$)\nТащить труп (SHIFT+$$ACTION_USE$$)</text>
+		<text>Обыскать труп ($$ACTION_USE$$)\nТащить труп (LSHIFT+$$ACTION_USE$$)</text>
 	</string>
 	<string id="general_complete_task">
 		<text>Задание выполнено:</text>
@@ -49,13 +58,40 @@
 		<text>Задание обновлено:</text>
 	</string>
 	<string id="gun_jammed">
-		<text>Оружие заклинило. Нужно перезарядить.</text>
+		<text>Оружие заклинило</text>
+	</string>
+	<string id="gun_broken">
+		<text>Оружие сломано</text>
 	</string>
 	<string id="inventory_box_use">
 		<text>Обыскать ящик ($$ACTION_USE$$)</text>
 	</string>
 	<string id="inventory_item_use">
 		<text>Поднять предмет ($$ACTION_USE$$)</text>
+	</string>
+	<string id="ground_item_take_short">
+		<text>($$ACTION_USE$$) Поднять</text>
+	</string>
+	<string id="ground_item_use">
+		<text>Поднять предмет ($$ACTION_USE$$)\nИспользовать предмет (удерживайте $$ACTION_WPN_NEXT$$)</text>
+	</string>	
+	<string id="ground_item_use_short">
+		<text>($$ACTION_WPN_NEXT$$ удерж.) Применить</text>
+	</string>
+	<string id="ground_item_eat_short">
+		<text>($$ACTION_WPN_NEXT$$ удерж.) Съесть</text>
+	</string>	
+	<string id="ground_item_drink_short">
+		<text>($$ACTION_WPN_NEXT$$ удерж.) Выпить</text>
+	</string>	
+	<string id="ground_weapon_use">
+		<text>Поднять оружие ($$ACTION_USE$$)</text>
+	</string>	
+	<string id="ground_unload_weapon">
+		<text>Поднять оружие ($$ACTION_USE$$)\nРазрядить оружие (удерживайте $$ACTION_WPN_NEXT$$)</text>
+	</string>
+	<string id="ground_unload_weapon_short">
+		<text>($$ACTION_WPN_NEXT$$ удерж.) Разрядить</text>
 	</string>
 	<string id="jup_b10_ufo_searching_tips">
 		<text>Обыскать летательный аппарат ($$ACTION_USE$$)</text>
@@ -88,7 +124,7 @@
 		<text>Подавитель агрессии «Радуга»\nмакет внешнего излучательного комплекса\nмасштаб 1:20</text>
 	</string>
 	<string id="pas_b400_tip_switcher">
-		<text>Включить рубильник ($$ACTION_USE$$)</text>
+		<text>Отключить питание ($$ACTION_USE$$)</text>
 	</string>
 	<string id="pri_a18_use_idol">
 		<text>Осмотреть конструкцию ($$ACTION_USE$$)</text>
@@ -109,76 +145,16 @@
 		<text>Спать</text>
 	</string>
 	<string id="sleep_warning_all_pleasures">
-		<text>Вы не можете спать! У Вас опасное кровотечение и высокий уровень облучённости организма. Используйте медикаменты или обратитесь к медику.</text>
+		<text>Вы не можете спать! У Вас опасное кровотечение и высокий уровень облучённости организма. Используйте медикаменты или обратитесь к врачу.</text>
 	</string>
 	<string id="sleep_warning_bleeding">
-		<text>Вы не можете спать! У Вас опасное кровотечение. Используйте медикаменты или обратитесь к медику.</text>
+		<text>Вы не можете спать! У Вас опасное кровотечение. Используйте медикаменты или обратитесь к врачу.</text>
 	</string>
 	<string id="sleep_warning_radiation">
-		<text>Вы не можете спать! У Вас высокий уровень облучённости организма. Используйте медикаменты или обратитесь к медику.</text>
+		<text>Вы не можете спать! У Вас высокий уровень облучённости организма. Используйте медикаменты или обратитесь к врачу.</text>
 	</string>
 	<string id="sleep_zone_tip">
 		<text>Спать ($$ACTION_USE$$)</text>
-	</string>
-	<string id="st_ach_balance_advocate">
-		<text>Получено достижение «Сторонник равновесия».</text>
-	</string>
-	<string id="st_ach_battle_systems_master">
-		<text>Получено достижение «Мастер боевых систем».</text>
-	</string>
-	<string id="st_ach_detective">
-		<text>Получено достижение «Сыщик».</text>
-	</string>
-	<string id="st_ach_diplomat">
-		<text>Получено достижение «Дипломат».</text>
-	</string>
-	<string id="st_ach_friend_of_duty">
-		<text>Получено достижение «Друг «Долга».</text>
-	</string>
-	<string id="st_ach_friend_of_freedom">
-		<text>Получено достижение «Друг «Свободы».</text>
-	</string>
-	<string id="st_ach_friend_of_stalkers">
-		<text>Получено достижение «Друг сталкеров».</text>
-	</string>
-	<string id="st_ach_herald_of_justice">
-		<text>Получено достижение «Гонец правосудия».</text>
-	</string>
-	<string id="st_ach_high_tech_master">
-		<text>Получено достижение «Мастер высоких технологий».</text>
-	</string>
-	<string id="st_ach_information_dealer">
-		<text>Получено достижение «Торговец информацией».</text>
-	</string>
-	<string id="st_ach_keeper_of_secrets">
-		<text>Получено достижение «Хранитель тайн».</text>
-	</string>
-	<string id="st_ach_kingpin">
-		<text>Получено достижение «Авторитет».</text>
-	</string>
-	<string id="st_ach_leader">
-		<text>Получено достижение «Лидер».</text>
-	</string>
-	<string id="st_ach_mutant_hunter">
-		<text>Получено достижение «Охотник на мутантов».</text>
-	</string>
-	<string id="st_ach_one_of_the_lads">
-		<text>Получено достижение «Свой парень».</text>
-	</string>
-	<string id="st_ach_pioneer">
-		<text>Получено достижение «Первооткрыватель».</text>
-	</string>
-	<string id="st_ach_research_man">
-		<text>Получено достижение «Научный сотрудник».</text>
-	</string>
-	<string id="st_ach_seeker">
-		<text>Получено достижение «Искатель».</text>
-	</string>
-	<string id="st_ach_skilled_stalker">
-		<text>Получено достижение «Опытный сталкер».</text>
-	</string>
-	<string id="st_ach_wealthy">
-		<text>Получено достижение «Состоятельный клиент».</text>
 	</string>
 	<string id="st_autosave">
 		<text>Автосохранение...</text>
@@ -211,8 +187,41 @@
 		<text>Готовы ли Вы покинуть Зону? Обратного пути не будет.</text>
 	</string>
 	<string id="st_game_over">
-		<text>Игра окончена.</text>
+		<text>Убило мужика...</text>
 	</string>
+	<string id="st_game_over_random">
+		<text>%s</text>
+	</string>
+	<string id="st_game_over_1">
+		<text>Убило мужика...</text>
+	</string>
+	<string id="st_game_over_2">
+		<text>Помянем мужика...</text>
+	</string>
+	<string id="st_game_over_3">
+		<text>Не повезло...</text>
+	</string>
+	<string id="st_game_over_4">
+		<text>Ушёл, но не забыт...</text>
+	</string>
+	<string id="st_game_over_5">
+		<text>Никто не вечен...</text>
+	</string>
+	<string id="st_game_over_6">
+		<text>Земля пухом...</text>
+	</string>
+	<string id="st_game_over_7">
+		<text>Увы...</text>
+	</string>
+	<string id="st_game_over_8">
+		<text>Ушел в закат...</text>
+	</string>
+	<string id="st_game_over_9">
+		<text>Не долго продержался...</text>
+	</string>
+	<string id="st_game_over_10">
+		<text>Пизда рулю...</text>
+	</string>	
 	<string id="st_game_over_press_jump">
 		<text>Нажмите ($$ACTION_JUMP$$) для выхода в главное меню</text>
 	</string>
@@ -229,7 +238,8 @@
 		<text>Необходимо дождаться герметизации шлюза</text>
 	</string>
 	<string id="st_lx8_button_press_true">
-		<text>Доступ разрешён</text>
+		<!-- <text>Доступ разрешён</text> -->
+		<text>Закрыть гермодверь ($$ACTION_USE$$)</text>
 	</string>
 	<string id="st_lx8_lift_button">
 		<text>Подняться на лифте ($$ACTION_USE$$)</text>
@@ -239,6 +249,9 @@
 	</string>
 	<string id="st_psy_danger">
 		<text>Критический уровень пси-излучения. Немедленно покиньте опасную зону.</text>
+	</string>
+	<string id="st_helmet_countdown">
+		<text>Защита отключена</text>
 	</string>
 	<string id="st_radiation_danger">
 		<text>Опасный уровень радиации. Для прохода необходима защита.</text>
@@ -252,8 +265,11 @@
 	<string id="st_sleep_hours">
 		<text>ч</text>
 	</string>
+	<string id="st_bino_dist">
+		<text>м</text>
+	</string>
 	<string id="st_tip">
-		<text>Сообщение</text>
+		<text>Сообщение:</text>
 	</string>
 	<string id="tip_door_blocked">
 		<text>Дверь заблокирована</text>
@@ -280,7 +296,8 @@
 		<text>Ворота заблокированы</text>
 	</string>
 	<string id="tip_need_access_card">
-		<text>Воспользоватся картой доступа ($$ACTION_USE$$)</text>
+		<!-- <text>Воспользоваться картой доступа ($$ACTION_USE$$)</text> -->
+		<text>Открыть гермодверь ($$ACTION_USE$$)</text>
 	</string>
 	<string id="tip_no_access_card">
 		<text>Необходима карта доступа</text>
@@ -291,6 +308,9 @@
 	<string id="ui_st_mp_experience_grow">
 		<text>-</text>
 	</string>
+	<!-- <string id="ui_st_mp_create"> -->
+		<!-- <text>Создать</text> -->
+	<!-- </string> -->
 	<string id="zat_b12_conteiner_full_locked">
 		<text>Контейнер закрыт - необходимы два ключа</text>
 	</string>
@@ -327,9 +347,9 @@
 	<string id="st_surge_while_asleep">
 		<text>В Зоне недавно произошёл выброс.</text>
 	</string>
-	<string id="st_ach_marked_by_zone">
-		<text>Получено достижение «Отмеченный Зоной»</text>
-	</string>
+	<string id="st_storm_while_asleep">
+		<text>В Зоне недавно произошёл пси-шторм.</text>
+	</string>	
 	<string id="st_mutant_hunter_news">
 		<text>За уничтожение опасных мутантов в личный ящик на «Янове» помещены боеприпасы.</text>
 	</string>
@@ -342,7 +362,145 @@
 	<string id="st_found_new_treasure">
 		<text>Получены координаты тайника</text>
 	</string>
+	<string id="st_found_on_location">
+		<text>На локации:</text>
+	</string>
+	<string id="st_found_all">
+		<text>Всего найдено:</text>
+	</string>
 	<string id="st_press_any_key">
 		<text>Нажмите любую клавишу для перехода к игре</text>
 	</string>
+	<string id="tips_rad_switcher_press">
+		<text>Отключить Выжигатель Мозгов ($$ACTION_USE$$)</text>
+	</string>
+	<string id="st_make_a_wish">
+		<text>Загадать желание ($$ACTION_USE$$)</text>
+	</string>
+    <string id="st_lx18_pda">
+		<text>Ознакомиться с записью в КПК</text>
+	</string>
+	<string id="dar_poltergeist_hold_the_door">
+		<text>Что-то держит дверь.</text>
+	</string>
+	<string id="st_labx18_pass_to_1st_door">
+		<text>Отлично, коллега. Я рад, что Вы получили 2-й уровень доступа. Наконец-то Вы узнаете, что происходит в нашей лаборатории. Ваш код доступа: 1243. Заведующий лабораторией X-18 Петр Ильич Калугин.</text>
+	</string>
+	<string id="st_labx18_pass_to_2nd_door">
+	<text>Уважаемый коллега, позвольте мне напомнить Вам, что, начиная с завтрашнего дня, Вы должны осматривать контейнеры в центральной лаборатории через каждые два часа. Сообщать обо всем непосредственно мне. Код доступа для центральной лаборатории: 9524. Заведующий лабораторией X-18 Петр Ильич Калугин.</text>
+	</string>
+	<string id="st_yan_saharov_message">
+		<text>Молодой человек, мне с трудом верится в это. Согласно показаниям приборов, Вы сумели проникнуть внутрь! Раз уж представилась такая возможность - попробуйте отключить установку в лаборатории, чтобы мы смогли её исследовать. Вы не представляете, насколько это может быть важно для науки!</text>
+	</string>
+	<string id="st_yan_saharov_message_2">
+		<text>Послушайте, этот прототип не защитит Вас от мощного пси-воздействия. Я ожидал чего-то подобного, поэтому каждый раз при попадании в мощное пси-поле активируется таймер. По истечении установленного времени защитные функции устройства автоматически отключаются. Так что будьте осторожны и следите за временем.</text>
+	</string>
+	<string id="st_yan_saharov_message_3">
+		<text>Отличная работа, молодой человек. Установка отключена, и Вы живы. Удивительно, но факт!\n(Ваши отношения с учёными улучшились).</text>
+	</string>
+	<string id="tips_warlab_switcher_press">
+		<text>Выключить Генераторы ($$ACTION_USE$$)</text>
+	</string>
+	<string id="tip_door_coded">
+		<text>Закрыто на кодовый замок</text>
+	</string>
+	<string id="tip_door_decode">
+		<text>Нажмите ($$ACTION_USE$$) для взлома кода</text>
+	</string>
+	<string id="tip_door_decoding">
+		<text>Подбор пароля пошёл...</text>
+	</string>
+		<string id="bar_arena_actor_afraid">
+		<text>Бой отменён! Претендент струсил и вообще не вышел на бой!</text>
+	</string>
+	<string id="bar_arena_fight_10">
+		<text>Прошло 10 секунд!</text>
+	</string>
+	<string id="bar_arena_fight_20">
+		<text>Прошло 20 секунд!</text>
+	</string>
+	<string id="bar_arena_fight_30">
+		<text>Прошло 30 секунд!</text>
+	</string>
+	<string id="bar_arena_fight_40">
+		<text>Прошло 40 секунд!</text>
+	</string>
+	<string id="bar_arena_fight_50">
+		<text>Прошло 50 секунд!</text>
+	</string>
+	<string id="bar_arena_fight_60">
+		<text>Прошла минута!</text>
+	</string>
+	<string id="bar_arena_fight_70">
+		<text>Прошла минута и 10 секунд!</text>
+	</string>
+	<string id="bar_arena_fight_80">
+		<text>Прошла минута и 20 секунд!</text>
+	</string>
+	<string id="bar_arena_fight_90">
+		<text>Прошло полторы минуты!</text>
+	</string>
+	<string id="bar_arena_fight_begin">
+		<text>Бой!</text>
+	</string>
+	<string id="bar_arena_fight_bloodsucker">
+		<text>Внимание! Внимание! Новый бой на нашей Арене! В левом углу - самый страшный кошмар Зоны, вечно голодный кровосос! А в правом углу... Человек? Да, это человек! Ваши аплодисменты, пожалуйста!</text>
+	</string>
+	<string id="bar_arena_fight_burer">
+		<text>Внимание! Внимание! Новый бой на нашей Арене! В левом углу - сгибатель ложек и мастер кунг-фу, собственно - бюрер! А в правом углу - человек, постоянно находящийся в поиске!</text>
+	</string>
+	<string id="bar_arena_fight_dead">
+		<text>Таким образом, претендент был убит! Вот это сюрприз!</text>
+	</string>
+	<string id="bar_arena_fight_lose">
+		<text>Хорошо! Претендент убил своего противника, но он не сумел сделать это вовремя. Он проигрывает бой!</text>
+	</string>
+	<string id="bar_arena_fight_pseudodog">
+		<text>Внимание! Внимание! На Арене вот-вот начнётся новый бой! В левом углу -  белое и пушистое порождение этого ада... псевдособака! А в правом углу - он пришел из ниоткуда, человек без прошлого и будущего!</text>
+	</string>
+	<string id="bar_arena_fight_savage">
+		<text>Внимание! Внимание! На Арене вот-вот начнётся новый бой! В левом углу - вы его знаете, вы любите его, а он ненавидит вас! Это Зверь! А в правом углу - живой и здоровый, по крайней мере, на данный момент - наш претендент!</text>
+	</string>
+	<string id="bar_arena_fight_snork">
+		<text>Внимание! Внимание! Новый бой на Арене! В левом углу - мастер боевых искусств и специалист по здоровому питанию - снорк! И в правом углу - человек без прошлого и будущего!</text>
+	</string>
+	<string id="bar_arena_fight_timeout">
+		<text>Время истекло! Претендент проиграл, но он всё ещё борется за свою жизнь!</text>
+	</string>
+	<string id="bar_arena_fight_victory">
+		<text>Претендент убил своего противника вовремя! Он выигрывает!</text>
+	</string>
+	<string id="st_death_count">
+		<text>Вы умерли %s-й раз.</text>
+	</string>
+	
+	<string id="st_screen_kick">
+		<text>Пнуть (F или $$ACTION_CUSTOM4$$)</text>
+	</string>
+	<string id="st_screen_field_dress">
+		<text>Взять трофеи ($$ACTION_USE$$)</text>
+	</string>
+	<string id="st_nobody_left_to_replace">
+		<text>Нет замены.</text>
+	</string>
+
+	<string id="st_nothing_useful">
+		<text>Ничего полезного</text>
+	</string>
+	
+	<string id="st_relations_increased">
+		<text>Ваши отношения с группировкой %s улучшены.</text>
+	</string>
+	<string id="st_hold_breath_msg">
+		<text>Задержка дыхания</text>
+	</string>
+	<string id="st_cur_time">
+		<text>Сейчас:</text>
+	</string>	
+	<string id="st_cur_sleep_hours">
+		<text>Сон:</text>
+	</string>
+	<string id="st_after_sleep_hours">
+		<text>Подъём:</text>
+	</string>	
 </string_table>

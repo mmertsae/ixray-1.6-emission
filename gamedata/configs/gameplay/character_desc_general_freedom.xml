@@ -1,0 +1,1568 @@
+    <!-- 														 -->
+    <!-- 						Freedom 				  		 -->
+    <!-- 														 -->
+    <!--  freedom novice  -->
+    <specific_character id="sim_default_freedom_0_default_0" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_nov</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_0</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="0" max="2999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="500" max="1000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_0</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_1.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_0_default_1" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_1</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_0</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="0" max="2999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="500" max="1000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom1a</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_1.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_0_default_2" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_1</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_0</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="0" max="2999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="500" max="1000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_1</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_1.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_0_default_3" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_0</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="0" max="2999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="500" max="1000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2_mask</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_1.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_0_default_4" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_0</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="0" max="2999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="500" max="1000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a_mask</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_1.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_0_default_5" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_0</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="0" max="2999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="500" max="1000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2b_mask</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_1.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_0_default_6" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_1</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_0</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="0" max="2999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="500" max="1000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom1a</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_1.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_0_default_7" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_0</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="0" max="2999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="500" max="1000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2_mas2</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_1.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_0_default_8" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_0</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="0" max="2999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="500" max="1000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a_mas2</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_1.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_0_default_9" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_0</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="0" max="2999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="500" max="1000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2b_mas2</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_1.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_0_default_10" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_bala</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_0</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="0" max="2999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="500" max="1000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2_mas4</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_1.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_0_default_11" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_bala</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_0</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="0" max="2999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="500" max="1000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a_mas4</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_1.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_0_default_12" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_bala</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_0</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="0" max="2999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="500" max="1000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2b_mas4</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_1.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <!--  freedom expirienced  -->
+    <specific_character id="sim_default_freedom_1_default_0" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_1</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_1</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_1" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_1</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom1a</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_2" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2_mask</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_3" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a_mask</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_4" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_5" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_6" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2b</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_7" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2b_mask</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_8" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_2_old</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2_old</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_9" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_2_old</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a_old</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_10" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_2_old</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2b_old</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_11" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2_mas2</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_12" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2_mas3</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_13" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a_mas2</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_14" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a_mas3</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_15" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2b_mas2</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_16" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2b_mas3</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_17" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_bala</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a_mas4</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_18" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_bala</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2b_mas4</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_1_default_19" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_bala</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_1</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="3000" max="9999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1000" max="2000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2_mas4</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_2.ltx"
+        [spawn] \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <!--  freedom expirienced 2  -->    
+    <specific_character id="sim_default_freedom_2_default_0" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_1" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2_mask</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_2" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_02\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a_mask</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_3" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_4" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2b</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_5" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_0</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_free_0</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_6" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_0g</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_free0a</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_7" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_2_old</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2_old</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_8" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_2_old</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a_old</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_9" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_2_old</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2b_old</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_10" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2_mas3</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_11" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_02\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a_mas3</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_12" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_2_mask</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_02\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2b_mas3</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_13" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_bala</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_01\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_2_mas4</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_14" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_bala</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_02\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2a_mas4</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_2_default_15" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_bala</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_2</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_02\freedom\</snd_config>
+    <rank min="6000" max="14999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="1500" max="2500" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom2b_mas4</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_3.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_2.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <!--  freedom veteran  -->
+    <specific_character id="sim_default_freedom_3_default_0" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_5</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_3</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="10000" max="20999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="2500" max="5000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_5</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_4.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_3.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_3_default_1" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_5_alt</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_3</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="10000" max="20999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="2500" max="5000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom5a</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_4.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_3.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_3_default_2" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_3</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_3</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_02\freedom\</snd_config>
+    <rank min="10000" max="20999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="2500" max="5000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_3</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_4.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_3.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_3_default_3" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_3</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_3</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_02\freedom\</snd_config>
+    <rank min="10000" max="20999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="2500" max="5000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom3a</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_4.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_3.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_3_default_4" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_0</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_3</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="10000" max="20999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="2500" max="5000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_free_0</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_4.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_3.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_3_default_5" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_5_alt</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_3</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="10000" max="20999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="2500" max="5000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom5b</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_4.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_3.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_3_default_6" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_0g</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_3</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="10000" max="20999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="2500" max="5000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_free0a</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_4.ltx"
+        [spawn] \n
+#include "gameplay\character_items_2.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_3.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    
+    <!--  freedom master  -->
+    <specific_character id="sim_default_freedom_4_default_0" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_3</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_4</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="21000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="5000" max="10000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_3</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_5.ltx"
+        [spawn] \n
+#include "gameplay\character_items_3.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_4_default_1" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_0</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_4</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_02\freedom\</snd_config>
+    <rank min="21000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="5000" max="10000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_free_0</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_5.ltx"
+        [spawn] \n
+#include "gameplay\character_items_3.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_4_default_2" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_4</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_4</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="21000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="5000" max="10000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_4</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_5.ltx"
+        [spawn] \n
+#include "gameplay\character_items_3.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_4_default_3" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_4_alt</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_4</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="21000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="5000" max="10000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom4a</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_5.ltx"
+        [spawn] \n
+#include "gameplay\character_items_3.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_4_default_4" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_4_alt</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_4</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="21000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="5000" max="10000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom4b</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_5.ltx"
+        [spawn] \n
+#include "gameplay\character_items_3.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_4_default_5" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_5</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_4</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="21000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="5000" max="10000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom_5</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_5.ltx"
+        [spawn] \n
+#include "gameplay\character_items_3.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_4_default_6" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_freedom_0g</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_4</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="21000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="5000" max="10000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_free0a</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_5.ltx"
+        [spawn] \n
+#include "gameplay\character_items_3.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_4_default_7" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_5_alt</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_4</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="21000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="5000" max="10000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom5a</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_5.ltx"
+        [spawn] \n
+#include "gameplay\character_items_3.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_4_default_8" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_5_alt</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_4</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="21000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="5000" max="10000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom5b</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_5.ltx"
+        [spawn] \n
+#include "gameplay\character_items_3.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>
+    
+    <specific_character id="sim_default_freedom_4_default_9" team_default="1">
+    <name>GENERATE_NAME_stalker</name>
+    <icon>ui_inGame2_Freedom_3</icon>
+    <map_icon x="1" y="0" />
+    <bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+    <class>sim_default_freedom_4</class>
+    <community>freedom</community> <terrain_sect>stalker_terrain</terrain_sect>
+    <snd_config>characters_voice\human_03\freedom\</snd_config>
+    <rank min="21000" max="27999"/>
+    <reputation min="-2250" max="2250"/>
+    <money min="5000" max="10000" infinitive="0" />
+    <visual>actors\stalker_freedom\stalker_freedom3a</visual>
+    <supplies>
+#include "gameplay\loadouts\freedom_tier_5.ltx"
+        [spawn] \n
+#include "gameplay\character_items_3.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+#include "gameplay\character_drugs_sci.xml"
+
+    </supplies>
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+    </specific_character>

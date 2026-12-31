@@ -4,13 +4,13 @@
 		<text>PDA</text>
 	</string>
 	<string id="kb_alife_command">
-		<text>Order to attack</text>
+		<text>Command to attack</text>
 	</string>
 	<string id="kb_always_run">
-		<text>Walk</text>
+		<text>Step</text>
 	</string>
 	<string id="kb_artefact">
-		<text>Artifact</text>
+		<text>Binoculars</text>
 	</string>
 	<string id="kb_backward">
 		<text>Back</text>
@@ -19,19 +19,19 @@
 		<text>Binoculars</text>
 	</string>
 	<string id="kb_buy_menu">
-		<text>Buy menu</text>
+		<text>Purchase menu</text>
 	</string>
 	<string id="kb_chat">
 		<text>Chat</text>
 	</string>
 	<string id="kb_chat_team">
-		<text>Team Chat</text>
+		<text>Team chat</text>
 	</string>
 	<string id="kb_console">
 		<text>Console</text>
 	</string>
 	<string id="kb_contacts">
-		<text>Contacts in PDA</text>
+		<text>PDA contacts</text>
 	</string>
 	<string id="kb_crouch">
 		<text>Crouch</text>
@@ -52,20 +52,23 @@
 		<text>Fire</text>
 	</string>
 	<string id="kb_firemode_next">
-		<text>Next firing mode</text>
+		<text>Next fire mode</text>
 	</string>
 	<string id="kb_firemode_prev">
-		<text>Previous firing mode</text>
+		<text>Previous fire mode</text>
 	</string>
 	<string id="kb_forward">
 		<text>Forward</text>
 	</string>
 	<string id="kb_func">
-		<text>Underbarrel grenade launcher</text>
+		<text>Underbarrel</text>
 	</string>
 	<string id="kb_grp_common">
 		<text>General</text>
 	</string>
+	<string id="kb_grp_interface">
+		<text>Interface</text>
+	</string>	
 	<string id="kb_grp_direction">
 		<text>Direction</text>
 	</string>
@@ -79,7 +82,7 @@
 		<text>Multiplayer</text>
 	</string>
 	<string id="kb_grp_weapons">
-		<text>Weapon</text>
+		<text>Weapons</text>
 	</string>
 	<string id="kb_inventory">
 		<text>Backpack</text>
@@ -97,10 +100,10 @@
 		<text>Strafe left</text>
 	</string>
 	<string id="kb_map">
-		<text>Map in PDA</text>
+		<text>PDA map</text>
 	</string>
 	<string id="kb_next_slot">
-		<text>Weapon in next slot</text>
+		<text>Next slot weapon</text>
 	</string>
 	<string id="kb_night_vision">
 		<text>Night vision device</text>
@@ -112,10 +115,10 @@
 		<text>PDA</text>
 	</string>
 	<string id="kb_prev_slot">
-		<text>Weapon in previous slot</text>
+		<text>Previous slot weapon</text>
 	</string>
 	<string id="kb_quit">
-		<text>Back</text>
+		<text>Quit</text>
 	</string>
 	<string id="kb_reload">
 		<text>Reload</text>
@@ -132,9 +135,9 @@
 	<string id="kb_right_strafe">
 		<text>Strafe right</text>
 	</string>
-	<string id="kb_scores">
-		<text>Points</text>
-	</string>
+	<!-- <string id="kb_scores"> -->
+		<!-- <text>Scores</text> -->
+	<!-- </string> -->
 	<string id="kb_screenshot">
 		<text>Screenshot</text>
 	</string>
@@ -142,7 +145,7 @@
 		<text>Model selection menu</text>
 	</string>
 	<string id="kb_sprint">
-		<text>Run</text>
+		<text>Sprint</text>
 	</string>
 	<string id="kb_team_menu">
 		<text>Team selection menu</text>
@@ -151,7 +154,7 @@
 		<text>Flashlight</text>
 	</string>
 	<string id="kb_turn_engine">
-		<text>Activate</text>
+		<text>Turn on</text>
 	</string>
 	<string id="kb_up">
 		<text>Up</text>
@@ -160,10 +163,10 @@
 		<text>Use</text>
 	</string>
 	<string id="kb_use_bandage">
-		<text>Quick bandage</text>
+		<text>Quick use bandage</text>
 	</string>
 	<string id="kb_use_medkit">
-		<text>Quick medkit</text>
+		<text>Quick use medkit</text>
 	</string>
 	<string id="kb_vote_begin">
 		<text>Start vote</text>
@@ -172,28 +175,28 @@
 		<text>Vote</text>
 	</string>
 	<string id="kb_vote_no">
-		<text>Vote “No”</text>
+		<text>Vote "No"</text>
 	</string>
 	<string id="kb_vote_yes">
-		<text>Vote "Yes”</text>
+		<text>Vote "Yes"</text>
 	</string>
 	<string id="kb_weapon1">
-		<text>Melee weapon</text>
+		<text>Knife</text>
 	</string>
 	<string id="kb_weapon2">
-		<text>Secondary weapon</text>
+		<text>Primary weapon 1</text>
 	</string>
 	<string id="kb_weapon3">
-		<text>Primary weapon</text>
+		<text>Primary weapon 2</text>
 	</string>
 	<string id="kb_weapon4">
-		<text>Grenades</text>
+		<text>Grenade</text>
 	</string>
 	<string id="kb_weapon5">
 		<text>Binoculars</text>
 	</string>
 	<string id="kb_weapon6">
-		<text>Bolts</text>
+		<text>Bolt</text>
 	</string>
 	<string id="kb_wpn_next">
 		<text>Change ammo type</text>
@@ -201,8 +204,23 @@
 	<string id="kb_wpn_prev">
 		<text>Previous weapon of this type</text>
 	</string>
+	<string id="kb_fastknife">
+		<text>Quick knife strike</text>
+	</string>	
+	<string id="kb_fastgrenade">
+		<text>Grenade throw</text>
+	</string>
+	<string id="kb_aim_mode">
+		<text>Alternative aiming</text>
+	</string>
+	<string id="kb_clear_gasmask">
+		<text>Wipe mask</text>
+	</string>
+	<string id="kb_breath_hold">
+		<text>Breath holding</text>
+	</string>	
 	<string id="kb_zoom">
-		<text>Zoom</text>
+		<text>Zoom in</text>
 	</string>
 	<string id="speech_menu_group">
 		<text>Voice messages (1)</text>
@@ -211,30 +229,90 @@
 		<text>Voice messages (2)</text>
 	</string>
 	<string id="kb_quick_use_1">
-		<text>Quick Access Slot 1</text>
+		<text>Quick access slot 1</text>
 	</string>
 	<string id="kb_quick_use_2">
-		<text>Quick Access Slot 2</text>
+		<text>Quick access slot 2</text>
 	</string>
 	<string id="kb_quick_use_3">
-		<text>Quick Access Slot 3</text>
+		<text>Quick access slot 3</text>
 	</string>
 	<string id="kb_quick_use_4">
-		<text>Quick Access Slot 4</text>
+		<text>Quick access slot 4</text>
 	</string>
-	<string id="kb_mouse_left">
-		<text>LMB</text>
+	<string id="kb_cam_1">
+		<text>First-person view</text>
 	</string>
-	<string id="kb_mouse_right">
-		<text>RMB</text>
+	<string id="kb_cam_3">
+		<text>Third-person view</text>
 	</string>
-	<string id="kb_mouse_middle">
-		<text>MMB</text>
+	<string id="kb_cam_autoaim">
+		<text>Third-person auto aim</text>
 	</string>
-	<string id="kb_mouse_4">
-		<text>Mouse 4</text>
+	<string id="kb_cam_zoom_in">
+		<text>Zoom in camera</text>
 	</string>
-	<string id="kb_mouse_5">
-		<text>Mouse 5</text>
+	<string id="kb_cam_zoom_out">
+		<text>Zoom out camera</text>
 	</string>
+	<string id="kb_custom1">
+		<text>Companions: combat mode</text>
+	</string>
+	<string id="kb_custom2">
+		<text>Companions: movement</text>
+	</string>
+	<string id="kb_custom3">
+		<text>Companions: move to point</text>
+	</string>
+	<string id="kb_custom5">
+		<text>Companions: scavenging</text>
+	</string>
+	<string id="kb_custom6">
+		<text>Map</text>
+	</string>
+	<string id="kb_custom7">
+		<text>Relations</text>
+	</string>
+	<string id="kb_custom8">
+		<text>Contacts</text>
+	</string>
+	<string id="kb_custom9">
+		<text>Statistics</text>
+	</string>
+	<string id="kb_custom10">
+		<text>Backpack drop (RBS)</text>
+	</string>
+	<string id="kb_custom11">
+		<text>Teammates menu</text>
+	</string>
+	<string id="kb_custom12">
+		<text>Toggle minimap</text>
+	</string>
+	<string id="kb_custom13">
+		<text>Toggle interface</text>
+	</string>
+	<string id="kb_scope_night_vis">
+		<text>Night vision in scope</text>
+	</string>
+	<string id="kb_scores">
+		<text>Current task</text>
+	</string>
+	<string id="kb_fastbolt">
+		<text>Bolt throw</text>
+	</string>
+	<string id="kb_wheel_grenade">
+		<text>Grenade selection menu</text>
+	</string>
+	<string id="kb_custom15">
+		<text>PDA logs</text>
+	</string>	
+	<string id="kb_custom14">
+		<text>Unload All Weapons</text>
+	</string>
+	<string id="kb_det_zoom">
+		<text>Screen zoom on "Svarog"</text>
+	</string>	
+	<string id="kb_custom4">
+		<text>Companions: stealth</text>
+	</string>	
 </string_table>

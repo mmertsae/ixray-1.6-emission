@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<!-- FIND ARTEFACT FOR BARMAN TASK -->
+	<string id="bar_visitors_barman_stalker_trader_task_1_name">
+		<text>Найти артефакт %s для Бармена</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_1_text">
+		<text>Нужно найти артефакт %s для Бармена.</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_1_about">
+		<text>Есть заказ на артефакт. Возьмёшься за работу, сталкер?</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_1_fetch_about">
+		<text>%c[ui_8]Есть заказ на артефакт %c[ui_orange]%s%c[ui_8]. Сможешь достать? Заказ важный, поэтому ты не единственный, кто отправится на поиски, но награда только одна. Не подумай что я тебе не доверяю или хитрю, сам ведь знаешь, что не все охотники за артефактами из аномалий живыми выбираются.</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_1_fetch_finish">
+		<text>Отличная работа. Вот твоё вознаграждение.</text>
+	</string>
+
+	<!-- ASSASSINATE MERC OR MILITARY FOR BARMAN TASK -->
+	<string id="bar_visitors_barman_stalker_trader_task_2_name">
+		<text>Убить охотника за головами для Бармена</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_2_text">
+		<text>Бармен просит устранить одного сталкера.</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_2_about">
+		<text>%c[ui_8]Один хороший сталкер попал в неприятности. За его голову назначили награду, и теперь он боится за пределы Бара нос сунуть. Мне нужен человек, способный убедить охотника за головами оставить парня в покое, если ты понимаешь, о чём я. Это может быть нелегко, но я обещаю хорошо заплатить. Возьмёшься?</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_2_finish">
+		<text>Отлично. Вот твоя награда.</text>
+	</string>
+
+	<!-- HEAD HUNTING FOR BARMAN TASK -->
+	<string id="bar_visitors_barman_stalker_trader_task_3_name">
+		<text>Охота на «волков» для Бармена</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_3_text">
+		<text>%s с убитых для Бармена.</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_3_about">
+		<text>Расправиться с бойцами группировки, которая терроризирует сталкеров, и принести нашивки в качестве доказательства.</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_3_fetch_about">
+		<text>%c[ui_8]У местных сталкеров много проблем с бандитскими бандами и группами наёмников на прилегающих к Бару территориях - грабят и убивают моих клиентов. А это, как ты понимаешь, плохо для бизнеса, для моего бизнеса. Я предлагаю достойную награду тем, кто внесёт вклад в сокращение количества этих подонков. %c[ui_orange]%s%c[ui_8] с убитых будет свидетельствовать о хорошо проделанной работе.</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_3_fetch_finish">
+		<text>Молодец, сталкер! Одним десятком подонков стало меньше.</text>
+	</string>
+
+
+	<!-- ASSAULT FREEDOM OR MONOLITH TERRITORY FOR DUTY LEADER TASK -->
+	<string id="bar_dolg_leader_task_1_name">
+		<text>Захватить территорию для Воронина</text>
+	</string>
+	<string id="bar_dolg_leader_task_1_text">
+		<text>Необходимо захватить лагерь и доложить о выполнении Воронину.</text>
+	</string>
+	<string id="bar_dolg_leader_task_1_about">
+		<text>%c[ui_8]Анархисты и фанатики, которые нынче активизировались, всё чаще занимают лагеря, представляющие для нас интерес. Один из них тебе нужно взять под наш контроль. Задание непростое. Если готов приступить, я отмечу координаты на твоей карте.</text>
+	</string>
+	<string id="bar_dolg_leader_task_1_finish">
+		<text>Выполнил работу? Молодец боец!</text>
+	</string>
+
+	<!-- ASSAULT BANDIT OR MERC TERRITORY FOR DUTY LEADER TASK -->
+	<string id="bar_dolg_leader_task_2_name">
+		<text>Уничтожить лагерь для Воронина</text>
+	</string>
+	<string id="bar_dolg_leader_task_2_text">
+		<text>Необходимо устранить территориальную угрозу и доложить о выполнении Воронину.</text>
+	</string>
+	<string id="bar_dolg_leader_task_2_about">
+		<text>%c[ui_8]Патрульные сообщили о скоплении неприятеля на подступах к нашей базе - а такое нам совсем ни к чему. Твоя задача - уничтожить все враждебные элементы и доложить о выполнении.</text>
+	</string>
+	<string id="bar_dolg_leader_task_2_finish">
+		<text>Задача выполнена? Молодец!</text>
+	</string>
+
+	<!-- HEAD HUNTING FOR DUTY LEADER TASK -->
+	<string id="bar_dolg_leader_task_3_name">
+		<text>Кровная вражда</text>
+	</string>
+	<string id="bar_dolg_leader_task_3_text">
+		<text>%s с убитых сталкеров группировки «Свобода» для Петренко.</text>
+	</string>
+	<string id="bar_dolg_leader_task_3_about">
+		<text>Расправится со сталкерами группировки «Свобода» и принести нашивки в качестве доказательства.</text>
+	</string>
+	<string id="bar_dolg_leader_task_3_fetch_about">
+		<text>%c[ui_8]Плачу за головы наших старых врагов. %c[ui_orange]%s%c[ui_8] будет доказательством выполненного долга.</text>
+	</string>
+	<string id="bar_dolg_leader_task_3_fetch_finish">
+		<text>Отлично. Вот твоё вознаграждение.</text>
+	</string>
+
+	<!-- GET ITEM FROM STASH FOR DUTY LEADER TASK -->
+	<string id="bar_dolg_leader_task_4_name">
+		<text>Забрать из тайника флешку с информацией и отнести Воронину</text>
+	</string>
+	<string id="bar_dolg_leader_task_4_text">
+		<text>Отправиться в указанное место, забрать флешку с информацией из тайника и принести Воронину.</text>
+	</string>
+	<string id="bar_dolg_leader_task_4_about">
+		<text>%c[ui_8]Один из наших бойцов внедрён в ряды анархистов для сбора разведданных. Агент вынужден действовать предельно осторожно, избегая лишнего контакта с нашими и оставляя информацию в особых местах. У меня есть координаты тайника, откуда нужно забрать флешку с информацией. Возьмёшься за работу?</text>
+	</string>
+	<string id="bar_dolg_leader_task_4_finish">
+		<text>Отлично, хорошо сработал. Вот твоя награда.</text>
+	</string>
+
+
+	<!-- ASSASSINATE BANDIT FOR DUTY TRADER TASK -->
+	<string id="bar_dolg_general_petrenko_stalker_task_1_name">
+		<text>Устранить бандита для Петренко</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_1_text">
+		<text>Полковник Петренко приказал найти и устранить бандита.</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_1_about">
+		<text>%c[ui_8]У меня есть список представителей криминального мира, о которых нужно... позаботиться. Это авторитеты, стукачи или простая шпана, которая узнала лишнее. Выуди из них всю информацию, какую сможешь, потом прикончи.</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_1_finish">
+		<text>Отлично! Вот обещанная награда.</text>
+	</string>
+
+	<!-- ASSASSINATE FREEDOM FOR DUTY TRADER TASK -->
+	<string id="bar_dolg_general_petrenko_stalker_task_2_name">
+		<text>Устранить свободовца для Петренко</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_2_text">
+		<text>Полковник Петренко приказал найти и устранить свободовца.</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_2_about">
+		<text>%c[ui_8]Есть и лидеры отрядов, и высокопоставленные лица «Свободы» которые суют нос в чужие дела и пытаются вербовать наших людей. Нужно преподать им урок хороших манер, если ты понимаешь о чем я...</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_2_finish">
+		<text>Отлично! Вот твоя награда.</text>
+	</string>
+
+	<!-- HUNT MUTANTS FOR DUTY TRADER TASK -->
+	<string id="bar_dolg_general_petrenko_stalker_task_3_name">
+		<text>Уничтожить скопление мутантов для Петренко</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_3_text">
+		<text>Уничтожить скопление мутантов, представляющих опасность для сталкеров. Необходимо зачистить местность и вернуться к Петренко за наградой.</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_3_about">
+		<text>%c[ui_8]Патрульные доложили о скоплении мутантов недалеко от нашего блокпоста. Как раз собирался отправить кого-то на зачистку. Возьмёшься?</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_3_finish">
+		<text>Отличная работа! Вот вознаграждение.</text>
+	</string>
+
+	<!-- FIND MUTANT PARTS FOR DUTY TRADER TASK -->
+	<string id="bar_dolg_general_petrenko_stalker_task_4_name">
+		<text>%s. Добыть трофей для Петренко</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_4_text">
+		<text>Убить мутанта и принести трофей Петренко в качестве доказательства. Требуется %s.</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_4_about">
+		<text>У меня есть заказ на убийство опасного мутанта. Интересно?</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_4_fetch_about">
+		<text>%c[ui_8]Мы, как ты знаешь, избавляем Зону от опасного зверья. Хочешь поохотиться? Не важно, где именно ты выследишь и завалишь мутанта - я заплачу за работу, а %c[ui_orange]%s%c[ui_8] будет доказательством, что тварь уничтожена.</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_4_fetch_finish">
+		<text>Отличная работа! Ещё одной опасной тварью меньше. Вот награда.</text>
+	</string>
+
+
+	<!-- FIND LEVEL 1 TOOLKIT FOR DUTY MECHANIC TASK -->
+	<string id="bar_visitors_stalker_mechanic_task_1_name">
+		<text>Найти Громову %s</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_1_text">
+		<text>Необходимо принести Громову %s, чтобы он мог проводить модернизацию снаряжения 1-го уровня.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_1_about">
+		<text>Знаешь, браток, а я ведь на самом деле неплохой техник. И оружие и броню чинить умею, даже апгрейды какие-никакие делаю! Вернее, делал бы, если бы инструменты были нормальные. Да только где их здесь возьмешь? Может, поможешь раздобыть какой-нибудь простенький набор, а?</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_1_fetch_about">
+		<text>%c[ui_8]Знаешь, сталкер, я ведь на самом деле неплохой техник. Оружие и броню чинить могу, да и улучшения кое-какие делать умею! Вернее, делал бы, если бы инструменты были нормальные. Да только где их тут найдёшь? Может, поможешь раздобыть какой-нибудь простенький набор? %c[ui_orange]%s%c[ui_8] идеально подойдут. Если достанешь, буду тебе признателен, даже заплачу... Наверное.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_1_fetch_finish">
+		<text>Отлично, сталкер! Вот тебе небольшое вознаграждение за это. И ещё я могу дать тебе хорошую скидку!</text>
+	</string>
+
+	<!-- FIND LEVEL 2 TOOLKIT FOR DUTY MECHANIC TASK -->
+	<string id="bar_visitors_stalker_mechanic_task_2_name">
+		<text>Найти Громову %s</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_2_text">
+		<text>Необходимо принести Громову %s, чтобы он мог проводить модернизацию снаряжения 2-го уровня.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_2_about">
+		<text>Эй, сталкер, если ты согласишься достать мне более полный набор, получишь ещё большую скидку. Поможешь, приятель?</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_2_fetch_about">
+		<text>%c[ui_8]Эй, сталкер, если ты достанешь мне более полный набор, получишь ещё большую скидку. Поможешь, приятель? Мне нужны %c[ui_orange]%s%c[ui_8]. Всё, что нужно для работы, там должно быть. Будешь мне как брат, если это сделаешь!</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_2_fetch_finish">
+		<text>Ух ты блин, спасибо, сталкер! Теперь-то я точно разбогатею! Вот оплата и скидка, как договаривались.</text>
+	</string>
+
+	<!-- FIND LEVEL 3 TOOLKIT FOR DUTY MECHANIC TASK -->
+	<string id="bar_visitors_stalker_mechanic_task_3_name">
+		<text>Найти Громову %s</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_3_text">
+		<text>Необходимо принести Громову %s, чтобы он мог проводить модернизацию снаряжения 3-го уровня.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_3_about">
+		<text>Эй, парень, если найдёшь что-то стоящее - с меня скидка!</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_3_fetch_about">
+		<text>%c[ui_8]Мне ещё нужны %c[ui_orange]%s%c[ui_8]. В них должно быть всё, что мне нужно. Ничего не пожалею, если достанешь!</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_3_fetch_finish">
+		<text>Ни ху...! Блин, спасибо, сталкер! Чёрт возьми, я таки стану успешным!.. Вот оплата, как обычно, ну и скидка само собой.</text>
+	</string>
+
+	<!-- FIND WEAPON FOR DUTY MECHANIC TASK -->
+	<string id="bar_visitors_stalker_mechanic_task_4_name">
+		<text>Найти Громову %s</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_4_text">
+		<text>Громов попросил достать ему %s. Оружие должно быть в хорошем состоянии.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_4_about">
+		<text>Мне необходимо кое-какое оружие для разборки на запчасти. Если интересует, могу рассказать подробности. Ну так что?</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_4_fetch_about">
+		<text>%c[ui_8]Я тут ребятам снаряжение улучшаю, и мне нужны разные образцы оружия для работы. Сейчас вот  %c[ui_orange]%s%c[ui_8] в хорошем состоянии требуется. Найдёшь такой - неси ко мне! Ну а если оружие в фиговом состоянии, то я советую тебе использовать %c[ui_orange]Ремнабор%c[ui_8]. Или неси сюда, помогу с ремонтом, но не бесплатно.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_4_fetch_finish">
+		<text>Блин, спасибо, сталкер! То что надо. Держи, как обещал.</text>
+	</string>
+
+</string_table>

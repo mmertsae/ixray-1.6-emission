@@ -1,62 +1,383 @@
--- СЂР°СЃС€РёСЂСЏРµРјР°СЏ РёР· РІРЅРµ С‚Р°Р±Р»РёС†Р° РІР°Р»РёРґР°С‚РѕСЂРѕРІ РІС‹Р±СЂРѕСЃР°
-surge_checkers = {
-	["surge_manager"] = surge_manager.is_started
-}
+--[[
+	modified by Alundaio (original: ???? GSC)
+-]]
 
--- РљР°Р¶РґР°СЏ С„СѓРЅРєС†РёСЏ РІ СЌС‚РѕРј С„Р°Р№Р»Рµ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РєР°Рє СѓСЃР»РѕРІРёРµ xr_logic: {=С„СѓРЅРєС†РёСЏ !С„СѓРЅРєС†РёСЏ}
--- Р•СЃР»Рё РІ С„СѓРЅРєС†РёСЋ РЅРµРѕР±С…РѕРґРёРјРѕ РїРµСЂРµРґР°РІР°С‚СЊ РїР°СЂР°РјРµС‚СЂС‹, С‚Рѕ:  {=С„СѓРЅРєС†РёСЏ(РїР°СЂР°Рј1:РїР°СЂР°Рј2:...) !С„СѓРЅРєС†РёСЏ(РїР°СЂР°Рј1:РїР°СЂР°Рј2:...)}
--- Р¤РѕСЂРјР°С‚: function f(actor, npc). Р’ СЃР»СѓС‡Р°Рµ РїРµСЂРµРґР°С‡Рё РїР°СЂР°РјРµС‚СЂРѕРІ: function f(actor, npc, p).
--- ----------------------------------------------------------------------------------------------------
--- Р¤СѓРЅРєС†РёРё РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ combat_ignore_cond
--- ----------------------------------------------------------------------------------------------------
-function is_enemy_actor(enemy, object)
-	return enemy:id() == db.actor:id()
+function redforest_check_timer_repair_radio(actor,npc,p)
+	local gt = utils.load_ctime(db.actor, "redforest_timer_repair_radio")
+    if not gt then
+        return false
+    end
+
+    local ONE_DAY = 1 * 24 * 60 * 60 -- 86400 сек
+
+    return game.get_game_time():diffSec(gt) >= ONE_DAY
 end
 
--- С‚РµРєСѓС‰РёР№ РІСЂР°Рі РЅР° СЂР°СЃСЃС‚РѕСЏРЅРёРё Р±РѕР»СЊС€Рµ РёР»Рё СЂР°РІРЅРѕРј Р·Р°РґР°РЅРЅРѕРјСѓ СЂР°СЃСЃС‚РѕСЏРЅРёСЋ
--- РґР»СЏ combat_ignore
-function fighting_dist_ge(enemy, npc, p)
-	local d = p[1]
-	return enemy:position():distance_to_sqr(npc:position()) >= d * d
+function jupit_check_timer_rew(actor,npc,p)
+	local gt = utils.load_ctime(db.actor, "jupit_timer_rew")
+    if not gt then
+        return false
+    end
+
+    local ONE_DAY = 1 * 24 * 60 * 60 -- 86400 сек
+
+    return game.get_game_time():diffSec(gt) >= ONE_DAY
 end
 
--- СЂР°СЃСЃС‚РѕСЏРЅРёРµ РґРѕ С‚РµРєСѓС‰РµРіРѕ СЂРµР°Р»СЊРЅРѕРіРѕ РІСЂР°РіР° РјРµРЅСЊС€Рµ РёР»Рё СЂР°РІРЅРѕ Р·Р°РґР°РЅРЅРѕРіРѕ Р·РЅР°С‡РµРЅРёСЏ
-function fighting_dist_le(enemy, npc, p)
-	local d = p[1]
-	return enemy:position():distance_to_sqr(npc:position()) <= d * d
-end
-
-function enemy_in_zone(enemy, npc, p)
-	local zone = db.zone_by_name[p[1]]
-	if zone == nil then
-		abort("Wrong zone name %s in enemy_in_zone function. NPC [%s]", tostring(p[1]), npc:name())
+function yan_check_timer_break_dialog(actor,npc,p)
+	local gt = utils.load_ctime(db.actor, "yan_check_timer_break_dialog")
+	if not gt then
+		return true
 	end
-	return utils.npc_in_zone(enemy, zone)
+
+	local ONE_DAY = 1 * 24 * 60 * 60 -- 86400 сек
+
+	return game.get_game_time():diffSec(gt) >= ONE_DAY
 end
 
-
--- ----------------------------------------------------------------------------------------------------
--- РћР±С‰РёРµ С„СѓРЅРєС†РёРё
--- ----------------------------------------------------------------------------------------------------
--- РІРёРґРёРј Р»Рё РјС‹ РµС‰Рµ "С‡РµСЂРЅС‹Р№ СЌРєСЂР°РЅ" РёР»Рё РЅРµС‚?
-function black_screen(actor, npc)
-	return device().precache_frame > 1
+--Прерываем диалог
+function disable_dialog(actor, npc, p)
+	if db.actor:is_talking() then
+		db.actor:stop_talk()
+	end
 end
---РџСЂРѕРІРµСЂРєР°, РІСЃС‚СЂРµС‡Р°РµС‚СЃСЏ Р»Рё РІ РёРјРµРЅРё С‡СѓРІР°РєР° РѕРґРЅР° РёР· СЃС‚СЂРѕРє .
-function check_npc_name (actor , npc , p)
-	if npc:name() == nil then return false end
-	local name_exist = false
-	for k,v in pairs(p) do
-		if string.find( npc:name(), v ) ~= nil then
-			name_exist = true
+
+function check_gar_comm(actor, npc)
+	local comm = character_community(db.actor)
+	if (comm == "actor_monolith" or comm == "actor_zombied") then
+		return true
+	end
+	return false
+end
+
+function check_les_comm(actor, npc)
+	local comm = character_community(db.actor)
+	if (comm == "actor_bandit" or comm == "actor_monolith" or comm == "actor_zombied") then
+		return true
+	end
+	return false
+end
+
+function check_sid_comm(actor, npc)
+	local comm = character_community(db.actor)
+	if (comm == "actor_bandit" or comm == "actor_monolith" or comm == "actor_army" or comm == "actor_zombied" or comm == "actor_killer") then
+		return true
+	end
+	return false
+end
+
+function if_actor_powerful(actor, npc)
+	return ((actor:character_reputation()) >= 499)
+end
+
+function if_actor_not_powerful(actor, npc)
+	return ((actor:character_reputation()) <= 499)
+end
+
+function radio_enabled(actor, npc)
+    return axr_main.config:r_value("mm_options","enable_radio_mod",1,true) == true
+end
+
+function radio_disabled(actor, npc)
+    return axr_main.config:r_value("mm_options","enable_radio_mod",1,true) == false
+end
+
+function heli_enabled(actor, npc)
+    return axr_main.config:r_value("mm_options","enable_heli_spawn",1,true) == true
+end
+
+function mono_article_unlock(actor, npc)
+	local unlocked_article = xr_statistic.actor_articles
+    return unlocked_article["encyclopedia_factions_monolith"]
+end
+
+function mono_article_lock(actor, npc)
+	local unlocked_article = xr_statistic.actor_articles
+    return not unlocked_article["encyclopedia_factions_monolith"]
+end
+
+function tasks_quest_documents(actor, npc)
+	local task = has_alife_info("mar_doctor_found")
+	local story_disabled = has_alife_info("story_mode_disabled")
+	return ((task and not story_disabled) or (story_disabled))
+end
+
+function open_north_aes(actor, npc)
+	local docs = has_alife_info("main_7_search_mon_con_task_done")
+	local story_disabled = has_alife_info("story_mode_disabled")
+	return (docs or story_disabled)
+end
+
+function open_jup_ug_spot(actor, npc)
+	return level.name() == "jupiter_underground"
+end
+
+function on_init_bounty_hunt_precondition(actor,npc,p)
+	-- printf("on_init_bounty_hunt_precondition_start")
+	local target_id = xr_effects.get_random_npc_id(p)
+	if not (target_id) then
+		return false
+	end
+	return true
+end
+
+-- used by tasks in precondition to randomly have it available to give the illusion to player that sim stalkers only sometimes have task
+function random_chance(actor,npc,p)
+	local r = p and p[1] and tonumber(p[1]) or 50
+	if (math.random(1,100) < r) then 
+		return true 
+	end 
+	return false
+end 
+
+-- checks if a task has stage of equal value
+-- param 1 - task_id
+-- param 2 - value
+function check_task_stage(actor,npc,p)
+	local tm = task_manager.get_task_manager()
+	local task_info = tm.task_info
+	if (task_info[p[1]] and task_info[p[1]].stage == tonumber(p[2])) then 
+		--printf("p[1] = %s stage=%s",p[1],p[2])
+		return true 
+	end 
+	return false
+end 
+
+function is_bounty(actor,npc,p)
+	local id = npc:id()
+	for task_id,npc_id in pairs(axr_task_manager.bounties_by_id) do 
+		if (npc_id == id) then 
+			return true 
 		end
 	end
-	return name_exist
+	return false
+end 
+
+function npc_not_actor(actor,npc,p)
+	return npc:id() ~= 0 or false
+end 
+
+function dist_to_task_target_anomaly_le(actor,npc,p)
+	local d = p[1]
+	if not (d) then 
+		return false 
+	end
+	
+	local name = db.actor and utils.load_var(db.actor,"task_target_anomaly")
+	if not (name) then 
+		return false 
+	end 
+	
+	local anomaly = db.anomaly_by_name[name]
+	if not (anomaly and anomaly.object) then 
+		return false 
+	end
+	
+	return heli_alife.distance_2d_sqr(npc:position(),anomaly.object:position()) <= tonumber(d)^2
+end 
+
+function has_task_target_anomaly(actor,npc,p)
+	return db.actor and utils.load_var(db.actor,"task_target_anomaly") ~= nil
 end
 
-function check_enemy_name (actor , npc , p)
-	local enemy_id = db.storage[npc:id()].enemy_id
-	local enemy = db.storage[enemy_id] and db.storage[enemy_id].object
+function actor_has_companion_slot(actor,npc,p)
+	return db.actor and utils.load_var(db.actor,p[1] or "task_companion_slot_1") == nil
+end 
+
+--param 1 dist 
+--param 2 smart_name (optional)
+function check_nearest_smart_dist_le(actor,npc,p)
+	if (smart_terrain.nearest_to_actor_smart.id and smart_terrain.nearest_to_actor_smart.dist > tonumber(p[1])) then
+		return false 
+	end 
+	
+	local smart = p[2] and SIMBOARD.smarts_by_names[p[2]]
+	if (smart and smart_terrain.nearest_to_actor_smart.id and smart.id == smart_terrain.nearest_to_actor_smart.id) then 
+		return true 
+	end
+	
+	return false
+end 
+
+function check_smart_dist_le(actor,npc,p)
+	local smart = p[2] and SIMBOARD.smarts_by_names[p[2]]
+	if (smart and smart.position:distance_to(npc:position()) <= (tonumber(p[1]) or 0)) then 
+		return true
+	end
+	return false
+end
+
+-----------------------
+-- Task
+-----------------------
+function has_task(actor,npc,p)
+	local task_info = p[1] and task_manager.get_task_manager().task_info[p[1]]
+	if not (task_info) then 
+		return false 
+	end 
+	
+	return p[2] == nil or task_info.status == p[2]
+end
+
+function has_task_on_stage(actor,npc,p)
+	local task_info = p[1] and task_manager.get_task_manager().task_info[p[1]]
+	if not (task_info) then 
+		return false 
+	end 
+	
+	return task_info.stage == (tonumber(p[2] or 0) or 0)
+end
+
+function has_task_not_completed(actor,npc,p)
+	local task_info = p[1] and task_manager.get_task_manager().task_info[p[1]]
+	if not (task_info) then 
+		return false 
+	end 
+	
+	return task_info.status ~= "completed" and task_info.status ~= "fail"
+end
+
+function has_completed_task_prerequisites(actor,npc,p)
+	if not (p[1]) then 
+		return true 
+	end
+	
+	local precond = task_manager.task_ini:r_string_ex(p[1],"precondition")
+	if (precond and precond ~= "") then 
+		precond = xr_logic.parse_condlist(npc, p[1], "precondition", task_manager.task_ini:r_string_ex(p[1],"precondition") or "true")
+		if (precond == "false") then 
+			return false 
+		end 
+		if (db.actor and xr_logic.pick_section_from_condlist(db.actor, npc, precond) == "false") then 
+			return false 
+		end
+	end
+	
+	local prereq = task_manager.task_ini:r_string_ex(p[1],"prerequisites")
+	if (prereq == nil or prereq == "") then 
+		return true
+	end 
+	
+	local tm = task_manager.get_task_manager()
+	local info = tm.task_info
+	
+	
+	if (info[p[1]]) then -- HAS TASK ALREADY!
+		return false 
+	end
+	
+	prereq = alun_utils.str_explode(prereq,",")
+	
+	local tsk 
+	for i=1,#prereq do
+		tsk = prereq[i]
+		if not (info[tsk]) then
+			--printf("no tsk %s",tsk)
+			return false 
+		end 
+		
+		if (info[tsk].status ~= "completed" and info[tsk].status ~= "fail") then
+			--printf("task %s not completed %s",task,info[tsk].status)
+			return false 
+		end	
+	end
+	return true
+end
+
+function dist_to_lvid_ge(actor,npc,p)
+	local vid = tonumber(p[1])
+	if not (vid) then
+		return false
+	end
+	local position = level.vertex_position(vid)
+	if (npc:position():distance_to_sqr(position) >= tonumber(p[2])) then
+		return true
+	end
+	return false
+end
+
+function dist_to_job_point_le(actor, npc, p)
+	if not (npc) then
+		return false
+	end
+    local smart = xr_gulag.get_npc_smart(npc)
+    if smart == nil then return false end
+
+    local npc_info = smart.npc_info[npc:id()]
+    if npc_info then
+        local npc_job = npc_info.job
+		if (npc_job) then
+			local alife_task = npc_job.alife_task
+			if alife_task then
+				return npc:position():distance_to_sqr(alife_task:position()) <= p[1]*p[1]
+			end
+		end
+    end
+
+    return false
+end
+
+function sim_avail(actor,npc,p)
+	local smart = p[1] and SIMBOARD.smarts_by_names[p[1]]
+	if not (smart) then 
+		return false 
+	end 
+	return smart.sim_avail == nil or smart.sim_avail and xr_logic.pick_section_from_condlist(actor, smart, smart.sim_avail) == "true" or false
+end 
+
+-- param 1 = smart
+-- param 2 = section logic (omit 'logic@')
+-- param 3 = distance
+function dist_to_obj_on_job_le(actor,npc,p)
+	if not (npc) then
+		return false
+	end
+
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	if not (smart) then
+		return false
+	end
+
+	local obj = smart and smart.npc_by_job_section["logic@"..p[2]]
+	obj = obj and (db.storage[obj] and db.storage[obj].object or level.object_by_id(obj))
+	if not (obj) then
+		return false
+	end
+
+	return npc:position():distance_to_sqr(obj:position()) <= tonumber(p[3])^2
+end
+
+
+function dist_to_job_point_ge(actor, npc, p)
+	if not (npc) then
+		return false
+	end
+    local smart = xr_gulag.get_npc_smart(npc)
+    if smart == nil then return false end
+
+    local npc_info = smart.npc_info[npc:id()]
+    if npc_info then
+        local npc_job = npc_info.job
+		if (npc_job) then
+			local alife_task = npc_job.alife_task
+			if alife_task then
+				return npc:position():distance_to_sqr(alife_task:position()) >= p[1]*p[1]
+			end
+		end
+    end
+
+    return false
+end
+
+-- Каждая функция в этом файле используется как условие xr_logic: {=функция !функция}
+-- Если в функцию необходимо передавать параметры, то:  {=функция(парам1:парам2:...) !функция(парам1:парам2:...)}
+-- Формат: function f(actor, npc). В случае передачи параметров: function f(actor, npc, p).
+-- ----------------------------------------------------------------------------------------------------
+-- Functions for working specifically with combat_ignore_cond
+-- ----------------------------------------------------------------------------------------------------
+-- Match name against all given params (ex. {=check_enemy_name(name1:name2:name3:name4)})
+function check_enemy_name (enemy , npc , p)
 	local name
 	if enemy and enemy:alive() then
 		name = enemy:name()
@@ -69,11 +390,195 @@ function check_enemy_name (actor , npc , p)
 	return false
 end
 
+function is_enemy_fighting_actor(enemy,npc)
+	if (enemy:alive() and xr_combat_ignore.fighting_with_actor_npcs[enemy:id()]) then
+		return true
+	end
+	return false
+end
+
+function is_enemy_actor(enemy, npc)
+	return enemy:id() == 0
+end
+
+function is_enemy_actor_or_companion(enemy,npc)
+	if (IsMonster(enemy)) then 
+		return false 
+	end
+	if not (npc:relation(enemy) >= game_object.enemy) then
+		return false
+	end
+	local id = enemy:id()
+	if (id == 0) then 
+		return true 
+	end 
+	if (alife():has_info(id,"npcx_is_companion")) then
+		return true 
+	end
+	return false
+end
+
+-- current enemy at a distance greater than or equal to the specified Distance
+-- для combat_ignore
+-- param 1 - distance^2
+function fighting_dist_ge(enemy, npc, p)
+	return enemy:alive() and enemy:position():distance_to_sqr(npc:position()) >= p[1]^2 or false
+end
+
+-- param 1 - distance^2
+function fighting_dist_le(enemy, npc, p)
+	return enemy:alive() and enemy:position():distance_to_sqr(npc:position()) <= p[1]^2 or false
+end
+
+-- param 1 zone name
+function enemy_in_zone(enemy, npc, p)
+	return utils.npc_in_zone(enemy, p[1]) or false
+end
+
+-- param 1 - Community to match
+function is_enemy_community(enemy,npc,p)
+	return enemy:alive() and character_community(enemy) == p[1]
+end
+
+-- Check for membership to one of the enemy groups (simboard.group_id_by_levels)
+-- Each Squad spawned is given a group id according to level
+-- All squads on a certain level will have matching level group ids
+-- (You can check more than one)
+function enemy_group(enemy, npc, p)
+	if not (enemy:alive()) then
+		return false
+	end
+
+	local g = enemy:group()
+
+	for i, v in pairs(p) do
+		if v == g then
+			--printf("_bp: [%s]'s enemy is from group [%d]", npc:name(), v)
+			return true
+		end
+	end
+	return false
+end
+
+-- see above
+function is_enemy_same_group(actor,npc)
+	local st = db.storage[npc:id()]
+	local enemy = st and st.enemy_id and (db.storage[st.enemy_id] and db.storage[st.enemy_id].object or level.object_by_id(st.enemy_id))
+	if (not enemy:alive()) then
+		return false
+	end
+	return enemy:group() == npc:group()
+end
+
+-------------------------------
+-- Conditions for enemies before combat_ignore_cond is checked
+-------------------------------
+function see_pure_enemy(actor,npc)
+	local st = db.storage[npc:id()]
+	local enemy = st and st.enemy_id and (db.storage[st.enemy_id] and db.storage[st.enemy_id].object or level.object_by_id(st.enemy_id))
+	return enemy and enemy:alive() and npc:see(enemy) or false
+end
+
+function pure_enemy_dist_le(actor,npc,p)
+	local st = db.storage[npc:id()]
+	local enemy = st and st.enemy_id and (db.storage[st.enemy_id] and db.storage[st.enemy_id].object or level.object_by_id(st.enemy_id))
+	return enemy and enemy:alive() and enemy:position():distance_to_sqr(npc:position()) <= p[1]^2 or false
+end
+
+-- Returns true if a NPC's pure enemy (before ignore_cond) occupies a job by section for a given smart
+-- param 1 is the job section (ie. "logic@walker1")
+-- param 2 is the smart name. If it's empty it will default to calling NPC's smart
+function is_enemy_on_job(actor, npc, p)
+	local st = db.storage[npc:id()]
+	local enemy = st and st.enemy_id and (db.storage[st.enemy_id] and db.storage[st.enemy_id].object or level.object_by_id(st.enemy_id))
+	if (enemy == nil or not enemy:alive()) then
+		return false
+	end
+	local smart
+	if p and p[2] then
+		smart = SIMBOARD:get_smart_by_name(p[2])
+	else
+		smart = xr_gulag.get_npc_smart(enemy)
+	end
+	if smart == nil then
+		return false
+	end
+	for id,npc_info in pairs(smart.npc_info) do
+		if (npc_info.job and npc_info.job.section == p[1]) then
+			return true
+		end
+	end
+	return false
+end
+
+-- Returns true if enemy's smart equals the given smart
+-- param 1 is the smart name
+function enemy_smart(actor, npc, p)
+	local st = db.storage[npc:id()]
+	local enemy = st and st.enemy_id and (db.storage[st.enemy_id] and db.storage[st.enemy_id].object or level.object_by_id(st.enemy_id))
+	if (enemy == nil or not enemy:alive()) then
+		return false
+	end
+
+	local smart = xr_gulag.get_npc_smart(enemy)
+	if not (smart) then
+		return false
+	end
+
+	return p and smart:name() == p[1]
+end
+
+function has_pure_enemy(actor, npc)
+	local st = db.storage[npc:id()]
+	local enemy = st and st.enemy_id and (db.storage[st.enemy_id] and db.storage[st.enemy_id].object or level.object_by_id(st.enemy_id))
+	return enemy and enemy:alive() or false
+end
+
+-- param 1 - Enemy's Time-in-memory less_than_equal_to
+function pure_enemy_mem_time_le(actor, npc, p)
+	local st = db.storage[npc:id()]
+	local enemy = st and st.enemy_id and (db.storage[st.enemy_id] and db.storage[st.enemy_id].object or level.object_by_id(st.enemy_id))
+	return p and p[1] and enemy and enemy:alive() and npc:memory_time(enemy) <= tonumber(p[1]) or false
+end
+-- ----------------------------------------------------------------------------------------------------
+-- Общие функции
+-- ----------------------------------------------------------------------------------------------------
+-- видим ли мы еще "черный экран" или нет?
+function black_screen(actor, npc)
+	return device().precache_frame > 1
+end
+--Проверка, встречается ли в имени чувака одна из строк .
+function check_npc_name (actor , npc , p)
+	if npc:name() == nil then return false end
+	for k,v in pairs(p) do
+		if string.find( npc:name(), v ) then
+			return true
+		end
+	end
+	return false
+end
+
+function check_squad_name (actor , npc , p)
+	local squad = get_object_squad(npc)
+	if not (squad) then
+		return
+	end
+
+	local sq
+	for k,v in pairs(p) do
+		sq = get_story_squad(v)
+		if (sq and sq.id == squad.id) then
+			return true
+		end
+	end
+	return
+end
+
 function is_playing_sound (actor, npc)
 	return xr_sound.sound_table[npc:id()] ~= nil
 end
 
--- РїСЂРѕРІРµСЂРєР°, С‡С‚Рѕ Р°РєС‚РµСЂ Р¶РёРІ
+-- проверка, что актер жив
 function actor_alive(actor, npc)
 	if db.actor and db.actor:alive() then
 		return true
@@ -92,7 +597,7 @@ function see_npc(actor, npc, p)
 end
 
 function actor_see_npc(actor, npc)
-	return db.actor:see(npc)
+	return db.actor and db.actor:see(npc)
 end
 
 function npc_in_actor_frustum(actor, npc)
@@ -106,135 +611,129 @@ end
 function dist_to_actor_le(actor, npc, p)
 	local d = p[1]
 	if d == nil then
-		abort("Wrong parameter in 'dist_to_actor_le' function!!!")
+		printf("Wrong parameter in 'dist_to_actor_le' function!!!")
 	end
-	return d and npc:position():distance_to_sqr(actor:position()) <= d * d
+	return d and npc:position():distance_to_sqr(actor:position()) <= tonumber(d)^2
 end
 
 function dist_to_actor_ge(actor, npc, p)
 	local d = p[1]
 	if d == nil then
-		abort("Wrong parameter in 'dist_to_actor_ge' function!!!")
+		printf("Wrong parameter in 'dist_to_actor_ge' function!!!")
 	end
-	return d and npc:position():distance_to_sqr(actor:position()) >= d * d
+	return d and npc:position():distance_to_sqr(actor:position()) >= tonumber(d)^2
 end
 
--- РџСЂРѕРІРµСЂРєР° РІС‹РїРѕР»РЅСЏРµС‚ Р»Рё РєС‚Рѕ СѓРєР°Р·Р°РЅРЅСѓСЋ СЂР°Р±РѕС‚Сѓ
-function is_obj_on_job(actor, npc, p)
-	local smart
-	if p and p[2] then
-		smart = sim_board.get_sim_board():get_smart_by_name(p[2])
-	else
-		smart = xr_gulag.get_npc_smart(npc)
-	end
-	if smart == nil then
-		return false
-	end
-	for k,v in pairs(smart.npc_info) do
-		local npc_job = smart.job_data[v.job_id]
-		printf("section [%s]", tostring(npc_job.section))
-		if npc_job.section == p[1] then
-			return true
-		end
-	end
-	return false
-end
 
--- РїСЂРѕРІРµСЂРєР° С‚РѕРіРѕ С‡С‚Рѕ РґРёСЃС‚Р°РЅС†РёСЏ РґРѕ РѕР±СЊРµРєС‚Р° <= Р·Р°РґР°РЅРЅРѕР№
--- РїР°СЂР°РјРµС‚СЂС‹: [sid,dist]
-function distance_to_obj_on_job_le(actor, npc, p)
-	local smart = xr_gulag.get_npc_smart(npc)
-	for k,v in pairs(smart.npc_info) do
-		local npc_job = smart.job_data[v.job_id]
-		if npc_job.section == p[1] then
-			return npc:position():distance_to_sqr(v.se_obj.position) <= p[2]*p[2]
-		end
-	end
-	return false
-end
 
--- РїСЂРѕРІРµСЂРєР° С‚РѕРіРѕ С‡С‚Рѕ npc РЅР°С…РѕРґРёС‚СЃСЏ РІ Р·Р°РґР°РЅРЅРѕР№ Р·РѕРЅРµ
--- !!! Р’Р«Р—Р«Р’РђРўР¬ РўРћР›Р¬РљРћ РР— SPACE RESTRICTOR !!!
--- РїР°СЂР°РјРµС‚СЂС‹: [sid1:sid2:...]
--- !!! РќР•РљРћР Р Р•РљРўРќРћ Р РђР‘РћРўРђР•Рў Р”Р›РЇ РћР‘Р¬Р•РљРўРћР’ Р’ offline'e !!!
--- !!! Р”Р›РЇ Р“РђР РђРќРўРР РРЎРџРћР›Р¬Р—РћР’РђРўР¬ one_obj_in_zone !!!
+-- проверка того что npc находится в заданной зоне
+-- !!! ВЫЗЫВАТЬ ТОЛЬКО ИЗ SPACE RESTRICTOR !!!
+-- параметры: [sid1:sid2:...]
+-- !!! НЕКОРРЕКТНО РАБОТАЕТ ДЛЯ ОБЬЕКТОВ В offline'e !!!
+-- !!! ДЛЯ ГАРАНТИИ ИСПОЛЬЗОВАТЬ one_obj_in_zone !!!
 function obj_in_zone(actor, zone, p)
-	local npc1, i, v = 0, 0, 0
+	local sim = alife()
 	for i, v in pairs(p) do
-		npc1 = get_story_object_id(v)
-		if npc1 and zone:inside(alife():object(npc1).position) then
+		local id = get_story_object_id(v)
+		local se_obj = id and alife():object_by_id(id)
+		if se_obj and zone:inside(se_obj.position) then
 			return true
 		end
 	end
 	return false
 end
 
--- РїР°СЂР°РјРµС‚СЂС‹: [sid:def*] def=true|false
--- * РїР°СЂР°РјРµС‚СЂ РЅРµ РѕР±СЏР·Р°С‚РµР»РµРЅ
+-- checks if any npc who has jobs at a given smart is in a given zone
+-- param 1 - smart name 
+-- param 2 - zone name
+function check_npc_from_gulag_in_zone(actor,npc,p)
+	local smart = p[1] and SIMBOARD.smarts_by_names[p[1]]
+	if not (smart) then 
+		return false 
+	end
+	local zone = p[2] and db.zone_by_name[p[2]]
+	if not (zone) then 
+		return false 
+	end
+	for id,se_obj in pairs(smart.npc_info) do 
+		if (se_obj.position and zone:inside(se_obj.position)) then 
+			return true 
+		end
+	end
+	return false
+end
+
+-- параметры: [sid:def*] def=true|false
+-- * параметр не обязателен
 function one_obj_in_zone(actor, zone, p)
 	--local def_offline = (p[2] ~= "false") -- default (true) result if npc in offline
-	local obj1 = get_story_object_id(p[1])
-
-	if obj1 then -- npc is online
-		return zone:inside(alife():object(obj1).position)
+	local id = get_story_object_id(p[1])
+	local se_obj = id and alife_object(id)
+	if se_obj then -- npc is online
+		return zone:inside(se_obj.position)
 	else -- npc is offline
 		return (p[2] ~= "false") -- default (true) result if npc in offline
 	end
 end
 
 function story_obj_in_zone_by_name (actor, npc, p)
-	local obj = get_story_object_id(p[1])
+	local id = get_story_object_id(p[1])
+	local se_obj = id and alife_object(id)
 	local zone = db.zone_by_name[p[2]]
-	if obj and zone then -- npc is online
-		return zone:inside(alife():object(obj).position)
+	if se_obj and zone then -- npc is online
+		return zone:inside(se_obj.position)
 	end
 	return false
 end
 
 function actor_in_zone(actor, npc, p)
-	local zone = db.zone_by_name[p[1]]
-	return utils.npc_in_zone(db.actor, zone)
-end
-
-function npc_in_zone(actor, npc, p)
-	local zone = db.zone_by_name[p[1]]
-
-	if type(npc.id) ~= "function" then
-		npc_obj = db.storage[npc.id] and db.storage[npc.id].object
-		if zone == nil then
+	if not (db.actor) then 
+		return false 
+	end
+	for i=1,#p do
+		local zone = db.zone_by_name[p[i]]
+		if (zone and zone:inside(db.actor:position())) then 
 			return true
 		end
-
-		if npc_obj == nil then
-			return zone:inside(npc.position)
-		end
-	else
-		npc_obj = npc
 	end
-
-	return utils.npc_in_zone(npc_obj, zone)
+	return false
 end
 
--- true, РµСЃР»Рё Р·РґРѕСЂРѕРІСЊРµ npc <= Р·Р°РґР°РЅРЅРѕРјСѓ Р·РЅР°С‡РµРЅРёСЋ
--- false РІ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ
+function actor_out_zone(actor, npc, p)
+	return not utils.npc_in_zone(db.actor, p[1])
+end
+function npc_in_zone(actor, npc, p)
+	if not (npc and type(npc.position) == "function") then 
+		return false 
+	end
+	for i=1,#p do
+		local zone = db.zone_by_name[p[i]]
+		if (zone and zone:inside(npc:position())) then 
+			return true
+		end
+	end
+	return false
+end
+
+-- true, если здоровье npc <= заданному значению
+-- false в противном случае
 function health_le(actor, npc, p)
 	return p[1] and npc.health < p[1]
 end
 
--- true, РµСЃР»Рё Р·РґРѕСЂРѕРІСЊРµ Р°РєС‚РµСЂР°  <= Р·Р°РґР°РЅРЅРѕРјСѓ Р·РЅР°С‡РµРЅРёСЋ
--- false РІ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ
+-- true, если здоровье актера  <= заданному значению
+-- false в противном случае
 function actor_health_le(actor, npc, p)
 	return p[1] and actor.health < p[1]
 end
 
---[[
--- true, РµСЃР»Рё Р·РґРѕСЂРѕРІСЊРµ РІРµСЂС‚РѕР»С‘С‚Р° <= Р·Р°РґР°РЅРЅРѕРјСѓ Р·РЅР°С‡РµРЅРёСЋ
--- false РІ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ
+-- true, если здоровье вертолёта <= заданному значению
+-- false в противном случае
 function heli_health_le(actor, obj, p)
 	return p[1] and obj:get_helicopter():GetfHealth() < p[1]
 end
 
--- РІРёРґРёС‚ Р»Рё РІРµСЂС‚РѕР»С‘С‚ npc (РїРѕ story id)
+-- видит ли вертолёт npc (по story id)
 function heli_see_npc(actor, obj, p)
 	if p[1] then
 		local o = get_story_object( p[1] )
@@ -248,21 +747,7 @@ function heli_see_actor(actor, obj)
 	return actor ~= nil and obj:get_helicopter():isVisible( actor )
 end
 
--- РџСЂРѕРІРµСЂРєР° РЅР° РїСЂРёРЅР°РґР»РµР¶РЅРѕСЃС‚СЊ РІСЂР°РіР° Рє РѕРґРЅРѕР№ РёР· РіСЂСѓРїРї
--- (РјРѕР¶РЅРѕ Р·Р°РґР°РІР°С‚СЊ РЅРµСЃРєРѕР»СЊРєРѕ С‡РµСЂРµР· РґРІРѕРµС‚РѕС‡РёРµ)
-function enemy_group(actor, npc, p)
-	local enemy_id = db.storage[npc:id()].enemy_id
-	local enemy = db.storage[enemy_id] and db.storage[enemy_id].object
-	local g = enemy:group()
-	local i, v = 0, 0
-	for i, v in pairs(p) do
-		if v == g then
-			--printf("_bp: [%s]'s enemy is from group [%d]", npc:name(), v)
-			return true
-		end
-	end
-	return false
-end
+
 
 function gulag_state(actor, npc, p)
 	if xr_gulag.getGulagState(p[1]) == p[2] then
@@ -270,13 +755,12 @@ function gulag_state(actor, npc, p)
 	end
 	return false
 end
-]]--
 
 function npc_community(actor, npc, p)
 	local npc_obj
 
 	if p[1] == nil then
-		abort("Wrong number of params in npc_community")
+		printf("Wrong number of params in npc_community")
 	end
 
 	if type(npc.id) ~= "function" then
@@ -293,10 +777,10 @@ function npc_community(actor, npc, p)
 	return false
 end
 
---[[
+
 function npc_rank(actor, npc, p)
 	if p[1] == nil then
-		abort("Wrong number of params in npc_rank")
+		printf("Wrong number of params in npc_rank")
 	end
 
 	if ranks.get_obj_rank_name(npc) == p[1] then
@@ -307,17 +791,17 @@ end
 
 function npc_profile(actor, npc, p)
 	if p[1] == nil then
-		abort("Wrong number of params in npc_profile")
+		printf("Wrong number of params in npc_profile")
 	end
 	if npc:profile_name() == p[1] then
 		return true
 	end
 	return false
 end
-]]--
 
--- РџСЂРѕРІРµСЂРєР° С‚РѕРіРѕ С‡С‚Рѕ СѓРґР°СЂ Р±С‹Р» РЅР°РЅРµСЃРµРЅ РєРµРј-С‚Рѕ РёР· npc СѓРєР°Р·Р°РЅРЅС‹С… РІ СЃРїРёСЃРєРµ.
--- РџР°СЂР°РјРµС‚СЂС‹ СЌС‚Рѕ story_id РїРµСЂСЃРѕРЅР°Р¶РµР№. РњРѕР¶РЅРѕ Р·Р°РґР°РІР°С‚СЊ РЅРµСЃРєРѕР»СЊРєРѕ story_id.
+
+-- Проверка того что удар был нанесен кем-то из npc указанных в списке.
+-- Параметры это story_id персонажей. Можно задавать несколько story_id.
 function hitted_by(actor, npc, p)
 	local npc1
 	local t = db.storage[npc:id()].hit
@@ -331,7 +815,7 @@ function hitted_by(actor, npc, p)
 	end
 	return false
 end
--- Р¤СѓРЅРєС†РёСЏ РїСЂРѕРІРµСЂРєРё РїРѕРїР°РґР°РЅРёСЏ РІ РєРѕСЃС‚СЊ РїРѕ РµС‘ РёРЅРґРµРєСЃСѓ.(РџСЂРѕРІРµСЂРєР° С‚РѕР»СЊРєРѕ РґР»СЏ СЃРµРєС†РёРё hit)
+-- Функция проверки попадания в кость по её индексу.(Проверка только для секции hit)
 function hitted_on_bone(actor, npc, p)
 	for k,v in pairs (p) do
 		if db.storage[npc:id()].hit.bone_index == npc:get_bone_id(v) then
@@ -341,7 +825,7 @@ function hitted_on_bone(actor, npc, p)
 	return false
 end
 
--- РџСЂРѕРІРµСЂРєР°, С‡С‚Рѕ Р»СѓС‡С€РµРµ РѕСЂСѓР¶РёРµ РїРµСЂСЃРѕРЅР°Р¶Р° - РїРёСЃС‚РѕР»РµС‚
+-- Проверка, что лучшее оружие персонажа - пистолет
 function best_pistol(actor, npc)
 	local pistol = npc:item_in_slot(1)
 	if pistol ~= nil then
@@ -351,7 +835,7 @@ function best_pistol(actor, npc)
 	end
 end
 
--- РџСЂРѕРІРµСЂРєР°, С‡С‚Рѕ РїРµСЂСЃРѕРЅР°Р¶Сѓ РЅР°РЅРµСЃР»Рё СЃРјРµСЂС‚РµР»СЊРЅС‹Р№ С…РёС‚. РџСЂРѕРІРµСЂСЏС‚СЊ РўРћР›Р¬РљРћ РЅР° on_hit
+-- Проверка, что персонажу нанесли смертельный хит. Проверять ТОЛЬКО на on_hit
 function deadly_hit(actor, npc)
 	if db.storage[npc:id()] == nil or db.storage[npc:id()].hit == nil then
 		--printf("deadly hit false")
@@ -364,8 +848,8 @@ end
 
 
 
--- РџСЂРѕРІРµСЂРєР° С‚РѕРіРѕ С‡С‚Рѕ РїРµСЂСЃРѕРЅР°Р¶ Р±С‹Р» СѓР±РёС‚ РєРµРј-С‚Рѕ РёР· npc СѓРєР°Р·Р°РЅРЅС‹С… РІ СЃРїРёСЃРєРµ.
--- РџР°СЂР°РјРµС‚СЂС‹ СЌС‚Рѕ story_id РїРµСЂСЃРѕРЅР°Р¶РµР№. РњРѕР¶РЅРѕ Р·Р°РґР°РІР°С‚СЊ РЅРµСЃРєРѕР»СЊРєРѕ story_id.
+-- Проверка того что персонаж был убит кем-то из npc указанных в списке.
+-- Параметры это story_id персонажей. Можно задавать несколько story_id.
 function killed_by(actor, npc, p)
 	local npc1
 	local t = db.storage[npc:id()].death
@@ -373,7 +857,7 @@ function killed_by(actor, npc, p)
 		for i, v in pairs(p) do
 			npc1 = get_story_object(v)
 			if npc1 and t.killer == npc1:id() then
-				printf("_bp: killed_by(%d)", v)
+				--printf("_bp: killed_by(%d)", v)
 				return true
 			end
 		end
@@ -381,72 +865,65 @@ function killed_by(actor, npc, p)
 	return false
 end
 
--- РїСЂРѕРІРµСЂРєР° (РїРѕ story_id) РІСЃРµ Р»Рё РїСЂРѕРІРµСЂСЏРµРјС‹Рµ СЃС‚Р°Р»РєРµСЂС‹ Р¶РёРІС‹
--- TODO: РёСЃРїСЂР°РІРёС‚СЊ СЃРёС‚СѓР°С†РёСЋ, РєРѕРіРґР° РІС‹РґР°РµС‚СЃСЏ РЅРµРїСЂР°РІРёР»СЊРЅС‹Р№ СЂРµР·СѓР»СЊС‚Р°С‚ РґР»СЏ РѕР±СЊРµРєС‚РѕРІ, РєРѕС‚РѕСЂС‹Рµ
---       РЅРµ СѓСЃРїРµР»Рё РїСЂРѕСЃРїР°РІРЅРёС‚СЊСЃСЏ.
+-- проверка (по story_id) все ли проверяемые сталкеры живы
+-- TODO: исправить ситуацию, когда выдается неправильный результат для обьектов, которые
+--       не успели проспавниться.
 function is_alive_all(actor, npc, p)
-	local npc1
+	local sim = alife()
 	for i, v in pairs(p) do
-		npc1 = get_story_object_id(v)
-		if npc1 == nil then
-			return false
-		end
-		npc1 = alife():object(npc1)
-		if npc1 and (not IsStalker(npc1) or not npc1:alive()) then
+		local id = get_story_object_id(v)
+		local se_obj = id and sim:object(id)
+		if se_obj and (not IsStalker(nil,se_obj:clsid()) or not se_obj:alive()) then
 			return false
 		end
 	end
 	return true
 end
 
--- РїСЂРѕРІРµСЂРєР° (РїРѕ story_id) С‚РѕРіРѕ, С‡С‚Рѕ С‡РѕС‚СЏ Р±С‹ РѕРґРёРЅ РёР· РїСЂРѕРІРµСЂСЏРµРјС‹С… СЃС‚Р°Р»РєРµСЂРѕРІ Р¶РёРІ
--- TODO: РёСЃРїСЂР°РІРёС‚СЊ СЃРёС‚СѓР°С†РёСЋ, РєРѕРіРґР° РІС‹РґР°РµС‚СЃСЏ РЅРµРїСЂР°РІРёР»СЊРЅС‹Р№ СЂРµР·СѓР»СЊС‚Р°С‚ РґР»СЏ РѕР±СЊРµРєС‚РѕРІ, РєРѕС‚РѕСЂС‹Рµ
---       РЅРµ СѓСЃРїРµР»Рё РїСЂРѕСЃРїР°РІРЅРёС‚СЊСЃСЏ.
+-- проверка (по story_id) того, что чотя бы один из проверяемых сталкеров жив
+-- TODO: исправить ситуацию, когда выдается неправильный результат для обьектов, которые
+--       не успели проспавниться.
 function is_alive_one(actor, npc, p)
-	local npc1
+	local sim = alife()
 	for i, v in pairs(p) do
-		npc1 = get_story_object_id(v)
-		if npc1 == nil then
-			return false
-		end
-		npc1 = alife():object(npc1)
-		if npc1 and IsStalker(npc1) and npc1:alive() then
+		local id = get_story_object_id(v)
+		local se_obj = id and sim:object(id)
+		if se_obj and IsStalker(nil,se_obj:clsid()) and se_obj:alive() then
 			return true
 		end
 	end
 	return false
 end
 
--- РїСЂРѕРІРµСЂРєР° (РїРѕ story_id) С‚РѕРіРѕ, С‡С‚Рѕ РїСЂРѕРІРµСЂСЏРµРјС‹q npc Р¶РёРІ
--- TODO: РёСЃРїСЂР°РІРёС‚СЊ СЃРёС‚СѓР°С†РёСЋ, РєРѕРіРґР° РІС‹РґР°РµС‚СЃСЏ РЅРµРїСЂР°РІРёР»СЊРЅС‹Р№ СЂРµР·СѓР»СЊС‚Р°С‚ РґР»СЏ РѕР±СЊРµРєС‚РѕРІ, РєРѕС‚РѕСЂС‹Рµ
---       РЅРµ СѓСЃРїРµР»Рё РїСЂРѕСЃРїР°РІРЅРёС‚СЊСЃСЏ.
+-- проверка (по story_id) того, что проверяемыq npc жив
+-- TODO: исправить ситуацию, когда выдается неправильный результат для обьектов, которые
+--       не успели проспавниться.
 function is_alive(actor, npc, p)
-	local npc1
-
+	local id
 	if npc == nil or (p and p[1]) then
-		npc1 = get_story_object_id(p[1])
+		id = get_story_object_id(p[1])
 	elseif (type(npc.id) == "number") then
-		npc1 = npc.id
+		id = npc.id
 	else
-		npc1 = npc:id()
+		id = npc:id()
 	end
 
 	if npc1 == nil then
 		return false
 	end
 
-	npc1 = alife():object(npc1)
+	local se_obj = id and alife_object(id)
 
-	if npc1 and IsStalker(npc1) and npc1:alive() then
+	if se_obj and IsStalker(nil,se_obj:clsid()) and se_obj:alive() then
 		return true
 	end
 
 	return false
 end
 
--- РїСЂРѕРІРµСЂРєР° (РїРѕ story_id) РІСЃРµ Р»Рё РїСЂРѕРІРµСЂСЏРµРјС‹Рµ СЃС‚Р°Р»РєРµСЂС‹ РјРµСЂС‚РІС‹
--- TODO: РёСЃРїСЂР°РІРёС‚СЊ СЃРёС‚СѓР°С†РёСЋ, РєРѕРіРґР° РІС‹РґР°РµС‚СЃСЏ РЅРµРїСЂР°РІРёР»СЊРЅС‹Р№ СЂРµР·СѓР»СЊС‚Р°С‚ РґР»СЏ РѕР±СЊРµРєС‚РѕРІ, РєРѕС‚РѕСЂС‹Рµ
---       РЅРµ СѓСЃРїРµР»Рё РїСЂРѕСЃРїР°РІРЅРёС‚СЊСЃСЏ.
+-- проверка (по story_id) все ли проверяемые сталкеры мертвы
+-- TODO: исправить ситуацию, когда выдается неправильный результат для обьектов, которые
+--       не успели проспавниться.
 function is_dead_all(actor, npc, p)
 	local npc1
 	for i, v in pairs(p) do
@@ -455,7 +932,7 @@ function is_dead_all(actor, npc, p)
 			if npc1:alive() then
 				return false
 			else
-				printf("_bp: is_dead_all(%d) = true", v)
+				--printf("_bp: is_dead_all(%d) = true", v)
 				return true
 			end
 		end
@@ -464,38 +941,38 @@ function is_dead_all(actor, npc, p)
 	return true
 end
 
--- РїСЂРѕРІРµСЂРєР° (РїРѕ story_id) С‚РѕРіРѕ, С‡С‚Рѕ С…РѕС‚СЏ Р±С‹ РѕРґРёРЅ РёР· РїСЂРѕРІРµСЂСЏРµРјС‹С… СЃС‚Р°Р»РєРµСЂРѕРІ РјРµСЂС‚РІ
--- TODO: РёСЃРїСЂР°РІРёС‚СЊ СЃРёС‚СѓР°С†РёСЋ, РєРѕРіРґР° РІС‹РґР°РµС‚СЃСЏ РЅРµРїСЂР°РІРёР»СЊРЅС‹Р№ СЂРµР·СѓР»СЊС‚Р°С‚ РґР»СЏ РѕР±СЊРµРєС‚РѕРІ, РєРѕС‚РѕСЂС‹Рµ
---       РЅРµ СѓСЃРїРµР»Рё РїСЂРѕСЃРїР°РІРЅРёС‚СЊСЃСЏ.
+-- проверка (по story_id) того, что хотя бы один из проверяемых сталкеров мертв
+-- TODO: исправить ситуацию, когда выдается неправильный результат для обьектов, которые
+--       не успели проспавниться.
 function is_dead_one(actor, npc, p)
 	local npc1
 	for i, v in pairs(p) do
 		npc1 = get_story_object(v)
 		if not npc1 or not npc1:alive() then
-			printf("_bp: is_dead_one(%d) = true", v)
+			--printf("_bp: is_dead_one(%d) = true", v)
 			return true
 		end
 	end
 	return false
 end
 
--- РїСЂРѕРІРµСЂРєР° (РїРѕ story_id) С‚РѕРіРѕ, С‡С‚Рѕ С…РѕС‚СЏ Р±С‹ РѕРґРёРЅ РёР· РїСЂРѕРІРµСЂСЏРµРјС‹С… СЃС‚Р°Р»РєРµСЂРѕРІ РјРµСЂС‚РІ
--- TODO: РёСЃРїСЂР°РІРёС‚СЊ СЃРёС‚СѓР°С†РёСЋ, РєРѕРіРґР° РІС‹РґР°РµС‚СЃСЏ РЅРµРїСЂР°РІРёР»СЊРЅС‹Р№ СЂРµР·СѓР»СЊС‚Р°С‚ РґР»СЏ РѕР±СЊРµРєС‚РѕРІ, РєРѕС‚РѕСЂС‹Рµ
---       РЅРµ СѓСЃРїРµР»Рё РїСЂРѕСЃРїР°РІРЅРёС‚СЊСЃСЏ.
+-- проверка (по story_id) того, что хотя бы один из проверяемых сталкеров мертв
+-- TODO: исправить ситуацию, когда выдается неправильный результат для обьектов, которые
+--       не успели проспавниться.
 function is_dead(actor, npc, p)
 	local npc1
 	npc1 = get_story_object(p[1])
 	return not npc1 or not npc1:alive()
 end
 
--- РџСЂРѕРІРµСЂСЏРµС‚ , СЃСѓС‰РµСЃС‚РІСѓРµС‚ Р»Рё РѕР±СЊРµРєС‚ СЃ Р·Р°РґР°РЅРЅС‹Рј СЃС‚РѕСЂРё Р°Р№РґРё.
+-- Проверяет , существует ли обьект с заданным стори айди.
 function story_object_exist(actor, npc, p)
 	local npc1 = get_story_object(p[1])
 	return npc1 ~= nil
 end
 
 --[[
--- РїСЂРѕРІРµСЂРєР° (РїРѕ story_id) С‚РѕРіРѕ, С‡С‚Рѕ РЅР°С€РёРј РІСЂР°РіРѕРј РµСЃС‚СЊ С…РѕС‚СЏ Р±С‹ РєРѕС‚Рѕ-С‚Рѕ РѕРґРёРЅ РёР· СЃРїРёСЃРєР°
+-- проверка (по story_id) того, что нашим врагом есть хотя бы кото-то один из списка
 function check_fighting(actor, npc, p)
 	local enemy_id = db.storage[npc:id()].enemy_id
 	local enemy = db.storage[enemy_id] and db.storage[enemy_id].object
@@ -516,8 +993,8 @@ end
 ]]--
 
 
--- true, РµСЃР»Рё Сѓ Р°РєС‚С‘СЂР° РІ РёРЅРІРµРЅС‚Р°СЂРµ РµСЃС‚СЊ СѓРєР°Р·Р°РЅРЅС‹Р№ РїСЂРµРґРјРµС‚
--- false, РµСЃР»Рё РЅРµС‚Сѓ, Р»РёР±Рѕ РЅРµ Р·Р°РґР°РЅР° СЃРµРєС†РёСЏ РїСЂРµРґРјРµС‚Р°
+-- true, если у актёра в инвентаре есть указанный предмет
+-- false, если нету, либо не задана секция предмета
 function actor_has_item(actor, npc, p)
 	local story_actor  = get_story_object("actor")
 	return p[1] ~= nil and story_actor and story_actor:object( p[1] ) ~= nil
@@ -526,7 +1003,7 @@ end
 function npc_has_item(actor, npc, p)
 	return p[1] ~= nil and npc:object( p[1] ) ~= nil
 end
--- РїСЂРѕРІРµСЂСЏРµС‚ РЅР°Р»РёС‡РёРµ Р·Р°РґР°РЅРѕРіРѕ РєРѕР»РёС‡РµСЃС‚РІР° РїСЂРµРґРјРµС‚РѕРІ РІ РёРЅРІРµРЅС‚Р°СЂРµ РёРіСЂРѕРєР°.
+-- проверяет наличие заданого количества предметов в инвентаре игрока.
 function actor_has_item_count(actor, npc, p)
 	local item_section 	= p[1]
 	local need_count 	= tonumber(p[2])
@@ -541,7 +1018,7 @@ function actor_has_item_count(actor, npc, p)
 	return has_count >= need_count
 end
 
--- РІРѕР·РІСЂР°С‰Р°РµС‚ true, РµСЃР»Рё РІ С‚РµРєСѓС‰РµР№ СЃС…РµРјРµ РїРµСЂСЃРѕРЅР°Р¶Р° РІР·РІРµРґС‘РЅ СѓРєР°Р·Р°РЅРЅС‹Р№ СЃРёРіРЅР°Р».
+-- возвращает true, если в текущей схеме персонажа взведён указанный сигнал.
 function signal(actor, npc, p)
 	if p[1] then
 		local st   = db.storage[npc:id()]
@@ -553,10 +1030,10 @@ function signal(actor, npc, p)
 	end
 end
 
--- РІРѕР·РІСЂР°С‰Р°РµС‚ true, РµСЃР»Рё Р·РЅР°С‡РµРЅРёРµ СѓРєР°Р·Р°РЅРЅРѕРіРѕ СЃС‡С‘С‚С‡РёРєР° Р°РєС‚С‘СЂР° Р±РѕР»СЊС€Рµ СѓРєР°Р·Р°РЅРЅРѕРіРѕ С‡РёСЃР»Р°
+-- возвращает true, если значение указанного счётчика актёра больше указанного числа
 function counter_greater(actor, npc, p)
 	if p[1] and p[2] then
-		local c = xr_logic.pstor_retrieve(actor, p[1], 0)
+		local c = utils.load_var(actor, p[1], 0)
 --		if  c > p[2] then printf("pl: counter [%s]  greater [%s]", p[1], p[2]) end
 		return c > p[2]
 	else
@@ -565,7 +1042,7 @@ function counter_greater(actor, npc, p)
 end
 function counter_equal(actor, npc, p)
 	if p[1] and p[2] then
-		local c = xr_logic.pstor_retrieve(actor, p[1], 0)
+		local c = utils.load_var(actor, p[1], 0)
 		return c == p[2]
 	else
 		return false
@@ -573,13 +1050,13 @@ function counter_equal(actor, npc, p)
 end
 
 --[[
--- РѕРїСЂРµРґРµР»СЏРµС‚ РЅРµС‡С‘С‚РЅРѕСЃС‚СЊ РёРЅС‚РµСЂРІР°Р»Р° РёРіСЂРѕРІРѕРіРѕ РІСЂРµРјРµРЅРё. РёРЅС‚РµСЂРІР°Р» РЅСѓР¶РЅРѕ РїРµСЂРµРґР°С‚СЊ РІ p[1]
+-- определяет нечётность интервала игрового времени. интервал нужно передать в p[1]
 function odd_time_interval(actor, npc, p)
 	return odd( game.time() / p[1] )
 end
 ]]--
 -------------------------------------------------------------------------------------------------------
--- Р¤СѓРЅРєС†РёРё РїРѕРґРґРµСЂР¶РєРё kamp
+-- Функции поддержки kamp
 function _kamp_talk(actor, npc)
 	if xr_kamp.kamp_stalkers[npc:id()] then
 		return xr_kamp.kamp_stalkers[npc:id()]
@@ -593,53 +1070,34 @@ end
 -------------------------------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------------------------------
-local alarm_statuses = {
-	normal = smart_terrain_control.NORMAL,
-	danger = smart_terrain_control.DANGER,
-	alarm = smart_terrain_control.ALARM
-}
-
--- Р¤СѓРЅРєС†РёРё РїРѕРґРґРµСЂР¶РєРё Р±РµР·РѕРїР°СЃРЅРѕСЃС‚Рё Р±Р°Р·
+-- Функции поддержки безопасности баз
 function check_smart_alarm_status(actor, npc, p)
-	local smart_name = p[1]
-	local status = alarm_statuses[p[2]]
-
-	if status == nil then
-		abort("Wrong status[%s] in 'check_smart_alarm_status'", tostring(p[2]))
-	end
-
-	local smart = sim_board.get_sim_board():get_smart_by_name(smart_name)
-
-	local smart_control = smart.base_on_actor_control
-
-	if smart_control == nil then
-		abort("Cannot calculate 'check_smart_alarm_status' for smart %s", tostring(smart_name))
-	end
-
-	return smart_control:get_status() == status
+	local smart = p[1] and SIMBOARD:get_smart_by_name(p[1])
+	return smart and smart:check_alarm() or false
 end
 
 -------------------------------------------------------------------------------------------------------
 function has_enemy(actor, npc)
-	return npc:best_enemy() ~= nil
+	local be = npc:best_enemy()
+	return be and be:alive() or false
 end
 
 function has_actor_enemy(actor, npc)
 	local best_enemy = npc:best_enemy()
-	return best_enemy ~= nil and best_enemy:id() == db.actor:id()
+	return db.actor and best_enemy ~= nil and best_enemy:id() == db.actor:id()
 end
 
 function see_enemy(actor, npc)
 	local enemy = npc:best_enemy()
 
 	if enemy ~= nil then
-			return npc:see(enemy)
+		return npc:see(enemy)
 	end
 	return false
 end
 
 function has_enemy_in_current_loopholes_fov(actor, npc)
-	return npc:in_smart_cover() and npc:best_enemy() ~= nil and npc:in_current_loophole_fov( npc:best_enemy():position())
+	return npc:in_smart_cover() and npc:best_enemy() ~= nil and npc:in_current_loophole_fov( npc:best_enemy():position()) or false
 end
 
 function talking(actor, npc)
@@ -654,9 +1112,32 @@ function see_actor(actor, npc)
 	return npc:alive() and npc:see(actor)
 end
 
+-- function actor_enemy(actor, npc)
+	-- local t = db.storage[npc:id()].death
+	-- return npc:relation(actor) >= game_object.enemy or (t ~= nil and t.killer == actor:id())
+-- end
+
 function actor_enemy(actor, npc)
+	if IsHelicopter(npc) then
+		local heli = alife_object(npc:id())
+		-- printf("Check heli")
+		if string.find(character_community(actor), heli.community) then
+			return false
+		end
+		return true
+	end	
 	local t = db.storage[npc:id()].death
-	return npc:relation(actor) == game_object.enemy or (t ~= nil and t.killer == actor:id())
+	return npc:relation(actor) >= game_object.enemy or (t ~= nil and t.killer == actor:id())
+end
+
+function actor_from_faction(actor, npc, p)
+	local comm = db.actor and character_community(db.actor):sub(7)
+	for k,v in pairs (p) do
+		if (v == comm) then
+			return true
+		end
+	end
+	return false
 end
 
 function actor_friend(actor, npc)
@@ -668,8 +1149,8 @@ function actor_neutral(actor, npc)
 end
 
 function is_factions_enemies(actor, npc, p)
-	if(p[1]~=nil) then
-		return game_relations.is_factions_enemies(character_community(actor), p[1])
+	if(p[1] and p[2]) then
+		return game_relations.is_factions_enemies(p[1], p[2])
 	else
 		return false
 	end
@@ -680,8 +1161,8 @@ function is_factions_neutrals(actor, npc, p)
 end
 
 function is_factions_friends(actor, npc, p)
-	if(p[1]~=nil) then
-		return game_relations.is_factions_friends(character_community(actor), p[1])
+	if(p[1] and p[2]) then
+		return game_relations.is_factions_friends(p[1], p[2])
 	else
 		return false
 	end
@@ -690,7 +1171,7 @@ end
 function is_faction_enemy_to_actor(actor, npc, p)
 	if(p[1]~=nil) then
 --        return db.actor:community_goodwill(p[1])<-1000
-		return relation_registry.community_goodwill(p[1], db.actor:id())<=-1000
+		return db.actor and relation_registry.community_goodwill(p[1], db.actor:id())<=-1000
 	else
 		return false
 	end
@@ -699,7 +1180,7 @@ end
 function is_faction_friend_to_actor(actor, npc, p)
 	if(p[1]~=nil) then
 --		return db.actor:community_goodwill(p[1])>1000
-		return relation_registry.community_goodwill(p[1], db.actor:id())>=1000
+		return db.actor and relation_registry.community_goodwill(p[1], db.actor:id())>=1000
 	else
 		return false
 	end
@@ -721,7 +1202,7 @@ end
 
 function is_squad_enemy_to_actor(actor, npc, p)
 	if not p then
-		abort("Not enough arguments in 'is_squad_enemy_to_actor' funciton!")
+		printf("Not enough arguments in 'is_squad_enemy_to_actor' funciton!")
 	end
 
 	for k,v in pairs(p) do
@@ -738,38 +1219,38 @@ function is_squad_neutral_to_actor(actor, npc, p)
 	return not(is_squad_enemy_to_actor(actor, npc, p) or is_squad_friend_to_actor(actor, npc, p))
 end
 
--- С‚РµРєСѓС‰РёР№ РІСЂР°Рі Р°РєС‚С‘СЂ?
+-- текущий враг актёр?
 function fighting_actor(actor, npc)
 	local enemy_id = db.storage[npc:id()].enemy_id
 	local enemy = db.storage[enemy_id] and db.storage[enemy_id].object
-	return enemy and enemy:id() == actor:id()
+	return enemy and enemy:id() == actor:id() or false
 end
 
 
 function hit_by_actor(actor, npc)
 	local t = db.storage[npc:id()].hit
 	local hit_by_actor = (t ~= nil and t.who == actor:id())
-	printf("_bp: hit_by_actor: %s", if_then_else(hit_by_actor, "true", "false"))
 	return hit_by_actor
 end
 
 function killed_by_actor(actor, npc)
 	local t = db.storage[npc:id()].death
 	local killed_by_actor = t ~= nil and t.killer == actor:id()
-	printf("_bp: killed_by_actor: %s", if_then_else(killed_by_actor, "true", "false"))
 	return killed_by_actor
 end
 
 function actor_has_weapon (actor, npc)
-	local obj = actor:active_item ()
-	if obj == nil or isWeapon (obj) == false then return false end
-	return true
+	local obj = actor:active_item()
+	if (obj and IsWeapon(obj)) then 
+		return true 
+	end
+	return false
 end
 
 function actor_active_detector(actor, npc, p)
 	local detector_section = p and p[1]
-	if detector_section == nil then abort("Wrong parameters in function 'actor_active_detector'") end
-	local actor_detector = db.actor:active_detector()
+	if detector_section == nil then printf("Wrong parameters in function 'actor_active_detector'") end
+	local actor_detector = db.actor and db.actor:active_detector()
 	return (actor_detector ~= nil) and actor_detector:section() == detector_section
 end
 
@@ -778,14 +1259,14 @@ function heavy_wounded(actor, npc)
 end
 
 --[[
-РџСЂРѕРІРµСЂРєР° РЅР° Р·Р°РґР°РЅРЅС‹Р№ РїРµСЂРёРѕРґ РІСЂРµРјРµРЅРё
-Р’СЂРµРјСЏ Р·Р°РґР°РµС‚СЃСЏ РІ РјРёРЅСѓС‚Р°С…
-РџР°СЂР°РјРµС‚СЂС‹: (time_shift:period_min)
-					 time_shift - РїРµСЂРёРѕРґРёС‡РЅРѕСЃС‚СЊ СЃСЂР°Р±Р°С‚С‹РІР°РЅРёСЏ
-					 period - РїРµСЂРёРѕРґ СЃСЂР°Р±Р°С‚С‹РІР°РЅРёСЏ РЅР° РєРѕС‚РѕСЂРѕРј РјС‹ РїРѕР»СѓС‡Р°РµРј true
+Проверка на заданный период времени
+Время задается в минутах
+Параметры: (time_shift:period_min)
+					 time_shift - периодичность срабатывания
+					 period - период срабатывания на котором мы получаем true
 
-РџСЂРёРјРµСЂС‹:
-time_period(60:10) - РІРѕР·РІСЂР°С‰Р°РµС‚ true РєР°Р¶РґС‹Р№ С‡Р°СЃ РЅР° РїСЂРѕС‚СЏР¶РµРЅРёРё РїРµСЂРІС‹С… 10 РјРёРЅСѓС‚
+Примеры:
+time_period(60:10) - возвращает true каждый час на протяжении первых 10 минут
 --]]
 function time_period(actor, npc, p)
 	local tshift, period = p[1], p[2]
@@ -809,6 +1290,10 @@ end
 
 function is_dark_night (actor, npc)
 	return db.actor ~= nil and (level.get_time_hours() < 3 or level.get_time_hours() > 22)
+end
+
+function is_night (actor, npc)
+	return db.actor ~= nil and (level.get_time_hours() < 5 or level.get_time_hours() > 19)
 end
 
 function is_jup_a12_mercs_time (actor, npc)
@@ -848,6 +1333,21 @@ function actor_on_level(actor, npc, p)
 	return false
 end
 
+function npc_on_level(actor, npc, p)
+	local sim = alife()
+	local se_obj = p[1] and npc and (type(npc.id) == "function" and sim:object(npc:id()) or npc)
+	if not (se_obj) then 
+		return false 
+	end
+	
+	local gg = game_graph()
+	if (sim:level_name(gg:vertex(se_obj.m_game_vertex_id):level_id()) == p[1]) then 
+		return true 
+	end 
+	
+	return false
+end
+
 function treasure_exist(actor, npc, p)
 	--printf("%s %s", actor:name(), npc:name())
 	return true
@@ -857,9 +1357,9 @@ end
 --'-----------------------------------------------------------------------------------
 --' Cover support
 --'-----------------------------------------------------------------------------------
---' Р•СЃР»Рё РІРѕР·РІСЂР°С‰Р°РµС‚ true, С‚Рѕ СЃРѕР»РґР°С‚С‹ Р·Р° РєР°РІРµСЂР°РјРё РЅР°С‡РёРЅР°СЋС‚ СЃС‚СЂРµР»СЏС‚СЊ.
+--' Если возвращает true, то солдаты за каверами начинают стрелять.
 function cover_attack(actor, npc)
-	--' Р‘РµСЂРµРј СЃРєРІР°Рґ РѕР±СЉРµРєС‚Р°
+	--' Берем сквад объекта
 	local squad = get_object_squad(npc)
 
 	if squad == nil then
@@ -877,32 +1377,30 @@ function squad_in_zone(actor, npc, p)
 	local story_id = p[1]
 	local zone_name = p[2]
 	if story_id == nil then
-		abort("Insufficient params in squad_in_zone function. story_id[%s], zone_name[%s]", tostring(story_id), tostring(zone_name))
+		printf("Insufficient params in squad_in_zone function. story_id[%s], zone_name[%s]", tostring(story_id), tostring(zone_name))
 	end
 	if zone_name == nil then
 		zone_name = npc:name()
 	end
 
-	local sim_board = sim_board.get_sim_board()
+	local sim_board = SIMBOARD
 
 	local squad = get_story_squad(story_id)
 	if squad == nil then
-		--abort("There is no squad with id[%s]", tostring(squad_id))
+		--printf("There is no squad with id[%s]", tostring(squad_id))
 		return false
 	end
 
 	local zone = db.zone_by_name[zone_name]
 	if zone == nil then
-		--abort("There is no squad with id[%s]", tostring(zone_name))
+		--printf("There is no squad with id[%s]", tostring(zone_name))
 		return false
 	end
 
-	local npcCountLast = squad:npc_count() - 1
-	for i = 0, npcCountLast, 1 do
-		local currentId = squad:getSquadMemberId(i)
-		local currentMember = squad:getSquadMember(i)
-		local position = (db.storage[currentId] and db.storage[currentId].object and db.storage[currentId].object:position()) or currentMember.position
-		if zone:inside(position) then
+	local sim = alife()
+	for k in squad:squad_members() do
+		local se_obj = k.id and sim:object(k.id)
+		if (se_obj and zone:inside(se_obj.position)) then
 			return true
 		end
 	end
@@ -913,25 +1411,20 @@ function squad_has_enemy(actor, npc, p)
 	local story_id = p[1]
 
 	if story_id == nil then
-		abort("Insufficient params in squad_has_enemy function. story_id [%s]", tostring(story_id))
+		printf("Insufficient params in squad_has_enemy function. story_id [%s]", tostring(story_id))
 	end
 
 	local squad = get_story_squad(story_id)
 	if squad == nil then
-		--abort("There is no squad with id[%s]", tostring(story_id))
+		--printf("There is no squad with id[%s]", tostring(story_id))
 		return false
 	end
 
-	local al = alife()
-	local npcCountLast = squad:npc_count() - 1
-	for i = 0, npcCountLast, 1 do
-		local currentMember = squad:getSquadMember(i)
-		local npc_obj = level.object_by_id(currentMember.id)
-		if npc_obj == nil then
-			return false
-		end
-		if npc_obj:best_enemy() ~= nil then
-			return true
+	local obj_by_id = level.object_by_id
+	for k in squad:squad_members() do
+		local npc_obj = k.id and object_by_id(k.id)
+		if (npc_obj and npc_obj:best_enemy() ~= nil) then 
+			return true 
 		end
 	end
 
@@ -943,33 +1436,30 @@ function squad_in_zone_all(actor, npc, p)
 	local story_id = p[1]
 	local zone_name = p[2]
 	if story_id == nil or zone_name == nil then
-		abort("Insufficient params in squad_in_zone_all function. story_id[%s], zone_name[%s]", tostring(story_id), tostring(zone_name))
+		printf("Insufficient params in squad_in_zone_all function. story_id[%s], zone_name[%s]", tostring(story_id), tostring(zone_name))
 	end
 	local squad = get_story_squad(story_id)
 	if squad == nil then
-		--abort("There is no squad with id[%s]", tostring(story_id))
+		--printf("There is no squad with id[%s]", tostring(story_id))
 		return false
 	end
 	local zone = db.zone_by_name[zone_name]
 	if zone == nil then
-		--abort("There is no squad with id[%s]", tostring(zone_name))
+		--printf("There is no squad with id[%s]", tostring(zone_name))
 		return false
 	end
-	local al = alife()
-	local npcCountLast = squad:npc_count() - 1
-	for i = 0, npcCountLast, 1 do
-		local currentId = squad:getSquadMemberId(i)
-		local currentMember = squad:getSquadMember(i)
-		local position = (db.storage[currentId] and db.storage[currentId].object and db.storage[currentId].object:position()) or currentMember.position
-		if not zone:inside(position) then
-			return false
+	local sim = alife()
+	for k in squad:squad_members() do
+		local se_obj = k.object or k.id and sim:object(k.id)
+		if (se_obj and zone:inside(se_obj.position)) then
+			return true
 		end
 	end
 	return true
 end
 
 function squads_in_zone_b41(actor, npc, p)
-	local smart = sim_board.get_sim_board():get_smart_by_name("jup_b41")
+	local smart = SIMBOARD:get_smart_by_name("jup_b41")
 	local zone = db.zone_by_name["jup_b41_sr_light"]
 	local al = alife()
 
@@ -980,12 +1470,35 @@ function squads_in_zone_b41(actor, npc, p)
 		return false
 	end
 
-	for k, v in pairs(sim_board.get_sim_board().smarts[smart.id].squads) do
+	for k,v in pairs(SIMBOARD.smarts[smart.id].squads) do
 		if v ~= nil then
-			local npcCountLast = v:npc_count() - 1
-			for i = 0, npcCountLast, 1 do
-				local currentMember = v:getSquadMember(i)
-				if not zone:inside(currentMember.position) then
+			for j in v:squad_members() do
+				if not zone:inside(j.object.position) then
+					return false
+				end
+			end
+		end
+	end
+
+	return true
+end
+
+function squads_in_zone_yan_smart_terrain_6_4(actor, npc, p)
+	local smart = SIMBOARD:get_smart_by_name("yan_smart_terrain_6_4")
+	local zone = db.zone_by_name["yan_smart_terrain_6_4_sr_light"]
+	local al = alife()
+
+	if zone == nil then
+		return false
+	end
+	if smart == nil then
+		return false
+	end
+
+	for k,v in pairs(SIMBOARD.smarts[smart.id].squads) do
+		if v ~= nil then
+			for j in v:squad_members() do
+				if not zone:inside(j.object.position) then
 					return false
 				end
 			end
@@ -996,41 +1509,42 @@ function squads_in_zone_b41(actor, npc, p)
 end
 
 
---' РџСЂРѕРІРµСЂРєР° РІ С‚Р°СЂРіРµС‚ РєРѕРЅРґР»РёСЃС‚Рµ Р·Р°РґР°РЅРёСЏ, СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓРµС‚ Р»Рё РёРјСЏ СЃРєРІР°РґР° РїРµСЂРµРґР°РЅРЅРѕРјСѓ
+--' Проверка в таргет кондлисте задания, соответствует ли имя сквада переданному
 function target_squad_name(actor, obj, p)
 	if p[1] == nil then
-		abort("Wrong parameters")
+		printf("Wrong parameters")
 	end
 	if not(obj) then
 		return false
 	end
 	--callstack()
 	if IsStalker(obj) or IsMonster(obj) then
-		if alife():object(obj.group_id) == nil then
+		local squad = obj.group_id and obj.group_id ~= 65535 and alife_object(obj.group_id)
+		if not (squad) then
 			return false
 		end
-		if string.find( alife():object(obj.group_id):section_name(), p[1] ) ~= nil then
+		if string.find( squad:section_name(), p[1] ) ~= nil then
 			return true
 		end
-		--return alife():object(obj.group_id):section_name() == p[1]
+		--return alife_object(obj.group_id):section_name() == p[1]
 	end
 	return obj:section_name() == p[1]
 end
 
---' РџСЂРѕРІРµСЂРєР° РІ С‚Р°СЂРіРµС‚ РєРѕРЅРґР»РёСЃС‚Рµ Р·Р°РґР°РЅРёСЏ, СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓРµС‚ Р»Рё РёРјСЏ СЃРјР°СЂС‚Р° РїРµСЂРµРґР°РЅРЅРѕРјСѓ
+--' Проверка в таргет кондлисте задания, соответствует ли имя смарта переданному
 function target_smart_name(actor, smart, p)
 	if p[1] == nil then
-		abort("Wrong parameters")
+		printf("Wrong parameters")
 	end
 	--callstack()
 	return smart:name() == p[1]
 end
 
---' РџСЂРѕРІРµСЂСЏРµС‚ Р¶РёРІ Р»Рё РѕС‚СЂСЏРґ СЃ СѓРєР°Р·Р°РЅРЅС‹Рј ID
+--' Проверяет жив ли отряд с указанным ID
 function squad_exist(actor, npc, p)
 	local story_id = p[1]
 	if story_id == nil then
-		abort("Wrong parameter story_id[%s] in squad_exist function", tostring(story_id))
+		printf("Wrong parameter story_id[%s] in squad_exist function", tostring(story_id))
 	end
 	local squad = get_story_squad(story_id)
 
@@ -1048,13 +1562,13 @@ function is_squad_commander(actor, npc)
 		npc_id = npc:id()
 	end
 	local squad = get_object_squad(npc)
-	return squad ~= nil and squad:commander_id() == npc_id
+	return squad and squad:commander_id() == npc_id or squad == nil
 end
 
 function squad_npc_count_ge(actor, npc, p)
 	local story_id = p[1]
 	if story_id == nil then
-		abort("Wrong parameter squad_id[%s] in 'squad_npc_count_ge' function", tostring(squad_id))
+		printf("Wrong parameter squad_id[%s] in 'squad_npc_count_ge' function", tostring(squad_id))
 	end
 	local squad = get_story_squad(story_id)
 
@@ -1066,40 +1580,46 @@ function squad_npc_count_ge(actor, npc, p)
 end
 
 function surge_complete()
-	return surge_manager.is_finished()
+	if (psi_storm_manager and psi_storm_manager.is_loaded()) then 
+		if not (psi_storm_manager.is_finished()) then 
+			return false
+		end
+	end 
+	if (surge_manager and surge_manager.is_loaded()) then
+		return surge_manager.is_finished()
+	end
+	return true
 end
 
-
 function surge_started()
-	local is_surge_processing = false
-	for k,v in pairs(surge_checkers) do
-		if v() then
-			is_surge_processing = true
-			break
-		end
+	if (psi_storm_manager and psi_storm_manager.is_loaded() and psi_storm_manager.is_started()) then 
+		return true 
+	end 
+	if (surge_manager and surge_manager.is_loaded() and surge_manager.is_started()) then 
+		return true 
 	end
-	return is_surge_processing
+	return false
 end
 
 function surge_kill_all()
-	return surge_manager.is_killing_all()
+	return surge_manager and surge_manager.is_killing_all() or false
 end
 
 function signal_rocket_flying(actor, npc, p)
 	if p==nil then
-		abort("Signal rocket name is not set!")
+		printf("Signal rocket name is not set!")
 	end
 	if db.signal_light[p[1]] then
 		return db.signal_light[p[1]]:is_flying()
 	else
-		abort("No such signal rocket: [%s] on level", tostring(p[1]))
+		printf("No such signal rocket: [%s] on level", tostring(p[1]))
 	end
 	return false
 end
 
 function quest_npc_enemy_actor(actor, npc, p)
 	if p[1] == nil then
-		abort("wrong story id")
+		printf("wrong story id")
 	else
 		local obj = get_story_object(p[1])
 		if obj and IsStalker(obj) then
@@ -1126,7 +1646,7 @@ end
 --[[
 function npc_stay_offline(actor, npc, p)
 	if p == nil then
-		abort("Wrong parameter!!!")
+		printf("Wrong parameter!!!")
 	end
 	if npc and db.actor then
 		if is_smart_in_combat(actor, npc, p) then
@@ -1139,22 +1659,22 @@ function npc_stay_offline(actor, npc, p)
 end
 ]]--
 
--- РїСЂРѕРІРµСЂРєР° С‚РѕРіРѕ С‡С‚Рѕ РґРёСЃС‚Р°РЅС†РёСЏ РґРѕ РѕР±СЊРµРєС‚Р° >= Р·Р°РґР°РЅРЅРѕР№
--- РїР°СЂР°РјРµС‚СЂС‹: [sid,dist]
+-- проверка того что дистанция до обьекта >= заданной
+-- параметры: [sid,dist]
 function distance_to_obj_ge(actor, npc, p)
 	local npc_id = get_story_object_id(p[1])
-	local npc1 = npc_id and alife():object(npc_id)
+	local npc1 = npc_id and alife_object(npc_id)
 	if npc1 then
-		return db.actor:position():distance_to_sqr(npc1.position) >= p[2]*p[2]
+		return db.actor ~= nil and db.actor:position():distance_to_sqr(npc1.position) >= p[2]*p[2]
 	end
 	return false
 end
 
 function distance_to_obj_le(actor, npc, p)
 	local npc_id = get_story_object_id(p[1])
-	local npc1 = npc_id and alife():object(npc_id)
+	local npc1 = npc_id and alife_object(npc_id)
 	if npc1 then
-		return db.actor:position():distance_to_sqr(npc1.position) < p[2]*p[2]
+		return db.actor ~= nil and db.actor:position():distance_to_sqr(npc1.position) < p[2]*p[2]
 	end
 	return false
 end
@@ -1173,8 +1693,15 @@ function active_item(actor, npc, p)
 end
 
 function actor_nomove_nowpn()
-	if (not isWeapon(db.actor:active_item())) or db.actor:is_talking() then
-		return true
+	local itm = db.actor ~= nil and db.actor:active_item()
+	if not (itm) then 
+		return true 
+	end
+	if not (IsWeapon(itm)) then 
+		return true 
+	end 
+	if (db.actor:is_talking()) then 
+		return true 
 	end
 	return false
 end
@@ -1183,15 +1710,15 @@ function jup_b16_is_zone_active(actor, npc)
 	return has_alife_info(npc:name())
 end
 
---Р¤СѓРЅРєС†РёСЏ РїСЂРѕРІРµСЂРєРё СЃРѕСЃС‚РѕСЏРЅРёСЏ РІРёРґРёРјРѕСЃС‚Рё РєСЂРѕРІРѕСЃРѕСЃР°.
--- Р’РѕР·РјРѕР¶РЅС‹Р№ РЅР°Р±РѕСЂ РїР°СЂР°РјРµС‚СЂРѕРІ --> story_id:visibility_state(РјРѕР¶РЅРѕ РІС‹Р·С‹РІР°С‚СЊ РѕС‚РєСѓРґР° СѓРіРѕРґРЅРѕ) РёР»Рё visibility_state(РµСЃР»Рё РІС‹Р·С‹РІР°РµС‚СЃСЏ РёР· РєР°СЃС‚РѕРјРґР°С‚С‹ РєСЂРѕРІРѕСЃРѕСЃР°)
+--Функция проверки состояния видимости кровососа.
+-- Возможный набор параметров --> story_id:visibility_state(можно вызывать откуда угодно) или visibility_state(если вызывается из кастомдаты кровососа)
 --  visibility_state -->
---						0 - РЅРµРІРёРґРёРјС‹Р№
---						1 - РїРѕР»СѓРІРёРґРёРјС‹Р№
---						2 - РїРѕР»РЅРѕСЃС‚СЊСЋ РІРёРґРёРјС‹Р№
+--						0 - невидимый
+--						1 - полувидимый
+--						2 - полностью видимый
 
 function check_bloodsucker_state(actor, npc, p)
-	if (p and p[1]) == nil then abort("Wrong parameters in function 'check_bloodsucker_state'!!!") end
+	if (p and p[1]) == nil then printf("Wrong parameters in function 'check_bloodsucker_state'!!!") end
 	local state = p[1]
 	if p[2] ~= nil then
 		state = p[2]
@@ -1204,11 +1731,9 @@ function check_bloodsucker_state(actor, npc, p)
 end
 
 function dist_to_story_obj_ge(actor, npc, p)
-	local story_id = p and p[1]
-	local story_obj_id = get_story_object_id(story_id)
-	if story_obj_id == nil then return true end
-	local se_obj = alife():object(story_obj_id)
-	return se_obj.position:distance_to(db.actor:position()) > p[2]
+	local id = db.actor and p and get_story_object_id(p[1])
+	local se_obj = id and alife_object(id)
+	return se_obj and se_obj.position:distance_to(db.actor:position()) > tonumber(p[2]) or false
 end
 
 function actor_has_nimble_weapon(actor, npc)
@@ -1281,7 +1806,7 @@ end
 
 function squad_curr_action(actor, npc, p)
 	local squad = get_object_squad(npc)
-	return squad.current_action and squad.current_action.name == p[1]
+	return squad.current_action and squad.current_action == p[1]
 end
 
 function is_monster_snork(actor, npc)
@@ -1322,7 +1847,8 @@ end
 
 
 function dead_body_searching(actor, npc)
-	return actor_menu.dead_body_searching
+	-- return actor_menu.dead_body_searching
+	return ActorMenu.get_menu_mode() == 4
 end
 
 function jup_b47_npc_online(actor, npc, p)
@@ -1331,7 +1857,7 @@ function jup_b47_npc_online(actor, npc, p)
 	if story_obj == nil then
 		return false
 	end
-	local obj = alife():object(story_obj:id())
+	local obj = alife_object(story_obj:id())
 	return obj ~= nil
 end
 
@@ -1351,15 +1877,15 @@ function anomaly_has_artefact(actor, npc, p)
 	if af_name == nil then
 		local af_table = {}
 		for k,v in pairs(anomal_zone.artefact_ways_by_id) do
-			if alife():object(tonumber(k)) then
-				table.insert(af_table, alife():object(tonumber(k)):section_name())
+			if alife_object(tonumber(k)) then
+				table.insert(af_table, alife_object(tonumber(k)):section_name())
 			end
 		end
 		return true, af_table
 	end
 
 	for k,v in pairs(anomal_zone.artefact_ways_by_id) do
-		if alife():object(tonumber(k)) and af_name == alife():object(tonumber(k)):section_name() then
+		if alife_object(tonumber(k)) and af_name == alife_object(tonumber(k)):section_name() then
 			return true
 		end
 	end
@@ -1388,8 +1914,8 @@ function zat_b29_anomaly_has_af(actor, npc, p)
 	end
 
 	for k,v in pairs(anomal_zone.artefact_ways_by_id) do
-		if alife():object(tonumber(k)) and af_name == alife():object(tonumber(k)):section_name() then
-			db.actor:give_info_portion(az_name)
+		if alife_object(tonumber(k)) and af_name == alife_object(tonumber(k)):section_name() then
+			give_info(az_name)
 			return true
 		end
 	end
@@ -1397,7 +1923,7 @@ function zat_b29_anomaly_has_af(actor, npc, p)
 	return false
 end
 
-function jup_b221_who_will_start(actor, npc, p) -- РґРѕСЃС‚СѓРїРЅС‹Рµ РїР°СЂР°РјРµС‚СЂС‹: ability - РїСЂРѕРІРµСЂРёС‚СЊ РµСЃС‚СЊ Р»Рё РґРѕСЃС‚СѓРїРЅС‹Рµ С‚РµРјС‹, choose - РІС‹Р±СЂР°С‚СЊ РіСЂСѓРїРёСЂРѕРІРєСѓ РєРѕС‚РѕСЂР°СЏ РЅР°С‡РЅРµС‚ РїРµСЂРµРїР°Р»РєСѓ
+function jup_b221_who_will_start(actor, npc, p) -- доступные параметры: ability - проверить есть ли доступные темы, choose - выбрать групировку которая начнет перепалку
 	local reachable_theme = {}
 	local faction_table = {}
 	local info_table = {
@@ -1416,7 +1942,7 @@ function jup_b221_who_will_start(actor, npc, p) -- РґРѕСЃС‚СѓРїРЅС‹Рµ РїР°СЂР°Рј
 		[11] = "jup_a6_freedom_leader_employ_work",
 		[12] = "jup_b207_freedom_wins"
 	}
---РЎРѕСЃС‚Р°РІР»СЏРµРј С‚Р°Р±Р»РёС†Сѓ РґРѕСЃС‚С‹РїРЅС‹С… С‚РµРј(С‚Р»СЊРєРѕ РЅРѕРјРµСЂР° С‚РµРј).
+--Составляем таблицу достыпных тем(тлько номера тем).
 	for k,v in pairs(info_table) do
 		if k <= 6 then
 			faction_table[1] = "duty"
@@ -1431,15 +1957,15 @@ function jup_b221_who_will_start(actor, npc, p) -- РґРѕСЃС‚СѓРїРЅС‹Рµ РїР°СЂР°Рј
 		end
 	end
 	if (p and p[1]) == nil then
-		abort("No such parameters in function 'jup_b221_who_will_start'")
+		printf("No such parameters in function 'jup_b221_who_will_start'")
 	end
 	if tostring(p[1]) == "ability" then
-		return #reachable_theme ~= 0 -- РµСЃР»Рё С‚Р°Р±Р»РёС†Р° РїСѓСЃС‚Р° Р·РЅР°С‡РёС‚ РЅРµС‚ РґРѕСЃС‚СѓРїРЅС‹С… С‚РµРј Рё РЅРµРЅР°РґРѕ РёРіСЂР°С‚СЊ СЃС†РµРЅСѓ
+		return #reachable_theme ~= 0 -- если таблица пуста значит нет доступных тем и ненадо играть сцену
 	elseif  tostring(p[1]) == "choose" then
----------Р’С‹Р±РµСЂРµРј СЂР°РЅРґРѕРјР°Рј РµР»РµРјРµРЅС‚ СЃРѕСЃС‚Р°РІР»РµРЅРѕР№ С‚Р°Р±Р»РёС†С‹ Рё РїСЂРѕРІРµСЂРёРј Рє РєР°РєРѕР№ РіСЂСѓРїРµСЂРѕРІРєРё РѕРЅ РїСЂРµРЅР°РґР»РµР¶РёС‚ :)
-		return reachable_theme[math.random(1, #reachable_theme)] <= 6 -- РµСЃР»Рё РјРµРЅСЊС€Рµ 6-С‚Рё Р·РЅР°С‡РёС‚ Р”РћР›Р“ РµСЃР»Рё Р±РѕР»СЊС€Рµ 6-С‚Рё Р·РЅР°С‡РёС‚ РЎР’РћР‘РћР”Рђ
+---------Выберем рандомам елемент составленой таблицы и проверим к какой груперовки он пренадлежит :)
+		return reachable_theme[math.random(1, #reachable_theme)] <= 6 -- если меньше 6-ти значит ДОЛГ если больше 6-ти значит СВОБОДА
 	else
-		abort("Wrong parameters in function 'jup_b221_who_will_start'")
+		printf("Wrong parameters in function 'jup_b221_who_will_start'")
 	end
 end
 
@@ -1447,7 +1973,7 @@ function pas_b400_actor_far_forward(actor, npc)
 	local fwd_obj = get_story_object("pas_b400_fwd")
 
 	if fwd_obj then
-		if distance_between(fwd_obj, db.actor) > distance_between(fwd_obj, npc) then
+		if (db.actor and distance_between(fwd_obj, db.actor) > distance_between(fwd_obj, npc)) then
 			return false
 		end
 	else
@@ -1460,16 +1986,19 @@ function pas_b400_actor_far_forward(actor, npc)
 		return false
 	end
 
-	local squad = alife():object(alife():object(npc:id()).group_id)
-
-	local npcCountLast = squad:npc_count() - 1
-	for i = 0, npcCountLast, 1 do
-		local currentMember = squad:getSquadMember(i)
-		local other_dist = currentMember.position:distance_to_sqr(actor:position())
-		if other_dist < distance then
-			return false
+	local squad = get_object_squad(npc)
+	if (squad) then
+		local sim = alife()
+		for k in squad:squad_members() do
+			local se_obj = k.object or k.id and sim:object(k.id)
+			if (se_obj and se_obj.position:distance_to_sqr(actor:position()) < distance) then
+				return true
+			end
 		end
 	end
+
+	--printf("npc: [%s], actor is far forward - self_dist [%s] distance [%s]", tostring(npc:name()), self_dist, distance)
+
 	return true
 end
 
@@ -1477,7 +2006,7 @@ function pas_b400_actor_far_backward(actor, npc)
 	local bwd_obj = get_story_object("pas_b400_bwd")
 
 	if bwd_obj then
-		if distance_between(bwd_obj, db.actor) > distance_between(bwd_obj, npc) then
+		if (db.actor and distance_between(bwd_obj, db.actor) > distance_between(bwd_obj, npc)) then
 			return false
 		end
 	else
@@ -1490,16 +2019,18 @@ function pas_b400_actor_far_backward(actor, npc)
 		return false
 	end
 
-	local squad = alife():object(alife():object(npc:id()).group_id)
-
-	local npcCountLast = squad:npc_count() - 1
-	for i = 0, npcCountLast, 1 do
-		local object = squad:getSquadMember(i)
-		local other_dist = object.position:distance_to_sqr(actor:position())
-		if other_dist < distance then
-			return false
+	local squad = get_object_squad(npc)
+	if (squad) then
+		local sim = alife()
+		for k in squad:squad_members() do
+			local se_obj = k.object or k.id and sim:object(k.id)
+			if (se_obj and se_obj.position:distance_to_sqr(actor:position()) < distance) then
+				return true
+			end
 		end
 	end
+
+	--printf("npc: [%s], actor is far backward - self_dist [%s] distance [%s]", tostring(npc:name()), self_dist, distance)
 
 	return true
 end
@@ -1508,10 +2039,8 @@ function pri_a28_actor_is_far(actor, npc)
 	local distance = 150 * 150
 	local squad = get_story_squad("pri_a16_military_squad")
 
-	local npcCountLast = squad:npc_count() - 1
-	for i = 0, npcCountLast, 1 do
-		local object = squad:getSquadMember(i)
-		local npc_dist = object.position:distance_to_sqr(actor:position())
+	for k in squad:squad_members() do
+		local npc_dist = k.object.position:distance_to_sqr(actor:position())
 		if npc_dist < distance then
 			return false
 		end
@@ -1555,9 +2084,12 @@ function zat_b29_rivals_dialog_precond(actor, npc)
 						}
 
 	local f_squad = false
-
+	local squad = get_object_squad(npc)
+	if not (squad) then 
+		return false 
+	end
 	for k,v in pairs(squads_table) do
-		if alife():object(alife():object(npc:id()).group_id):section_name() == v then
+		if squad:section_name() == v then
 			f_squad = true
 			break
 		end
@@ -1568,7 +2100,7 @@ function zat_b29_rivals_dialog_precond(actor, npc)
 	end
 
 	for k,v in pairs(zones_table) do
-		if utils.npc_in_zone(npc, db.zone_by_name[v]) then
+		if utils.npc_in_zone(npc, v) then
 			return true
 		end
 	end
@@ -1605,61 +2137,38 @@ end
 -------------------------------------------------------------------------------------------------------------------------------------------
 --	STALKER TRADE FUNCTIONS
 -------------------------------------------------------------------------------------------------------------------------------------------
-function has_tradable_stuff(actor, npc)
+-- online only
+function npc_has_items_to_sell(actor,npc,p)
+	if not (npc) then
+		return false
+	end
 
+	local id = type(npc.id) == "function" and npc:id() or npc.id
 
+	local st = db.storage[id]
+	if not (st) then
+		return false
+	end
+
+	if not (st.has_items_to_sell) then
+		return false
+	end
+
+	local smart = p and p[1] and SIMBOARD.smarts_by_names[p[1]]
+	if (smart and smart.npc_info[id]) then
+		local job = smart.npc_info[id].job
+		if (job and job.idle and time_global() < job.idle) then
+			return false
+		end
+	end
+
+	return true
 end
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------
 --	end of STALKER TRADE FUNCTIONS
 -------------------------------------------------------------------------------------------------------------------------------------------
-
-
-pioneer_functor = xr_statistic.pioneer_functor
-
-mutant_hunter_functor = xr_statistic.mutant_hunter_functor
-
-detective_functor = xr_statistic.detective_functor
-
-one_of_the_lads_functor = xr_statistic.one_of_the_lads_functor
-
-kingpin_functor = xr_statistic.kingpin_functor
-
-herald_of_justice_functor = xr_statistic.herald_of_justice_functor
-
-seeker_functor = xr_statistic.seeker_functor
-
-battle_systems_master_functor = xr_statistic.battle_systems_master_functor
-
-high_tech_master_functor = xr_statistic.high_tech_master_functor
-
-skilled_stalker_functor = xr_statistic.skilled_stalker_functor
-
-leader_functor = xr_statistic.leader_functor
-
-diplomat_functor = xr_statistic.diplomat_functor
-
-research_man_functor = xr_statistic.research_man_functor
-
-friend_of_duty_functor = xr_statistic.friend_of_duty_functor
-
-friend_of_freedom_functor = xr_statistic.friend_of_freedom_functor
-
-balance_advocate_functor = xr_statistic.balance_advocate_functor
-
-wealthy_functor = xr_statistic.wealthy_functor
-
-keeper_of_secrets_functor = xr_statistic.keeper_of_secrets_functor
-
-marked_by_zone_functor = xr_statistic.marked_by_zone_functor
-
-information_dealer_functor = xr_statistic.information_dealer_functor
-
-friend_of_stalkers_functor = xr_statistic.friend_of_stalkers_functor
-
-
---------------------------------------------------------------------------------
 function check_deimos_phase(actor, npc, p)
 	if(p[1] and p[2]) then
 		local obj = db.storage[npc:id()]
@@ -1700,7 +2209,7 @@ end
 --------------------------------------------------------------------------------
 
 function actor_in_surge_cover(actor, npc, p)
-	return surge_manager.actor_in_cover()
+	return surge_manager and surge_manager.actor_in_cover()
 end
 
 function is_door_blocked_by_npc(actor, obj)
@@ -1751,4 +2260,926 @@ function upgrade_hint_kardan(actor, npc, p)
 	inventory_upgrades.cur_hint = hint_table
 
 	return can_upgrade >= 2
+end
+
+-- AtmosFear Psi Storm
+function psi_storm_complete()
+	return psi_storm_manager.is_finished()
+end
+
+-- Returns true if calling NPC has the surrender flag to actor
+function npc_surrendered(actor,npc,p)
+	if not (db.actor) then 
+		return false 
+	end
+	local st = db.storage[npc:id()]
+	return st and st.victim_surrender == db.actor:id() or false
+end
+
+-- Returns true if calling NPC has the surrender flag
+function npc_surrendered_any(actor,npc,p)
+	local st = db.storage[npc:id()]
+	return st and st.victim_surrender >= 0 and st.victim_surrender < 65534 or false
+end
+
+function actor_class(actor,npc,p)
+	return p and p[1] and axr_misery and axr_misery.ActorClass == p[1] or false
+end
+
+function black_road_enabled(actor,npc,p)
+	return axr_misery and axr_misery.MiseryBlackRoad or false
+end
+
+-- Returns true if a squad behavior equals given
+-- param 1 is player_id (squad behavior, see _g.script)
+function squad_behavior(actor,npc,p)
+	local se_npc = type(npc.id) == "function" and alife_object(npc:id()) or npc
+	local squad = se_npc and se_npc.parent_id ~= 65535 and alife_object(se_npc.parent_id)
+	return p and p[1] and squad and squad.player_id == p[1] or false
+end
+
+-- Returns true if a anim state equals given
+-- param 1 is state
+function anim_state(actor,npc,p)
+	return p and p[1] and state_mgr.get_state(npc) == p[1] or false
+end
+
+-- Returns if a smart is empty
+-- param 1 is smart name
+function smart_empty(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board.smarts_by_names[p[1]]
+	if not (smart) then
+		return false
+	end
+	local smart_id = smart.id
+	local sim = alife()
+	for k,v in pairs(board.smarts[smart_id].squads) do
+		if (v.id and sim:object(v.id)) then
+			return false
+		end
+	end
+	return true
+end
+
+function npc_squad_has_enemy(actor,npc,p)
+	local squad = get_object_squad(npc)
+	if not (squad) then
+		return false
+	end
+
+	local o
+	local object_by_id = level.object_by_id
+	for k in squad:squad_members() do
+		o = k.id and object_by_id(k.id)
+		if (o and o:best_enemy()) then
+			return true
+		end
+	end
+end
+
+-- Returns true if a NPC at a certain smart was hit by calling NPC
+-- param 1 is smart name
+function hit_by_enemy_on_smart(actor,npc,p)
+	local id = db.storage[npc:id()].hitted_by
+	local who = id and level.object_by_id(id)
+	if (not who or not who:alive()) then
+    return false
+	end
+
+	local smart = xr_gulag.get_npc_smart(who)
+	return p and p[1] and smart and smart:name() == p[1] or false
+end
+
+function is_upgrading(actor, npc, p)
+--	pda.upgrade_closed = not pda.upgrade_closed
+--	return not pda.upgrade_closed
+	return pda.upgrade_closed
+end
+
+--'-----------------------------------------------------------------------------------
+--' Minigun support
+--'-----------------------------------------------------------------------------------
+function is_minigun_see_actor (actor, npc)
+	local mgun = npc:get_car()
+	return mgun:IsObjectVisible(actor)
+end
+
+function is_minigun_see_current_target(actor,npc,p)
+	local st = npc and db.storage[npc:id()]
+	if not (st) then
+		return false
+	end
+
+	if not (st.ph_minigun) then
+		return false
+	end
+
+	if (st.ph_minigun.fire_target == nil or st.ph_minigun.fire_target == "") then
+		return false
+	end
+
+	if (st.ph_minigun.target_obj == nil or not st.ph_minigun.target_obj:alive()) then
+		return false
+	end
+
+	return npc:get_car():IsObjectVisible(st.ph_minigun.target_obj)
+end
+
+
+function squad_hit_by_smart(actor,npc,p)
+	local squad = get_object_squad(npc)
+	if not (squad) then
+		return false
+	end
+
+	local who,smart
+	local object_by_id = level.object_by_id
+	for k in squad:squad_members() do
+		who = k.id and db.storage[k.id].hitted_by and object_by_id(db.storage[k.id].hitted_by)
+		smart = who and xr_gulag.get_npc_smart(who)
+		if (smart and smart:name() == p[1]) then
+			return true
+		end
+	end
+	return false
+end
+
+function actor_look_away(actor,npc)
+	if not (db.actor) then 
+		return false 
+	end
+	if (not db.actor:see(npc) or (alun_utils.angle_diff(db.actor:direction(), db.actor:position():sub(npc:position()))<90 and npc:position():distance_to(db.actor:position()) > 2.5) or npc:position():distance_to(db.actor:position())>100) then
+		return true
+	end
+	return false
+end
+
+function between_time(actor,npc,p)
+	return in_time_interval(tonumber(p[1]),tonumber(p[2])) or false
+end
+
+function squad_is_monster(actor,squad,p)
+	return is_squad_monster[squad.player_id] == true
+end
+
+function companion_at_index(actor,npc,p)
+	if (p == nil or p[1] == nil) then
+		return false
+	end
+	local id = db.actor ~= nil and utils.load_var(db.actor,"companion_"..p[1],nil)
+	return id and id == npc:id() or false
+end
+
+function after_first_meet(actor,npc,p)
+	local st = db.storage[npc:id()]
+	if not (st) then
+		return false
+	end
+
+	return st.after_first_meet == true
+end
+
+function squad_on_actor_map(actor,npc,p)
+	local squad = get_object_squad(npc)
+	if not (squad) then
+		return false
+	end
+	local gg = game_graph()
+	return gg:vertex(alife():actor().m_game_vertex_id):level_id() == gg:vertex(squad.m_game_vertex_id):level_id()
+end
+
+-- Returns true if squad commander's active section equals param 1
+-- param 2 - active section (ie. "logic@walker1")
+function squad_commander_active_section(actor,npc,p)
+	local squad = p[1] and get_object_squad(npc)
+	local st = squad and squad:commander_id() and db.storage[squad:commander_id()]
+	return st and st.active_section == p[1] or false
+end 
+
+-- Returns true if a NPC on a given job has a patrol index equalling given
+-- param 1 is smart name
+-- param 2 is job section (ie. "logic@walker_1") in this case omit 'logic@'
+-- param 3 is index
+-- param 4 is min allowed radius to patrol point
+-- param 5 is boolean, returns true if job is empty
+function job_on_point(actor,npc,p)
+	-- p[1] = smart_name p[2] = logic p[3] = index p[4] = less_than_equal_to Distance p[5] = return true if object is dead or doesn't exist
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	local obj = smart and smart.npc_by_job_section["logic@"..p[2]]
+	local st = db.storage[obj]
+	obj = obj and (st and st.object or level.object_by_id(obj))
+	if not (obj) then
+		return p[5] == "true"
+	end
+
+	local index = st and st.active_scheme and st.active_scheme == "beh" and utils.load_var(obj,"path_index",nil) or obj:get_current_point_index()
+
+	if (p[4] and index == tonumber(p[3])) then
+		if (st and st.active_scheme and st.active_scheme == "beh") then
+			if (axr_beh.am_i_reached(obj)) then
+				return true
+			end
+			return false
+		end
+		
+		local path = obj:patrol()
+		local pos = path and patrol(path):point(tonumber(p[3]))
+		local dist = pos and obj:position():distance_to_sqr(pos)
+		
+		return dist <= tonumber(p[4])
+	end
+
+	return index == tonumber(p[3])
+end
+
+-- Checks if npc distance is less than equal to given patrol point
+-- param 1 is patrol path name 
+-- param 2 is path index 
+-- param 3 is distance less than equal
+function dist_to_point_le(actor,npc,p)
+	local pat = p[1] and level.patrol_path_exists(p[1]) and patrol(p[1])
+	if (pat) then
+		local index = p[2] and tonumber(p[2]) or 0
+		local dist = npc:position():distance_to_sqr(pat:point(index))
+		return dist <= tonumber(p[3])
+	end
+	return false
+end 
+
+function beh_reached(actor,npc,p)
+	return p[1] and axr_beh.am_i_reached(npc,tonumber(p[1])) or axr_beh.am_i_reached(npc)
+end
+
+-- Returns true if a NPC occupies a given job
+-- param 1 is smart name
+-- param 2 is job section (ie. "logic@walker_1") in this case omit 'logic@'
+-- param 3 is optional check for active_section
+function obj_on_job(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	local id = smart and smart.npc_by_job_section["logic@"..p[2]]
+	local st = id and db.storage[id]
+	local obj = id and (st and st.object or level.object_by_id(id))
+	--printf("obj=%s",obj and obj:name())
+	if not (p[3]) then
+		return obj and obj:alive() or false
+	end
+	return st and st.active_section == p[3] or false
+end
+
+-- Returns true if a NPC sees another NPC on a given job
+-- param 1 is smart name
+-- param 2 is job section (ie. "logic@walker_1") in this case omit 'logic@'
+function see_obj_on_job(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	local obj = smart and smart.npc_by_job_section["logic@"..p[2]]
+	obj = obj and (db.storage[obj] and db.storage[obj].object or level.object_by_id(obj))
+	return obj and obj:alive() and npc:memory_time(obj) < 5000 or false
+end
+
+-- Returns true if a NPC on a given job is in danger mode
+-- param 1 is smart name
+-- param 2 is job section (ie. "logic@walker_1") in this case omit 'logic@'
+function obj_on_job_danger(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	local obj = smart and smart.npc_by_job_section["logic@"..p[2]]
+	obj = obj and (db.storage[obj] and db.storage[obj].object or level.object_by_id(obj))
+	return obj and db.storage[obj:id()].danger_flag or false
+end
+
+-- Returns true if a NPC on a given job was hit by calling NPC
+-- param 1 is smart name
+-- param 2 is job section (ie. "logic@walker_1") in this case omit 'logic@'
+function obj_on_job_hit_by(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	local obj = smart and smart.npc_by_job_section["logic@"..p[2]]
+	obj = obj and (db.storage[obj] and db.storage[obj].object or level.object_by_id(obj))
+	if (not obj and not obj:alive()) then
+		return false
+	end
+
+	local id = db.storage[obj:id()].hitted_by
+	return id and id == npc:id() or false
+end
+
+-- Returns true if a NPC's on a given job has a given active section
+-- param 1 is smart name
+-- param 2 is job section (ie. "logic@walker_1") in this case omit 'logic@'
+-- param 3 is active section (ie. "walker@walker_1_surge_1")
+function job_active_section(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	local obj = smart and smart.npc_by_job_section["logic@"..p[2]]
+	obj = obj and (db.storage[obj] and db.storage[obj].object or level.object_by_id(obj))
+	local st = obj and db.storage[obj:id()]
+	return st and st.active_section == p[3] or false
+end
+
+-- Returns true if ONLY monster-type NPC's occupy a given smart
+-- param 1 is smart name
+function is_only_monsters_on_jobs(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	if not (smart) then
+		return false
+	end
+
+	for id,npc_info in pairs(smart.npc_info) do
+		if (npc_info.stype ~= modules.stype_mobile) then
+			return false
+		end
+	end
+
+	return true
+end
+
+-- Returns true if ONLY stalkers occuppy a given smart
+-- param 1 is smart name
+function is_only_stalkers_on_jobs(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	if not (smart) then
+		return false
+	end
+
+	for id,npc_info in pairs(smart.npc_info) do
+		if (npc_info.stype == modules.stype_mobile or npc_info.stype == modules.stype_heli) then
+			return false
+		end
+	end
+
+	return true
+end
+
+-- Returns true if ONLY a given community occupies a given smart
+-- param 1 is smart name
+function is_only_community_on_jobs(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	if not (smart) then
+		return false
+	end
+
+	for id,npc_info in pairs(smart.npc_info) do
+		if (npc_info.se_obj and (npc_info.stype == 0 or npc_info.stype == 1) and npc_info.se_obj:character_community() ~= p[2]) then
+			return false
+		end
+	end
+
+	return true
+end
+
+
+function smart_squad_by_faction_in_radius(actor,npc,p)
+	local smart = p[1] and p[2] and p[3] and SIMBOARD.smarts_by_names[p[1]]
+	if not (smart) then 
+		return false 
+	end 
+	
+	local smrt = SIMBOARD.smarts[smart.id]
+	if not (smrt) then 
+		return false 
+	end 
+
+	for k,squad in pairs(smrt.squads) do
+		if (squad and squad.player_id == p[2] and squad.position:distance_to_sqr(smart.position) <= tonumber(p[3])^2) then
+			return true
+		end
+	end
+	
+	return false
+end 
+
+-- Returns true if squads by behavior faction (player_id) of a given count exist at smart out of squads currently entered in smart
+-- param1 - smart_name 
+-- param2 - greater than equal to number
+-- param3 - check if stay time is less than equal given seconds
+-- param4 - include check for squads with scripted target (usually quest squads)
+-- param5+ - faction aka player_id
+
+function smart_stayed_squad_count_ge_by_faction(actor,npc,p)
+	if (#p < 5) then 
+		return false 
+	end 
+	
+	local smart = SIMBOARD.smarts_by_names[p[1]]
+	if not (smart) then 
+		return false 
+	end 
+	
+	local smrt = SIMBOARD.smarts[smart.id]
+	if not (smrt) then 
+		return false 
+	end 
+
+	local count = 0
+	for k,squad in pairs(smrt.squads) do
+		if (squad and simulation_objects.is_on_the_same_level(squad, smart) and squad.current_target_id and squad.current_target_id == smart.id and squad.current_action == 1) then
+			if (p[4] == "true" or not squad:get_script_target()) then
+				if (squad.stay_time) and (p[3] == "nil" or game.get_game_time():diffSec(squad.stay_time) <= (tonumber(p[3]) or 0)) then
+					for i=5,#p do 
+						if (p[i] == "monster" and is_squad_monster[squad.player_id] or squad.player_id == p[i]) then
+							count = count + 1
+							if (count >= tonumber(p[2])) then
+								squad.stay_time = game.get_game_time()
+								return true 
+							end
+							break
+						end
+					end
+				end
+			end
+		end
+	end
+	
+	return false
+end 
+
+-- checks all smarts on actor level with above function
+-- param1 - greater than equal to number
+-- param2 - check if stay time is less than equal given seconds
+-- param3 - allow check for target_smart param for squads; such as scripted target.
+-- param4+ - faction aka player_id
+function all_avail_smart_stayed_squad_count_ge_by_faction(actor,npc,p)
+	if (#p >= 4) then
+		for name,v in pairs(SIMBOARD.smarts_by_names) do
+			if (v.online) and (v.sim_avail == nil or v.sim_avail and xr_logic.pick_section_from_condlist(actor, v, v.sim_avail) == "true") then
+				if (smart_stayed_squad_count_ge_by_faction(actor,npc,{name,unpack(p)}) == true) then 
+					return true 
+				end
+			end
+		end
+	end
+	return false
+end
+
+-- same as above but checks all levels
+function all_avail_smart_stayed_squad_count_ge_by_faction_ex(actor,npc,p)
+	if (#p >= 4) then
+	
+		local sim = alife()
+		local gg = game_graph()
+		local actor_level = sim:level_name(gg:vertex(sim:actor().m_game_vertex_id):level_id())
+
+		for name,v in pairs(SIMBOARD.smarts_by_names) do
+			if (v.sim_avail == nil or v.sim_avail and xr_logic.pick_section_from_condlist(actor, v, v.sim_avail) == "true") then
+				local smart_level = alife():level_name(game_graph():vertex(v.m_game_vertex_id):level_id())
+				if (v.online or DEACTIVATE_SIM_ON_NON_LINKED_LEVELS ~= true or string.find(simulation_objects.config:r_value(actor_level,"target_maps",0,""),smart_level)) then
+					if (smart_stayed_squad_count_ge_by_faction(actor,npc,{name,unpack(p)}) == true) then 
+						return true 
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+
+-- Returns true if squads by behavior faction (player_id) of a given count exist at smart out of entire population; including arriving
+-- param1 - smart_name 
+-- param2 - faction aka player_id
+-- param3 - greater than equal to number
+function smart_squad_count_ge_by_faction(actor,npc,p)
+	local smart = p[1] and p[2] and p[3] and SIMBOARD.smarts_by_names[p[1]]
+	if not (smart) then 
+		return false 
+	end 
+	
+	local smrt = SIMBOARD.smarts[smart.id]
+	if not (smrt) then 
+		return false 
+	end 
+
+	local count = 0
+	for k,squad in pairs(smrt.squads) do
+		if (squad and squad.player_id == p[2]) then
+			count = count + 1
+		end
+	end
+	
+	return count >= tonumber(p[4])
+end 
+
+function smart_population_count(actor,npc,p)
+	local smart = p[1] and SIMBOARD.smarts_by_names[p[1]]
+	if not (smart) then 
+		return false 
+	end
+	
+	return p[2] and SIMBOARD.smarts[smart.id] and SIMBOARD.smarts[smart.id].population == tonumber(p[2]) or false
+end 
+
+function smart_population_count_ge(actor,npc,p)
+	local smart = p[1] and SIMBOARD.smarts_by_names[p[1]]
+	if not (smart) then 
+		return false 
+	end
+	
+	return p[2] and SIMBOARD.smarts[smart.id] and SIMBOARD.smarts[smart.id].population >= tonumber(p[2]) or false
+end 
+
+function smart_population_count_le(actor,npc,p)
+	local smart = p[1] and SIMBOARD.smarts_by_names[p[1]]
+	if not (smart) then 
+		return false 
+	end
+	
+	return p[2] and SIMBOARD.smarts[smart.id] and SIMBOARD.smarts[smart.id].population <= tonumber(p[2]) or false
+end 
+
+-- Returns true if any instance of given community occupies a given smart
+-- param 1 is smart name
+function is_community_on_jobs(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	if not (smart) then
+		return false
+	end
+
+	for id,npc_info in pairs(smart.npc_info) do
+		if (npc_info.se_obj and (npc_info.stype == 0 or npc_info.stype == 1) and npc_info.se_obj:character_community() == p[2]) then
+			return true
+		end
+	end
+
+	return false
+end
+
+function is_community_arriving(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	if not (smart) then
+		return false
+	end
+	
+	for id,se_obj in pairs(smart.arriving_npc) do 
+		if (se_obj and IsStalker(se_obj) and se_obj:character_community() == p[2]) then 
+			return true
+		end
+	end
+	
+	return false
+end
+
+function community_arriving_dist_ge(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	if not (smart) then
+		return false
+	end
+	
+	local exist
+	for id,se_obj in pairs(smart.arriving_npc) do 
+		if (se_obj and IsStalker(se_obj) and se_obj:character_community() == p[2]) then
+			exist = true
+			if (se_obj.position:distance_to_sqr(smart.position) >= tonumber(p[3] or 10000)) then 
+				return true
+			end
+		end
+	end
+	
+	-- community does not exist at smart return true
+	if not (exist) then 
+		return true 
+	end
+	
+	return false
+end
+
+--' SP
+-- Sidor ---------------------------------------
+function trade_exchanged(actor, npc)
+	local npc_id = npc:id()
+	return (db.storage[npc_id].mob_trade and db.storage[npc_id].mob_trade.exchanged) --or false
+end
+
+function trading(actor, npc)
+	local npc_id = npc:id()
+	return (db.storage[npc_id].mob_trade and db.storage[npc_id].mob_trade.trading) --or false
+end
+
+function trade_sell_coast_b_1000(actor, npc)
+	return db.storage[npc:id()].mob_trade.sell_coast > 1000
+end
+
+function trade_sell_coast_b_0_m_1000(actor, npc)
+	return db.storage[npc:id()].mob_trade.sell_coast > 0 and db.storage[npc:id()].mob_trade.sell_coast < 1000
+end
+
+function trade_buy_coast(actor, npc)
+	return db.storage[npc:id()].mob_trade.buy_coast > 1000
+end
+
+function trade_all_money(actor, npc)
+	return db.storage[npc:id()].mob_trade.all_money > 2000
+end
+-- Sidor ---------------------------------------
+--' SP
+function npc_in_actor_community(actor,npc,p)
+	local comm = character_community(npc)
+	return db.actor and string.find(character_community(db.actor),comm) ~= nil
+end 
+
+function actor_community(actor,npc,p)
+	if not (db.actor) then 
+		return false 
+	end
+	for i=1,#p do
+		if (character_community(db.actor) == p[i]) then 
+			return true 
+		end
+	end
+	return false
+end
+
+function actor_goodwill_ge(actor,npc,p)
+	if (p[1] and p[2]) then
+		return db.actor and relation_registry.community_goodwill(p[1], db.actor:id()) >= tonumber(p[2])
+	end
+	return false
+end
+
+function actor_rank_ge(actor,npc,p)
+	if (p[1]) then
+		return db.actor and db.actor:character_rank(db.actor:id()) >= tonumber(p[1])
+	end
+	return false
+end
+
+function actor_reputation_ge(actor,npc,p)
+	if (p[1]) then
+		return db.actor and db.actor:character_reputation(db.actor:id()) >= tonumber(p[1])
+	end
+	return false
+end
+
+function task_giver_alive(actor,npc,p)
+	if not (p[1]) then 
+		return false 
+	end
+	local tm = task_manager.get_task_manager()
+	local tsk = tm.task_info[p[1]]
+	if not (tsk) then
+		return true 
+	end
+	local se_obj = tsk.task_giver_id and alife_object(tsk.task_giver_id)
+	if (se_obj) then
+		if (se_obj:clsid() == clsid.online_offline_group_s) then
+			return true -- if squad exist then atleast 1 npc should be alive
+		elseif (se_obj:alive()) then 
+			return true
+		end
+	end
+	return false
+end
+
+function is_a_task_giver(actor,npc,p)
+	local tm = task_manager.get_task_manager()
+	for task_id,tsk in pairs(tm.task_info) do 
+		if (tsk.task_giver_id and tsk.task_giver_id == npc:id()) then 
+			return true 
+		end
+	end
+	return false
+end
+
+-- param1 - smart by name 
+-- param2 - community 
+-- param3 - if true, then it will check_npc_name for that faction (This is used for suitable in logic section)
+function smart_under_faction_control(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	if not (smart) then
+		return false
+	end
+	
+	if not (smart.faction and smart.faction_controlled) then 
+		return false 
+	end
+	
+	if not (p[2] and smart.faction == p[2]) then 
+		return false 
+	end 
+	
+	if (p[3] and p[3] == "true") then
+		if npc:name() == nil then 
+			return false 
+		end
+
+		local f = {
+			["stalker"] = "stalker",
+			["bandit"] = "bandit",
+			["killer"] = "merc",
+			["dolg"] = "duty",
+			["freedom"] = "freedom",
+			["monolith"] = "monolith",
+			["ecolog"] = "ecolog",
+			["csky"] = "csky",
+			["army"] = "military"
+		}
+		if not (f[p[2]]) then 
+			return false 
+		end 
+		
+		if string.find( npc:name(), f[p[2]] ) then
+			return true
+		end
+	else
+		return true
+	end
+	
+	return false
+end 
+
+function smart_under_faction_war(actor,npc,p)
+	local board = SIMBOARD
+	local smart = p[1] and board and board.smarts_by_names[p[1]]
+	if not (smart) then
+		return false
+	end
+	return smart.faction_war_in_progress == true
+end
+-------------------------------------------------------------------------------------
+-- Special for Radar
+-------------------------------------------------------------------------------------
+function rad_pass_time(actor, npc)
+	return true
+--    return level.get_time_hours() >= 10 and level.get_time_hours() < 11
+end
+
+function heli_dist_to_max_bounding_le(actor,npc,p)
+	local heli = npc and npc:get_helicopter()
+	if not (heli) then 
+		return false 
+	end
+	local d = p[1] and tonumber(p[1])
+	local dist = d and heli_alife.distance_2d_sqr(npc:position(),level.get_bounding_volume().max)
+	return dist and dist <= d or false
+end
+
+function heavy_pockets_functor(actor,npc,p)
+	return has_alife_info("achieved_heavy_pockets")
+end
+
+function geologist_functor(actor,npc,p)
+	return has_alife_info("achieved_geologist")
+end
+
+------------------------------------------------------------------------------------
+-- Special functions for OLD ARENA
+------------------------------------------------------------------------------------
+function bar_arena_actor_inside(actor,npc)
+	local t = db.zone_by_name["bar_arena_waiter"]
+	if t and db.actor then
+		if t:inside(db.actor:position()) then
+			return true
+		end
+	end
+	return false
+end
+
+function bar_arena_actor_fight(actor,npc)
+	local t = db.zone_by_name["bar_arena_sr"]
+	local tt = db.zone_by_name["bar_arena_waiter"]
+	if t and tt and db.actor then
+		if t:inside(db.actor:position()) and
+		   not tt:inside(db.actor:position())
+		then
+			return true
+		end
+	end
+	return false
+end
+
+function bar_arena_actor_outside(actor,npc)
+	local t = db.zone_by_name["bar_arena_waiter_out"]
+	if t and db.actor then
+		if t:inside(db.actor:position()) then
+			return true
+		end
+	end
+	return false
+end
+
+function actor_dead(actor, npc)
+    if db.actor and not db.actor:alive() then
+	    return true
+	end
+	return false
+end
+
+------------------------------------------------------------------------------------
+-- Special functions for NEW ARENA
+------------------------------------------------------------------------------------
+
+function bar_actor_rank_novice (actor,npc)
+	if db.actor and db.actor:character_rank() > 499 then
+		return true
+	end
+	return false
+end
+
+function bar_actor_rank_trainee (actor,npc)
+	if db.actor and db.actor:character_rank() > 999 then
+		return true
+	end
+	return false
+end
+
+function bar_actor_rank_experienced (actor,npc)
+	if db.actor and db.actor:character_rank() > 2999 then
+		return true
+	end
+	return false
+end
+
+function bar_actor_rank_professional (actor,npc)
+	if db.actor and db.actor:character_rank() > 5999 then
+		return true
+	end
+	return false
+end
+
+function bar_actor_rank_veteran (actor,npc)
+	if db.actor and db.actor:character_rank() > 9999 then
+		return true
+	end
+	return false
+end
+
+function bar_actor_rank_expert (actor,npc)
+	if db.actor and db.actor:character_rank() > 14999 then
+		return true
+	end
+	return false
+end
+
+function bar_actor_rank_master (actor,npc)
+	if db.actor and db.actor:character_rank() > 20999 then
+		return true
+	end
+	return false
+end
+
+function bar_arena_fight_3_end (actor,npc)
+	return has_alife_info("bar_arena_fight_3_stalker_1_die") and has_alife_info("bar_arena_fight_3_stalker_2_die")
+end
+
+function bar_arena_fight_4_end (actor,npc)
+	return has_alife_info("bar_arena_fight_4_stalker_1_die") and has_alife_info("bar_arena_fight_4_stalker_2_die") and has_alife_info("bar_arena_fight_4_stalker_3_die")
+end
+
+function bar_arena_fight_5_end (actor,npc)
+	return has_alife_info("bar_arena_fight_5_stalker_1_die") and has_alife_info("bar_arena_fight_5_stalker_2_die")
+end
+
+function bar_arena_fight_6_end (actor,npc)
+	return has_alife_info("bar_arena_fight_6_stalker_1_die") and has_alife_info("bar_arena_fight_6_stalker_2_die") and has_alife_info("bar_arena_fight_6_stalker_3_die") and has_alife_info("bar_arena_fight_6_stalker_4_die") and has_alife_info("bar_arena_fight_6_stalker_5_die") and has_alife_info("bar_arena_fight_6_stalker_6_die")
+end
+
+function bar_arena_fight_8_end (actor,npc)
+	return has_alife_info("bar_arena_fight_8_stalker_1_die") and has_alife_info("bar_arena_fight_8_stalker_2_die") and has_alife_info("bar_arena_fight_8_stalker_3_die") and has_alife_info("bar_arena_fight_8_stalker_4_die")
+end
+
+function heli_exist_on_level(actor,npc)
+	if (is_empty(db.heli)) then 
+		return false 
+	end
+	return true
+end
+
+function is_actor_surge_immuned(actor,npc,p)
+	return utils.load_var(db.actor,"surge_immuned",false) == true
+end
+
+function get_start_time_elapsed_ge(actor,npc,p)
+	return p[1] and tonumber(game.get_game_time():diffSec(level.get_start_time())) >= tonumber(p[1])
+end
+
+function base_defense_is_actor_on_level(actor,npc,p)
+	local name = utils.load_var(db.actor,"base_defense_level")
+	if (name) then 
+		return name == level.name()
+	end 
+	return true
+end
+
+function base_defense_zombie_is_actor_on_level(actor,npc,p)
+	local name = utils.load_var(db.actor,"base_defense_zombie_level")
+	if (name) then 
+		return name == level.name()
+	end 
+	return true
+end
+
+function actor_has_psy_helmet(actor,npc,p)
+	if (db.actor:object("bad_psy_helmet") ~= nil or db.actor:object("good_psy_helmet") ~= nil) then 
+		return true 
+	end 
+	return false
 end

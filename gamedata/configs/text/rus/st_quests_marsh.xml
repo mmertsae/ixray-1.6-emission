@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<!-- DELIVER PDA FOR CLEAR SKY TRADER TASK -->
+	<string id="mar_base_owl_stalker_trader_task_1_name">
+		<text>Доставить КПК Шустрому в Бар</text>
+	</string>
+	<string id="mar_base_owl_stalker_trader_task_1_text">
+		<text>Дрозд попросил отнести зашифрованный КПК Шустрому.</text>
+	</string>
+	<string id="mar_base_owl_stalker_trader_task_1_about">
+		<text>%c[ui_8]Ладно, говоришь, работа нужна? Смотри, ты должен доставить этот КПК одному чуваку. Его зовут Шустрый. Он тебе за это и заплатит. Только постарайся не уронить компьютер в лужу по пути или ещё чего подобного не сотворить, ладно?</text>
+	</string>
+
+	<!-- DESTROY HELICOPTER FOR CLEAR SKY TRADER TASK -->
+	<string id="mar_base_owl_stalker_trader_task_2_name">
+		<text>Уничтожить военный вертолёт</text>
+	</string>
+	<string id="mar_base_owl_stalker_trader_task_2_text">
+		<text>Дрозд поручил уничтожить военный вертолет. За выполнение задачи он обещал неплохую скидку.</text>
+	</string>
+	<string id="mar_base_owl_stalker_trader_task_2_about">
+		<text>%c[ui_8]Слушай, одна наша разведгруппа была тайно отправлена обследовать гм... некий объект. Операция шла удачно, но сейчас она на грани срыва. Видимо, военные что-то пронюхали, и теперь их вертолет регулярно патрулирует территорию. Нужно уничтожить вертолет и освободить путь. Да и трещит эта грёбаная вертушка так, что уже в ушах шумит, хоть в омут лезь! Так что польза от этого всем будет, в том числе и тебе. Справишься - считай, что скидка тебе обеспечена. Ну как, по рукам?</text>
+	</string>
+
+	<!-- ESCORT SCIENTISTS FOR CLEAR SKY TRADER TASK -->
+	<string id="mar_base_owl_stalker_trader_task_3_name">
+		<text>Сопроводить учёных</text>
+	</string>
+	<string id="mar_base_owl_stalker_trader_task_3_text">
+		<text>Необходимо провести учёных «Чистого Неба» к определенному месту и обеспечить их безопасность, пока те проводят исследования, и затем привести их обратно в лагерь.</text>
+	</string>
+	<string id="mar_base_owl_stalker_trader_task_3_about">
+		<text>%c[ui_8]Группе наших учёных нужен опытный проводник. Необходимо провести их до места назначения и обратно целыми и невредимыми. Эти учёные - одни из наших лучших специалистов, поэтому если с ними что-то случится, кхм... тебя здесь невзлюбят, мягко говоря.</text>
+	</string>
+	<string id="mar_base_owl_stalker_trader_task_3_finish">
+		<text>Спасибо, сталкер. Вот и награда.</text>
+	</string>
+
+	<!-- FIND RARE ARTEFACT FOR CLEAR SKY TRADER TASK -->
+	<string id="mar_base_owl_stalker_trader_task_4_name">
+		<text>Найти артефакт %s для Дрозда</text>
+	</string>
+	<string id="mar_base_owl_stalker_trader_task_4_text">
+		<text>Дрозд поручил принести редкий артефакт %s.</text>
+	</string>
+	<string id="mar_base_owl_stalker_trader_task_4_about">
+		<text>Есть заказ на очень редкий артефакт. Принеси его мне, и награда будет соответствующей.</text>
+	</string>
+	<string id="mar_base_owl_stalker_trader_task_4_fetch_about">
+		<text>%c[ui_8]Я вижу, ты опытный охотник за артефактами. Мне нужен один особый, без негативных свойств. Называется %c[ui_orange]%s%c[ui_8]. Думаешь, сможешь его найти? Принеси один такой, и награда будет соответствующей.</text>
+	</string>
+	<string id="mar_base_owl_stalker_trader_task_4_fetch_finish">
+		<text>Отличная работа! Вот твое вознаграждение.</text>
+	</string>
+
+	<!-- ASSAULT BANDIT OR MILITARY TERRITORY FOR CLEAR SKY LEADER TASK -->
+	<string id="mar_smart_terrain_base_stalker_leader_marsh_task_1_name">
+		<text>Уничтожить лагерь для Холода</text>
+	</string>
+	<string id="mar_smart_terrain_base_stalker_leader_marsh_task_1_text">
+		<text>Необходимо зачистить лагерь и доложить о выполнении задания.</text>
+	</string>
+	<string id="mar_smart_terrain_base_stalker_leader_marsh_task_1_about">
+		<text>%c[ui_8]У нас всегда были проблемы с бандитами, так ещё и военные припёрлись на наше болото. Одни нам житья не дают - грабят и захватывают наши лагеря, а другие перекрывают безопасные маршруты через болота, что усложнило наше и без того нелёгкое положение. С этим нужно что-то делать! Если поможешь нам атаковать один из их лагерей, я в долгу не останусь.</text>
+	</string>
+	<string id="mar_smart_terrain_base_stalker_leader_marsh_task_1_finish">
+		<text>Чёрт возьми, спасибо! Теперь они сюда какое-то время не сунутся! Держи свою награду.</text>
+	</string>
+
+	<!-- HEAD HUNTING FOR CLEAR SKY LEADER TASK -->
+	<string id="mar_smart_terrain_base_stalker_leader_marsh_task_2_name">
+		<text>Старые счёты на Болотах</text>
+	</string>
+	<string id="mar_smart_terrain_base_stalker_leader_marsh_task_2_text">
+		<text>%s с убитых для Холода.</text>
+	</string>
+	<string id="mar_smart_terrain_base_stalker_leader_marsh_task_2_about">
+		<text>Расправиться с бандами, которые терроризируют группировку, и принести нашивки в качестве доказательства.</text>
+	</string>
+	<string id="mar_smart_terrain_base_stalker_leader_marsh_task_2_fetch_about">
+		<text>%c[ui_8]Бандиты активизировались в этом регионе, прямо как до той злополучной вылазки на ЧАЭС. Помоги отвадить их отсюда - компенсацию за труды я гарантирую. %c[ui_orange]%s%c[ui_8] с убитых «братков» станет доказательством того, что на какое-то время тут станет поспокойнее.</text>
+	</string>
+	<string id="mar_smart_terrain_base_stalker_leader_marsh_task_2_fetch_finish">
+		<text>Молодец! Парой-другой мерзавцев стало меньше.</text>
+	</string>
+
+	<!-- HUNT MUTANTS FOR CLEAR SKY BARMEN TASK -->
+	<string id="mar_base_stalker_barmen_task_1_name">
+		<text>Уничтожить скопление мутантов для Наливайко</text>
+	</string>
+	<string id="mar_base_stalker_barmen_task_1_text">
+		<text>В этом месте было обнаружено скопление мутантов, представляющих опасность для сталкеров. Необходимо зачистить местность и вернуться к Наливайко за наградой.</text>
+	</string>
+	<string id="mar_base_stalker_barmen_task_1_about">
+		<text>%c[ui_8]Ты охотой не увлекаешься? Тут на днях, около одной важной для нас точки, мутанты устроили логово, и было бы неплохо, если бы кто-нибудь их пострелял. Возьмёшься?</text>
+	</string>
+	<string id="mar_base_stalker_barmen_task_1_finish">
+		<text>Великолепно! Держи деньги. Теперь на Болотах станет немного спокойнее. Спасибо, сталкер.</text>
+	</string>
+
+	<!-- FIND MUTANT MEAT FOR CLEAR SKY BARMEN TASK -->
+	<string id="mar_base_stalker_barmen_task_2_name">
+		<text>Охота на дичь для Наливайко</text>
+	</string>
+	<string id="mar_base_stalker_barmen_task_2_text">
+		<text>%s - добыть и принести Наливайко, чтобы ему было чем кормить бойцов.</text>
+	</string>
+	<string id="mar_base_stalker_barmen_task_2_about">
+		<text>Если ты неплохо стреляешь и не боишься мутантов, у меня есть для тебя работа. Интересует?</text>
+	</string>
+	<string id="mar_base_stalker_barmen_task_2_fetch_about">
+		<text>%c[ui_8]Запасы еды на исходе, а мне же нужно чем-то ребят кормить. Кое-кто время от времени приносит мне одну-две туши мутантов, но в последнее время что-то никто не хочет охотиться. Так что, если ты не занят, и тебя интересует эта работа, будь добр, не откажи. %c[ui_orange]%s%c[ui_8] - сейчас это было бы очень кстати. Главное запомни: адреналин, выделяющийся из-за чрезмерного волнения животного, делает мясо жестким. Да и чем меньше крови во время убийства, тем вкуснее мясо. Так что стреляй осторожнее, ладно?</text>
+	</string>
+	<string id="mar_base_stalker_barmen_task_2_fetch_finish">
+		<text>Отлично, а ты таки неплохой охотник! Вот твое вознаграждение.</text>
+	</string>
+
+	<!-- FIND LEVEL 1 TOOLS FOR CLEAR SKY MECHANIC TASK -->
+	<string id="mar_base_stalker_tech_task_1_name">
+		<text>Найти Новикову %s</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_1_text">
+		<text>Необходимо принести Новикову %s, чтобы он мог проводить модернизацию снаряжения 1-го уровня.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_1_about">
+		<text>В Зоне найти нормальные инструменты - задача не из лёгких, а уж в такой глуши тем более. Я бы мог чинить и улучшать больше снаряжения, если бы у меня был нормальный набор. Если согласен помочь, скажу, что именно мне нужно.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_1_fetch_about">
+		<text>%c[ui_8]В Зоне найти нормальные инструменты - задача не из лёгких, а уж в такой глуши тем более. Я бы мог чинить и улучшать больше снаряжения, если бы у меня был нормальный набор. Мне нужны хотя бы %c[ui_orange]%s%c[ui_8]. Там должны быть и инструменты, и масла, необходимые для работы с оружием. Если сможешь принести их мне - я в долгу не останусь.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_1_fetch_finish">
+		<text>Отлично! Спасибо, тебе, мужик. Вот твоя награда.</text>
+	</string>
+
+	<!-- FIND LEVEL 2 TOOLS FOR CLEAR SKY MECHANIC TASK -->
+	<string id="mar_base_stalker_tech_task_2_name">
+		<text>Найти Новикову %s</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_2_text">
+		<text>Необходимо принести Новикову %s, чтобы он мог проводить модернизацию снаряжения 2-го уровня.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_2_about">
+		<text>Я бы мог делать больше улучшений для снаряжения, если бы у меня было больше инструментов. Нет, ты принес хороший набор, но в нём нет того, что требуется для более деликатной работы. Мне нужно что-то посолиднее. Поможешь ещё раз? Деньгами не обижу.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_2_fetch_about">
+		<text>%c[ui_8]Я бы мог делать больше улучшений для снаряжения, если бы у меня было больше инструментов. Нет, ты принес хороший набор, но в нём нет того, что требуется для более деликатной работы. Мне бы что-то посолиднее. Поможешь ещё раз? Деньгами не обижу. Мне нужны %c[ui_orange]%s%c[ui_8]. В них должно быть всё, что мне понадобится.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_2_fetch_finish">
+		<text>Ого, ну спасибо! Ну теперь-то я смогу сделать всё, что угодно! Держи, вот твоя награда.</text>
+	</string>
+
+	<!-- FIND LEVEL 3 TOOLS FOR CLEAR SKY MECHANIC TASK -->
+	<string id="mar_base_stalker_tech_task_3_name">
+		<text>Найти Новикову %s</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_3_text">
+		<text>Необходимо принести Новикову %s, чтобы он мог проводить модернизацию снаряжения 3-го уровня.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_3_about">
+		<text>В прошлый раз ты принёс просто отличный набор, но в нём всё-таки кое-чего недостаёт. Поможешь мне в последний раз? Деньгами не обижу.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_3_fetch_about">
+		<text>%c[ui_8]В прошлый раз ты принёс просто отличный набор, но в нём всё-таки кое-чего недостаёт. Поможешь мне в последний раз? В накладе не останешься. Найди мне %c[ui_orange]%s%c[ui_8]. Там должно быть всё, что мне понадобится.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_3_fetch_finish">
+		<text>Ого, ну спасибо! Уж теперь-то я смогу сделать всё, что угодно! Держи, вот твоя награда.</text>
+	</string>
+
+	<!-- FIND DETECTORS FOR CLEAR SKY MECHANIC TASK -->
+	<string id="mar_base_stalker_tech_task_4_name">
+		<text>Найти %s для Новикова</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_4_text">
+		<text>%s - найти и принести Новикову.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_4_about">
+		<text>Я помогаю нашим исследователям с оборудованием, и мне чертовски не хватает деталей для электроники. Вот и приходится разбирать всякое старьё в поисках транзисторов. Для этого мне сгодятся и старые детекторы.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_4_fetch_about">
+		<text>%c[ui_8]Я помогаю нашим исследователям с оборудованием, и мне чертовски не хватает деталей для электроники - да и откуда им взяться на нашем болоте? Вот и приходится разбирать всякое старьё в поисках транзисторов. Для этого мне сгодятся и старые детекторы. Сможешь достать... %c[ui_orange]%s%c[ui_8]? Если принесёшь, то я в долгу не останусь.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_4_fetch_finish">
+		<text>Ого, ну спасибо!</text>
+	</string>
+
+	<!-- ESCORT SCIENTISTS DIALOGS -->
+	<string id="ecolog_companion_task_1_start_dialog_1">
+		<text>Вы наш проводник? Я отмечу нужное место на вашем КПК. Ваша задача - обеспечить нашу безопасность на пути к нему и, после того, как мы закончим замеры, провести нас обратно. Награду получите по возвращении в лагерь.</text>
+	</string>
+	<string id="ecolog_companion_task_1_start_dialog_2">
+		<text>Вы что-то хотели? Нам нужно поторапливаться, здесь опасно долго находиться.</text>
+	</string>
+	<string id="ecolog_companion_task_1_complete">
+		<text>Спасибо Вам, сталкер. Вы хорошо поработали, вот Ваша награда.</text>
+	</string>
+	<string id="ecolog_companion_task_1_actor_reply">
+		<text>Спасибо.</text>
+	</string>
+
+	<!-- FIND SWAMP DOCTOR -->
+	<string id="mar_doctor_task">
+		<text>Тайна Зоны</text>
+	</string>
+	<string id="mar_doctor_task_0">
+		<text>Вы стремитесь разгадать тайны Зоны. Кое-кто может знать ответы на вопросы, которые Вы ищете.</text>
+	</string>
+
+	<!-- MARSH DOCTOR STASH IN PRIPYAT -->
+	<string id="cit_doctor_task">
+		<text>Гостиница «Полесье»</text>
+	</string>
+	<string id="cit_doctor_task_1">
+		<text>Ключ и координаты, которые дал Доктор, указывают на то, что Стрелок спрятал тайник в одной из комнат гостиницы «Полесье» в Припяти.</text>
+	</string>
+	<string id="cit_doctor_task_2">
+		<text>Вы нашли гостиницу. Где-то здесь должна быть нужная комната.</text>
+	</string>
+	<string id="cit_doctor_task_3">
+		<text>Несколько, на первый взгляд, никак не связанных предметов, оставленных Стрелком в комнате. Их нужно исследовать на предмет поиска потенциальных ключей.</text>
+	</string>
+
+	<!-- MARSH DOCTOR VISIT LABS -->
+	<string id="st_main_1_search_agr_ug_name">
+		<text>Подземелья Агропрома</text>
+	</string>
+	<string id="st_main_1_search_agr_ug_text">
+		<text>Исследовать Подземелья Агропрома в поисках информации, о которой упоминал Доктор.</text>
+	</string>
+	<string id="st_main_2_search_labx18_name">
+		<text>Лаборатория Х-18</text>
+	</string>
+	<string id="st_main_2_search_labx18_text">
+		<text>Исследовать лабораторию Х-18 в поисках информации, о которой упоминал Доктор.</text>
+	</string>
+	<string id="st_main_3_search_labx16_name">
+		<text>Лаборатория Х-16</text>
+	</string>
+	<string id="st_main_3_search_labx16_text">
+		<text>Исследовать лабораторию Х-16 в поисках информации, о которой упоминал Доктор.</text>
+	</string>
+	<string id="st_main_4_search_labx10_name">
+		<text>Лаборатория Х-19 (Х-10)</text>
+	</string>
+	<string id="st_main_4_search_labx10_text">
+		<text>Исследовать лабораторию Х-19 (Х-10) в поисках информации, о которой упоминал Доктор.</text>
+	</string>
+	<string id="st_main_5_search_labx8_name">
+		<text>Лаборатория Х-8</text>
+	</string>
+	<string id="st_main_5_search_labx8_text">
+		<text>Исследовать лабораторию Х-8 в поисках информации, о которой упоминал Доктор.</text>
+	</string>
+	<string id="st_main_6_search_jup_ug_name">
+		<text>Путепровод «Припять-1»</text>
+	</string>
+	<string id="st_main_6_search_jup_ug_text">
+		<text>Исследовать Путепровод «Припять-1» в поисках информации, о которой упоминал Доктор.</text>
+	</string>
+	<string id="st_main_7_search_mon_con_name">
+		<text>ЧАЭС</text>
+	</string>
+	<string id="st_main_7_search_mon_con_text">
+		<text>Исследовать ЧАЭС в поисках информации, о которой упоминал Доктор.</text>
+	</string>
+
+	<!-- FIND ANOMALY DETECTORS FOR CLEAR SKY MECHANIC TASK -->
+	<string id="mar_base_stalker_tech_task_5_name">
+		<!-- <text>Аномальные тропы. Часть 1</text> -->
+		<text>Аномальные тропы</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_5_text">
+		<text>Найти и принести Новикову %s. Следует сходить к учёным на Янтаре, скорее всего у них найдутся такие приборы.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_5_about">
+		<text>Дело такое, что без Сканеров аномальной активности, нашим отрядам - никуда. Эти чертовы болотные трясины всё крепче, а идти далеко. Некоторые сталкеры, говорят, что видели полевые группы научников с такими приборами, да и сам помню такие штуки. Когда работал с ними, постоянно им чинил их. Возможно, и смогут выдать пару моделей, если им помочь - нужна им информация, артефакт или что-то ценное, наверное. Без них даже направлять ребят на задачи страшно - сколько человек уже в аномалиях оставил свои кости... Cвоих людей не можем отправить, на обороне некому стоять. Для сначала советую заглянуть к учёным на Янтаре.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_5_fetch_about">
+		<text>%c[ui_8]Дело такое, что без %c[ui_orange]Сканеров аномальной активности%c[ui_8], нашим отрядам - никуда. Эти чертовы болотные трясины всё крепче, а идти далеко. Некоторые сталкеры, говорят, что видели полевые группы научников с такими приборами, да и сам помню такие штуки. Когда работал с ними, постоянно им чинил их. Возможно, и смогут выдать пару моделей, если им помочь - нужна им информация, артефакт или что-то ценное, наверное. Без них даже направлять ребят на задачи страшно - сколько человек уже в аномалиях оставил свои кости... Cвоих людей не можем отправить, на обороне некому стоять. Для сначала советую заглянуть к учёным на Янтаре.</text>
+	</string>
+	<string id="mar_base_stalker_tech_task_5_fetch_finish">
+		<text>Спасибо, ты даже не представляешь как ты нас выручил! Вот вознаграждение.</text>
+	</string>
+
+	<!-- FIND UFO MEMORY ANOMALY DETECTORS FOR CLEAR SKY MECHANIC TASK -->
+		<!-- <string id="mar_base_stalker_tech_task_ufo_name"> -->
+		<!-- <text>Аномальные тропы. Часть 2</text> -->
+	<!-- </string> -->
+	<!-- <string id="mar_base_stalker_tech_task_ufo_text"> -->
+		<!-- <text>%s - нужно добраться до Азота, Новиков предполагает, что он поможет с модулями памяти для сканнеров.</text> -->
+	<!-- </string> -->
+</string_table>

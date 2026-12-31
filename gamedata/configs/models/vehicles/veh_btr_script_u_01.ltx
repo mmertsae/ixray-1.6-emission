@@ -1,7 +1,7 @@
 [disable]
 linear_factor			= 0.5
 angular_factor    		= 0.5
-
+					
 ;-------------------------------------------------------------------------------
 ;-------------------------------------------------------------------------------
 
@@ -58,8 +58,8 @@ auto_transmission  		= on            ; Автоматическая коробка (on/off)
 [transmission_gear_ratio]
 										; shift down/ shift up. (rpm, необходимое для переключения)
 
-;R                  		= 4.76, 2000,4500
-R                  		= 3.73, 2000,4500
+;R                  		= 4.76, 2000,4500	
+R                  		= 3.73, 2000,4500	
 N1                 		= 3.73, 2000,4500
 N2                 		= 2.29, 2000,4500
 N3                 		= 1.39, 2000,4500
@@ -76,7 +76,7 @@ bone               = left_light
 color              = 0.6,0.6,0.6,0.5
 range              = 25
 cone_angle         = 80
-spot_texture       = lights\lights_torch_01
+spot_texture       = lights\lights_blamplight
 glow_texture       = glow\glow_Yellow
 glow_radius        = 0.5
 
@@ -85,7 +85,7 @@ bone               = right_light
 color              = 0.6,0.6,0.6,0.6
 range              = 25
 cone_angle         = 80
-spot_texture       = lights\lights_torch_01
+spot_texture       = lights\lights_blamplight
 glow_texture       = glow\glow_Yellow
 glow_radius        = 0.5
 
@@ -181,17 +181,13 @@ wound_immunity        	= 0.0
 radiation_immunity    	= 0.0
 telepatic_immunity    	= 0.0
 chemical_burn_immunity 	= 0.0
-explosion_immunity    	= 0.2
-fire_wound_immunity   	= 0.0001
+explosion_immunity    	= 0.05
+fire_wound_immunity   	= 0.0
 
 ;-------------------------------------------------------------------------------
 ;----------------explosion params-----------------------------------------------
 
 [explosion]
-hit_power_critical			= 0.0, 0.0, 0.0, 0.0
-k_hit_critical				= 0
-frag_hit_critical			= 0
-
 blast					= 1
 blast_r					= 15
 blast_impulse			= 350
@@ -229,7 +225,7 @@ linear_factor           = 20000.f	;
 angular_factor          = 20000.f	;
 
 [wheels_params]
-damping_factor          = 10		;
+damping_factor          = 10		; 
 spring_factor           = 1			;
 friction_factor         = 3.0		;
 
@@ -296,29 +292,9 @@ friction_factor         = 3.0		;
 fire_bone       = mashine_gun_fire_point ; fire bone name
 rotate_x_bone   = mashine_gun            ; rotate X-axis(pitch) bone name
 rotate_y_bone   = mashine_gun_tower      ; rotate Y-axis(head)  bone name
-min_gun_speed   = 1.5
-max_gun_speed   = 3.5
+min_gun_speed   = 0.5
+max_gun_speed   = 2.5
 wpn_section     = stationary_mgun
-
-;-------------------------------------------------------------------------------
-;------ destroyed part ---------------------------------------------------------
-
-[destroyed]
-dynamics\scene_objects\part\part_none.ogf
-
-[autoremove_parts]
-time					 = 30
-
-;-------------------------------------------------------------------------------
-;--- part impulse_transition ---------------------------------------------------
-
-[impulse_transition_to_parts]
-random_min               = 10.0    ; величина случайно направленного импульса пропорционально массе нового объекта
-random_hit_imp           = 1.0     ; величина случайно направленного импульса пропорционально разрушающему хиту
-;ref_bone                 =         ; кость из по которой определяется скорость для частей у который связь не задана, по умолчанию рут
-imp_transition_factor    = 1.0     ; фактор с которым прикладывается хит по исходному объекту ко всем частям
-lv_transition_factor     = 0.5     ; коэффициент передачи линейной скорости
-av_transition_factor     = 0.5     ; коэффициент передачи угловой скорости
 
 ;-------------------------------------------------------------------------------
 ;------ End params -------------------------------------------------------------

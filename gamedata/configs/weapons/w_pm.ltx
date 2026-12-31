@@ -1,275 +1,360 @@
-[wpn_pm]:identity_immunities,weapon_probability,default_weapon_params
-GroupControlSection			= spawn_group
-$spawn                  	= "weapons\pm"		; option for Level Editor
-$npc			 			= on							; option for Level Editor
-$prefetch 					= 8
-scheduled         			= off              		; option for ALife Simulator
-cform             			= skeleton
-class                   	= WP_PM
-description					= st_wpn_pm_descr
+[wpn_pm]:weapon_probability,default_weapon_params,wpn_pm_sounds
+$npc                                               = on
+$prefetch                                          = 8
+$spawn                                             = "weapons\pm"
+ammo_class                                         = ammo_9x18_fmj, ammo_9x18_pmm
+ammo_current                                       = 48
+ammo_elapsed                                       = 8
+ammo_limit                                         = 56
+ammo_mag_size                                      = 8
+ammo_mag_size_ui                                   = 8
+animation_slot                                     = 1
+bullet_speed                                       = 315
+block_bore										   = true
+allow_firemode_on_empty							   = false
+cam_return										   = 0
+cam_relax_speed         						   = 8				;СЃРєРѕСЂРѕСЃС‚СЊ РІРѕР·РІСЂР°С‚Р° РІ РёСЃС…РѕРґРЅРѕРµ РїРѕР»РѕР¶РµРЅРёРµ
+cam_relax_speed_ai      						   = 360
+cam_dispersion          						   = 0.8				;СѓРІРµР»РёС‡РµРЅРёСЏ СѓРіР»Р° (РІ РіСЂР°РґСѓСЃР°С…) СЃ РєР°Р¶РґС‹Рј РІС‹СЃС‚СЂРµР»РѕРј
+cam_dispersion_inc								   = 0.8				;СѓРІРµР»РёС‡РµРЅРёe cam_dispersion СЃ РєР°Р¶РґС‹Рј РІС‹СЃС‚СЂРµР»РѕРј
+cam_dispersion_frac								   = 1.0				;СЃС‚РІРѕР» Р±СѓРґРµС‚ РїРѕРґС‹РјР°С‚СЊСЃСЏ РЅР° cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
+cam_max_angle									   = 35.0			;РјР°РєСЃРёРјР°Р»СЊРЅС‹Р№ СѓРіРѕР» РѕС‚РґР°С‡Рё
+cam_max_angle_horz								   = 10.0				;(degree) maximum shot horizontal degree
+cam_step_angle_horz								   = 1.3				;(degree) size of step camera moved in horizontal posi
+cform                                              = skeleton
+class                                              = WP_PM
+condition_queue_shot_dec                           = 0.00075
+condition_shot_dec                                 = 0.00075
+control_inertion_factor                            = 1.0
+cost                                               = 1200
+crosshair_inertion                                 = 3
+description                                        = st_wpn_pm_descr
+ef_main_weapon_type                                = 0
+ef_weapon_type                                     = 5
+fire_dispersion_base                               = 0.25 ;0.19
+fire_dispersion_condition_factor                   = 15
+fire_distance                                      = 50
+fire_modes                                         = 1
+fire_point                                         = 0.0, 0.133, 0.161
+flame_particles                                    = weapons\new_effects\pistol_9x18
+grenade_launcher_status                            = 0
+GroupControlSection                                = spawn_group
+hand_dependence                                    = 1
+hit_type                                           = fire_wound
+;silencer_hit_power                                 = 1.02, 1.02, 1.02, 1.02
+holder_fov_modifier                                = 1.00
+holder_range_modifier                              = 1.00
+hud                                                = wpn_pm_hud
+installed_upgrades                                 = 
+inv_grid_height                                    = 1
+inv_grid_width                                     = 2
+inv_grid_x                                         = 22
+inv_grid_y                                         = 12
+inv_name                                           = st_wpn_pm
+inv_name_short                                     = st_wpn_pm
+inv_weight                                         = 0.73
+kill_msg_height                                    = 23
+kill_msg_width                                     = 27
+kill_msg_x                                         = 227
+kill_msg_y                                         = 82
+light_color                                        = 0.6,0.5,0.3
+light_disabled                                     = false
+light_range                                        = 7.0
+light_time                                         = 0.07
+light_var_color                                    = 0.1
+light_var_range                                    = 0.7
+max_radius                                         = 50
+min_radius                                         = 0
+misfire_end_condition                              = 0.1
+misfire_end_prob                                   = 0.07
+misfire_probability                                = 0.005
+misfire_start_condition                            = 0.6
+misfire_start_prob                                 = 0.007
+orientation                                        = 0, 0, 0
+PDM_disp_base 									   = 1.4
+PDM_disp_vel_factor 							   = 1.2
+PDM_disp_accel_factor 							   = 1.3
+PDM_disp_crouch	 								   = 0.9
+PDM_disp_crouch_no_acc 							   = 0.9
+ph_mass                                            = 1
+position                                           = -0.021, -0.085, -0.01
+reload_dof                                         = 0.0, 0.5, 5, 2.8
+reload_empty_dof                                   = 0.0, 0.5, 5, 3.5
+rpm                                                = 310
+rpm_empty_click                                    = 200
+scheduled                                          = off
+scope_status                                       = 0
+;scope_zoom_factor                                  = 100
+scopes 											   = none
+parent_section  								   = wpn_pm
+shell_dir                                          = 0.0, 0.0, 0.4
+shell_particles                                    = weapons\9x18
+shell_point                                        = 0.0, 0.133, 0.047
+;silencer_bullet_speed                              = 317
+;silencer_fire_distance                             = 55
+silencer_light_color                               = 0.6,0.5,0.3
+silencer_light_range                               = 0.01
+silencer_light_time                                = 0.2
+silencer_light_var_color                           = 0.05
+silencer_light_var_range                           = 0.5
+silencer_name                                      = sil_9x18
+silencer_smoke_particles                           = weapons\generic_weapon_pistols_silencer
+silencer_status                                    = 0
+silencer_x                                         = 57
+silencer_y                                         = -16
+single_handed                                      = 1
+slot                                               = 1;1
+smoke_particles                                    = weapons\generic_weapon_pistols
+startup_ammo                                       = 90
+time_to_aim                                        = 1.0
+upgr_icon_height                                   = 100
+upgr_icon_width                                    = 100
+upgr_icon_x                                        = 1850
+upgr_icon_y                                        = 450
+upgrade_scheme                                     = upgrade_scheme_pm
+upgrades                                           = up_gr_firstab_pm, up_gr_seconab_pm, up_gr_thirdab_pm, up_gr_fourtab_pm, up_gr_fifthab_pm, up_gr_fifthcd_pm
+use_aim_bullet                                     = false
+visual                                             = dynamics\weapons\wpn_pm\wpn_pm.ogf
+weapon_class                                       = 
+zoom_cam_relax_speed        					   = 10    ; scope & ironsight
+zoom_cam_relax_speed_ai     					   = 120.75
+zoom_cam_dispersion         					   = 0.5
+zoom_cam_dispersion_inc     					   = 0.75
+zoom_cam_dispersion_frac    					   = 0.7
+zoom_cam_max_angle          					   = 15.0
+zoom_cam_max_angle_horz     					   = 5.0
+zoom_cam_step_angle_horz    					   = 1.2
+zoom_dof                                           = -1000, 1.0, 1000
+zoom_enabled                                       = true
+zoom_rotate_time                                   = 0.153846
 
-ef_weapon_type				= 5
+shell_section                                      = shell_9x18
+shell_section_0                                    = shell_9x18
+shell_section_1                                    = shell_9x18
 
-;-----------------------------------------------------------------------------
-cost					= 400
-inv_weight				= 0.5
+bullet_scheme_disable_reload 					   = false
+bullet_bone_name 								   = bullet
+bullets_count 									   = 9
+reload_time 									   = 1.7
+reload_empty_time 								   = 1.7
+detector_time 									   = 0.4
+end_misfire_time								   = 0.35
 
-upgrades                = up_gr_firstab_pm, up_gr_seconab_pm, up_gr_thirdab_pm, up_gr_fourtab_pm, up_gr_fifthab_pm, up_gr_fifthcd_pm
-installed_upgrades      =
-upgrade_scheme          = upgrade_scheme_pm
+use_device_anims = true
 
-;---TTX-------------------------------------------------------------------------
-hit_power           		= 0.32, 0.32, 0.32, 0.32
-hit_impulse	 		 		= 75
-hit_type 					= fire_wound
-fire_distance           = 200
-bullet_speed		 	= 145
-rpm                     = 172
-rpm_empty_click 	 	= 120
+ammo_params_section = wpn_pm_ammo_bones
 
-use_aim_bullet				= false		;Поддерживается ли первая суппер пуля
-time_to_aim					= 1.0
+[wpn_pm_ammo_bones]
+;РІСЃРµ РєРѕСЃС‚Рё СѓС‡Р°СЃС‚РІСѓСЋС‰РёРµ РІ С„РѕСЂРјРёСЂРѕРІР°РЅРёРё РІРёР·СѓР°Р»СЊРЅС‹С… РїР°С‚СЂРѕРЅРѕРІ
+all_bones = bullet2,bullet3,bullet4,bullet5,bullet6,bullet7,bullet8,bullet9,bashmak0,bashmak1,bashmak2,bashmak3,bashmak4,bashmak5,bashmak6,bashmak7,bashmak8,bashmak9,prujina1,prujina2,prujina3,prujina4,prujina5,prujina6,prujina7,prujina8,prujina9
 
-hud                     	= wpn_pm_hud
-
-;изношенность, при которой появляется шанс осечки
-misfire_start_condition		= 0.6
-;изношеность при которой шанс осечки становится константным
-misfire_end_condition		= 0.1
-;шанс осечки при изношености больше чем misfireStartCondition
-misfire_start_prob	     	= 0.007
-;шанс осечки при изношености больше чем misfireEndCondition
-misfire_end_prob	     	= 0.07
-;увеличение изношености при одиночном выстреле
-condition_shot_dec      	= 0.003
-;увеличение изношености при выстреле очередью
-condition_queue_shot_dec	= 0.003
-
-ammo_elapsed		 	= 8
-ammo_mag_size		 	= 8
-ammo_class		 		= ammo_9x18_fmj, ammo_9x18_pmm
-
-hand_dependence		 	= 1
-single_handed			= 1
-
-;-----дисперсия-------------------------------------------------------------------------
-;базовая дисперсия
-fire_dispersion_base	= 0.25 ;0.19 			;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
-control_inertion_factor = 1.0
-crosshair_inertion		= 3
-
-;отдача
-cam_return				= 0
-cam_relax_speed         = 8				;скорость возврата в исходное положение
-cam_relax_speed_ai      = 360
-cam_dispersion          = 0.75				;увеличения угла (в градусах) с каждым выстрелом
-cam_dispersion_inc		= 0.75				;увеличениe cam_dispersion с каждым выстрелом
-cam_dispersion_frac		= 1.0				;ствол будет подыматься на cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
-cam_max_angle			= 5.0			;максимальный угол отдачи
-cam_max_angle_horz		= 5.0				;(degree) maximum shot horizontal degree
-cam_step_angle_horz		= 1.0				;(degree) size of step camera moved in horizontal position while shooting
-
-fire_dispersion_condition_factor = 11		;увеличение дисперсии в процентах при максимальном износе
-
-PDM_disp_base 				= 0.5
-PDM_disp_vel_factor 		= 1.1
-PDM_disp_accel_factor 		= 1.1
-PDM_disp_crouch	 			= 1
-PDM_disp_crouch_no_acc 		= 1
-
-misfire_probability        = 0.005 ;вероятность осечки при максимальном износе  !!!old - now not working
-
-;---DOF-------------------------------------------------------------------------
-zoom_dof					= -1000, 1.0, 1000
-reload_dof					= 0.0, 0.5, 5, 1.7
-
-;-------------------------------------------------------------------------------
-holder_range_modifier	= 1.0               ; во сколько раз увеличивается eye_range
-holder_fov_modifier		= 1.0              ; во сколько раз увеличивается eye_fov
-
-min_radius              	= 0
-max_radius              	= 30
-
-hit_probability_gd_novice	= 0.80
-hit_probability_gd_stalker	= 0.80
-hit_probability_gd_veteran	= 0.80
-hit_probability_gd_master	= 0.80
-
-;-------------------------------------------------------------------------------
-slot 			 		= 1
-animation_slot			= 1									; type of the animation that will be used
-default_to_ruck			= false
-sprint_allowed			= true
-control_inertion_factor	= 1
-
-inv_name				= st_wpn_pm
-inv_name_short			= st_wpn_pm
-
-inv_grid_width			= 1
-inv_grid_height			= 1
-inv_grid_x				= 4
-inv_grid_y				= 26
-
-upgr_icon_x			= 830
-upgr_icon_y			= 8
-upgr_icon_width		= 133
-upgr_icon_height   	= 118
-
-
-kill_msg_x				= 227
-kill_msg_y				= 82
-kill_msg_width			= 27
-kill_msg_height			= 23
-
-;-------------------------------------------------------------------------------
-visual                  	= dynamics\weapons\wpn_pm\wpn_pm.ogf
-
-position                	= -0.021, -0.085, 0.0
-orientation             	= 0, 0, 0
-
-fire_point              	= 0.0, 0.133, 0.161
-
-;--STRAP PARAMETERS-----------------------------------------------------------------
-;strap_position         	= -0.1,-0.45,0.2			; position (offset) and orientation of the weapon when it is strapped
-;strap_orientation      	= 1.57,0,0						; (3rd person view)
-;strap_bone0					= bip01_spine2
-;strap_bone1					= bip01_spine1
-
-flame_particles		   	= weapons\generic_weapon03
-smoke_particles		   	= weapons\generic_shoot_00
-
-shell_point		 				= 0.0, 0.133, 0.047
-shell_dir		 				= 0.0, 0.0, 0.4
-shell_particles	 			= weapons\generic_shells
-
-;-------------------------------------------------------------------------------
-light_color		 				= 0.6,0.5,0.3
-light_range		 				= 3.0
-light_var_color		 		= 0.05
-light_var_range		 		= 0.5
-light_time 		 				= 0.2
-
-ph_mass			 				= 1
-
-;addons
-scope_status				= 0
-silencer_status				= 0
-grenade_launcher_status		= 0
-
-zoom_enabled					= true
-zoom_rotate_time				= 0.25
-scope_zoom_factor	    		= 55
-
-;звуки
-snd_draw							= weapons\pm_draw
-snd_holster						= weapons\generic_holster
-snd_shoot						= weapons\n_pm_shot
-snd_empty						= weapons\pistol_empty
-snd_reload						= weapons\pistol_reload, 0.8
-snd_close						= weapons\generic_close
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; silencer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-silencer_name  				= wpn_addon_silencer		; section name for the attachable silencer
-silencer_x 						= 39						; offset in inventory icon
-silencer_y 						= -16
-
-;params when silencer is attached
-;similar to corresponding params without prefix silencer_
-
-;silencer_flame_particles 	= weapons\generic_weapon01
-silencer_smoke_particles 	= weapons\generic_shoot_00
-snd_silncer_shot				= weapons\n_pb_shot
-silencer_light_color			= 0.6,0.5,0.3
-silencer_light_range			= 0.01
-silencer_light_var_color	= 0.05
-silencer_light_var_range	= 0.5
-silencer_light_time 			= 0.2
+;РєРѕРЅС„РёРіСѓСЂР°С†РёРё РґР»СЏ РєР°Р¶РґРѕРіРѕ РёР· Р·РЅР°С‡РµРЅРёР№ СЃС‡РµС‚С‡РёРєР° РїР°С‚СЂРѕРЅРѕРІ: РєР°РєРёРµ РёР· РєРѕСЃС‚РµР№, СѓРєР°Р·Р°РЅРЅС‹С… РІ all_bones, РѕС‚РѕР±СЂР°Р¶Р°С‚СЊ РїСЂРё С‚Р°РєРѕРј Р·РЅР°С‡РµРЅРёРё
+configuration_0 = bashmak0, prujina1, prujina2, prujina3, prujina4, prujina5, prujina6, prujina7, prujina8
+configuration_1 = bashmak0, prujina1, prujina2, prujina3, prujina4, prujina5, prujina6, prujina7, prujina8
+configuration_2 = bullet2, bashmak2, prujina2, prujina3, prujina4, prujina5, prujina6, prujina7, prujina8
+configuration_3 = bullet2,bullet3, bashmak3, prujina3, prujina4, prujina5, prujina6, prujina7, prujina8
+configuration_4 = bullet2,bullet3,bullet4, bashmak4, prujina4, prujina5, prujina6, prujina7, prujina8
+configuration_5 = bullet2,bullet3,bullet4,bullet5, bashmak5, prujina5, prujina6, prujina7, prujina8
+configuration_6 = bullet2,bullet3,bullet4,bullet5,bullet6, bashmak6, prujina6, prujina7, prujina8
+configuration_7 = bullet2,bullet3,bullet4,bullet5,bullet6,bullet7, bashmak7, prujina7, prujina8
+configuration_8 = bullet2,bullet3,bullet4,bullet5,bullet6,bullet7,bullet8, bashmak8, prujina8
+configuration_9 = bullet2,bullet3,bullet4,bullet5,bullet6,bullet7,bullet8,bullet9, bashmak9
+configuration_10 = bullet2,bullet3,bullet4,bullet5,bullet6,bullet7,bullet8,bullet9, bashmak9
 
 [wpn_pm_hud]:hud_base
-zoom_hide_crosshair			= true
+aim_hud_offset_rot								   = -0.004750,0.001750,0.000000
+aim_hud_offset_rot_16x9							   = -0.004750,0.001750,0.000000
+aim_hud_offset_pos								   = 0.003000,0.008500,0.000000
+aim_hud_offset_pos_16x9							   = 0.003000,0.008500,0.000000
+anm_bore                                           = pm_idle_aim
+anm_bore_empty                                     = pm_idle_aim, idle_empty
+anm_hide                                           = pm_holster
+anm_hide_empty                                     = pm_holster, idle_empty
+anm_idle                                           = pm_idle
+anm_idle_aim                                       = pm_idle_aim
+anm_idle_aim_empty                                 = pm_idle, idle_empty
+anm_idle_empty                                     = pm_idle, idle_empty
+anm_idle_moving_slow                               = pm_moving_slow
+anm_idle_moving_slow_empty                         = pm_moving_slow, idle_empty
+anm_idle_moving                                    = pm_moving
+anm_idle_moving_empty                              = pm_moving, idle_empty
+anm_idle_moving_crouch                             = pm_crouch
+anm_idle_moving_crouch_empty                       = pm_crouch, idle_empty
+anm_idle_aim_moving		 						   = pm_moving_aim
+anm_idle_aim_moving_empty						   = pm_moving_aim, idle_empty
+anm_sprint_start         						   = pm_sprint_start
+anm_sprint_idle         						   = pm_sprint
+anm_sprint_end         						   	   = pm_sprint_end
+anm_sprint_start_empty         					   = pm_sprint_start, idle_empty
+anm_sprint_idle_empty         					   = pm_sprint, idle_empty
+anm_sprint_end_empty         					   = pm_sprint_end, idle_empty
+anm_reload                                         = pm_reload, reload
+anm_reload_empty                                   = pm_reload_empty, reload_empty
+anm_reload_misfire								   = pm_misfire, misfire
+anm_shot_l                                         = pm_shoot, idle_empty
+anm_shots                                          = pm_shoot, shoot
+anm_shots_when_aim								   = pm_shoot_aim, shoot
+anm_shot_l_when_aim								   = pm_shoot_aim, idle_empty
+anm_show                                           = pm_draw
+anm_show_empty                                     = pm_draw, idle_empty
 
-hands_position				= -0.021000,-0.160000,0.002500
-hands_orientation			= -0.500000,1.000000,1.149999
-hands_position_16x9				= 0.033000,-0.189500,0.039000
-hands_orientation_16x9			= 2.349998,2.749999,2.849998
+anm_prepare_detector                               = pm_hand_holster
+anm_prepare_detector_empty                         = pm_hand_holster, idle_empty
+anm_finish_detector                                = pm_hand_draw
+anm_finish_detector_empty                          = pm_hand_draw, idle_empty
 
+anm_switch_device                                  = pm_flash
+anm_gasmask                                        = pm_clear
 
-;hands_position				= -0.025000,-0.155500,0.002500
-;hands_orientation			= 0.450000,1.300000,0.749999
-;hands_position_16x9				= 0.007500,-0.168500,0.039000
-;hands_orientation_16x9			= 0.700000,1.699999,2.8499983
+anm_switch_device_empty                            = pm_flash, idle_empty
+anm_gasmask_empty                                  = pm_clear, idle_empty
 
-;item_position					= 0.000746,-0.000321,0.003479
-;item_orientation				= 1.239378,-0.134046,-2.052052
+attach_place_idx                                   = 0
+fire_bone                                          = wpn_body
+fire_point                                         = 0.000000,0.062700,0.261801
+gl_hud_offset_pos                                  = 0,0,0
+gl_hud_offset_rot                                  = 0,0,0
+hands_position									   = 0.000000,-0.077200,-0.008500
+hands_orientation								   = 0.0,0.0,0.0
+hands_position_16x9								   = 0.000000,-0.077200,-0.008500
+hands_orientation_16x9							   = 0.0,0.0,0.0
+item_orientation                                   = 0,0,0
+item_position                                      = 0,0,0
+item_visual                                        = dynamics\weapons\wpn_pm\wpn_pm_hud
+lean_hud_offset_pos                                = 0,0,0
+lean_hud_offset_rot                                = 0,0,0
+shell_bone                                         = wpn_body
+; shell_point                                        = 0,0.085,0.1
+shell_point                                        = 0.045,0.1,0.1
+zoom_hide_crosshair                                = true
 
-item_position				= 0.000481,-0.000050,-0.004011
-item_orientation			= 1.239378,-0.134046,-2.052052
+anim_aim_start 									   = aim_start_pistol, 1, 1, 0.12, 0.12
+anim_aim_idle  									   = aim_idle_pistol, 1, 1, 0.2, 0.2
+anim_aim_end   						        	   = aim_end_pistol, 1, 1, 0.12, 0.12
 
-item_visual             	= dynamics\weapons\wpn_pm\wpn_pm_hud.ogf
-attach_place_idx				= 0
+anim_fakeshot									   = fakeshot_pistol, 0.7, 0.3
 
-shell_point						= 0.013,0.046,0.463
-shell_bone              	= wpn_body
+inertion_origin_aim_offset 						   = -0.03					
+inertion_offset_LRUD_aim						   = 0.01, 0.01, 0.01, 0.01
+inertion_offset_z								   = 0
+; IX-Ray HUD aliases
+anm_idle_sprint = pm_sprint
+anm_idle_sprint_empty = pm_sprint, idle_empty
+anm_idle_sprint_end = pm_sprint_end
+anm_idle_sprint_end_empty = pm_sprint_end, idle_empty
+anm_idle_sprint_start = pm_sprint_start
+anm_idle_sprint_start_empty = pm_sprint_start, idle_empty
+anm_shot_l_aim = pm_shoot_aim, idle_empty
+anm_shots_aim = pm_shoot_aim, shoot
 
-fire_point			= 0,0.045,0.142
-fire_bone               	= wpn_body
+[wpn_pm_actor]:wpn_pm,wpn_pm_actor_sounds
+$spawn                                             = "weapons\pm_actor"
+ammo_mag_size		 							   = 20
+ammo_mag_size_ui								   = 20
+cam_return										   = 0
+cam_relax_speed         						   = 8				;СЃРєРѕСЂРѕСЃС‚СЊ РІРѕР·РІСЂР°С‚Р° РІ РёСЃС…РѕРґРЅРѕРµ РїРѕР»РѕР¶РµРЅРёРµ
+cam_relax_speed_ai      						   = 360
+cam_dispersion          						   = 1.1	;СѓРІРµР»РёС‡РµРЅРёСЏ СѓРіР»Р° (РІ РіСЂР°РґСѓСЃР°С…) СЃ РєР°Р¶РґС‹Рј РІС‹СЃС‚СЂРµР»РѕРј
+cam_dispersion_inc								   = 0.9	;СѓРІРµР»РёС‡РµРЅРёe cam_dispersion СЃ РєР°Р¶РґС‹Рј РІС‹СЃС‚СЂРµР»РѕРј
+cam_dispersion_frac								   = 1.1	;СЃС‚РІРѕР» Р±СѓРґРµС‚ РїРѕРґС‹РјР°С‚СЊСЃСЏ РЅР° cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
+cam_max_angle									   = 90.0			;РјР°РєСЃРёРјР°Р»СЊРЅС‹Р№ СѓРіРѕР» РѕС‚РґР°С‡Рё
+cam_max_angle_horz								   = 40.0				;(degree) maximum shot horizontal degree
+cam_step_angle_horz								   = 1.5				;(degree) size of step camera moved in horizontal posi
+cost                                               = 7500
+bullet_speed		 							   = 340
+fire_modes                                         = 1, -1
+fire_distance           						   = 65
+;silencer_bullet_speed                              = 344
+;silencer_fire_distance                             = 75
+rpm                     						   = 700
+rpm_empty_click 	 							   = 120
+inv_grid_height                                    = 1
+inv_grid_width                                     = 2
+inv_grid_x                                         = 22
+inv_grid_y                                         = 7
+inv_weight                                         = 1.02
+scopes 											   = none
+parent_section  								   = wpn_pm_actor
+condition_queue_shot_dec                           = 0.0011
+condition_shot_dec                                 = 0.0011
+description                                        = st_wpn_pm_actor_descr
+fire_dispersion_base                               = 0.22 ;0.19
+hud                                                = wpn_pm_actor_hud
+installed_upgrades                                 = 
+inv_name                                           = st_wpn_pm_actor
+silencer_name                                      = sil_apb
+silencer_status                                    = 2
+silencer_x                                         = 71
+silencer_y                                         = -19
+PDM_disp_base 									   = 1.25
+PDM_disp_vel_factor 							   = 1.2
+PDM_disp_accel_factor 							   = 1.3
+PDM_disp_crouch	 								   = 0.9
+PDM_disp_crouch_no_acc 							   = 0.9
+upgrade_scheme                                     = upgrade_scheme_pm
+upgrades                                           = up_gr_firstab_pm, up_gr_seconab_pm, up_gr_thirdab_pm, up_gr_fourtab_pm, up_gr_fifthab_pm, up_gr_fifthcd_pm
+visual                                             = dynamics\weapons\wpn_pm\wpn_pa.ogf
+upgr_icon_height                                   = 100
+upgr_icon_width                                    = 150
+upgr_icon_x                                        = 1700
+upgr_icon_y                                        = 450
+zoom_cam_relax_speed        					   = 10    ; scope & ironsight
+zoom_cam_relax_speed_ai     					   = 120.75
+zoom_cam_dispersion         					   = 0.55
+zoom_cam_dispersion_inc     					   = 0.9
+zoom_cam_dispersion_frac    					   = 0.8
+zoom_cam_max_angle          					   = 70.0
+zoom_cam_max_angle_horz     					   = 20.0
+zoom_cam_step_angle_horz    					   = 1.4
 
-anm_show						= pm_draw
-anm_show_empty					= pm_draw, pm_opened
+bullet_scheme_disable_reload 					   = false
+bullet_bone_name 								   = bullet
+bullets_count 									   = 21
+reload_time 									   = 1.7
+reload_empty_time 								   = 1.7
+end_firemode_time								   = 0.6
 
-anm_hide             			= pm_holster
-anm_hide_empty             		= pm_holster
+ammo_params_section = wpn_aps_ammo_bones
 
-anm_idle             			= pm_idle
-anm_idle_empty             		= pm_idle, pm_opened
+[wpn_aps_ammo_bones]
+;РІСЃРµ РєРѕСЃС‚Рё СѓС‡Р°СЃС‚РІСѓСЋС‰РёРµ РІ С„РѕСЂРјРёСЂРѕРІР°РЅРёРё РІРёР·СѓР°Р»СЊРЅС‹С… РїР°С‚СЂРѕРЅРѕРІ
+all_bones = bullet1,bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,bullet12,bullet14,bullet16,bullet18,bullet20,bashmak1,bashmak3,bashmak5,bashmak7,bashmak9,bashmak11,bashmak13,bashmak15,bashmak17,bashmak19,bashmak21,prujina3,prujina5,prujina7,prujina9,prujina11,prujina13,prujina15,prujina17,prujina19
 
-anm_shots						= pm_shoot
-anm_shot_l						= pm_shoot, pm_open
+;РєРѕРЅС„РёРіСѓСЂР°С†РёРё РґР»СЏ РєР°Р¶РґРѕРіРѕ РёР· Р·РЅР°С‡РµРЅРёР№ СЃС‡РµС‚С‡РёРєР° РїР°С‚СЂРѕРЅРѕРІ: РєР°РєРёРµ РёР· РєРѕСЃС‚РµР№, СѓРєР°Р·Р°РЅРЅС‹С… РІ all_bones, РѕС‚РѕР±СЂР°Р¶Р°С‚СЊ РїСЂРё С‚Р°РєРѕРј Р·РЅР°С‡РµРЅРёРё
+configuration_0 =  prujina5,prujina7,prujina9,prujina15,prujina17,bashmak1 
+configuration_1 =  prujina5,prujina7,prujina9,prujina15,prujina17,bashmak1 
+configuration_2 =  bullet2,prujina5,prujina7,prujina9,prujina15,prujina17,bashmak3
+configuration_3 =  bullet2,bullet3,prujina5,prujina7,prujina9,prujina15,prujina17,bashmak3
+configuration_4 =  bullet2,bullet3,bullet4,prujina5,prujina7,prujina9,prujina15,prujina17,bashmak5 
+configuration_5 =  bullet2,bullet3,bullet4,prujina5,prujina7,prujina9,prujina15,prujina17,bashmak5
+configuration_6 =  bullet2,bullet3,bullet4,bullet6,prujina7,prujina9,prujina15,prujina17,bashmak7
+configuration_7 =  bullet2,bullet3,bullet4,bullet6,prujina7,prujina9,prujina15,prujina17,bashmak7
+configuration_8 =  bullet2,bullet3,bullet4,bullet6,bullet8,prujina9,prujina15,prujina17,bashmak9
+configuration_9 =  bullet2,bullet3,bullet4,bullet6,bullet8,prujina9,prujina15,prujina17,bashmak9
+configuration_10 = bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,prujina15,prujina17,bashmak11 
+configuration_11 = bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,prujina15,prujina17,bashmak11
+configuration_12 = bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,bullet12,prujina15,prujina17,bashmak13
+configuration_13 = bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,bullet12,prujina15,prujina17,bashmak13
+configuration_14 = bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,bullet12,bullet14,prujina15,prujina17,bashmak15
+configuration_15 = bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,bullet12,bullet14,prujina15,prujina17,bashmak15
+configuration_16 = bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,bullet12,bullet14,bullet16,prujina17,bashmak17
+configuration_17 = bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,bullet12,bullet14,bullet16,prujina17,bashmak17
+configuration_18 = bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,bullet12,bullet14,bullet16,bullet18,prujina19,bashmak19
+configuration_19 = bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,bullet12,bullet14,bullet16,bullet18,prujina19,bashmak19
+configuration_20 = bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,bullet12,bullet14,bullet16,bullet18,bullet20,bashmak21
+configuration_21 = bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,bullet12,bullet14,bullet16,bullet18,bullet20,bashmak21
+configuration_22 = bullet2,bullet3,bullet4,bullet6,bullet8,bullet10,bullet12,bullet14,bullet16,bullet18,bullet20,bashmak21
 
-anm_idle_aim					= pm_idle_aim
-anm_idle_aim_empty				= pm_idle_aim, pm_opened
-
-anm_reload						= pm_reload
-anm_reload_empty				= pm_reload, pm_close
-
-anm_idle_moving 				= pm_idle_moving
-anm_idle_moving_empty 			= pm_idle_moving, pm_opened
-
-anm_idle_sprint					= pm_idle_sprint
-anm_idle_sprint_empty			= pm_idle_sprint, pm_opened
-
-anm_bore						= pm_idle_bore
-anm_bore_empty					= pm_idle_bore, pm_opened
-
-aim_hud_offset_pos				= -0.106000,0.036500,0.000000
-aim_hud_offset_rot				= -0.002500,0.005000,-0.035000
-
-gl_hud_offset_pos				= 0,0,0
-gl_hud_offset_rot				= 0,0,0
-
-lean_hud_offset_pos			= 0,0,0
-lean_hud_offset_rot			= 0,0,0
-
-aim_hud_offset_pos_16x9				= -0.165000,0.075000,-0.001500
-aim_hud_offset_rot_16x9				= 0.032500,0.055000,-0.025000
-
-;-----------------------------------------------------------------------------
-; Уникальные
-;-----------------------------------------------------------------------------
-[wpn_pm_actor]:wpn_pm ;zaton b33
-$spawn                  	= "weapons\pm_actor"		; option for Level Editor
-inv_name                = st_wpn_pm_actor
-description				= st_wpn_pm_actor_descr
-
-cost					= 500
-
-upgrades                = up_gr_firstab_pm, up_gr_seconab_pm, up_gr_thirdab_pm, up_gr_fourtab_pm, up_gr_fifthab_pm, up_gr_fifthcd_pm
-installed_upgrades      =
-upgrade_scheme          = upgrade_scheme_pm
-
-condition_shot_dec      	= 0.0015
-condition_queue_shot_dec	= 0.0015
+[wpn_pm_actor_hud]:wpn_pm_hud
+aim_hud_offset_rot								   = -0.001500,0.001000,0.000000
+aim_hud_offset_rot_16x9							   = -0.001500,0.001000,0.000000
+aim_hud_offset_pos								   = 0.003200,0.002900,0.000000
+aim_hud_offset_pos_16x9							   = 0.003200,0.002900,0.000000
+anm_reload                                         = apb_reload, reload
+anm_reload_empty                                   = apb_reload_empty, reload_empty
+anm_firemode		                               = apb_firemode
+anm_firemode_empty                                 = apb_firemode, idle_empty
+anm_reload_misfire								   = apb_misfire, misfire
+fire_point                                         = 0.000000,0.062700,0.261801
+item_visual                                        = dynamics\weapons\wpn_pm\wpn_pa_hud.ogf
 

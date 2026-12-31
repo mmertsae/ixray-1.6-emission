@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+<string id="red_forester_hello_dialog_0">
+		<text>To what do I owe this pleasure?</text>
+	</string>
+	<string id="red_forester_about_forest_0">
+		<text>Tell me about the Red Forest.</text>
+	</string>
+	<string id="red_forester_about_forest_1">
+		<text>This used to be a wildlife reserve, and I was the local forester. I protected the forest and its animals from poachers. Now the Zone itself protects this place, and it does it so well that people are willing to travel a dozen extra miles just to avoid it. If a stranger sets his foot in the forest, he's as good as dead. I may be Forester, but even I don't know exactly what goes on here. A man walks into the mist and just gets sucked off into nowhere. You could be walking right behind him and still not know how he met his end. So that's that, sonny.</text>
+	</string>
+	<string id="red_forester_about_zone_0">
+		<text>What can you tell me about the Zone?</text>
+	</string>
+	<string id="red_forester_about_zone_1">
+		<text>The Zone, heh... The Zone has a life of its own, and we people just get in its way - some more, some less. The Zone works to neutralize any risk to its existence the same way our bodies fight diseases. We get a fever, and the Zone has its shakes too. Emissions - now those are a way to "barf" us up. The more irritation we cause to it, the stronger the new emissions will be.</text>
+	</string>
+	<string id="red_forester_about_zone_11">
+		<text>How did you survive here all these years - alone and amidst all the dangers?</text>
+	</string>
+	<string id="red_forester_about_zone_111">
+		<text>One foolish action can destroy the Zone... along with everything that belongs to it. Not just mutants and anomalies, but also artifacts and you stalkers... and me. I can feel that the Zone is deeply concerned - something is upsetting it, disturbing its equilibrium. A storm is brewing... and I don't know if the status quo can be preserved. </text>
+	</string>
+	<string id="red_forester_hello_dialog_1">
+		<text>What's a rookie like you looking for in Forester's estate?</text>
+	</string>
+	<string id="red_forester_hello_dialog_2">
+		<text>Was it chance that brought you to me?</text>
+	</string>
+	<string id="red_forester_hello_dialog_3">
+		<text>Good luck, son!</text>
+	</string>
+	<string id="red_forester_hello_dialog_4">
+		<text>Don't forget me!</text>
+	</string>
+	<string id="red_forester_hello_dialog_5">
+		<text>Remember me well!</text>
+	</string>
+	<string id="red_forester_who_are_you_0">
+		<text>Who are you?</text>
+	</string>
+	<string id="red_forester_who_are_you_1">
+		<text>What can I tell you about myself? I'm Forester. I've been here a long time; I've spent my whole life living next to this forest. I'm old. At my age you grow attached to your place of residence, no matter what it is. I refused to be evacuated after the accident at the power plant; I also survived the appearance of the Zone. I remember a flash on the horizon... many folks died that day, but the Zone spared me, you see? Heck, it didn't just spare me, it gave me a gift! I used to be able to find paths in the forest, and now I can feel a safe way of getting through real deadly anomalies. Stalkers envy me, but I can't say I'm all that happy about my gift. You must understand that everything comes at a price. Some day the Zone will take payment for my gift. That's what I am afraid of, buddy. </text>
+	</string>
+	<string id="red_forester_who_are_you_111">
+		<text>No, this was your typical pine forest. Well, it was also a nature reserve, but that was about as special as it got at the time. It became red after the accident at the Chernobyl NPP in 1986. It was green when I went to bed, and when I woke up it was as you see it now. Then the Zone appeared, and animals and birds abandoned this forest. I was the only living being that stayed behind. Just me, a red forest and this thick mist that never clears.</text>
+	</string>
+	<string id="red_forester_who_are_you_11111">
+		<text>Yes, many stalkers have met their end here. I even heard rumors that an evil spirit lives in the Red Forest. The way I see it, this forest is just like everything else in the Zone. If you treat it right it won't touch you. The trouble is you stalkers don't treat anything right. You seek to own parts of the Zone and in return you get... what you're due.</text>
+	</string>
+
+	<string id="red_forester_radio_about_0">
+        <text>Why do you keep listening to that old radio? Ever thought about trying something new?</text>
+    </string>
+    <string id="red_forester_radio_about_1">
+        <text>Eh... I'm just not used to the new songs. In the Zone, the silence can kill you - there's no time for music. But when your heart starts pounding, you want to hear those old lines again...</text>
+    </string>
+    <string id="red_forester_radio_about_10">
+        <text>Are you sure about that, old man? What if there's no higher purpose at all? What if it's all just step after step, shot after shot?</text>
+    </string>
+    <string id="red_forester_radio_about_11">
+        <text>You always have to search. Otherwise you'll go mad, start thinking it's all meaningless. But it's not meaningless - it's just different. Look: a tree grows, a river flows, an anomaly opens up a path... Everything has its own rhythm. Find yours.\nLive for pleasure, son. Eat an apple - taste it. Lie on the shore - let the wind tousle your hair. Swim in the water - not to survive, but for joy. Be like a flower in the sun: just exist, breathe, take joy in the small things.</text>
+    </string>
+    <string id="red_forester_radio_about_12">
+        <text>Ah, old man... You talk pretty. But I've never eaten a mango, never lain on a sea shore. I've only swum twice - and even then, I was afraid of drowning.</text>
+    </string>
+    <string id="red_forester_radio_about_13">
+        <text>It's all in your hands, boy. You're not in the Zone for nothing - to make money, right? So save up, get the hell out of here. Somewhere the sea is blue, the apples are sweet, and the silence doesn't taste like radiation. Maybe you'll come back later, to your old harbor - forgetting all this darkness. And that fear of drowning... You don't have to swim out to the depths. Just lie on the shore, let the waves lick your feet - now that's happiness.</text>
+    </string>
+    <string id="red_forester_radio_about_14">
+        <text>Well, that's if the lake isn't filthy...</text>
+    </string>
+    <string id="red_forester_radio_about_15">
+        <text>A lake is beautiful in its own way. Quiet, calm. We've got a river near Limansk - yeah, it's all fouled up, the fish died off... But somewhere out there's a clean one, clear as a tear. The Zone's all different, but out on the Mainland, it's a whole different story: beauty everywhere, here and there.</text>
+    </string>
+    <string id="red_forester_radio_about_16">
+        <text>Someday I'll see the sea. I'll spend a sunset on the shore, greet the sunrise...</text>
+    </string>
+    <string id="red_forester_radio_about_17">
+        <text>You've already started, son. Every step here is a step there too. Just don't forget why you're walking. Keep striving. And remember: even in the Zone you can find a piece of sunshine.</text>
+    </string>
+    <string id="red_forester_radio_about_2">
+        <text>Yeah... You're right, no time for songs here sometimes.</text>
+    </string>
+    <string id="red_forester_radio_about_3">
+        <text>That's not it. You see, it's too... youthful, they sing about the wrong things, not what really happens... In the songs that radio keeps playing - that's real life, that's the truth.</text>
+    </string>
+    <string id="red_forester_radio_about_4">
+        <text>You mean, like, some kind of... dramatization of everything?</text>
+    </string>
+    <string id="red_forester_radio_about_5">
+        <text>Yeah, yeah...</text>
+    </string>
+    <string id="red_forester_radio_about_6">
+        <text>Maybe it's good that they exaggerate? Dramatize things... That's how people feel emotions. Make a mountain out of a molehill - but at least they feel something. Everyone's tired of the real thing - gray and sticky.</text>
+    </string>
+    <string id="red_forester_radio_about_7">
+        <text>Sometimes that dramatization eats into your head, like radiation. You start digging into yourself, feeling sorry, sympathizing... And then you take someone else's trouble onto your shoulders, like it's your own. But it's made up. Empty.</text>
+    </string>
+    <string id="red_forester_radio_about_8">
+        <text>And who are we without that self-reflection? Just shadows wandering around the Zone?</text>
+    </string>
+    <string id="red_forester_radio_about_9">
+        <text>Those who haven't found their purpose. Without a purpose, you're like a stalker without a detector: one step left, one step right - and that's it, gone. But you can't get too fixated either. The Zone teaches you simplicity: got bread - good, got water - even better. Everything else is from the devil.\n</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_0">
+        <text>I'm here about the jammer.</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_1">
+        <text>So what's the story? Did you manage to find anything out at least?</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_10">
+        <text>Whoa! It's kind of spiky, what is this?</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_11">
+        <text>Heh, it's not actually spiky. That's just how electricity feels. The things people come up with, huh!</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_12">
+        <text>A miracle of technology, no doubt about it. Alright, old man, thanks. I'll get going.</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_13">
+        <text>Wait a second, son, here, take this. It'll probably be more use to you than to me. Take care of that rifle, it's seen a lot. Cracks like a whip! Here's some lead for it too. Want some cash for pocket expenses? Here, just in case. I've lived my whole life like this, matches, salt, sugar...\n\nAnd remember, you've got a discount with me now, I'll patch up your gear and boots real quick!</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_2">
+        <text>Old man, looks like this is the nasty piece of junk that's been messing up your radio!</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_22">
+        <text>Haven't managed to get to it yet, still working on it.</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_23">
+        <text>Ah... Well, alright. I'll be waiting for good news, don't forget the old man...</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_3">
+        <text>Well I'll be... Look at this thing. Guess the interference wasn't for nothing. Built to last - back to Soviet GOST standards. Like someone wanted us to forget there's life beyond the Zone.</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_33">
+        <text>I forgot a bit, remind me where you think we should look.</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_34">
+        <text>Oh, young man... Looks like you need some pills, some fish oil, if your memory's that bad.\n\nHere's the reminder: In the forest to the east of here... There's really just the one road. Two crossroads. Pass the second crossroad, the one leading to Pripyat, and keep going, uphill. That's where all the beauty of Soviet military hardware will spread out before you. It should be either up on the towers, or... I don't know, you'll have to go look.</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_35">
+        <text>Oh, young man... Looks like you need some pills, some fish oil, if your memory's that bad.\n\nHere's the reminder: In Limansk, almost at the northern edge of the town, there's an unfinished building. Near it stand some tall antennas. Either climb up onto the unfinished structure itself, or poke around nearby, there might be something installed there.</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_4">
+        <text>Yeah, it's heavy too, this damn thing. Gives off a bad feeling... Something not good.</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_5">
+        <text>What are you going to do with it? You could take it to the scientists, they're a bit further north, near the train station - they'll pay generously for tech like this. Or sell it off to the soldiers? If you're in contact with their techs, of course.\n\nOr, if you want, give it to me. I'll take it apart, maybe salvage something useful.</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_6">
+        <text>It'll be safer with you, here, take it. Who the hell knows what they might come up with using it.</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_66">
+        <text>I'll probably take it to someone after all. No offense, old man, but who knows how it's built, what if it fries you or something...</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_67">
+        <text>Alright, fine. Main thing is the problem's solved. Here, boy, for your help. And thanks, you did an old man a favor.</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_68">
+        <text>You're welcome, old man. Enjoy. The radio should last longer now, with the new soldering. Want me to help tune it?</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_69">
+        <text>I'll figure out how to fix the radio myself. Now it'll definitely work... probably.\n\nAnd here, take this, you earned it, so to speak, heh...</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_7">
+        <text>Now that's the spirit. Thanks, son. You didn't just help - you saved an old fool from loneliness.</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_8">
+        <text>You're welcome, old man. Enjoy.</text>
+    </string>
+    <string id="red_forester_radio_deliver_rew_finish_9">
+        <text>Well look at that, there was even an artifact in the battery! Take it, it'll come in handy.</text>
+    </string>
+    <string id="red_forester_radio_fail_start_0">
+        <text>Hello, old man. Got anything to offer me?</text>
+    </string>
+    <string id="red_forester_radio_fail_start_1">
+        <text>Well, come on in... Sit down. Some tea? Picked it myself - grows in the zone near Yantar... Though it's got some kind of taste now... metallic. Like everything here. As if the whole Union dissolved right in the cup, settling as a rusty film on the walls.</text>
+    </string>
+    <string id="red_forester_radio_fail_start_10">
+        <text>Alright. If the old stockpiles in Limansk really haven't run out, I'll bring some. But you understand, they won't be fresh.</text>
+    </string>
+    <string id="red_forester_radio_fail_start_101">
+        <text>No way, that kind of "stroll" isn't really my thing. Go ask somebody else.</text>
+    </string>
+	<string id="red_forester_radio_fail_start_1011">
+        <text>Ah, youngster... As if I'd wait for help from you lot. Get out of here, you've offended me.</text>
+    </string>
+    <string id="red_forester_radio_fail_start_11">
+        <text>New ones... What new ones could there even be here? Nothing appears in the Zone - only disappears. If you find some, I'll thank you for it. And you'll get to listen to the radio too... It's not just entertainment, you know. News, warnings... In the Zone, without music it's like being without a soul. Just you and this silence. And silence here, as you know, isn't a good sign.</text>
+    </string>
+    <string id="red_forester_radio_fail_start_12">
+        <text>Don't be sad, old man. Soon your beloved boombox will play again.</text>
+    </string>
+    <string id="red_forester_radio_fail_start_13">
+        <text>God willing, I'll be waiting for you.</text>
+    </string>
+    <string id="red_forester_radio_fail_start_2">
+        <text>Good tea, good. Tart. Hm... The Union, you say... Yeah, traces of it are everywhere here. Rusty rails, collapsed posters with faded slogans, concrete blocks, like they were broken apart by some inhuman force... So why's your radio making all that noise? Doesn't it bother you?</text>
+    </string>
+    <string id="red_forester_radio_fail_start_3">
+        <text>Third day now... Third day, same thing. Before, at least every now and then I could catch human voices on the airwaves, music... Now - silence. Just static. Like the Zone itself is whispering something, but you just can't make it out. Or maybe... someone's turning the tuning dial on the other side, and I'm stuck here in dead air, cut off from the whole world.</text>
+    </string>
+    <string id="red_forester_radio_fail_start_4">
+        <text>Yeah, well... Feels like this radio's already a hundred years old. Ever thought about replacing it?</text>
+    </string>
+    <string id="red_forester_radio_fail_start_5">
+        <text>Replace it? How could I ever replace it... It's like a memory of the past to me. You have to understand, I'm not young anymore, chasing after something new - I just don't have the strength for it. So all that's left is remembering the old, dear thing... Son, maybe you could help me out? Find some parts for repairs, eh? A few capacitors, some regular transistors, and about half a pinky's worth of solder.</text>
+    </string>
+    <string id="red_forester_radio_fail_start_6">
+        <text>Well, old man, I'll bring it to you alright, but where am I supposed to look for that kind of stuff?</text>
+    </string>
+    <string id="red_forester_radio_fail_start_9">
+        <text>Something survived in Limansk, I'm telling you straight. About a month ago, I went to my old apartment, and on my way back here, I passed by a store. Didn't go in, my knees were creaking, sensing bad weather coming... Oh, there might still be something left there... Worth a look. But be careful, anomalies have started roaming the town lately like hungry beasts.</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_0">
+        <text>How's it going, old man? Did you manage to fix the radio?</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_1">
+        <text>Damn this piece of junk... Replaced everything, checked everything. And no use at all. It hisses, and even louder than before! Like it doesn't want us to hear anything except its own hissing.</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_10">
+        <text>Alright, then... I'll try to look for something there. I'll be back soon.</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_101">
+        <text>Safe travels, son.</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_11">
+        <text>Not yet, son, wait a bit longer.</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_2">
+        <text>How could that be? I looked at the parts - they weren't that badly damaged. Maybe something's jamming it from outside?</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_3">
+        <text>Maybe you're right... That it's not the radio itself at all. And really, what if it's not about the receiver? What if someone's deliberately jamming the signal? But who'd do such a thing in a God-forsaken forest like this?</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_4">
+        <text>Well, old man, a jammer doesn't have to be sitting right under your house. It could be a hundred kilometers away and still jam everything.</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_5">
+        <text>Go on, teach me some more, young man, about how radio communication works... I've got a certain suspicion... Hm...</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_6">
+        <text>What is it?</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_7">
+        <text>Tell me, have you heard of the "Monolith worshippers"?</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_8">
+        <text>Yeah, I've run into some. Reckless bunch, and their eyes... Like wrapped in a spider's veil, ugh...</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_88">
+        <text>Never heard of them, who are they?</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_8810">
+        <text>Alright, I'll try to sneak over to those antennas... Scout out a quiet path at least...</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_8811">
+        <text>Safe travels, son... Be careful, that forest isn't ordinary, it remembers everything that's happened in it...</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_889">
+        <text>Ah, still young... "Monolith" is those who've dug in at the heart of the Zone. They say they've got some kind of inhuman strength. I'm just guessing, of course, but... They say they're not there for nothing. They say they hear voices. And make others listen to them and hear them too. They're a bit coo-coo, no doubt.\n\nAlright then, son, head to the forest east of here. There used to be a military site there, back in Soviet times. The old antennas alone used to warn people not to go poking around there, but now... It should be quiet, not a soul around. The military used to jam signals there, maybe something switched over to emergency power, who the hell knows...</text>
+    </string>
+    <string id="red_forester_radio_go_to_rew_9">
+        <text>Ah, so you do know about them. Then it stands to reason we should look in Limansk. There was some kind of commotion there once, under an unfinished building. Maybe that's where whatever's jamming the signal is. But for what purpose? And the anomalies there are so bad they make equipment glitch... Like the town itself is rejecting something...</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_0">
+        <text>I'm here about the radio...</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_1">
+        <text>Did you actually find it?</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_2">
+        <text>Not yet, I forgot those places and how many parts you said I need. Tell me again.</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_22">
+        <text>Working on it, old man, working on it...</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_222">
+        <text>Don't drag your feet on it now... I'm feeling low, gloomy. Once you find it, we'll listen to some good, upbeat radio.</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_2222">
+        <text>Yeah, I found the parts, here...</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_23">
+        <text>Whoa... Look at that. You found it. Didn't think you'd actually find it. There's less and less left in the Zone. What used to be here disappears. What wasn't here before appears. And not always for the better... But look at that! Ha!</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_24">
+        <text>Yeah, even though I had to... run around a bit, so to speak, but I found it.</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_25">
+        <text>Well, now it's just a small matter. Give me a day - I'll take it apart, replace things, put it back together. You go on and handle your own business meanwhile, and I'll... work my magic here. For the "running around" - here, take this, have a bite for the road, have a drink, rest up.</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_26">
+        <text>Thanks, old man, thanks... I'll be waiting.</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_27">
+        <text>Yeah, it's pretty quick to take apart, actually, not that complicated.</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_28">
+        <text>That's good to hear.</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_29">
+        <text>Heh.</text>
+    </string>
+    <string id="red_forester_radio_search_detail_complete_3">
+        <text>Ah, son, it should be me having memory problems, not you. You're still young after all!\nBut let me remind you anyway: in Limansk, roughly in the center, there's an old department store.\nI need transistors - two of them, capacitors - four of them, and solder, just a tiny bit - two pieces.</text>
+    </string>	
+    <string id="red_forester_radio_search_detail_complete_4">
+        <text>Alright, thanks again.</text>
+    </string>	
+</string_table>

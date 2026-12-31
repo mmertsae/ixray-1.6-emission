@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+
+	<string id="st_ui_save">
+		<text>save</text>
+	</string>
+	
+	<string id="st_ui_no_save_timer">
+		<text>The timer is active, you cannot %s yet.</text>
+	</string>
+	
+	<string id="st_ui_no_save_campfire">
+		<text>You can only %s near a lit campfire.</text>
+	</string>
+	
+	<string id="st_ui_no_save_combat">
+		<text>You cannot %s during combat.</text>
+	</string>
+	
+	<string id="st_ui_no_save_surge">
+		<text>You cannot %s during an emission or psy-storm.</text>
+	</string>
+	
+	<string id="st_ui_no_save_bleed">
+		<text>You cannot %s while bleeding.</text>
+	</string>
+	
+	<string id="st_ui_no_save_radiation">
+		<text>You cannot %s while irradiated.</text>
+	</string>
+	
+	<string id="st_ui_no_save_bleed_radiation">
+		<text>You cannot %s while bleeding or irradiated.</text>
+	</string>
+	
+	<string id="st_ui_no_save_injury_1">
+		<text>You cannot %s while suffering from moderate injuries.</text>
+	</string>
+	
+	<string id="st_ui_no_save_injury_2">
+		<text>You cannot %s while suffering from serious injuries.</text>
+	</string>
+	
+	<string id="st_ui_no_save_injury_3">
+		<text>You cannot %s while suffering from severe injuries.</text>
+	</string>
+	
+	<string id="st_ui_no_save_injury_4">
+		<text>You cannot %s while suffering from critical injuries.</text>
+	</string>
+	
+	<string id="st_you_cant_save">
+		<text>You can only save near a lit campfire.</text>
+	</string>
+	
+    <string id="quicksave">
+        <text>quicksave</text>
+    </string>
+    <string id="autosave">
+        <text>autosave</text>
+    </string>
+    <string id="campfire_autosave">
+        <text>campfire save</text>
+    </string>	
+	
+</string_table>

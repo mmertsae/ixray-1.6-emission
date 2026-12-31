@@ -1,0 +1,61 @@
+--------------------------------------------
+-- Unload All Weapons
+-- author: FFx0001
+--------------------------------------------
+local ignored_items = {}
+
+local hold_start_time = 0
+local unload_done = false
+
+local HOLD_TIME = 600
+
+function itr(npc, itm)
+	if itm and itm:id() and (not ignored_items[itm:id()]) then
+		itm:unload_magazine(true, true)
+	end
+end
+
+function unload_all_weapons()
+	for i = 1, 12 do
+		local k = db.actor:item_in_slot(i)
+		if k then
+			ignored_items[k:id()] = true
+		end
+	end
+	db.actor:iterate_inventory(itr, db.actor)
+	ignored_items = {}
+	play_cache_sounds("interface\\inv_ruck_unload_weapon_", 1, 2)
+end
+
+function on_key_hold(key)
+	if key_bindings.kCUSTOM14 == dik_to_bind(key) then
+		-- Разрядка доступна только при открытом инвентаре
+		if ActorMenu.get_menu_mode() ~= 1 and ActorMenu.get_menu_mode() ~= 2 and ActorMenu.get_menu_mode() ~= 3 and ActorMenu.get_menu_mode() ~= 4 then
+			hold_start_time = 0
+			unload_done = false
+			return
+		end
+		-- Начало удержания
+		if hold_start_time == 0 then
+			hold_start_time = time_global()
+			unload_done = false
+		end
+		-- Проверяем время удержания
+		if not unload_done and time_global() - hold_start_time >= HOLD_TIME then
+			unload_all_weapons()
+			unload_done = true
+		end
+	end
+end
+
+function on_key_release(key)
+	if key_bindings.kCUSTOM14 == dik_to_bind(key) then
+		hold_start_time = 0
+		unload_done = false
+	end
+end
+
+function on_game_start()
+	RegisterScriptCallback("on_key_hold", on_key_hold)
+	RegisterScriptCallback("on_key_release", on_key_release)
+end

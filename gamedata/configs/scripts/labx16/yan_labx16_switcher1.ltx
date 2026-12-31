@@ -1,0 +1,20 @@
+[logic]
+active = ph_button@init
+
+[ph_button@init]
+on_info = {+yan_labx16_switcher_1_off} ph_button@nil, ph_button@active
+anim = lab_primary_switcher_idle_off
+
+[ph_button@active]
+on_timer = 1 | %=turn_off(yan_labx16switcher_primary_3_green)%
+anim = lab_primary_switcher_idle
+tooltip = pas_b400_tip_switcher
+on_press = ph_button@deactivate %=yan_gluk%
+
+[ph_button@deactivate]
+anim = lab_primary_switcher_off
+on_timer = 500 | ph_button@nil %+yan_labx16_switcher_1_off =turn_off(yan_labx16switcher_lamp1) =turn_off(yan_labx16switcher_primary_3_red) =turn_on(yan_labx16switcher_primary_3_green) =play_sound(x16_switch_1) =spawn_object(labx16_zombie_14:x16_zombied_7_walk:0) =spawn_object(labx16_zombie_15:x16_zombied_7_walk:0)%
+
+[ph_button@nil]
+on_timer = 1 | %=turn_off(yan_labx16switcher_lamp1) =turn_off(yan_labx16switcher_primary_3_red)%
+anim = lab_primary_switcher_idle_off

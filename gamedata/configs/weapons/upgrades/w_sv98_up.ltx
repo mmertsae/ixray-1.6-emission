@@ -1,0 +1,429 @@
+[up_sect_firsta_sv98]
+cost                                               = 2800
+crosshair_inertion                                 = -1
+PDM_disp_accel_factor                              = -0.1
+PDM_disp_base                                      = -0.1
+PDM_disp_vel_factor                                = -0.1
+value                                              = +10
+
+[up_sect_firstc_sv98]
+cost                                               = 3600
+fire_dispersion_base                               = -0.03
+fire_dispersion_condition_factor                   = -0.9
+value                                              = +20
+
+[up_sect_firstd_sv98]
+cost                                               = 3600
+crosshair_inertion                                 = -1
+PDM_disp_accel_factor                              = -0.1
+PDM_disp_base                                      = -0.1
+PDM_disp_vel_factor                                = -0.1
+value                                              = +20
+
+[up_sect_firste_sv98]
+bullet_speed                                       = +249
+cost                                               = 4400
+fire_dispersion_base                               = -0.005
+value                                              = +30
+
+[up_sect_firstf_sv98]
+cam_dispersion                                     = -0.13
+cam_dispersion_inc                                 = -0.06
+cam_relax_speed    		                           = +0.16
+cam_step_angle_horz                                = -0.05
+cost                                               = 4400
+value                                              = -30
+zoom_cam_dispersion                                = -0.25
+zoom_cam_dispersion_inc                            = -0.25
+zoom_cam_relax_speed                               = +0.05
+zoom_cam_step_angle_horz                           = -0.1
+
+[up_sect_secona_sv98]
+cost                                               = 2800
+fire_dispersion_condition_factor                   = -1.5
+misfire_end_prob                                   = -0.007
+misfire_start_prob                                 = -0.0007
+;увеличение изношености при выстреле очередью
+condition_queue_shot_dec	= -0.0005 ;0.0013
+;увеличение изношености при одиночном выстреле
+condition_shot_dec      	= -0.0005 ;0.0011
+value                                              = +15
+
+[up_sect_seconc_sv98]
+cam_dispersion                                     = -0.11
+cam_dispersion_inc                                 = -0.05
+cam_relax_speed    		                           = +0.12
+cam_step_angle_horz                                = -0.04
+cost                                               = 3600
+value                                              = -20
+zoom_cam_dispersion                                = -0.18
+zoom_cam_dispersion_inc                            = -0.18
+zoom_cam_relax_speed                               = +0.035
+zoom_cam_step_angle_horz                           = -0.05
+
+[up_sect_second_sv98]
+cost                                               = 3600
+fire_dispersion_base                               = -0.03
+fire_dispersion_condition_factor                   = -0.9
+value                                              = +20
+
+[up_sect_thirda_sv98]
+cam_dispersion                                     = -0.09
+cam_dispersion_inc                                 = -0.04
+cam_relax_speed    		                           = +0.08
+cam_step_angle_horz                                = -0.03
+cost                                               = 2800
+value                                              = -10
+zoom_cam_dispersion                                = -0.12
+zoom_cam_dispersion_inc                            = -0.12
+zoom_cam_relax_speed                               = +0.02
+zoom_cam_step_angle_horz                           = -0.03
+
+[up_sect_thirdc_sv98]
+cost                                               = 3600
+crosshair_inertion                                 = -1
+PDM_disp_accel_factor                              = -0.1
+PDM_disp_base                                      = -0.1
+PDM_disp_vel_factor                                = -0.1
+value                                              = +15
+
+[up_sect_thirde_sv98]
+cam_dispersion                                     = -0.15
+cam_dispersion_inc                                 = -0.07
+cam_relax_speed    		                           = +0.2
+cam_step_angle_horz                                = -0.06
+cost                                               = 4400
+value                                              = -30
+zoom_cam_dispersion                                = -0.25
+zoom_cam_dispersion_inc                            = -0.25
+zoom_cam_relax_speed                               = +0.05
+zoom_cam_step_angle_horz                           = -0.1
+
+[up_sect_fourta_sv98]
+cost                                               = 4200
+scope_zoom_factor                                  = -5
+
+[up_sect_fourta_sv98_nimble]
+cost                                               = 4200
+scope_zoom_factor                                  = -4
+
+[up_sect_fourtc_sv98]
+cost                                               = 6400
+scope_nightvision                                  = scope_contrast
+
+[up_sect_fourte_sv98]
+cost                                               = 10000
+scope_status                                       = 2
+scope_zoom_factor                                  = 35
+
+[up_sect_fourtf_sv98]
+cost                                               = 25000
+scope_alive_detector                               = scope_detector
+
+[up_firsta_sv98]
+description                                        = st_up_auts_a1_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = on_weapon_upgrade_something_here
+effects                                            = up_gr_firstcd_sv98
+icon                                               = ui_inGame2_upgrade_SVDm2_1
+known                                              = 1
+name                                               = st_up_auts_a1_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_inertion
+scheme_index                                       = 0, 0
+section                                            = up_sect_firsta_sv98
+
+[up_firstc_sv98]
+description                                        = st_up_auts_b1_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = something_here
+effects                                            = up_gr_firstef_sv98
+icon                                               = ui_inGame2_upgrade_SVDm2_2
+known                                              = 1
+name                                               = st_up_auts_b1_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_dispersion
+scheme_index                                       = 1, 0
+section                                            = up_sect_firstc_sv98
+
+[up_firstd_sv98]
+description                                        = st_up_auts_b2_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = something_here
+effects                                            = up_gr_firstef_sv98
+icon                                               = ui_inGame2_upgrade_SVDm2_3
+known                                              = 1
+name                                               = st_up_auts_b2_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_inertion
+scheme_index                                       = 1, 1
+section                                            = up_sect_firstd_sv98
+
+[up_firste_sv98]
+description                                        = st_up_auts_c1_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = something_here
+effects                                            = 
+icon                                               = ui_inGame2_upgrade_SVDm2_4
+known                                              = 1
+name                                               = st_up_auts_c1_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_bullet_speed
+scheme_index                                       = 2, 0
+section                                            = up_sect_firste_sv98
+
+[up_firstf_sv98]
+description                                        = st_up_pris_c1_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = something_here
+effects                                            = 
+icon                                               = ui_inGame2_upgrade_SVDm2_12
+known                                              = 1
+name                                               = st_up_pris_c1_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_recoil
+scheme_index                                       = 2, 1
+section                                            = up_sect_firstf_sv98
+
+[up_secona_sv98]
+description                                        = st_up_stvs_a1_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = on_weapon_upgrade_something_here
+effects                                            = up_gr_seconcd_sv98
+icon                                               = ui_inGame2_upgrade_SVDm2_6
+known                                              = 1
+name                                               = st_up_stvs_a1_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_reliability
+scheme_index                                       = 0, 1
+section                                            = up_sect_secona_sv98
+
+[up_seconc_sv98]
+description                                        = st_up_stvs_b1_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = something_here
+effects                                            = 
+icon                                               = ui_inGame2_upgrade_SVDm2_7
+known                                              = 1
+name                                               = st_up_stvs_b1_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_recoil
+scheme_index                                       = 1, 2
+section                                            = up_sect_seconc_sv98
+
+[up_second_sv98]
+description                                        = st_up_stvs_b2_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = something_here
+effects                                            = 
+icon                                               = ui_inGame2_upgrade_SVDm2_8
+known                                              = 1
+name                                               = st_up_stvs_b2_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_dispersion
+scheme_index                                       = 1, 3
+section                                            = up_sect_second_sv98
+
+[up_thirda_sv98]
+description                                        = st_up_pris_a1_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = on_weapon_upgrade_something_here
+effects                                            = up_gr_thirdcd_sv98
+icon                                               = ui_inGame2_upgrade_SVDm2_10
+known                                              = 1
+name                                               = st_up_pris_a1_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_recoil
+scheme_index                                       = 0, 2
+section                                            = up_sect_thirda_sv98
+
+[up_thirdc_sv98]
+description                                        = st_up_pris_b1_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = something_here
+effects                                            = up_gr_thirdef_sv98
+icon                                               = ui_inGame2_upgrade_SVDm2_11
+known                                              = 1
+name                                               = st_up_pris_b1_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_inertion
+scheme_index                                       = 1, 4
+section                                            = up_sect_thirdc_sv98
+
+[up_thirde_sv98]
+description                                        = st_up_pris_c1_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = something_here
+effects                                            = 
+icon                                               = ui_inGame2_upgrade_SVDm2_12
+known                                              = 1
+name                                               = st_up_pris_c1_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_recoil
+scheme_index                                       = 2, 2
+section                                            = up_sect_thirde_sv98
+
+[up_fourta_sv98]
+description                                        = st_up_opt_a4_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = on_weapon_upgrade_something_here
+effects                                            = 
+icon                                               = ui_inGame2_upgrade_SVDm2_13
+known                                              = 1
+name                                               = st_up_opt_a4_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_scope_6x
+scheme_index                                       = 0, 3
+section                                            = up_sect_fourta_sv98
+
+[up_fourta_sv98_nimble]
+description                                        = st_up_opt_a3_nimble_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = on_weapon_upgrade_something_here
+effects                                            = 
+icon                                               = ui_inGame2_upgrade_SVDm2_17
+known                                              = 1
+name                                               = st_up_opt_a3_nimble_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_scope_10x
+scheme_index                                       = 0, 3
+section                                            = up_sect_fourta_sv98_nimble
+
+[up_fourtc_sv98]
+description                                        = st_up_opt_b1_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = something_here
+effects                                            = 
+icon                                               = ui_inGame2_upgrade_SVDm2_14
+known                                              = 1
+name                                               = st_up_opt_b1_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_contrast
+scheme_index                                       = 1, 5
+section                                            = up_sect_fourtc_sv98
+
+[up_fourte_sv98]
+description                                        = st_up_opt_c2_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = something_here
+effects                                            = 
+icon                                               = ui_inGame2_upgrade_SVDm2_15
+known                                              = 1
+name                                               = st_up_opt_c2_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_nightvision
+scheme_index                                       = 2, 3
+section                                            = up_sect_fourte_sv98
+
+[up_fourtf_sv98]
+description                                        = st_up_opt_c1_descr
+effect_functor                                     = inventory_upgrades.effect_functor_a
+effect_parameter                                   = something_here
+effects                                            = 
+icon                                               = ui_inGame2_upgrade_SVDm2_16
+known                                              = 1
+name                                               = st_up_opt_c1_name
+precondition_functor                               = inventory_upgrades.precondition_functor_a
+precondition_parameter                             = a & b
+prereq_functor                                     = inventory_upgrades.prereq_functor_a
+prereq_params                                      = 
+prereq_tooltip_functor                             = inventory_upgrades.prereq_tooltip_functor_a
+property                                           = prop_autolockscope
+scheme_index                                       = 2, 4
+section                                            = up_sect_fourtf_sv98
+
+[up_gr_firstab_sv98]
+elements                                           = up_firsta_sv98
+
+[up_gr_firstcd_sv98]
+elements                                           = up_firstc_sv98, up_firstd_sv98
+
+[up_gr_firstef_sv98]
+elements                                           = up_firste_sv98, up_firstf_sv98
+
+[up_gr_seconab_sv98]
+elements                                           = up_secona_sv98
+
+[up_gr_seconcd_sv98]
+elements                                           = up_seconc_sv98, up_second_sv98
+
+[up_gr_thirdab_sv98]
+elements                                           = up_thirda_sv98
+
+[up_gr_thirdcd_sv98]
+elements                                           = up_thirdc_sv98
+
+[up_gr_thirdef_sv98]
+elements                                           = up_thirde_sv98
+
+[up_gr_fourtab_sv98]
+elements                                           = up_fourta_sv98
+
+[up_gr_fourtab_sv98_nimble]
+elements                                           = up_fourta_sv98_nimble
+
+[up_gr_fourtcd_sv98]
+elements                                           = up_fourtc_sv98
+
+[up_gr_fourtef_sv98]
+elements                                           = up_fourte_sv98, up_fourtf_sv98

@@ -1,14 +1,20 @@
 [smart_terrain]
 squad_id = 11
-max_population = 1
+max_population = 3
 respawn_params = respawn@jup_b203
+respawn_idle = 60000
 
 [respawn@jup_b203]
-spawn_zombied
+spawn_zombied_adv
+spawn_zombied_vet
 
-[spawn_zombied]
-spawn_squads = zombied_sim_squad_novice, zombied_sim_squad_advanced, zombied_sim_squad_advanced, zombied_sim_squad_veteran
-spawn_num = {+jup_b16_oasis_artifact_spawn} 2, 0
+[spawn_zombied_adv]
+spawn_squads = zombied_sim_squad_novice, zombied_sim_squad_advanced, zombied_sim_squad_advanced
+spawn_num = {+bar_deactivate_radar_done} 1, 2
+
+[spawn_zombied_vet]
+spawn_squads = zombied_sim_squad_advanced, zombied_sim_squad_advanced, zombied_sim_squad_veteran
+spawn_num = {+bar_deactivate_radar_done} 1, 0
 
 [exclusive]
 work_1 = jupiter\jup_b203_zombied.ltx

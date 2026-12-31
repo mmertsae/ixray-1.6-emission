@@ -1,58 +1,480 @@
 #include "death_items_by_communities.ltx"
-#include "death_items_by_levels.ltx"
-#include "death_items_count.ltx"
 
-[item_dependence]
-ammo_9x18_fmj			= wpn_pm, wpn_pb, wpn_fort
+[item_count]
+;јммуници¤
+ammo_9x18_fmj			= 1, 7
+ammo_9x19_fmj			= 1, 7
+ammo_9x21				= 1, 5
+ammo_11.43x23_fmj		= 1, 6
+ammo_12x70_buck			= 1, 6
+ammo_5.45x39_fmj		= 1, 7
+ammo_7.62x25			= 1, 6
+ammo_7.62x39_fmj		= 1, 7
+ammo_9x39_pab9			= 1, 7
+ammo_5.56x45_ss190		= 1, 7
+ammo_5.7x28_fmj			= 1, 6
+ammo_7.62x51_fmj		= 1, 6
+ammo_7.62x54_7h1		= 1, 5
+ammo_og-7b				= 0, 1
+ammo_vog-25				= 0, 1
+ammo_m209				= 0, 1
+ammo_gauss				= 1, 3
+ammo_pkm_100			= 1, 20
+ammo_338_lm				= 1, 4
+ammo_300_win			= 1, 4
+ammo_50ae				= 1, 5
+ammo_44mag				= 1, 6
 
-ammo_9x19_fmj			= wpn_hpsa, wpn_beretta, wpn_walther, wpn_mp5
+;ћедикаменты
+bandage					= 0, 1
+medkit					= 0, 1
+antirad					= 0, 1
 
-ammo_11.43x23_fmj		= wpn_sig220, wpn_colt1911, wpn_usp, wpn_desert_eagle
+;≈да
+bread					= 0, 1
+kolbasa					= 0, 1
+conserva				= 0, 1
+vodka					= 0, 1
+energy_drink			= 0, 1
+mineral_water			= 0, 1
+snickers				= 0, 1
 
-ammo_12x70_buck			= wpn_bm16, wpn_toz34, wpn_wincheaster1300, wpn_spas12, wpn_protecta
-ammo_12x76_zhekan		= wpn_spas12, wpn_protecta
+;misc
+itm_backpack			= 0, 1
+itm_sleepbag			= 0, 1
+itm_pda_common			= 0, 1
+itm_pda_uncommon		= 0, 1
+itm_pda_rare			= 0, 1
+equ_small_pack			= 0, 1
 
-ammo_5.45x39_fmj		= wpn_ak74u, wpn_ak74, wpn_abakan
+stalker_patch = 1,1 
+bandit_patch = 1,1 
+merc_patch = 1,1 
+csky_patch = 1,1 
+duty_patch = 1,1
+freedom_patch = 1,1
+ecolog_patch = 1,1 
+army_patch = 1,1 
+monolith_patch = 1,1 
 
-ammo_9x39_pab9			= wpn_groza, wpn_val, wpn_vintorez
+[item_count_novice]:item_count
 
-ammo_5.56x45_ss190		= wpn_l85, wpn_lr300, wpn_sig550, wpn_fn2000, wpn_g36
+[item_count_trainee]:item_count, item_count_novice
+af_ameba_slime			= 0, 1
+af_blood				= 0, 1
+af_cristall				= 0, 1
+af_cristall_flower		= 0, 1
+af_drops				= 0, 1
+af_dummy_battery		= 0, 1
+af_dummy_glassbeads		= 0, 1
+af_electra_sparkler		= 0, 1
+af_medusa				= 0, 1
+af_night_star			= 0, 1
+af_rusty_thorn			= 0, 1
+af_soul					= 0, 1
+af_cocoon				= 0, 1
+af_fonar				= 0, 1
+af_skull_miser			= 0, 1
+amk_snezhok				= 0, 1
 
-ammo_7.62x54_7h1		= wpn_svu, wpn_svd		
+[item_count_experienced]:item_count, item_count_novice, item_count_trainee
+ammo_9x18_fmj			= 1, 11
+ammo_9x18_pmm			= 1, 8
+ammo_9x19_pbp			= 1, 8
+ammo_9x19_fmj			= 1, 11
+ammo_9x21				= 1, 8
+ammo_11.43x23_fmj		= 1, 9
+ammo_12x70_buck			= 1, 9
+ammo_12x76_zhekan		= 1, 6
+ammo_5.45x39_fmj		= 1, 9
+ammo_7.62x25			= 1, 9
+ammo_7.62x39_fmj		= 1, 9
+ammo_9x39_pab9			= 1, 8
+ammo_5.56x45_ss190		= 1, 9
+ammo_5.7x28_fmj			= 1, 10
+ammo_7.62x51_fmj		= 1, 8
+ammo_7.62x54_7h1		= 1, 6
+ammo_og-7b				= 0, 1
+ammo_vog-25				= 0, 1
+ammo_m209				= 0, 1
+ammo_gauss				= 1, 4
+ammo_pkm_100			= 5, 25
+ammo_338_lm				= 1, 5
+ammo_300_win			= 1, 5
+ammo_50ae				= 1, 6
+ammo_44mag				= 1, 8
 
-ammo_og-7b				= wpn_rpg7
+energy_drink1			= 0, 1
+flyaga1					= 0, 1
+bandage					= 0, 2
 
-ammo_gauss				= wpn_gauss
+[item_count_professional]:item_count, item_count_novice, item_count_trainee, item_count_experienced
+ammo_9x18_fmj			= 2, 12
+ammo_9x18_pmm			= 1, 9
+ammo_9x19_pbp			= 1, 9
+ammo_9x19_fmj			= 2, 12
+ammo_9x21				= 1, 9
+ammo_11.43x23_fmj		= 2, 10
+ammo_12x70_buck			= 2, 10
+ammo_12x76_zhekan		= 1, 7
+ammo_5.45x39_ap			= 1, 7
+ammo_5.45x39_fmj		= 2, 10
+ammo_7.62x25			= 2, 10
+ammo_7.62x39_ap 		= 1, 7
+ammo_7.62x39_fmj		= 2, 10
+ammo_9x39_pab9			= 1, 10
+ammo_5.56x45_ss190		= 2, 10
+ammo_5.56x45_ap			= 1, 7
+ammo_5.7x28_fmj			= 2, 11
+ammo_7.62x51_fmj		= 2, 9
+ammo_7.62x54_7h1		= 1, 6
+ammo_og-7b				= 0, 1
+ammo_vog-25				= 0, 1
+ammo_m209				= 0, 1
+ammo_gauss				= 1, 4
+ammo_pkm_100			= 5, 25
+ammo_338_lm				= 1, 5
+ammo_300_win			= 1, 5
+ammo_50ae				= 1, 6
+ammo_44mag				= 1, 8
 
-ammo_vog-25				= wpn_groza
+bandage					= 0, 2
+bandage_army			= 0, 1
+medkit					= 0, 2
+medkit_army				= 0, 1
+antirad					= 0, 2
 
-ammo_m209				= wpn_fn2000
+drug_booster			= 0, 1
+drug_psy_blockade		= 0, 1
+drug_antidot			= 0, 1
+drug_anabiotic			= 0, 1
 
-ammo_pkm_100			= wpn_pkm
+itm_gunsmith_toolkit	= 0, 1
+itm_outfit_toolkit   	= 0, 1
+equ_small_pack			= 0, 0
+equ_backpack			= 0, 1
+wpn_mine				= 0, 1
+
+bread					= 0, 2
+kolbasa					= 0, 2
+conserva				= 0, 2
+vodka					= 0, 2
+energy_drink			= 0, 2
+energy_drink1			= 0, 2
+mineral_water			= 0, 2
+flyaga					= 0, 2
+flyaga1					= 0, 2
+snickers				= 0, 2
+
+[item_count_veteran]:item_count, item_count_novice, item_count_trainee, item_count_experienced, item_count_professional
+af_ameba_slug			= 0, 1
+af_dummy_dummy			= 0, 1
+af_dummy_spring			= 0, 1
+af_electra_flash		= 0, 1
+af_electra_moonlight	= 0, 1
+af_eye					= 0, 1
+af_fireball				= 0, 1
+af_fuzz_kolobok			= 0, 1
+af_gravi				= 0, 1
+af_mincer_meat			= 0, 1
+af_rusty_kristall		= 0, 1
+af_vyvert				= 0, 1
+af_ball					= 0, 1
+amk_cristal_drops		= 0, 1
+af_elektron				= 0, 1
+af_fountain				= 0, 1
+amk_grib_sapfir			= 0, 1
+af_kashtan				= 0, 1
+af_mincer_izumrud		= 0, 1
+af_peas					= 0, 1
+af_plenka				= 0, 1
+af_repei				= 0, 1
+af_tapeworm				= 0, 1
+af_zelonka				= 0, 1
+
+ammo_9x18_fmj			= 2, 13
+ammo_9x18_pmm			= 2, 10
+ammo_9x19_pbp			= 2, 10
+ammo_9x19_fmj			= 2, 13
+ammo_9x21				= 2, 10
+ammo_11.43x23_hydro		= 2, 7
+ammo_11.43x23_fmj		= 2, 11
+ammo_12x70_buck			= 2, 11
+ammo_12x76_zhekan		= 2, 8
+ammo_5.45x39_ap			= 2, 9
+ammo_5.45x39_fmj		= 2, 11
+ammo_7.62x25			= 2, 11
+ammo_7.62x39_ap 		= 2, 8
+ammo_7.62x39_fmj		= 2, 11
+ammo_9x39_ap			= 2, 8
+ammo_9x39_pab9			= 2, 11
+ammo_5.56x45_ss190		= 2, 11
+ammo_5.56x45_ap			= 2, 9
+ammo_5.7x28_fmj			= 2, 12
+ammo_7.62x51_ap 		= 2, 7
+ammo_7.62x51_fmj		= 2, 10
+ammo_7.62x54_7h1		= 2, 7
+ammo_og-7b				= 0, 1
+ammo_vog-25				= 0, 1
+ammo_vog-25p		    = 0, 1
+ammo_m209				= 0, 1
+ammo_m397a1 			= 0, 1
+ammo_gauss				= 1, 5
+ammo_pkm_100			= 5, 30
+ammo_338_lm				= 2, 6
+ammo_300_win			= 2, 6
+ammo_50ae				= 2, 7
+ammo_44mag				= 2, 9
+
+drug_booster			= 0, 1
+drug_psy_blockade		= 0, 1
+drug_antidot			= 0, 1
+drug_anabiotic			= 0, 1
+drug_coagulant			= 0, 1
+drug_anabiotic			= 0, 1
+
+equ_small_pack			= 0, 0
+equ_backpack			= 0, 1
+
+[item_count_expert]:item_count, item_count_novice, item_count_trainee, item_count_experienced, item_count_professional, item_count_veteran
+af_ameba_mica			= 0, 1
+af_baloon				= 0, 1
+af_fire					= 0, 1
+af_glass				= 0, 1
+af_gold_fish			= 0, 1
+af_ice					= 0, 1
+af_rusty_sea			= 0, 1
+af_bat					= 0, 1
+amk_bud_bright			= 0, 1
+af_cell					= 0, 1
+af_chelust				= 0, 1
+af_ear					= 0, 1
+
+ammo_9x18_fmj			= 3, 15
+ammo_9x18_pmm			= 3, 12
+ammo_9x19_pbp			= 3, 12
+ammo_9x19_fmj			= 3, 15
+ammo_9x21				= 3, 12
+ammo_11.43x23_hydro		= 3, 9
+ammo_11.43x23_fmj		= 3, 13
+ammo_12x70_buck			= 3, 13
+ammo_12x76_zhekan		= 3, 10
+ammo_5.45x39_ap			= 3, 10
+ammo_5.45x39_fmj		= 3, 14
+ammo_7.62x25			= 3, 14
+ammo_7.62x39_ap 		= 3, 10
+ammo_7.62x39_fmj		= 3, 14
+ammo_9x39_ap			= 3, 10
+ammo_9x39_pab9			= 3, 14
+ammo_5.56x45_ss190		= 3, 14
+ammo_5.56x45_ap			= 3, 10
+ammo_5.7x28_fmj			= 3, 15
+ammo_7.62x51_ap 		= 3, 9
+ammo_7.62x51_fmj		= 3, 12
+ammo_7.62x54_7h1		= 3, 8
+ammo_og-7b				= 0, 2
+ammo_vog-25				= 0, 2
+ammo_vog-25p		    = 0, 1
+ammo_m209				= 0, 2
+ammo_m397a1 			= 0, 1
+ammo_gauss				= 1, 6
+ammo_pkm_100			= 5, 35
+ammo_338_lm				= 3, 8
+ammo_300_win			= 3, 8
+ammo_50ae				= 3, 9
+ammo_44mag				= 3, 12
+
+bandage					= 0, 2
+bandage_army			= 0, 2
+medkit					= 0, 2
+medkit_scientic			= 0, 2
+medkit_army				= 0, 2
+antirad					= 0, 2
+
+drug_booster			= 0, 2
+drug_coagulant			= 0, 1
+drug_psy_blockade		= 0, 2
+drug_antidot			= 0, 2
+drug_radioprotector		= 0, 2
+drug_anabiotic			= 0, 1
+
+itm_gunsmith_toolkit	= 0, 1
+itm_outfit_toolkit   	= 0, 1
+equ_small_pack			= 0, 0
+equ_backpack			= 0, 1
+wpn_mine				= 0, 2
+
+bread					= 0, 2
+kolbasa					= 0, 2
+conserva				= 0, 2
+vodka					= 0, 2
+energy_drink			= 0, 2
+energy_drink1			= 0, 2
+mineral_water			= 0, 2
+flyaga					= 0, 2
+flyaga1					= 0, 2
+snickers				= 0, 2
+
+[item_count_master]:item_count, item_count_novice, item_count_trainee, item_count_experienced, item_count_professional, item_count_veteran, item_count_expert
+af_fire_loop			= 0, 1
+af_gauss				= 0, 1
+af_generator			= 0, 1
+amk_ice_s				= 0, 1
+af_kislushka			= 0, 1
+af_kogot				= 0, 1
+af_moh					= 0, 1
+af_setka				= 0, 1
+af_spaika				= 0, 1
+af_star_phantom			= 0, 1
+af_sun					= 0, 1
+amk_yoyo				= 0, 1
+
+ammo_9x18_fmj			= 4, 17
+ammo_9x18_pmm			= 3, 13
+ammo_9x19_pbp			= 3, 13
+ammo_9x19_fmj			= 4, 17
+ammo_9x21				= 3, 14
+ammo_11.43x23_hydro		= 3, 10
+ammo_11.43x23_fmj		= 4, 15
+ammo_12x70_buck			= 4, 13
+ammo_12x76_zhekan		= 3, 10
+ammo_5.45x39_ap			= 3, 12
+ammo_5.45x39_fmj		= 4, 16
+ammo_7.62x25			= 4, 16
+ammo_7.62x39_ap 		= 3, 12
+ammo_7.62x39_fmj		= 4, 16
+ammo_9x39_ap			= 3, 11
+ammo_9x39_pab9			= 4, 15
+ammo_5.56x45_ss190		= 4, 16
+ammo_5.56x45_ap			= 3, 12
+ammo_5.7x28_fmj			= 4, 15
+ammo_7.62x51_ap 		= 3, 9
+ammo_7.62x51_fmj		= 4, 14
+ammo_7.62x54_7h1		= 3, 11
+ammo_og-7b				= 1, 2
+ammo_vog-25				= 1, 2
+ammo_vog-25p		    = 1, 1
+ammo_m209				= 1, 2
+ammo_m397a1 			= 1, 1
+ammo_gauss				= 1, 6
+ammo_pkm_100			= 10, 40
+ammo_338_lm				= 3, 9
+ammo_300_win			= 3, 9
+ammo_50ae				= 4, 10
+ammo_44mag				= 4, 13
+
+bandage					= 0, 3
+bandage_army			= 0, 2
+medkit					= 0, 3
+medkit_scientic			= 0, 1
+medkit_army				= 0, 2
+antirad					= 0, 3
+
+drug_booster			= 0, 2
+drug_coagulant			= 0, 2
+drug_psy_blockade		= 0, 2
+drug_antidot			= 0, 2
+drug_radioprotector		= 0, 2
+drug_anabiotic			= 0, 2
+
+itm_gunsmith_toolkit	= 0, 1
+itm_outfit_toolkit   	= 0, 1
+equ_small_pack			= 0, 0
+equ_backpack			= 0, 1
+wpn_mine				= 0, 3
+
+bread					= 0, 3
+kolbasa					= 0, 3
+conserva				= 0, 3
+vodka					= 0, 3
+energy_drink			= 0, 3
+energy_drink1			= 0, 3
+mineral_water			= 0, 3
+flyaga					= 0, 3
+flyaga1					= 0, 3
+snickers				= 0, 3
+
+[item_count_legend]:item_count, item_count_novice, item_count_trainee, item_count_experienced, item_count_professional, item_count_veteran, item_count_expert, item_count_master
+ammo_9x18_fmj			= 5, 21
+ammo_9x18_pmm			= 4, 15
+ammo_9x19_pbp			= 4, 15
+ammo_9x19_fmj			= 5, 21
+ammo_9x21				= 4, 15
+ammo_11.43x23_hydro		= 4, 12
+ammo_11.43x23_fmj		= 5, 18
+ammo_12x70_buck			= 5, 18
+ammo_12x76_zhekan		= 4, 12
+ammo_5.45x39_ap			= 4, 15
+ammo_5.45x39_fmj		= 5, 21
+ammo_7.62x25			= 5, 21
+ammo_7.62x39_ap 		= 4, 15
+ammo_7.62x39_fmj		= 5, 21
+ammo_9x39_ap			= 4, 15
+ammo_9x39_pab9			= 5, 21
+ammo_5.56x45_ss190		= 5, 21
+ammo_5.56x45_ap			= 4, 15
+ammo_5.7x28_fmj			= 5, 18
+ammo_7.62x51_ap 		= 4, 12
+ammo_7.62x51_fmj		= 5, 18
+ammo_7.62x54_7h14		= 4, 15
+ammo_7.62x54_7h1		= 4, 15
+ammo_7.62x54_ap			= 4, 15
+ammo_og-7b				= 1, 2
+ammo_vog-25				= 1, 3
+ammo_vog-25p		    = 1, 2
+ammo_m209				= 1, 3
+ammo_m397a1 			= 1, 2
+ammo_gauss				= 1, 7
+ammo_pkm_100			= 15, 45
+ammo_338_lm				= 4, 12
+ammo_300_win			= 4, 12
+ammo_50ae				= 5, 12
+ammo_44mag				= 5, 16
+
+bandage					= 0, 4
+bandage_army			= 0, 3
+medkit					= 0, 4
+medkit_scientic			= 0, 2
+medkit_army				= 0, 3
+antirad					= 0, 4
+
+drug_booster			= 0, 3
+drug_coagulant			= 0, 3
+drug_psy_blockade		= 0, 3
+drug_antidot			= 0, 3
+drug_radioprotector		= 0, 3
+drug_anabiotic			= 0, 3
+
+itm_gunsmith_toolkit	= 0, 1
+itm_outfit_toolkit   	= 0, 1
+equ_small_pack			= 0, 0
+equ_backpack			= 0, 1
+wpn_mine				= 0, 4
+
+bread					= 0, 4
+kolbasa					= 0, 4
+conserva				= 0, 4
+vodka					= 0, 4
+energy_drink			= 0, 4
+energy_drink1			= 0, 4
+mineral_water			= 0, 4
+flyaga					= 0, 4
+flyaga1					= 0, 4
+snickers				= 0, 4
 
 [keep_items]
 af_quest_b14_twisted = true
 device_pda_zat_b5_dealer = true
 device_pda_port_bandit_leader = true
-af_quest_b14_twisted = true
-wpn_pm_actor = true
-wpn_sig550_luckygun = true
-wpn_pkm_zulus = true
-wpn_wincheaster1300_trapper = true
-wpn_desert_eagle_nimble = true
-wpn_groza_nimble = true
-wpn_mp5_nimble = true
-wpn_sig220_nimble = true
-wpn_spas12_nimble = true
-wpn_svd_nimble = true
-wpn_svu_nimble = true
-wpn_usp_nimble = true
-wpn_vintorez_nimble = true
-wpn_g36_nimble = true
-wpn_fn2000_nimble = true
-wpn_protecta_nimble = true
-wpn_ak74u_snag = true
-wpn_fort_snag = true
+wpn_addon_scope = true
+wpn_addon_scope_detector = true
+wpn_addon_scope_night = true
+wpn_addon_scope_susat = true
+wpn_addon_scope_susat_custom = true
+wpn_addon_scope_susat_dusk = true
+wpn_addon_scope_susat_night = true
+wpn_addon_scope_susat_x1.6 = true
+wpn_addon_scope_x2.7 = true
 pri_a17_gauss_rifle = true
 device_flash_snag = true
 zat_b14_device_pda_stalker_find_artefact = true
@@ -66,7 +488,7 @@ zat_b40_pda_1 = true
 zat_b40_pda_2 = true
 zat_b20_noah_pda = true
 zat_b44_barge_pda = true
-stalker_outfit_barge = true
+;stalker_outfit_barge = true
 helm_respirator_joker = true
 helm_hardhat_snag = true
 pri_b36_monolith_hiding_place_pda = true
@@ -76,22 +498,47 @@ pri_b35_lab_x8_key = true
 zat_b22_medic_pda = true
 jup_b202_bandit_pda = true
 af_compass = true 
+cit_doctors_key = true
+cit_doctors_pda = true
+good_psy_helmet = true
+bad_psy_helmet = true
+main_story_1_quest_case = true
+main_story_2_lab_x18_documents = true
+main_story_3_lab_x16_documents = true
+main_story_4_lab_x10_documents = true
+main_story_5_lab_x8_documents = true
+main_story_6_jup_ug_documents = true
+main_story_7_mon_con_documents = true
+pri_decoder_documents = true
+decoder = true
+jup_b32_scanner_device_prectine = true
+documents_for_sakharov = true
+quest_item_1 = true
+quest_item_2 = true
+quest_item_3 = true
+quest_item_4 = true
+quest_item_5 = true
+quest_item_6 = true
+quest_item_7 = true
+quest_item_8 = true
+quest_item_9 = true
+tech_materials_transistor = true
+tech_materials_capacitor = true
+tech_materials_acetone = true
+tech_rew = true
+canister_fuel = true
 
-[ammo_sections]
-ammo_9x18_fmj
-ammo_9x18_pmm
-ammo_9x19_pbp
-ammo_9x19_fmj
-ammo_11.43x23_hydro
-ammo_11.43x23_fmj
-ammo_12x70_buck
-ammo_12x76_zhekan
-ammo_5.45x39_ap
-ammo_5.45x39_fmj
-ammo_9x39_ap
-ammo_9x39_pab9
-ammo_5.56x45_ss190
-ammo_5.56x45_ap
-ammo_7.62x54_7h1
-ammo_gauss
-ammo_pkm_100
+[spawn_by_story_id]			; story_id = section  (can be a condlist) spawned at 100% chance
+; example_npc1 = {=some_cond} af_compass, {!some_cond} wpn_pm
+yan_ecolog_semenov = {!actor_has_item(good_psy_helmet) !actor_has_item(bad_psy_helmet)} good_psy_helmet
+yan_ecolog_kruglov = {!actor_has_item(good_psy_helmet) !actor_has_item(bad_psy_helmet)} good_psy_helmet
+yan_ecolog_vasilyev = {!actor_has_item(good_psy_helmet) !actor_has_item(bad_psy_helmet)} good_psy_helmet
+mar_smart_terrain_doc_doctor = cit_doctors_key
+mar_smart_terrain_doc_doctor = cit_doctors_pda
+yan_ghost = main_story_3_lab_x16_documents
+red_ecolog_scanner_dead1 = jup_b32_scanner_device_prectine
+red_ecolog_scanner_dead2 = jup_b32_scanner_device_prectine
+red_ecolog_scanner_dead3 = jup_b32_scanner_device_prectine
+red_ecolog_scanner_dead4 = jup_b32_scanner_device_prectine
+red_ecolog_document_dead = jup_b32_scanner_device_prectine
+red_ecolog_document_dead = documents_for_sakharov

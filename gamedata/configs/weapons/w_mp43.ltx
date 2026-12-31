@@ -1,0 +1,312 @@
+[wpn_mp43]:weapon_probability,default_weapon_params,wpn_mp43_sounds
+$npc                                               = on
+$prefetch                                          = 8
+$spawn                                             = "weapons\mp43"
+ammo_class                                         = ammo_12x70_buck
+ammo_current                                       = 12
+ammo_elapsed                                       = 2
+ammo_limit                                         = 14
+ammo_mag_size                                      = 2
+ammo_mag_size_ui                                   = 2
+use_31_cartridge								   = false
+animation_slot                                     = 3
+bullet_speed                                       = 357
+block_bore										   = true
+cam_return										   = 0
+cam_relax_speed         						   = 8.0		;скорость возврата в исходное положение
+cam_relax_speed_ai      						   = 360
+cam_dispersion          						   = 4.5 	;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion_inc								   = 3.0 	;увеличениe cam_dispersion с каждым выстрелом
+cam_dispersion_frac								   = 1.7 	;ствол будет подыматься на cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
+cam_max_angle									   = 50 		;максимальный угол отдачи
+cam_max_angle_horz								   = 50 		;(degree) maximum shot horizontal degree
+cam_step_angle_horz								   = 3.0 	;(degree) size of step camera moved in horizontal position while shooting
+cform                                              = skeleton
+class                                              = WP_BM16
+condition_queue_shot_dec                           = 0.00105
+condition_shot_dec                                 = 0.00105
+control_inertion_factor                            = 1.1f
+cost                                               = 2000
+crosshair_inertion                                 = 4.7
+description                                        = st_wpn_mp43_descr
+ef_main_weapon_type                                = 1
+ef_weapon_type                                     = 9
+fire_dispersion_base                               = 0.4
+fire_dispersion_condition_factor                   = 3
+fire_distance                                      = 100
+fire_modes                                         = 1
+fire_point                                         = 0.000000,0.136000,0.390000
+fire_point2                                        = 0.000000,0.136000,0.390000
+flame_particles                                    = weapons\new_effects\shtg_bm16
+grenade_launcher_status                            = 0
+GroupControlSection                                = spawn_group
+hand_dependence                                    = 1
+hit_type                                           = fire_wound
+holder_fov_modifier                                = 1.0
+holder_range_modifier                              = 1.0
+hud                                                = wpn_mp43_hud
+installed_upgrades                                 = 
+inv_grid_height                                    = 1
+inv_grid_width                                     = 3
+inv_grid_x                                         = 27
+inv_grid_y                                         = 13
+inv_name                                           = st_wpn_mp43
+inv_name_short                                     = st_wpn_mp43
+inv_weight                                         = 2.1
+kill_msg_height                                    = 16
+kill_msg_width                                     = 54
+kill_msg_x                                         = 0
+kill_msg_y                                         = 104
+light_color                                        = 0.6,0.5,0.3
+light_disabled                                     = false
+light_range                                        = 7.0
+light_time                                         = 0.07
+light_var_color                                    = 0.1
+light_var_range                                    = 0.7
+max_radius                                         = 30
+min_radius                                         = 0
+misfire_end_condition                              = 0.1
+misfire_end_prob                                   = 0.03
+misfire_probability                                = 0.005
+misfire_start_condition                            = 0.6
+misfire_start_prob                                 = 0.002
+change_misfire_mag								   = false
+orientation                                        = 0, 30, 0
+PDM_disp_base 									   = 1.6
+PDM_disp_vel_factor 							   = 1.9
+PDM_disp_accel_factor 							   = 1.9
+PDM_disp_crouch	 								   = 1.3
+PDM_disp_crouch_no_acc 							   = 1.3
+ph_mass                                            = 2
+position                                           = -0.026, -0.096, 0.045
+reload_dof                                         = 0.0, 0.5, 5, 3.9
+reload_empty_dof                                   = 0.0, 0.5, 5, 4.0
+rpm                                                = 900
+rpm_empty_click                                    = 200
+scheduled                                          = off
+scope_status                                       = 0
+;scope_zoom_factor                                  = 100
+scopes 											   = none
+parent_section  								   = wpn_mp43
+shell_point                                        = 0.0, 0.136, 0.07
+silencer_status                                    = 0
+single_handed                                      = 0
+slot                                               = 2
+smoke_particles                                    = weapons\generic_weapon_riffle
+startup_ammo                                       = 10
+strap_bone0                                        = bip01_spine2
+strap_bone1                                        = bip01_spine1
+strap_orientation                                  = -15,-9,110
+strap_position                                     = -0.26,-0.11,0.15
+upgr_icon_height                                   = 100
+upgr_icon_width                                    = 200
+upgr_icon_x                                        = 950
+upgr_icon_y                                        = 1600
+upgrade_scheme                                     = upgrade_scheme_bm16
+upgrades                                           = up_gr_firstab_bm16, up_gr_seconab_bm16, up_gr_thirdab_bm16
+visual                                             = dynamics\weapons\wpn_mp43\wpn_mp43.ogf
+weapon_class                                       = shotgun
+zoom_cam_relax_speed        					   = 4.0    ; scope & ironsight
+zoom_cam_relax_speed_ai     					   = 120.75
+zoom_cam_dispersion         					   = 3.7
+zoom_cam_dispersion_inc     					   = 2.2
+zoom_cam_dispersion_frac    					   = 1.5
+zoom_cam_max_angle          					   = 50.0
+zoom_cam_max_angle_horz     					   = 50.0
+zoom_cam_step_angle_horz    					   = 2.5
+zoom_dof                                           = 0.5, 1.0, 180
+zoom_enabled                                       = true
+zoom_rotate_time                                   = 0.153846
+
+reload_time 									   = 3.0
+reload_empty_time 								   = 3.0
+end_showing_time								   = 0.7
+
+use_device_anims 								   = true
+;sprint_start_time 						 		   = 0.075
+
+[wpn_mp43_hud]:hud_base
+aim_hud_offset_pos_16x9							   = -0.007725,0.015000,-0.001350
+aim_hud_offset_rot_16x9							   = -0.023001,0.000313,0.000000
+aim_hud_offset_pos								   = -0.007725,0.015000,-0.001350
+aim_hud_offset_rot								   = -0.023001,0.000313,0.000000
+anm_bore_0                                         = mp43_bore
+anm_bore_1                                         = mp43_bore
+anm_bore_2                                         = mp43_bore
+anm_hide_0                                         = mp43_holster
+anm_hide_1                                         = mp43_holster
+anm_hide_2                                         = mp43_holster
+anm_idle_0                                         = mp43_idle
+anm_idle_1                                         = mp43_idle
+anm_idle_2                                         = mp43_idle
+anm_idle_aim_0                                     = mp43_idle_aim
+anm_idle_aim_1                                     = mp43_idle_aim
+anm_idle_aim_2                                     = mp43_idle_aim
+anm_idle_moving_0                                  = mp43_moving
+anm_idle_moving_1                                  = mp43_moving
+anm_idle_moving_2                                  = mp43_moving
+anm_idle_aim_moving_0                              = mp43_moving_aim
+anm_idle_aim_moving_1                              = mp43_moving_aim
+anm_idle_aim_moving_2                              = mp43_moving_aim
+anm_idle_moving_slow_0                             = mp43_moving_slow
+anm_idle_moving_slow_1	                           = mp43_moving_slow
+anm_idle_moving_slow_2	                           = mp43_moving_slow
+anm_idle_moving_crouch_0                           = mp43_crouch
+anm_idle_moving_crouch_1                           = mp43_crouch
+anm_idle_moving_crouch_2                           = mp43_crouch
+anm_reload_misfire_1                               = mp43_misfire, misfire_empty
+anm_reload_misfire_2                               = mp43_misfire, misfire
+anm_reload_1                                       = mp43_reload, reload
+anm_reload_2                                       = mp43_reload_empty, reload_empty
+anm_shot_1                                         = mp43_shoot_last, shoot
+anm_shot_2                                         = mp43_shoot, shoot
+anm_shots_when_aim_1				   			   = mp43_shoot_aim, shoot
+anm_shots_when_aim_2				   			   = mp43_shoot_aim, shoot
+anm_show_0                                         = mp43_draw
+anm_show_1                                         = mp43_draw
+anm_show_2                                         = mp43_draw
+
+anm_sprint_start_2         				           = mp43_sprint_start
+anm_sprint_idle_2         				           = mp43_sprint
+anm_sprint_end_2         					       = mp43_sprint_end
+
+anm_sprint_start_1         				           = mp43_sprint_start
+anm_sprint_idle_1         				           = mp43_sprint
+anm_sprint_end_1         					       = mp43_sprint_end
+
+anm_sprint_start_0         					   	   = mp43_sprint_start
+anm_sprint_idle_0         					   	   = mp43_sprint
+anm_sprint_end_0         					   	   = mp43_sprint_end
+
+anm_switch_device_0                                = mp43_flash
+anm_gasmask_0                                      = mp43_clear
+
+anm_switch_device_1                                = mp43_flash
+anm_gasmask_1                                      = mp43_clear
+
+anm_switch_device_2                                = mp43_flash
+anm_gasmask_2                                      = mp43_clear
+
+attach_place_idx                                   = 0
+fire_bone                                          = wpn_body
+fire_point                                         = 0.000000,0.013200,0.125400
+gl_hud_offset_pos                                  = 0,0,0
+gl_hud_offset_rot                                  = 0,0,0
+hands_orientation                                  = 0,0,0
+hands_orientation_16x9                             = 0,0,0
+hands_position					   				   = 0.007700,0.013975,-0.143099
+hands_position_16x9				   				   = 0.007700,0.013975,-0.143099
+item_orientation                                   = 0,0,0
+item_position                                      = 0,0,0
+item_visual                                        = dynamics\weapons\wpn_mp43\wpn_mp43_hud
+lean_hud_offset_pos                                = 0,0,0
+lean_hud_offset_rot                                = 0,0,0
+shell_bone                                         = wpn_body
+shell_dir                                          = 0.0, 1.0, 0.0
+shell_point                                        = 0,0,0
+zoom_hide_crosshair                                = true
+
+anim_aim_start 									   = aim_start_toz34, 1, 1, 0.14, 0.15
+anim_aim_idle  									   = aim_idle_toz34, 1, 1, 0.2, 0.2
+anim_aim_end   									   = aim_end_toz34, 1, 1, 0.14, 0.15
+; IX-Ray HUD aliases
+anm_idle_sprint_0 = mp43_sprint
+anm_idle_sprint_1 = mp43_sprint
+anm_idle_sprint_2 = mp43_sprint
+anm_idle_sprint_end_0 = mp43_sprint_end
+anm_idle_sprint_end_1 = mp43_sprint_end
+anm_idle_sprint_end_2 = mp43_sprint_end
+anm_idle_sprint_start_0 = mp43_sprint_start
+anm_idle_sprint_start_1 = mp43_sprint_start
+anm_idle_sprint_start_2 = mp43_sprint_start
+anm_shots_aim_1 = mp43_shoot_aim, shoot
+anm_shot_aim_1 = mp43_shoot_aim, shoot
+anm_shots_aim_2 = mp43_shoot_aim, shoot
+anm_shot_aim_2 = mp43_shoot_aim, shoot
+
+[wpn_mp43_full]:wpn_mp43,wpn_mp43_full_sounds
+$spawn											   = "weapons\mp43_full"
+
+ammo_class                                         = ammo_12x70_buck, ammo_12x76_zhekan
+
+cam_return										   = 0
+cam_relax_speed         						   = 12.0		;скорость возврата в исходное положение
+cam_relax_speed_ai      						   = 360
+cam_dispersion          						   = 4.2 	;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion_inc								   = 2.7 	;увеличениe cam_dispersion с каждым выстрелом
+cam_dispersion_frac								   = 1.5 	;ствол будет подыматься на cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
+cam_max_angle									   = 50 		;максимальный угол отдачи
+cam_max_angle_horz								   = 50 		;(degree) maximum shot horizontal degree
+cam_step_angle_horz								   = 2.6 	;(degree) size of step camera moved in horizontal position while shooting
+
+scopes 											   = none
+parent_section  								   = wpn_mp43_full
+position                                           = -0.026, -0.112, 0.072
+
+bullet_speed                                       = 379
+fire_distance                                      = 155
+fire_point                                         = 0.0, 0.168, 0.755
+fire_point2                                        = 0.0, 0.168, 0.755
+
+cost											   = 3500
+description             						   = st_wpn_mp43_full_descr
+inv_weight										   = 3.6
+inv_name										   = st_wpn_mp43_full
+inv_name_short									   = st_wpn_mp43_full
+ph_mass                                            = 4
+
+inv_grid_width									   = 6
+inv_grid_height									   = 1
+inv_grid_x										   = 46
+inv_grid_y										   = 7
+
+max_radius                                         = 40
+min_radius                                         = 0
+
+upgr_icon_height                                   = 150
+upgr_icon_width                                    = 350
+upgr_icon_x                                        = 550
+upgr_icon_y                                        = 1300
+
+fire_dispersion_base 							   = 0.21
+fire_dispersion_condition_factor				   = 2
+control_inertion_factor							   = 1.25f
+crosshair_inertion								   = 7.40
+
+PDM_disp_base 									   = 1.15
+PDM_disp_vel_factor 							   = 1.7
+PDM_disp_accel_factor 							   = 1.7
+PDM_disp_crouch	 								   = 1.0
+PDM_disp_crouch_no_acc 							   = 1.0
+
+zoom_cam_relax_speed        					   = 8.0    ; scope & ironsight
+zoom_cam_relax_speed_ai     					   = 120.75
+zoom_cam_dispersion         					   = 3.5
+zoom_cam_dispersion_inc     					   = 2.0
+zoom_cam_dispersion_frac    					   = 1.3
+zoom_cam_max_angle          					   = 50.0
+zoom_cam_max_angle_horz     					   = 50.0
+zoom_cam_step_angle_horz    					   = 2.1
+zoom_rotate_time                                   = 0.158730
+
+hud												   = wpn_mp43_full_hud
+visual 											   = dynamics\weapons\wpn_mp43\wpn_mp43_full.ogf
+
+use_mag_scheme 									   = true
+mag_bone_type_0 								   = bullet_red, bullet1_red, shell_red, shell1_red
+mag_bone_type_1 								   = bullet_blue, bullet1_blue, shell_blue, shell1_blue
+ammochange_time									   = 1.5
+;sprint_start_time 						 		   = 0.1
+
+[wpn_mp43_full_hud]:wpn_mp43_hud
+anm_bore_0                                         = mp43_idle
+anm_bore_1                                         = mp43_idle
+anm_bore_2                                         = mp43_idle
+item_visual										   = dynamics\weapons\wpn_mp43\wpn_mp43_full_hud.ogf
+aim_hud_offset_pos								   = -0.007725,0.015000,-0.001350
+aim_hud_offset_pos_16x9							   = -0.007725,0.015000,-0.001350
+aim_hud_offset_rot								   = -0.004751,0.000813,0.000000
+aim_hud_offset_rot_16x9							   = -0.004751,0.000813,0.000000
+anm_ammochange_1                                   = mp43_ammochange, ammochange_1
+anm_ammochange_2                                   = mp43_ammochange, ammochange_2
+fire_point                      				   = 0.000000,0.007700,0.4485000

@@ -20,11 +20,11 @@
 	<group name="kb_grp_weapons">
 		<command id="kb_weapon1"					exe="wpn_1"/>
 		<command id="kb_weapon2"					exe="wpn_2"/>
-		<command id="kb_weapon7"					exe="wpn_7"/>
 		<command id="kb_weapon3"					exe="wpn_3"/>
 		<command id="kb_weapon4"					exe="wpn_4"/>
 		<command id="kb_weapon5"					exe="wpn_5"/>
 		<command id="kb_weapon6"					exe="wpn_6"/>
+		<command id="kb_weapon7"					exe="wpn_7"/>
 		<command id="kb_wpn_next"					exe="wpn_next"/>
 		<command id="kb_next_slot"					exe="next_slot"/>
 		<command id="kb_prev_slot"					exe="prev_slot"/>
@@ -62,7 +62,11 @@
 		<command id="kb_drop"					exe="drop"/>		
 	</group>
 	<group name="kb_grp_common">
-		<command id="kb_cam_2"						exe="cam_2"/>
+		<command id="kb_cam_autoaim"					exe="cam_autoaim"/>
+		<command id="kb_cam_1" exe="cam_1"/>
+		<command id="kb_cam_2" exe="cam_2"/>
+		<command id="kb_cam_3" exe="cam_3"/>
+		<command id="kb_breath_hold" exe="breath_hold"/>
 		<command id="kb_pause"						exe="pause"/>
 		<command id="kb_use"						  exe="use"/>			
 		<command id="kb_screenshot"				exe="screenshot"/>
@@ -70,20 +74,17 @@
 		<command id="kb_console"					exe="console"/>
 		<command id="ui_mm_save_game"			exe="quick_save"/>
 		<command id="ui_mm_load_game"			exe="quick_load"/>
-	</group>
-	<group name="kb_grp_multiplayer">
-		<command id="kb_artefact"					exe="artefact"/>
-		<command id="kb_scores"						exe="scores"/>
-		<command id="kb_chat"						  exe="chat"/>
-		<command id="kb_chat_team"				exe="chat_team"/>
-		<command id="kb_buy_menu"					exe="buy_menu"/>
-		<command id="kb_skin_menu"				exe="skin_menu"/>
-		<command id="kb_team_menu"				exe="team_menu"/>
-		<command id="kb_vote_begin"				exe="vote_begin"/>
-		<command id="kb_vote_menu"				exe="vote"/>
-		<command id="kb_vote_yes"					exe="vote_yes"/>
-		<command id="kb_vote_no"					exe="vote_no"/>
-		<command id="speech_menu_group"		exe="speech_menu_0"/>
-		<command id="speech_menu_personal" exe="speech_menu_1"/>
+		<command id="kb_custom1"                        exe="custom1"/>
+		<command id="kb_custom2"                        exe="custom2"/>
+		<command id="kb_custom3"                        exe="custom3"/>
+		<command id="kb_custom4"                        exe="custom4"/>
+		<command id="kb_custom5"                        exe="custom5"/>
+		
+		<command id="kb_custom6"                        exe="custom6"/> <!-- PDA MAP -->
+		<command id="kb_custom7"                        exe="custom7"/> <!-- PDA Relations -->
+		<command id="kb_custom8"                        exe="custom8"/> <!-- PDA Contacts -->
+		<command id="kb_custom9"                        exe="custom9"/> <!-- PDA Statistics -->
+		<command id="kb_custom10"                       exe="custom10"/> <!-- Drop backpack -->
+		<command id="kb_custom15" exe="custom15"/> <!-- PDA Logs -->
 	</group>
 </keybingidg>

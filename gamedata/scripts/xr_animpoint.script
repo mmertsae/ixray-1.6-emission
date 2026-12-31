@@ -1,3 +1,10 @@
+--[[
+	scheme_type: active_section
+	author: ???
+	modified_by: Alundaio
+--]]
+
+local math = math
 local function angle_to_direction(oangle)
 	local yaw = oangle.y
 	local pitch = oangle.x
@@ -5,10 +12,10 @@ local function angle_to_direction(oangle)
 end
 
 local assoc_tbl = 	{
-						idle = {director = {"", "_eat_bread", "_eat_kolbasa", "_drink_vodka", "_drink_energy", "_weapon"}, listener = {"", "_eat_bread", "_eat_kolbasa", "_drink_vodka", "_drink_energy", "_weapon"}},
-						harmonica = {director = {"_harmonica"}, listener = {"", "_eat_bread", "_eat_kolbasa", "_drink_vodka", "_drink_energy", "_weapon"}},
-						guitar = {director = {"_guitar"}, listener = {"", "_eat_bread", "_eat_kolbasa", "_drink_vodka", "_drink_energy", "_weapon"}},
-						story = {director = {"", "_weapon"}, listener = {"", "_eat_bread", "_eat_kolbasa", "_drink_vodka", "_drink_energy", "_weapon"}},
+						idle = {director = {"", "_eat_bread", "_eat_kolbasa", "_drink_vodka", "_drink_mineral", "_drink_flyaga", "_drink_flyaga1", "_drink_energy", "_drink_energy1", "_weapon", "_roast_kolbasa", "_roast_kolbasa_bred", "_roast_bred", "_sleep"}, listener = {"", "_eat_bread", "_eat_kolbasa", "_drink_vodka", "_drink_mineral", "_drink_flyaga", "_drink_flyaga1", "_drink_energy", "_drink_energy1", "_weapon", "_roast_kolbasa", "_roast_kolbasa_bred", "_roast_bred", "_sleep"}},
+						harmonica = {director = {"_harmonica"}, listener = {"", "_eat_bread", "_eat_kolbasa", "_drink_vodka", "_drink_mineral", "_drink_flyaga", "_drink_flyaga1", "_drink_energy", "_drink_energy1", "_weapon", "_roast_kolbasa", "_roast_kolbasa_bred", "_roast_bred", "_sleep"}},
+						guitar = {director = {"_guitar"}, listener = {"", "_eat_bread", "_eat_kolbasa", "_drink_vodka", "_drink_mineral", "_drink_flyaga", "_drink_flyaga1", "_drink_energy", "_drink_energy1", "_weapon", "_roast_kolbasa", "_roast_kolbasa_bred", "_roast_bred", "_sleep"}},
+						story = {director = {"", "_weapon"}, listener = {"", "_eat_bread", "_eat_kolbasa", "_drink_vodka", "_drink_mineral", "_drink_flyaga", "_drink_flyaga1", "_drink_energy", "_drink_energy1", "_weapon", "_roast_kolbasa", "_roast_kolbasa_bred", "_roast_bred", "_sleep"}},
 					}
 --------------------------------------------------------------------------------
 -- Animated Point
@@ -18,7 +25,7 @@ function evaluator_need_animpoint:__init(storage, name) super(nil, name)
 	self.st = storage
 end
 function evaluator_need_animpoint:evaluate()
-	return xr_logic.is_active(self.object, self.st)
+	return xr_logic.is_active(self.object, self.st) or false
 end
 
 class "evaluator_reach_animpoint" (property_evaluator)
@@ -26,7 +33,11 @@ function evaluator_reach_animpoint:__init(storage, name) super(nil, name)
 	self.st = storage
 end
 function evaluator_reach_animpoint:evaluate()
-	return self.st.animpoint:position_riched()
+	--alun_utils.debug_write("eva_reach_animpoint")
+	if (xr_danger.has_danger(self.object)) then
+		return false
+	end
+	return self.st.animpoint:position_riched() == true
 end
 --------------------------------------------------------------------------------
 class "action_reach_animpoint" (action_base)
@@ -39,24 +50,30 @@ function action_reach_animpoint:initialize()
 end
 function action_reach_animpoint:execute()
 	action_base.execute(self)
+		--alun_utils.debug_write("action_reach_animpoint:execute")
+
+	if not (self.st.animpoint.position_vertex) then
+		return
+	end
 
 	self.object:set_dest_level_vertex_id(self.st.animpoint.position_vertex)
 
-	self.object:set_desired_direction(self.st.animpoint.smart_direction)
+	--self.object:set_desired_direction(self.st.animpoint.smart_direction)
 	self.object:set_path_type(game_object.level_path)
 
+    --printf("%s animpoint position riched %s", npc:name(), npc:position():distance_to_sqr(self.vertex_position))
 
-	--printf("%s animpoint position riched %s", npc:name(), npc:position():distance_to_sqr(self.vertex_position))
-	local distance_reached = self.object:position():distance_to_sqr(self.st.animpoint.vertex_position) <= self.st.reach_distance
+    local reach_movement = xr_logic.pick_section_from_condlist(db.actor, nil, self.st.reach_movement)
 
-	if distance_reached then
-		state_mgr.set_state(self.object, self.st.reach_movement, nil, nil, {look_position = self.st.animpoint.look_position}  )
+	if (self.object:position():distance_to_sqr(self.st.animpoint.vertex_position) <= self.st.reach_distance) then
+		state_mgr.set_state(self.object, reach_movement, nil, nil, {look_position = self.st.animpoint.look_position}  )
 	else
-		state_mgr.set_state(self.object, self.st.reach_movement)
+		state_mgr.set_state(self.object, reach_movement)
 	end
 end
 function action_reach_animpoint:finalize()
 	action_base.finalize(self)
+	self.st.am_i_reached = false
 end
 --------------------------------------------------------------------------------
 class "action_animpoint" (action_base)
@@ -65,32 +82,21 @@ function action_animpoint:__init (npc, action_name, storage) super(nil, action_n
 end
 function action_animpoint:initialize()
 	action_base.initialize(self)
+	state_mgr.set_state(self.object,"idle")
 	self.st.animpoint:start()
-
-	local Action = self.st.animpoint:get_action()
-	local State = Action and state_lib.states[Action]
-	if State and State.movement == move.stand and State.direction == CSightParams.eSightTypeAnimationDirection then
-		-- The positioned animation owns movement and facing after the approach.
-		self.object:set_desired_position()
-		self.object:set_desired_direction()
-		self.object:set_movement_type(move.stand)
-		self.object:set_sight(CSightParams.eSightTypeAnimationDirection, false, false)
-	end
 end
 function action_animpoint:execute()
 	action_base.execute(self)
+		--alun_utils.debug_write("action_animpoint:execute")
 
-	local pos, dir = self.st.animpoint:get_animation_params()
 	if not(self.st.animpoint.started) then
 		self.st.animpoint:start() -- zatychka
 	end
 
 --	printf("%s animpoint action %s", self.object:name(), tostring(self.st.animpoint:get_action()))
 --	state_mgr.set_state(self.object, self.st.animpoint:get_action(), nil, nil, nil,
-	state_mgr.set_state(self.object, self.st.animpoint:get_action(), nil, nil, {look_position = self.st.animpoint.look_position},
-						{animation_position = pos, animation_direction = dir} )
 
-
+	state_mgr.set_state(self.object, self.st.animpoint:get_action(), nil, nil, {look_position = self.st.animpoint.look_position},{animation_position = self.st.animpoint.position, animation_direction = self.st.animpoint.smart_direction} )
 end
 function action_animpoint:net_destroy(npc)
 	self.st.animpoint:stop()
@@ -100,18 +106,19 @@ function action_animpoint:finalize()
 	action_base.finalize(self)
 end
 --------------------------------------------------------------------------------
--- РљР»Р°СЃСЃ РѕС‚С‹РіСЂС‹РІР°РЅРёСЏ СЂР°Р·РЅС‹С… РЅРёС€С‚СЏРєРѕРІ РЅР° С‚РѕС‡РєРµ
+-- Класс отыгрывания разных ништяков на точке
 --------------------------------------------------------------------------------
 class "animpoint"
 function animpoint:__init(npc, storage)
 	self.npc_id = npc:id()
 	self.st = storage
 end
--- Р’С‹Р·С‹РІР°РµС‚СЃСЏ РїСЂРё Р°РєС‚РёРІР°С†РёРё СЃС…РµРјС‹
+-- Вызывается при активации схемы
 function animpoint:initialize()
 	self.camp = nil
 	self.st.base_action = nil
 	self.current_action = nil
+	self.vertex_position = nil
 	self.position = nil
 	self.smart_direction = nil
 	self.look_position = nil
@@ -126,139 +133,99 @@ function animpoint:activate_scheme(loading, npc, switching_scheme)
 	self.st.signals = {}
 
 	self:calculate_position()
-	if self.started == true then   -- РЅРµ СЃС‚РѕРїР°С‚СЊ, РµСЃР»Рё РЅСѓР¶РЅРѕ РѕС‚С‹РіСЂР°С‚СЊ С‚РѕС‚ Р¶Рµ СЃРјР°СЂС‚РєР°РІРµСЂ Рё С‚РѕС‚ Р¶Рµ СЌРєС€РЅ. (РљРµС€РёСЂРѕРІР°С‚СЊ РІ :start())
-		-- Р’РѕР·РјРѕР¶РЅРѕ self.current_action - С‚Рѕ, С‡С‚Рѕ РЅР°РґРѕ
+	if self.started == true then   -- не стопать, если нужно отыграть тот же смарткавер и тот же экшн. (Кешировать в :start())
+		-- Возможно self.current_action - то, что надо
 		if not self.st.use_camp and self.cover_name == self.st.cover_name then
-		
+
 			self:fill_approved_actions()
-		
+
 			local target_action = self.st.approved_actions[math.random(#self.st.approved_actions)].name
 			--printf("check animpoint stop %s == %s", tostring(target_action), tostring(self.current_action))
-			
-			
+
 			local current_st_animstate = state_lib.states[target_action].animstate
 			local target_st_animstate = state_lib.states[self.current_action].animstate
 			--printf("check animpoint stop %s == %s", tostring(current_st_animstate), tostring(target_st_animstate))
-			
+
 			if current_st_animstate == target_st_animstate	then
 				--printf("NO ANIMPOINT STOP %s", npc:name())
-				-- Р•СЃР»Рё Сѓ РЅР°СЃ РѕРґРёРЅР°РєРѕРІРѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ С‚РµР»Р°, РЅРѕ СЃР°РјРё РґРµСЃРєСЂРёРїС‚РѕСЂС‹ Р°РЅРёРјР°С†РёР№ СЂР°Р·РЅС‹Рµ, РЅСѓР¶РЅРѕ РїРµСЂРµРІС‹Р±СЂР°С‚СЊ С‚РµРєСѓС‰РµРµ РґРµР№СЃС‚РІРёРµ
+				-- Если у нас одинаковое состояние тела, но сами дескрипторы анимаций разные, нужно перевыбрать текущее действие
 				if target_action ~= self.current_action then
 					self.current_action = self.st.approved_actions[math.random(#self.st.approved_actions)].name
 				end
-				
+
 				return
 			end
 		end
 		self:stop()
 	end
 end
---' Р Р°СЃСЃС‡РёС‚С‹РІР°РµС‚ РїРѕР·РёС†РёСЋ, РєСѓРґР° РёРґС‚Рё
+--' Рассчитывает позицию, куда идти
 function animpoint:calculate_position()
-	--printf("CALCULATE POSITION")
+	--alun_utils.debug_write("animpoint:calculate_position")
 
 	local smartcover = se_smart_cover.registered_smartcovers[self.st.cover_name]
 	if smartcover == nil then
-		print_table(se_smart_cover.registered_smartcovers)
-		abort("There is no smart_cover with name [%s]", self.st.cover_name)
+		printf("There is no smart_cover with name [%s]", self.st.cover_name)
+		return
 	end
 
 	self.position = se_smart_cover.registered_smartcovers[self.st.cover_name].position
 	self.position_vertex = level.vertex_id(self.position)
 	self.vertex_position = level.vertex_position(self.position_vertex)
-
-	self.smart_direction = angle_to_direction(smartcover.angle)
-	--printf("%s pos %s", self.st.cover_name, vec_to_str(self.position))
-	--printf("%s dir %s", self.st.cover_name, vec_to_str(self.smart_direction))
+	self.smart_direction = self.st.direction or angle_to_direction(smartcover.angle)
 
 	local look_dir = self.smart_direction:normalize()
-	self.look_position = vector():set( 	self.position.x + 10*look_dir.x,
-										self.position.y,
-										self.position.z + 10*look_dir.z)
+	self.look_position = vector():set(self.vertex_position.x + 10*look_dir.x,self.vertex_position.y,self.vertex_position.z + 10*look_dir.z)
 
-
-
-	-- РўР°РєР¶Рµ РїРѕР»СѓС‡Р°РµРј РґРµСЃРєСЂРёРїС‚РѕСЂ РїРѕР·РёС†РёРё, Рё С„РѕСЂРјРёСЂСѓРµРј СЃРїРёСЃРѕРє РґРѕСЃС‚СѓРїРЅС‹С… РґРµР№СЃС‚РІРёР№.
+	-- Также получаем дескриптор позиции, и формируем список доступных действий.
 	local description_name = smartcover:description()
 	if xr_animpoint_predicates.associations[description_name] == nil then
 		if self.st.avail_animations == nil then
-			abort("Wrong animpoint smart_cover description %s, name %s", tostring(description_name), smartcover:name())
+			printf("Wrong animpoint smart_cover description %s, name %s", tostring(description_name), smartcover:name())
 		end
 	end
 
 	self.st.description = description_name
 	self.avail_actions = xr_animpoint_predicates.associations[description_name]
 	self.st.approved_actions = {}
-
---[[ РџРµСЂРµРЅРµСЃ РёРЅРёС†РёР°Р»РёР·Р°С†РёСЋ РІ :start(). РўР°Рє РєР°Рє Р·РґРµСЃСЊ РµС‰Рµ РЅРµРёР·РІРµСЃС‚РЅРѕ РјС‹ РІ РєР°РјРїРµ РёР»Рё РЅРµС‚, Р° СЌС‚Рѕ РѕС‡РµРЅСЊ РєСЂРёС‚РёС‡РЅРѕ РґР»СЏ РіРёС‚Р°СЂ Рё РіР°СЂРјРѕС€РµРє.
-	-- Р•СЃР»Рё Р·Р°РґР°РЅ Р°РІРµРёР» Р°РЅРёРјРµР№С€РЅР·, С‚Рѕ РјС‹ РёРіРЅРѕСЂРёРј Р°СЃСЃРѕС†РёР°С†РёРё СЃ РЅР°С€РёРј СЃРјР°СЂС‚РєР°РІРµСЂРѕРј.
-	if self.st.avail_animations ~= nil then
-		-- animations are set from custom_data?
-		for k, v in pairs(self.st.avail_animations) do
-			table.insert(self.st.approved_actions, {predicate = function() return true end, name = v})
-		end
-	else
-		if self.avail_actions ~= nil then
-			for k,v in pairs(self.avail_actions) do
-				-- РЈР±РёСЂР°РµРј С‚Рµ РґРµР№СЃС‚РІРёСЏ, РєРѕС‚РѕСЂС‹Рµ РЅРµ РїРѕРґС…РѕРґСЏС‚ РїРѕ РїСЂРµРєРѕРЅРґРёС€РЅСѓ
-				--printf("checking approved actions %s", self.npc_id)
-				if v.predicate(self.npc_id)==true then
-					table.insert(self.st.approved_actions, v)
-				end
-			end
-		end
-	end
-
-	if(#self.st.approved_actions==0) then
-		abort("There is no approved actions for stalker[%s] in animpoint[%s]", db.storage[self.npc_id].object:name(), self.object:name())
-	end
-	]] 
 end
--- Р’РѕР·РІСЂР°С‰Р°РµС‚ РїРѕР·РёС†РёСЋ Рё РЅР°РїСЂР°РІР»РµРЅРёРµ СЃРјР°СЂС‚РєР°РІРµСЂР° (С‡С‚РѕР±С‹ РѕС‚С‹РіСЂР°С‚СЊ Р°РЅРёРјР°С†РёСЋ СЃ РїСЂРёРІСЏР·РєРѕР№ Рє С‚РѕС‡РєРµ)
-function animpoint:get_animation_params()
-	return self.position, self.smart_direction
-end
---' Р’РѕР·РІСЂР°С‰Р°РµС‚ РґРѕСЃС‚РёРі Р»Рё РїРµСЂСЃРѕРЅР°Р¶ С‚РѕС‡РєРё РЅР°С‡Р°Р»Р° СЂР°Р±РѕС‚С‹ СЃС…РµРјС‹
+--' Возвращает достиг ли персонаж точки начала работы схемы
 function animpoint:position_riched()
-	-- Р•СЃР»Рё РјС‹ СѓР¶Рµ С‡С‚Рѕ С‚Рѕ РґРµР»Р°РµРј, С‚Рѕ Р·РЅР°С‡РёС‚ С‡С‚Рѕ СЃС‚РѕРїСѓРґРѕРІР° РґРѕС€Р»Рё
-	if self.current_action ~= nil then
+	local npc = db.storage[self.npc_id] and db.storage[self.npc_id].object
+	if not (npc) then
+		return false
+	end
+	if not (self.position) then
+		return false
+	end
+	local dist = npc:position():distance_to_sqr(self.position)
+	if (self.current_action and dist <= self.st.reach_distance) then
 		return true
 	end
-
-	if self.position == nil then
-		return false
+	if (dist <= self.st.reach_distance) then
+		local dir1 = vector():set(self.smart_direction)
+		--local dir2 = vector():set(npc:direction())
+		--npc:set_desired_direction()
+		--npc:set_sight(look.direction, dir1:normalize(), true)
+		state_mgr.set_state(npc, "animpoint_reach", {turn_end_func=function() self.st.am_i_reached = true return end}, nil, {look_dir = dir1})
+		--[[
+		local v1 = -math.deg(math.atan2(dir1.x, dir1.z))
+		local v2 = -math.deg(math.atan2(dir2.x, dir2.z))
+		local rot_y = math.abs(math.min(math.abs(v1-v2), 360-math.abs(v1)-math.abs(v2)))
+		if (rot_y <= 30) then
+			return true
+		end
+		--]]
+		return self.st.am_i_reached
+	else 
+		self.st.am_i_reached = false
 	end
-
-	local npc = db.storage[self.npc_id] and db.storage[self.npc_id].object
-
-	if npc == nil then
-		return false
-	end
-
-	--printf("%s animpoint position riched %s", npc:name(), npc:position():distance_to_sqr(self.vertex_position))
-	local distance_reached = npc:position():distance_to_sqr(self.vertex_position) <= self.st.reach_distance
-
-	-- Р•СЃР»Рё РґРёСЃС‚Р°РЅС†РёСЏ РґРѕСЃС‚РёРіРЅСѓС‚Р° Рё РёРіСЂРѕРє СѓР¶Рµ РёРіСЂР°РµС‚ РЅСѓР¶РЅСѓСЋ Р°РЅРёРјР°С†РёСЋ - СЃС‡РёС‚Р°РµРј С‡С‚Рѕ РїСЂРёС€Р»Рё.
-
---	if distance_reached then
---		printf("current_state %s", state)
---	end
-
-	local v1 = -math.deg(math.atan2(self.smart_direction.x, self.smart_direction.z))
-	local v2 = -math.deg(math.atan2(npc:direction().x, npc:direction().z))
-
-	local rot_y = math.min( math.abs(v1-v2), 360-math.abs(v1)-math.abs(v2) )
-
-	--printf("%s animpoint direction riched %s %s %s", npc:name(), v1, v2, rot_y)
-	local direction_reached = rot_y < 50
-
-	return distance_reached and direction_reached
+	return false
 end
 function animpoint:fill_approved_actions()
-	self.st.approved_actions = {}
 	local is_in_camp = self.camp ~= nil
 
-	-- Р•СЃР»Рё Р·Р°РґР°РЅ Р°РІРµРёР» Р°РЅРёРјРµР№С€РЅР·, С‚Рѕ РјС‹ РёРіРЅРѕСЂРёРј Р°СЃСЃРѕС†РёР°С†РёРё СЃ РЅР°С€РёРј СЃРјР°СЂС‚РєР°РІРµСЂРѕРј.
+	-- Если задан авеил анимейшнз, то мы игнорим ассоциации с нашим смарткавером.
 	if self.st.avail_animations ~= nil then
 		-- animations are set from custom_data?
 		for k, v in pairs(self.st.avail_animations) do
@@ -267,7 +234,7 @@ function animpoint:fill_approved_actions()
 	else
 		if self.avail_actions ~= nil then
 			for k,v in pairs(self.avail_actions) do
-				-- РЈР±РёСЂР°РµРј С‚Рµ РґРµР№СЃС‚РІРёСЏ, РєРѕС‚РѕСЂС‹Рµ РЅРµ РїРѕРґС…РѕРґСЏС‚ РїРѕ РїСЂРµРєРѕРЅРґРёС€РЅСѓ
+				-- Убираем те действия, которые не подходят по прекондишну
 				--printf("checking approved actions %s", self.npc_id)
 				if v.predicate(self.npc_id, is_in_camp)==true then
 					table.insert(self.st.approved_actions, v)
@@ -275,70 +242,82 @@ function animpoint:fill_approved_actions()
 			end
 		end
 	end
-
-	if(#self.st.approved_actions==0) then
-		abort("There is no approved actions for stalker[%s] in animpoint[%s]", db.storage[self.npc_id].object:name(), self.object:name())
-	end
 end
--- Р§СѓРІР°Рє РґРѕС€РµР» РґРѕ С‚РѕС‡РєРё Рё РјРѕР¶РµС‚ РЅР°С‡РёРЅР°С‚СЊ СЂР°Р±РѕС‚Р°С‚СЊ
+-- Чувак дошел до точки и может начинать работать
 function animpoint:start()
-	self.st.base_action = nil
-	-- РћРїСЂРµРґРµР»СЏРµРј, РЅР°С…РѕРґРёС‚СЃСЏ Р»Рё С‚РѕС‡РєР° РІ РєР°РєРѕРј С‚Рѕ РёР· РєР°РјРїРѕРІ
-	if self.st.use_camp then
-		self.camp = sr_camp.get_current_camp(self.position)
+	local npc = db.storage[self.npc_id] and db.storage[self.npc_id].object
+	if not (npc) then
+		printf("xr_animpoint: ERROR: NPC don't exist!")
+		return
+	end
+	local state = state_mgr.get_state(npc)
+	local camp = sr_camp.get_current_camp(self.vertex_position)
+	if (camp) then
+		if (self.st.use_camp == true and not string.find(state,"sleep")) then
+			self.camp = camp
+			self.camp:register_npc(self.npc_id)
+			self.in_camp = true			
+		elseif (self.st.use_camp == false or string.find(state,"sleep")) then
+			if self.in_camp == true then
+				self.camp:unregister_npc(self.npc_id)
+				self.in_camp = nil
+				self.camp = nil
+			end				
+		end
+	elseif (self.in_camp == true and self.camp ~= nil) then
+		self.camp:unregister_npc(npc:id())
+		self.in_camp = nil
+		self.camp = nil
 	end
 
 	self:fill_approved_actions()
 
-	-- РџРѕР»СѓС‡Р°РµРј СЃРёРіРЅР°Р», РєР°РєРѕРµ РґРµР№СЃС‚РІРёРµ РјС‹ РјРѕР¶РµРј РѕС‚С‹РіСЂР°С‚СЊ:
+	-- Получаем сигнал, какое действие мы можем отыграть:
 	if self.camp ~= nil then
 		self.camp:register_npc(self.npc_id)
 	else
-		self.current_action = self.st.approved_actions[math.random(#self.st.approved_actions)].name
+		if (self.st.approved_actions and #self.st.approved_actions > 0) then
+			self.current_action = self.st.approved_actions[math.random(#self.st.approved_actions)].name
+		else
+			if not (self.st.avail_animations) then
+				return
+			end
+			self.current_action = self.st.avail_animations[1]
+		end
 	end
-	
-	
+
 	self.started = true
 	self.cover_name = self.st.cover_name
 end
--- Р§СѓРІР°Рє СѓС€РµР» СЃ С‚РѕС‡РєРё
+-- Чувак ушел с точки
 function animpoint:stop()
-	--printf("STOP")
-	--callstack()
 	if self.camp ~= nil then
 		self.camp:unregister_npc(self.npc_id)
 	end
 	self.started = false
 	self.current_action = nil
 end
-
-local weapon_fallbacks = {
-	animpoint_stay_wall_weapon = "animpoint_stay_wall",
-	animpoint_stay_table_weapon = "animpoint_stay_table",
-	animpoint_sit_high_weapon = "animpoint_sit_high",
-	animpoint_sit_normal_weapon = "animpoint_sit_normal",
-	animpoint_sit_low_weapon = "animpoint_sit_low"
-}
-
--- Р’РѕР·РІСЂР°С‰Р°РµС‚, С‡С‚Рѕ РЅР°РґРѕ РґРµР»Р°С‚СЊ
+-- Возвращает, что надо делать
 function animpoint:get_action()
-	-- Explicit animations and cached camp actions can bypass the selection predicate.
-	local base = weapon_fallbacks[self.current_action]
-	if base and state_lib.states[base] and not xr_animpoint_predicates.has_animpoint_weapon(self.npc_id) then
-		self.current_action = base
-		self.st.base_action = base
-	end
 	return self.current_action
 end
 
 function animpoint:update()
-	local tmp_actions = {}
+	if not (self.vertex_position) then
+		return
+	end
+		if (self.npc_id==nil) then
+		printf("Trying to use destroyed object!")
+		return
+	end
+		local tmp_actions = {}
 	local descr = self.st.description
 
-	if not(self.st.use_camp) then
+	if (self.camp == nil or self.st.use_camp ~= true) then
 		if self.st.avail_animations == nil then
 			if self.st.approved_actions == nil then
-				abort("animpoint not in camp and approved_actions is nil. Name [%s]", self.st.cover_name)
+				printf("animpoint not in camp and approved_actions is nil. Name [%s]", self.st.cover_name)
+				return
 			end
 
 			for k,v in pairs(self.st.approved_actions) do
@@ -354,23 +333,24 @@ function animpoint:update()
 		return
 	end
 
-	if(self.npc_id==nil) then
-		abort("Trying to use destroyed object!")
-	end
-
 	local camp_action, is_director = self.camp:get_camp_action(self.npc_id)
 	local tbl = {}
-	if not self.camp then
-		local npc = db.storage[self.npc_id] and db.storage[self.npc_id].object
-		printf("Trying to use invalid camp! Obj [%s], pos [%s]", npc and npc:name() or "unknown", vec_to_str(self.position))
+	if (is_director) then
+		--printf(" [%s] is director", self.npc_id)
+		tbl = assoc_tbl[camp_action].director
+		self.__dtimer = time_global()
 	else
-		if(is_director) then
-			--printf(" [%s] is director", self.npc_id)
-			tbl = assoc_tbl[camp_action].director
-		else
-			--printf(" [%s] is not director", self.npc_id)
-			tbl = assoc_tbl[camp_action].listener
+		self.__dtimer = not self.__dtimer and time_global() + math.random(10000,15000) or self.__dtimer
+		if (self.current_action and time_global() < self.__dtimer) then
+			return
 		end
+		self.__dtimer = nil
+		--printf(" [%s] is not director", self.npc_id)
+		tbl = assoc_tbl[camp_action].listener
+	end
+		if not (self.st.approved_actions) then
+		printf("animpoint in camp and approved_actions is nil. Name [%s]", self.st.cover_name)
+		return
 	end
 
 	local found = false
@@ -385,35 +365,21 @@ function animpoint:update()
 	end
 
 	if not found then
-	--[[
-		printf("***")
-		print_table(self.st.approved_actions)
-		printf("***")
-		print_table(tbl)
-		printf("***")
-		abort("No actions found %s", self.npc_id)
-]]
-
 		table.insert(tmp_actions, descr)
 	end
 
 	local rnd = math.random(#tmp_actions)
 	local action = tmp_actions[rnd]
-	
-	
-	--action - РІС‹Р±СЂР°РЅРЅС‹Р№ СЌРєС€РЅ РёР· РґРѕСЃС‚СѓРїРЅС‹С…
+
+	--action - выбранный экшн из доступных
 	if(self.st.base_action) then
-		--printf("		have base_action")
 		if(self.st.base_action==descr.."_weapon") then
-			--printf("		still play_weapon_anim")
 			action = descr.."_weapon"
 		end
-		
-		--printf(" *** [%s]==[%s] and [%s]==[%s]", action, descr.."_weapon", self.st.base_action, descr )
+
 		if(action==descr.."_weapon") and (self.st.base_action==descr) then
-			--printf("		LFN")
 			table.remove(tmp_actions, rnd)
-			action = #tmp_actions > 0 and tmp_actions[math.random(#tmp_actions)] or descr
+			action = tmp_actions[math.random(#tmp_actions)]
 		end
 	else
 		if(action==descr.."_weapon") then
@@ -422,83 +388,72 @@ function animpoint:update()
 			self.st.base_action = descr
 		end
 	end
-
-
-	--printf("update_current_action %s", tostring(action))
-
 	self.current_action = action
+	local npc = db.storage[self.npc_id] and db.storage[self.npc_id].object
+	if (npc) then
+		state_mgr.set_state(npc, action, nil, nil, {look_position = self.look_position},{animation_position = self.position, animation_direction = self.smart_direction} )		
+	end
 end
 
 --------------------------------------------------------------------------------
 -- Smartcover binder
 --------------------------------------------------------------------------------
 function add_to_binder(npc, ini, scheme, section, storage)
-	printf("DEBUG: add_to_binder: scheme='%s', section='%s'", scheme, section)
-	local operators	= {}
-	local properties  = {}
-
 	local manager = npc:motivation_action_manager()
 
-	properties["need_animpoint"] 			= xr_evaluators_id.animpoint_property + 1
-	properties["reach_animpoint"] 			= xr_evaluators_id.animpoint_property + 2
-
-	properties["state_mgr_logic_active"] 	= xr_evaluators_id.state_mgr + 4
-
- 	operators["action_animpoint"] 			= xr_actions_id.animpoint_action + 1
-	operators["action_reach_animpoint"] 	= xr_actions_id.animpoint_action + 2
-
- 	-- -- evaluators
-	manager:add_evaluator(properties["need_animpoint"], this.evaluator_need_animpoint(storage, "animpoint_need"))
-	manager:add_evaluator(properties["reach_animpoint"], this.evaluator_reach_animpoint(storage, "animpoint_reach"))
+ 	-- evaluators
+	manager:add_evaluator(xr_evaluators_id.animpoint_property + 1, this.evaluator_need_animpoint(storage, "animpoint_need"))
+	manager:add_evaluator(xr_evaluators_id.animpoint_property + 2, this.evaluator_reach_animpoint(storage, "animpoint_reach"))
 
 	storage.animpoint = animpoint(npc, storage)
 
-	-- Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ РІСЃРµ actions, РІ РєРѕС‚РѕСЂС‹С… РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РІС‹Р·РІР°РЅ РјРµС‚РѕРґ reset_scheme РїСЂРё РёР·РјРµРЅРµРЅРёРё РЅР°СЃС‚СЂРѕРµРє СЃС…РµРјС‹:
+	-- Зарегистрировать все actions, в которых должен быть вызван метод reset_scheme при изменении настроек схемы:
 	xr_logic.subscribe_action_for_events(npc, storage, storage.animpoint)
-
 
 	local new_action = this.action_reach_animpoint(npc, "action_reach_animpoint", storage)
 	new_action:add_precondition(world_property(stalker_ids.property_alive, true))
 	new_action:add_precondition(world_property(stalker_ids.property_anomaly,false))
 	new_action:add_precondition(world_property(stalker_ids.property_enemy,false))
-	new_action:add_precondition(world_property(properties["need_animpoint"], true))
-	new_action:add_precondition(world_property(properties["reach_animpoint"], false))
-	xr_motivator.addCommonPrecondition(new_action)
-	new_action:add_effect (world_property(properties["need_animpoint"], false))
-	new_action:add_effect (world_property(properties["state_mgr_logic_active"], false))
-	manager:add_action(operators["action_reach_animpoint"], new_action)
+	new_action:add_precondition(world_property(stalker_ids.property_danger,false))
+	new_action:add_precondition(world_property(xr_evaluators_id.animpoint_property + 1, true))
+	new_action:add_precondition(world_property(xr_evaluators_id.animpoint_property + 2, false))
+	modules.add_common_precondition(scheme,new_action)
+	new_action:add_effect (world_property(xr_evaluators_id.animpoint_property + 1, false))
+	new_action:add_effect (world_property(xr_evaluators_id.state_mgr + 4, false))
+	manager:add_action(xr_actions_id.animpoint_action + 2, new_action)
 	xr_logic.subscribe_action_for_events(npc, storage, new_action)
 
 	new_action = this.action_animpoint(npc, "action_animpoint", storage)
 	new_action:add_precondition(world_property(stalker_ids.property_alive, true))
 	new_action:add_precondition(world_property(stalker_ids.property_anomaly,false))
 	new_action:add_precondition(world_property(stalker_ids.property_enemy,false))
-	new_action:add_precondition(world_property(properties["need_animpoint"], true))
-	new_action:add_precondition(world_property(properties["reach_animpoint"], true))
-	xr_motivator.addCommonPrecondition(new_action)
-	new_action:add_effect (world_property(properties["need_animpoint"], false))
-	new_action:add_effect (world_property(properties["state_mgr_logic_active"], false))
-	manager:add_action(operators["action_animpoint"], new_action)
+	new_action:add_precondition(world_property(stalker_ids.property_danger,false))
+	new_action:add_precondition(world_property(xr_evaluators_id.animpoint_property + 1, true))
+	new_action:add_precondition(world_property(xr_evaluators_id.animpoint_property + 2, true))
+	modules.add_common_precondition(scheme,new_action)
+	new_action:add_effect (world_property(xr_evaluators_id.animpoint_property + 1, false))
+	new_action:add_effect (world_property(xr_evaluators_id.state_mgr + 4, false))
+	manager:add_action(xr_actions_id.animpoint_action + 1, new_action)
 	xr_logic.subscribe_action_for_events(npc, storage, new_action)
 
 	new_action = manager:action(xr_actions_id.alife)
-	new_action:add_precondition(world_property(properties["need_animpoint"], false))
+	new_action:add_precondition(world_property(xr_evaluators_id.animpoint_property + 1, false))
 end
 
-
 function set_scheme(npc, ini, scheme, section, gulag_name)
-	printf("DEBUG: %s set_scheme: scheme='%s', section='%s'", npc:name(), scheme, section)
+	--printf("DEBUG: %s set_scheme: scheme='%s', section='%s'", npc:name(), scheme, section)
 	local st = xr_logic.assign_storage_and_bind(npc, ini, scheme, section)
 	st.logic	  		= xr_logic.cfg_get_switch_conditions(ini, section, npc)
-	st.cover_name		= utils.cfg_get_string(ini, section, "cover_name", npc, false, "", "$script_id$_cover")
-	st.use_camp 		= utils.cfg_get_bool(ini, section, "use_camp", npc, false, true)
-	st.reach_distance	= utils.cfg_get_number(ini, section, "reach_distance", npc, false, 0.75)
-	st.reach_movement	= utils.cfg_get_string(ini, section, "reach_movement", npc, false, "", "walk")
-
+	st.cover_name		= ini:r_string_ex(section,"cover_name") or "$script_id$_cover"
+	st.use_camp 		= ini:r_bool_ex(section,"use_camp",true)
+	st.reach_distance	= ini:r_float_ex(section,"reach_distance") or 0.8
+	st.reach_movement = xr_logic.parse_condlist(db.actor, "animpoint", "reach_movement", ini:r_string_ex(section,"reach_movement") or "walk")
 	st.reach_distance = st.reach_distance*st.reach_distance
 
-	local tmp = utils.cfg_get_string(ini, section, "avail_animations", npc, false, "", nil)
+	st.direction = ini:r_string_ex(section,"direction")
+	st.direction = st.direction and alun_utils.string_to_vector(st.direction)
 
+	local tmp = ini:r_string_ex(section,"avail_animations")
 
 	if(tmp~=nil) then
 		st.avail_animations = parse_names(tmp)

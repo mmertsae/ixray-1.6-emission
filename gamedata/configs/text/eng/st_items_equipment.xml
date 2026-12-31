@@ -4,7 +4,7 @@
 		<text>Anti-radiation drugs</text>
 	</string>
 	<string id="st_antirad_descr">
-		<text>Mexaminum radiation protection drugs are common in the Zone. When used, this drug induces contraction of peripheral blood vessels and oxygen deprivation, which serves to treat and prevent radiation exposure. The drug does not have severe side effects, although isolated cases of mild nausea, dizziness, cramps and stomach pain have been reported.</text>
+		<text>Mexaminum, a radiation protection drug, is common in the Zone. When used, it induces contraction of peripheral blood vessels and oxygen deprivation, which serves to treat and prevent radiation exposure. The drug does not have severe side effects, although isolated cases of mild nausea, dizziness, cramps and stomach pain have been reported.</text>
 	</string>
 	<string id="st_bandage">
 		<text>Bandage</text>
@@ -12,8 +12,14 @@
 	<string id="st_bandage_descr">
 		<text>A normal elastic bandage used to stop bleeding and prevent infection of wounds. For regular bleeding, carefully apply the bandage to the wound. For arterial bleeding, urgently tie the bandage around the affected area.</text>
 	</string>
+	<string id="st_bandage_army">
+		<text>Army bandage</text>
+	</string>
+	<string id="st_bandage_army_descr">
+		<text>A dense, sterile army-issue bandage. Designed for quick wound dressing and stopping heavy bleeding. Thanks to high-quality materials, it's more effective than regular stalker bandages at dealing with injuries.</text>
+	</string>	
 	<string id="st_binocular_descr">
-		<text>Standard issue military binoculars with a maximum of x7.5 magnification. Useful in the Zone in that they allow its owner to observe things from a distance.</text>
+		<text>Standard issue military binoculars with a maximum of x7.5 magnification. Useful in the Zone in that they allow their owner to observe things from a distance %c[0,153,255,255](upgrade available)%c[default].</text>
 	</string>
 	<string id="st_binocular_name">
 		<text>Binoculars</text>
@@ -25,7 +31,7 @@
 		<text>No bakers have ever been identified in the Zone, but this bread is neither contaminated nor radioactive, being fresh and quite edible. At least no complaints have been reported thus far.</text>
 	</string>
 	<string id="st_conserva">
-		<text>"Tourist's Breakfast" can</text>
+		<text>Tourist's Breakfast Can</text>
 	</string>
 	<string id="st_conserva_descr">
 		<text>Presumably, these canned goods were looted by stalkers from an army ration depot. Without any kind of label on the can, it's hard to say for sure. Should still be good to eat, if you believe the best before date.</text>
@@ -34,22 +40,22 @@
 		<text>Echo detector</text>
 	</string>
 	<string id="st_detector1_descr">
-		<text>This dated anomalous activity detector produces an alarm signal when anomalous particles enter a special chamber as you approach an anomaly. It can also register the presence of artifacts and measure the distance to the nearest one. The distance is indicated by the frequency of the sound the detector emits. To switch to artifact search mode, open the device's front cover. Due to its simple design, Echo can only be used to locate the most common artifacts.</text>
+		<text>This dated anomalous activity detector produces an alarm signal when anomalous particles enter a special chamber, identifying the presence of artifacts and determining the distance to the nearest one. The distance is indicated by the frequency of the sound the detector emits. To turn on the detector, open the device's front cover. Due to its simple design, the Echo detector can only be used to locate the most common artifacts.\n \n%c[0,1,255,255]•%c[default] Artifact detection rank: 1</text>
 	</string>
 	<string id="st_detector2">
-		<text>Detector "Bear"</text>
+		<text>Bear detector</text>
 	</string>
 	<string id="st_detector3">
 		<text>Veles detector</text>
 	</string>
 	<string id="st_detector3_descr">
-		<text>A next generation scientific detection scanner. Thanks to three modernized detection chambers, the position of artifacts is shown on a special display screen. When closed, the device registers only radiation and anomalies. To switch to artifact search mode, open the front LED display. When in search mode, the detector is capable of locating all artifacts known to science.</text>
+		<text>A next-generation scientific detection scanner. Thanks to three modernized detection chambers, the position of artifacts is shown on a special display screen. To turn on the device, open the front LED display. This detector can locate all artifacts known to science.\n \n%c[0,1,255,255]•%c[default] Artifact detection ranks: 1-3</text>
 	</string>
 	<string id="st_detector4">
-		<text>Svarog detector prototype</text>
+		<text>Svarog detector</text>
 	</string>
 	<string id="st_detector4_descr">
-		<text>A prototype of an expanded functionality anomalous frequency scanner. This device comes with a program used to identify static areas of anomalous activity stored in its database, while retaining the ability to locate artifacts. The position of anomalous areas and artifacts is displayed on a special screen. The artifact search mode, which can be activated by opening the front LED display, has been modified to detect anomalous formations currently unknown to science.</text>
+		<text>A prototype of an expanded functionality anomalous frequency scanner. This device comes with a program stored in its database, used to identify static areas of anomalous activity, while also retaining full artifact detection capabilities. The position of anomalous areas and artifacts is displayed on a special screen. The artifact search mode, which can be activated by opening the front LED display, has been modified to detect anomalous formations currently unknown to science.\n \n%c[0,1,255,255]•%c[default] Artifact detection ranks: 1-4</text>
 	</string>
 	<string id="st_device_torch_descr">
 		<text>A standard head-mounted flashlight. Useful for stalkers who find themselves out and about after dark, but may attract trouble if used unwisely.</text>
@@ -64,16 +70,22 @@
 		<text>Antidote</text>
 	</string>
 	<string id="st_drug_antidot_descr">
-		<text>The IP2 antitoxin is a complex drug comprising several antidotes, including metoclopramidum, pyridoxine, thiamine, riboxin and other pharmaceuticals. The drug is used to inject a range of antibiotics to neutralize natural poisons, together with synthetic poison absorbers, into the bloodstream. IP2 is not particularly popular in the Zone, as most stalkers rely on a gas mask and a protective suit, there are still those who have a pack of this antidote stashed away. The effects of the drug are long-lasting.</text>
+		<text>The IP2 antitoxin is a complex drug comprising several antidotes, including metoclopramidum, pyridoxine, thiamine, riboxin and other pharmaceuticals. The drug is used to inject a range of antibiotics to neutralize natural poisons, together with synthetic poison absorbers, into the bloodstream. IP2 is not particularly popular in the Zone, as most stalkers rely on a gas mask and a protective suit; however, there are still those who have a pack. The effects of the drug are long-lasting.</text>
 	</string>
 	<string id="st_drug_booster">
 		<text>Hercules</text>
 	</string>
+	<string id="st_drug_sleep">
+		<text>Somnifacient</text>
+	</string>
+	<string id="st_drug_sleep_descr">
+		<text>Also known as sedatives or sleeping pills, somnifacients are a class of medications that induces sleep. It is mainly used for treatment of insomnia and also in the administration of anesthesia.</text>
+	</string>
 	<string id="st_drug_coagulant">
-		<text>Vinca</text>
+		<text>FMS "Vinca"</text>
 	</string>
 	<string id="st_drug_coagulant_descr">
-		<text>Ukrainian Vikasolum - an artificial equivalent of vitamin K. The main purpose of this drug is to increase blood coagulation speed. In great demand among stalkers who want slow-healing wounds and lacerations inflicted by mutants to close up faster. The effects of the drug are long-lasting.</text>
+		<text>A field medical stimulant, which is a complex of therapeutic agents such as: Trimadol (CAS: 27203-92-5) and Etamsylate (CAS: 2624-44-4). The main action is ultra-fast blood clotting and tissue regeneration.</text>
 	</string>
 	<string id="st_drug_psy_blockade">
 		<text>Psy-block</text>
@@ -82,10 +94,10 @@
 		<text>A drug that blocks avalanche-like nerve impulses. Consumption induces short-term loss of all emotion. Used exclusively in the Zone to counteract the effects of anomalous psy-fields. The effects of the drug are long-lasting.</text>
 	</string>
 	<string id="st_drug_radioprotector">
-		<text>Radioprotectant</text>
+		<text>Radioprotector</text>
 	</string>
 	<string id="st_energy_drink">
-		<text>Stalker energy drink</text>
+		<text>Energy drink</text>
 	</string>
 	<string id="st_energy_drink_descr">
 		<text>Often used by stalkers on long trips when no breaks can be afforded. The drink contains easily digestible carbohydrates, as well as drugs that stimulate the release of adrenaline into the bloodstream.</text>
@@ -121,7 +133,7 @@
 		<text>A medical kit designed specifically for use in the Zone. The kit contains products for handling wounds, as well as preventing the development of radiation poisoning and reducing accumulated radiation in the body. Contains Vikasolum, Batilolum and Naphazoline, unlike other medkits.</text>
 	</string>
 	<string id="st_pda_descr">
-		<text>No data stored.</text>
+		<text>Might have useful information on it.</text>
 	</string>
 	<string id="st_pda_name">
 		<text>PDA</text>
@@ -133,7 +145,7 @@
 		<text>Made by GSC. Goes down easy and considerably lowers the effects of radiation. Should be enjoyed in moderation.</text>
 	</string>
 	<string id="st_detector2_descr">
-		<text>This last generation anomalous activity detector can be used to locate anomalous formations and has a color diode panel, which not only indicates the direction of artifacts, but also measures the distance to them. To switch to artifact search mode, open the device's front cover. Unfortunately, the device is programmed with a somewhat outdated list of detectable artifacts.</text>
+		<text>This previous-generation anomalous activity detector can be used to locate anomalous formations and has a color diode panel, which indicates the direction of artifacts. The device is capable not only of detecting artifacts, but also of determining the distance to them. To turn on the detector, open the device's front cover. Unfortunately, the device is programmed with a somewhat outdated list of detectable artifacts.\n \n%c[0,1,255,255]•%c[default] Artifact detection ranks: 1-2</text>
 	</string>
 	<string id="st_drug_anabiotic_descr">
 		<text>An experimental drug developed by Professor Ozersky for scientific research teams working in the Zone. At its core, the drug contains tetrodotoxin, known colloquially as "zombie powder," which causes a complete shutdown of the body's central nervous system that may allow people to survive emissions outside cover. The drug has not undergone clinical or field testing, which puts its effectiveness in doubt and raises the issue of possible side effects.</text>
@@ -153,4 +165,178 @@
 	<string id="st_harmonica_descr">
 		<text>For blues and prison romance lovers.</text>
 	</string>
+	
+	<string id="st_itm_deployable_mgun_name">
+		<text>Deployable RP-74</text>
+	</string>
+	<string id="st_itm_deployable_mgun_desc">
+		<text>This belt-fed machine gun is a portable modification with a complex two-stage feeding system. Despite its weight and low precision, this LMG has found admirers in the Zone. Used primarily to fight off outnumbering enemy forces during faction conflicts and clear out mutant lairs.</text>
+	</string>
+        <string id="st_remote_explosive_charge">
+        <text>C-4 charge with a block detonator</text>
+    </string>
+    <string id="st_remote_explosive_charge_descr">
+        <text>Explosive charge. Comes with a remote control. C4 explosive is stable and can only be detonated by a combination of extreme temperatures and shock waves from the detonator.</text>
+    </string>
+    <string id="st_remote_explosive_control">
+        <text>Remote detonator control for C-4</text>
+    </string>
+    <string id="st_remote_explosive_control_descr">
+        <text>Used for remote detonation of the C-4 charge after installation.</text>
+    </string>
+    <string id="st_memory_stick_name">
+        <text>Flash card</text>
+    </string>
+    <string id="st_mineral_water">
+        <text>Mineral water</text>
+    </string>
+    <string id="st_mineral_water_descr">
+        <text>Regular mineral water, good for quenching thirst and used as a chaser for vodka.</text>
+    </string>
+	<string id="st_ui_boosterlnfo_3">
+        <text>Radiation</text>
+    </string>
+    <string id="st_ui_boosterlnfo_6">
+        <text>Radiation protection</text>
+    </string>
+    <string id="st_ui_boosterlnfo_1">
+        <text>Health recovery</text>
+    </string>
+    <string id="st_ui_boosterlnfo_8">
+        <text>Chemical protection</text>
+    </string>
+    <string id="st_ui_boosterlnfo_4">
+        <text>Wound healing</text>
+    </string>
+    <string id="st_ui_boosterlnfo_5">
+        <text>Carry weight</text>
+    </string>
+    <string id="st_ui_boosterlnfo_7">
+        <text>Psy-protection</text>
+    </string>
+    <string id="st_ui_boosterlnfo_2">
+        <text>Stamina recovery</text>
+    </string>
+    <string id="st_snickers">
+        <text>Snickers bar</text>
+    </string>
+    <string id="st_snickers_descr">
+        <text>One of the most popular candy bars in the world, tasty and nutritious.</text>
+    </string>
+    <string id="st_flyaga">
+        <text>Water flask</text>
+    </string>
+    <string id="st_flyaga_descr">
+        <text>An original army flask from Russian or Soviet storage warehouses. All stalkers will appreciate the simple yet clever and lightweight construction of this flask. Moreover, the price of the flask is more than affordable.</text>
+    </string>
+    <string id="st_flyaga1">
+        <text>Flask with spirits</text>
+    </string>
+    <string id="st_flyaga1_descr">
+        <text>The flask is a container traditionally used for strong alcoholic beverages such as brandy, rum, whiskey, vodka. However, it can also be used for other liquids. The flask seals tightly with a threaded cap.</text>
+    </string>
+    <string id="st_energy_drink1">
+        <text>Red Bull Energy Drink</text>
+    </string>
+    <string id="st_energy_drink1_descr">
+        <text>One of the world's most famous brands of energy drinks. Valued by stalkers for a stronger surge of energy, but it is quite expensive compared to standard stalker energy drinks.</text>
+    </string>
+	<string id="st_equ_backpack_name">
+		<text>Backpack</text>
+	</string>
+	<string id="st_equ_backpack_desc">
+		<text>A regular water resistant backpack. It has high popularity among stalkers who travel around the Zone %c[0,1,255,255](low loss of stamina).</text>
+	</string>
+	<string id="st_equ_smallpack_name">
+		<text>Small Backpack</text>
+	</string>
+	<string id="st_equ_smallpack_desc">
+		<text>Small backpack usually worn by rookies. The inside has been modified to keep water out. Not a pretty solution, but works %c[0,1,255,255](very low loss of stamina).</text>
+	</string>
+	<string id="st_equ_milpack_name">
+		<text>Combat Backpack</text>
+	</string>
+	<string id="st_equ_milpack_desc">
+		<text>Backpack used by the military on longer assaults %c[0,1,255,255](average loss of stamina).</text>
+	</string>
+	<string id="st_equ_touristpack_name">
+		<text>Tourist Backpack</text>
+	</string>
+	<string id="st_equ_touristpack_desc">
+		<text>A tourist backpack with a lot of storage space. Not very popular due to its size %c[0,1,255,255](above-average loss of stamina).</text>
+	</string>
+	<string id="st_stopka_barman">
+		<text>A shot of ice-cold vodka</text>
+	</string>
+	<string id="st_krugka_barman">
+		<text>A mug of fresh water</text>
+	</string>
+	<string id="st_eat_barman">
+		<text>A hearty full-course meal</text>
+	</string>
+	<string id="st_full_eat_barman">
+		<text>Fresh water and a full-course meal</text>
+	</string>	
+	
+	<!-- Broken items -->
+	<string id="st_hand_radio_broken">
+		<text>Non-working radio</text>
+	</string>
+	<string id="st_hand_radio_broken_descr">
+        <text>It's a dead piece of hardware. No reception, no transmission, just junk. Can only be used as a souvenir from the old days.</text>
+    </string>
+    <string id="st_knife_broken">
+        <text>A ragged knife</text>
+    </string>
+    <string id="st_knife_broken_descr">
+        <text>The handle's cracked, the blade's covered in rust. No cutting or stabbing - just for the junk collection.</text>
+    </string>
+    <string id="st_binoc_broken">
+        <text>Old binoculars</text>
+    </string>
+    <string id="st_binoc_broken_descr">
+        <text>One lens is cracked, the other lens has fallen out and the mechanism is stuck. It is possible to use it, but doing that is as useless as squinting into the fog.</text>
+    </string>
+    <string id="st_ammo_knife">
+        <text>Broken harmonica</text>
+    </string>
+    <string id="st_ammo_knife_descr">
+        <text>The broken voice of the Zone. Bent reeds, rusted casing. No music - only memories from someone's last campfire.</text>
+    </string>    
+    <string id="st_pda_broken_name">
+        <text>Broken PDA</text>
+    </string>
+    <string id="st_pda_broken_descr">
+        <text>The screen is cracked and the case is melted. It won't turn on. Maybe it had seen too much, and the Zone decided that was enough.</text>
+    </string>
+    <string id="st_scaner_broken">
+        <text>Faulty anomaly scanner</text>
+    </string>
+    <string id="st_scaner_broken_descr">
+        <text>It has a damaged sensor and has lost its calibration. Detects anomalies with a long delay or ignores them altogether. Cannot be used.</text>
+    </string>
+	<string id="st_pda_nimble_name">
+		<text>PDA for Nimble</text>
+	</string>
+	<string id="st_pda_nimble_descr">
+		<text>An encrypted PDA to take to Nimble on a mission from Spore (Clear Sky trader).</text>
+	</string>
+	<string id="st_stick_bred">
+        <text>Bread on a stick</text>
+    </string>
+    <string id="st_stick_bred_description">
+        <text>An ordinary loaf of bread on a long wooden stick, meant for roasting over a campfire. Of no particular interest, but you can remove the food itself.</text>
+    </string>
+    <string id="st_stick_kolbasa">
+        <text>Sausage on a stick</text>
+    </string>
+    <string id="st_stick_kolbasa_description">
+        <text>An ordinary sausage on a long wooden stick, meant for roasting over a campfire. Of no particular interest, but you can remove the food itself.</text>
+    </string>
+    <string id="st_stick_kolbasa_bred">
+        <text>Bread and sausage on a stick</text>
+    </string>
+    <string id="st_stick_kolbasa_bred_description">
+        <text>An ordinary loaf of bread and a sausage on a long wooden stick, meant for roasting over a campfire. Of no particular interest, but you can remove the food itself.</text>
+    </string>
 </string_table>

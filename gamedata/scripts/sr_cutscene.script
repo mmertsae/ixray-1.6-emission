@@ -1,7 +1,7 @@
 ----------------------------------------------------------------------------------------------------
 --' Cutscene trigger
 ----------------------------------------------------------------------------------------------------
---' Р’СЂРµРјРµРЅРЅС‹Рµ РїРµСЂРµРјРµРЅРЅС‹Рµ
+--' Временные переменные
 local object_cutscene = nil
 local storage_scene = nil
 
@@ -17,13 +17,13 @@ function cam_effector_set:__init(set,storage)
 end
 
 function cam_effector_set:start_effect(eff)
-	--printf("playing effect [camera_effects\\"..eff.anim..".anm], time [%s]", device():time_global())
+	--printf("playing effect [camera_effects\\"..eff.anm..".anm], time [%s]", device():time_global())
 	--callstack()
 
 	if not (eff.global_cameffect) then
-		level.add_cam_effector("camera_effects\\"..eff.anim..".anm", 210408, false, "sr_cutscene.effector_callback")
+		level.add_cam_effector("camera_effects\\"..eff.anm..".anm", 210408, false, "sr_cutscene.effector_callback")
 	else
-		level.add_cam_effector2("camera_effects\\"..eff.anim..".anm", 210408, false, "sr_cutscene.effector_callback", self.st.fov or db.actor:fov()*0.75)
+		level.add_cam_effector2("camera_effects\\"..eff.anm..".anm", 210408, false, "sr_cutscene.effector_callback", self.st.fov or db.actor:fov()*0.75)
 	end
 	self.playing = true
 end
@@ -127,7 +127,7 @@ function cam_effector_set:select_effect()
 end
 --------------------------------------------------------------------------------
 class "action_cutscene"
---' РёРЅРёС†РёР°Р»РёР·Р°С†РёСЏ РѕР±СЉРµРєС‚Р° РєР»Р°СЃСЃР°
+--' инициализация объекта класса
 function action_cutscene:__init(obj, storage)
 	self.object = obj
 	self.st = storage
@@ -135,44 +135,38 @@ function action_cutscene:__init(obj, storage)
 	self.motion_id = 1
 	self.postprocess = false
 end
---' РёРЅРёС†РёР°Р»РёР·Р°С†РёСЏ СЃС…РµРјС‹ РїРѕРІРµРґРµРЅРёСЏ
+--' инициализация схемы поведения
 function action_cutscene:reset_scheme()
 	self.state = ""
-	self.st.signals = {} --' РѕР±РЅСѓР»СЏРµРј СЃРёРіРЅР°Р»С‹
+	self.st.signals = {} --' обнуляем сигналы
 	self.motion = nil
 
 	self:zone_enter()
 end
---' С„СѓРЅРєС†РёСЏ РѕР±РЅРѕРІР»РµРЅРёСЏ, РІС‹Р·С‹РІР°РµРјР°СЏ РєРѕРЅРІРµРµСЂРѕРј
+--' функция обновления, вызываемая конвеером
 function action_cutscene:update(delta)
-	local signals = self.st.signals
-	local stop_requested = signals["cam_effector_stop"]
-	local ended_on_stop = false
+	local state = self.state
+--	if(state~="run") then
+--		self:zone_enter()
+--	end
 
-	if stop_requested then
-		if self.motion then
-			self.motion:stop_effect()
-			self:cutscene_callback(true)
-			-- Give the scripted stop transition priority over the normal end signal.
-			ended_on_stop = signals["cameff_end"]
-			signals["cameff_end"] = nil
-		end
-	elseif self.motion then
+	if(self.motion) then
 		self.motion:update()
+	    if(self.st.signals["cam_effector_stop"]~=nil) then
+	        self.motion:stop_effect()
+			self:cutscene_callback()
+			self.st.signals["cam_effector_stop"] = nil
+	    end
 	end
-
-	local switched = xr_logic.try_switch_to_another_section(self.object, self.st, db.actor)
-	if stop_requested then
-		signals["cam_effector_stop"] = nil
-		if not switched and ended_on_stop then
-			signals["cameff_end"] = true
-		end
+		--' выполняем архитектурное требование
+	if(xr_logic.try_switch_to_another_section(self.object, self.st, db.actor)) then
+		return
 	end
 end
---' С‚СѓС‚ РЅСѓР¶РЅРѕ Р·Р°РїСѓСЃС‚РёС‚СЊ СЃС†РµРЅСѓ
+--' тут нужно запустить сцену
 function action_cutscene:zone_enter()
 	self.state = "run"
-	--' С‚РµР»РµРїРѕСЂС‚ РІ РІС‹Р±СЂР°РЅРЅСѓСЋ С‚РѕС‡РєСѓ
+	--' телепорт в выбранную точку
 	--printf("%s ZONE ENTER %s", self.object:name(), device():time_global())
 
 	xr_effects.teleport_actor(db.actor, self.object, {self.st.point, self.st.look})
@@ -196,12 +190,12 @@ function action_cutscene:zone_enter()
 	object_cutscene = self.object
 	storage_scene = self.st
 end
---' Р’С‹Р±РѕСЂ Рё РЅР°С‡Р°Р»Рѕ РѕС‚С‹РіСЂС‹С€Р° СЃР»РµРґСѓСЋС‰РµРіРѕ РїСЂРѕР»РµС‚Р°
+--' Выбор и начало отыгрыша следующего пролета
 function action_cutscene:select_next_motion()
 	local motion = self.st.cam_effector[self.motion_id]
 
-	if cam_effector_sets[motion] == nil then --Р­С‚Рѕ РёРјСЏ С„Р°Р№Р»Р°, Р° РЅРµ РёРјСЏ С‚Р°Р±Р»РёС†С‹.
-		self.motion = cam_effector_set({start={},idle={{anim=motion, looped=false, global_cameffect = self.st.global_cameffect}},finish={}}, self.st)
+	if (cam_effector_sets == nil or cam_effector_sets[motion] == nil) then --Это имя файла, а не имя таблицы.
+		self.motion = cam_effector_set({start={},idle={{anm=motion, looped=false, global_cameffect = self.st.global_cameffect}},finish={}}, self.st)
 	else
 		self.motion = cam_effector_set(cam_effector_sets[motion], self.st)
 	end
@@ -211,11 +205,11 @@ function action_cutscene:select_next_motion()
 
 	self.motion_id = self.motion_id + 1
 end
---' РРІРµРЅС‚ РѕР± РѕРєРѕРЅС‡Р°РЅРёРё РїСЂРѕР»РµС‚Р°
-function action_cutscene:cutscene_callback(stopped)
+--' Ивент об окончании пролета
+function action_cutscene:cutscene_callback()
 	if(self.motion.state=="release") then
 		self.motion = nil
-		if not stopped and self.motion_id <= #self.st.cam_effector then
+		if(self.motion_id<=#self.st.cam_effector) then
 			self:select_next_motion()
 			--printf("SELECTING MOTION %s from %s", tostring(self.motion_id), tostring(#self.st.cam_effector))
 		else
@@ -248,22 +242,22 @@ function add_to_binder(npc, ini, scheme, section, storage)
 	local new_action = action_cutscene(npc, storage)
 
 	storage.cutscene_action = new_action
-	--' Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ РІСЃРµ actions, РІ РєРѕС‚РѕСЂС‹С… РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РІС‹Р·РІР°РЅ РјРµС‚РѕРґ reset_scheme РїСЂРё РёР·РјРµРЅРµРЅРёРё РЅР°СЃС‚СЂРѕРµРє СЃС…РµРјС‹:
+	--' Зарегистрировать все actions, в которых должен быть вызван метод reset_scheme при изменении настроек схемы:
 	xr_logic.subscribe_action_for_events(npc, storage, new_action)
 end
 function set_scheme(obj, ini, scheme, section, gulag_name)
 	local st = xr_logic.assign_storage_and_bind(obj, ini, scheme, section)
 	st.logic = xr_logic.cfg_get_switch_conditions(ini, section, obj)
 
-	st.point = utils.cfg_get_string(ini, section, "point", obj, true, "", "none")
-	st.look = utils.cfg_get_string(ini, section, "look", obj, true, "", "none")
-	st.global_cameffect = utils.cfg_get_bool(ini, section, "global_cameffect", obj, false, false)
-	st.pp_effector = utils.cfg_get_string(ini, section, "pp_effector", obj, false, "", "nil")..".ppe"
-	st.cam_effector = parse_names(utils.cfg_get_string(ini, section, "cam_effector", obj, true, ""))
-	st.fov = utils.cfg_get_number(ini, section, "fov", obj, true)
+	st.point = ini:r_string_ex(section,"point") or "none"
+	st.look = ini:r_string_ex(section,"look") or "none"
+	st.global_cameffect = ini:r_bool_ex(section,"global_cameffect",false)
+	st.pp_effector = tostring(ini:r_string_ex(section,"pp_effector"))..".ppe"
+	st.cam_effector = parse_names(ini:r_string_ex(section,"cam_effector") or "")
+	st.fov = ini:r_float_ex(section,"fov")
 
-	st.enable_ui_on_end = utils.cfg_get_bool(ini, section, "enable_ui_on_end", obj, false, true)
-	st.outdoor = utils.cfg_get_bool(ini, section, "outdoor", obj, false, false)
+	st.enable_ui_on_end = ini:r_bool_ex(section,"enable_ui_on_end",true)
+	st.outdoor = ini:r_bool_ex(section,"outdoor",false)
 end
 function effector_callback(obj)
 	xr_logic.issue_event(object_scene, storage_scene, "cutscene_callback")

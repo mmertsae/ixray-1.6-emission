@@ -1,0 +1,84 @@
+-- CryRay R4. Shared matrix layout is defined in cryray_flow.h.
+local path = "plugins\\cryray_wind.ltx"
+local next_check, live, warned = 0, true, false
+local previous
+
+local function read_settings()
+    local ini = ini_file(path)
+    if not ini or not ini:section_exist("wind") then return end
+    local function read(key)
+        if ini:line_exist("wind", key) then
+            local value = ini:r_string("wind", key)
+            if value then return value:lower():match("^%s*(.-)%s*$") end
+        end
+        return nil
+    end
+    local function number(key, default, maximum)
+        local v = tonumber(read(key)) or default
+        if v ~= v then v = default end
+        return math.max(0, math.min(maximum, v))
+    end
+    local function enabled(key)
+        local v = read(key)
+        return v ~= "0" and v ~= "off" and v ~= "false" and v ~= "no"
+    end
+    local max_speed = number("max_speed", 0.55, 1)
+    local angle = tonumber(read("direction_deg")) or 35
+    if not (math.abs(angle) < 1e6) then angle = 35 end
+    -- Exact integer in float32. Upper digits identify this version.
+    local bush = math.floor(number("bush_gain",1.4,3)*100+0.5)
+    local storm = math.floor(number("grass_storm_mix",0.85,1)*100+0.5)
+    return {
+        number("grass_speed",10.1,50), number("grass_turbulence",1.4,5),
+        number("grass_push",1.5,5), 1000 + (angle % 360),
+        number("trees_speed",11,50), number("trees_trunk",0.15,3),
+        number("trees_bend",0.5,2), number("grass_wave",0.4,2),
+        number("min_speed",0.1,max_speed), max_speed, number("dry",0.16,1),
+        number("rain_boost",0.24,1), number("gust",0.12,1),
+        number("drift",0.2,2), number("branch_gain",1,4),
+        enabled("enabled") and (1000000 + bush*128 + storm) or 722
+    }, enabled("live_reload")
+end
+
+local function apply()
+    local v, reload = read_settings()
+    if not v then return end
+    live = reload
+    if previous then
+        local changed = false
+        for n = 1,16 do
+            if v[n] ~= previous[n] then changed = true break end
+        end
+        if not changed then return end
+    end
+    local m = level.get_shader_params()
+    m.i = vector():set(v[1],v[2],v[3])
+    m.j = vector():set(v[5],v[6],v[7])
+    m.k = vector():set(v[9],v[10],v[11])
+    m.c = vector():set(v[13],v[14],v[15])
+    m._14_, m._24_, m._34_, m._44_ = v[4],v[8],v[12],v[16]
+    level.set_shader_params(m)
+    previous = v
+end
+
+local function update()
+    if not live then return end
+    local now = time_global()
+    if now < next_check and next_check - now <= 2000 then return end
+    next_check = now + 2000
+    local ok, err = pcall(apply)
+    if not ok and not warned then
+        warned = true
+        if printf then printf("! CryRay Wind: %s", tostring(err)) end
+    end
+end
+
+local function reset()
+    next_check, previous, live = 0, nil, true
+end
+
+function on_game_start()
+    reset()
+    RegisterScriptCallback("actor_on_reinit", reset)
+    RegisterScriptCallback("actor_on_update", update)
+end

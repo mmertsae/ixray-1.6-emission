@@ -18,11 +18,14 @@
 	<string id="st_prop_scope_4x">
 		<text>4x optical scope</text>
 	</string>
+	<string id="st_prop_scope_10x">
+		<text>10x optical scope</text>
+	</string>
 	<string id="st_prop_silencer">
 		<text>Silencer</text>
 	</string>
 	<string id="st_prop_underbarrel_slot">
-		<text>underbarrel mount</text>
+		<text>under-barrel mount</text>
 	</string>
 	<string id="st_prop_weight">
 		<text>Weight</text>
@@ -40,10 +43,10 @@
 		<text>Optical mount</text>
 	</string>
 	<string id="st_up_add_a3_descr">
-		<text>Installation of a mount for attachment of an underbarrel grenade launcher.</text>
+		<text>Installation of a mount for attachment of an under-barrel grenade launcher.</text>
 	</string>
 	<string id="st_up_add_a3_name">
-		<text>Underbarrel grenade launcher mount</text>
+		<text>Under-barrel grenade launcher mount</text>
 	</string>
 	<string id="st_up_add_a4_descr">
 		<text>Replacing a standard magazine with a bigger one.</text>
@@ -55,19 +58,25 @@
 		<text>A complex, integrated alteration of the weapon's mechanical and automated parts, which allow its caliber to be changed at the cost of reliability.</text>
 	</string>
 	<string id="st_up_add_b1_name">
-		<text>Change of caliber to 5x45</text>
+		<text>Change of caliber to 5.45</text>
 	</string>
 	<string id="st_up_add_b2_descr">
 		<text>A complex, integrated alteration of the weapon's mechanical and automated parts, which allow its caliber to be changed at the cost of reliability.</text>
 	</string>
 	<string id="st_up_add_b2_name">
-		<text>Change of caliber to 5x56</text>
+		<text>Change of caliber to 5.56</text>
 	</string>
 	<string id="st_up_add_b3_descr">
 		<text>A complex, integrated alteration of the weapon's mechanical and automated parts, which allow its caliber to be changed at the cost of reliability.</text>
 	</string>
 	<string id="st_up_add_b3_name">
 		<text>Change of caliber to 9x18</text>
+	</string>
+	<string id="st_up_add_b3_1_descr">
+		<text>A complex, integrated alteration of the weapon's mechanical and automated parts, which allow its caliber to be changed at the expense of: reliability, rate of fire, magazine capacity, and recoil.</text>
+	</string>	
+	<string id="st_up_add_b3_1_name">
+		<text>Change of caliber to 7.62</text>
 	</string>
 	<string id="st_up_add_b4_descr">
 		<text>A complex, integrated alteration of the weapon's mechanical and automated parts, which allow its caliber to be changed at the cost of reliability.</text>
@@ -100,10 +109,10 @@
 		<text>Kevlar plates</text>
 	</string>
 	<string id="st_up_arm_a3_descr">
-		<text>An aluminum & titanium alloy allows the weight of titanium to be reduced for use in personal protection equipment.</text>
+		<text>An aluminum and titanium alloy allows the weight of titanium to be reduced for use in personal protection equipment.</text>
 	</string>
 	<string id="st_up_arm_a3_name">
-		<text>Aluminum & titanium plates</text>
+		<text>Aluminum and titanium plates</text>
 	</string>
 	<string id="st_up_arm_a4_descr">
 		<text>Titanium is normally too heavy to be used in personal protection equipment, but is sometimes utilized in exoskeletons.</text>
@@ -220,10 +229,10 @@
 		<text>SBK-RKhZ.m.II airtight radiation protection bodysuit </text>
 	</string>
 	<string id="st_up_arm_c1_descr">
-		<text>This labor-intensive and time consuming upgrade is not very popular, although it has been known to save lives.</text>
+		<text>This labor-intensive and time-consuming upgrade is not very popular, although it has been known to save lives.</text>
 	</string>
 	<string id="st_up_arm_c1_name">
-		<text>Sewn-in chainmail shirt</text>
+		<text>Sewn-in chain mail shirt</text>
 	</string>
 	<string id="st_up_arm_c2_descr">
 		<text>The Scale comprises overlaying ceramic plates that prevent the wearer from being hit in the same place.</text>
@@ -292,7 +301,7 @@
 		<text>Often used in weaponry, a roller locking system reduces recoil and improves groupings.</text>
 	</string>
 	<string id="st_up_autd_b3_name">
-		<text>Semifree bolt with a roller system</text>
+		<text>Semi-free bolt with a roller system</text>
 	</string>
 	<string id="st_up_autd_b4_descr">
 		<text>Installation of an additional gas cylinder reduces weapon load, which allows the rate of fire to be increased significantly.</text>
@@ -313,7 +322,7 @@
 		<text>Protective component sputter</text>
 	</string>
 	<string id="st_up_autd_c2_descr">
-		<text>When a shot is fired, a component opens a path into the barrel and returns to the closed position by means of a lengthwise sliding movement of the foregrip.</text>
+		<text>When a shot is fired, a component opens a path into the barrel and returns to the closed position by means of a lengthwise sliding movement of the forward grip.</text>
 	</string>
 	<string id="st_up_autd_c2_name">
 		<text>Barrel closing system</text>
@@ -448,7 +457,7 @@
 		<text>Often used in Western weaponry, a roller locking system reduces recoil and improves groupings.</text>
 	</string>
 	<string id="st_up_auts_b1_name">
-		<text>Semifree bolt with a roller system</text>
+		<text>Semi-free bolt with a roller system</text>
 	</string>
 	<string id="st_up_auts_b2_descr">
 		<text>A special mechanism takes on some of the impact during firing, which makes shooting the weapon more comfortable.</text>
@@ -487,7 +496,7 @@
 		<text>Longer barrel</text>
 	</string>
 	<string id="st_up_bar_a2_descr">
-		<text>The lack of big gas chambers and barrel mounting on the foregrip has a positive effect on accuracy.</text>
+		<text>The lack of big gas chambers and barrel mounting on the forward grip has a positive effect on accuracy.</text>
 	</string>
 	<string id="st_up_bar_a2_name">
 		<text>Installation of a "floating" barrel</text>
@@ -499,7 +508,7 @@
 		<text>Installation of a barrel with cooling fins</text>
 	</string>
 	<string id="st_up_bar_b1_descr">
-		<text>Replacement of a dated component with a more modern one reduces recoil</text>
+		<text>Replacement of a dated component with a more modern one reduces recoil.</text>
 	</string>
 	<string id="st_up_bar_b1_name">
 		<text>Optimized compensation muzzle brake</text>
@@ -511,7 +520,7 @@
 		<text>Additional threaded canals in the barrel</text>
 	</string>
 	<string id="st_up_bar_b3_descr">
-		<text>This barrel is intended to increase the kill zone in close quarter combat and is therefore not suitable for accurate fire. Improves the rate of fire due to the simplification of the rifled part of the barrel.</text>
+		<text>This barrel is intended to increase the kill zone in close-quarter combat and is therefore not suitable for accurate fire. Improves the rate of fire due to the simplification of the rifled part of the barrel.</text>
 	</string>
 	<string id="st_up_bar_b3_name">
 		<text>Installation of a barrel with a simplified rifled section</text>
@@ -637,7 +646,7 @@
 		<text>Addition of rubber separators.</text>
 	</string>
 	<string id="st_up_barp_b3_descr">
-		<text>A simplified rifled part is useful for close quarter combat where the emphasis is on the rate of fire rather than accuracy.</text>
+		<text>A simplified rifled part is useful for close-quarter combat where the emphasis is on the rate of fire rather than accuracy.</text>
 	</string>
 	<string id="st_up_barp_b3_name">
 		<text>Installation of a barrel with a simplified rifled section</text>
@@ -709,7 +718,7 @@
 		<text>Amortization fabric layer</text>
 	</string>
 	<string id="st_up_kom_a2_descr">
-		<text>More effective that their rubber counterparts, silicon thickeners absorb impact with less damage to the wearer.</text>
+		<text>More effective than their rubber counterparts, silicon thickeners absorb impact with less damage to the wearer.</text>
 	</string>
 	<string id="st_up_kom_a2_name">
 		<text>Amortization silicon thickeners</text>
@@ -727,7 +736,7 @@
 		<text>Amortization rubberized layer</text>
 	</string>
 	<string id="st_up_kom_a5_descr">
-		<text>The underlayer will help if the main fabric is torn.</text>
+		<text>The under-layer will help if the main fabric is torn.</text>
 	</string>
 	<string id="st_up_kom_a6_descr">
 		<text>A multi-layered polycarbonate, silicon and carbon fiber insert in case the main armor is penetrated.</text>
@@ -766,7 +775,7 @@
 		<text>Addition of lead to bodysuit</text>
 	</string>
 	<string id="st_up_kom_b1_descr">
-		<text>Basic protection against rain and caustic substances coming into contact with the skin</text>
+		<text>Basic protection against rain and caustic substances coming into contact with the skin.</text>
 	</string>
 	<string id="st_up_kom_b1_name">
 		<text>Canvas bodysuit</text>
@@ -814,7 +823,7 @@
 		<text>Constantan-based inner layer for isolation</text>
 	</string>
 	<string id="st_up_kom_b9_descr">
-		<text>Fiberglass is used in bodysuits worn by natural disasters response teams.</text>
+		<text>fiberglass is used in bodysuits worn by natural disaster response teams.</text>
 	</string>
 	<string id="st_up_kom_b9_name">
 		<text>Thermal fiberglass protection </text>
@@ -838,7 +847,7 @@
 		<text>Shield high durability protective frame</text>
 	</string>
 	<string id="st_up_kom_c4_descr">
-		<text>Nickel is sufficiently fire-resistant to be used for body armor inserts</text>
+		<text>Nickel is sufficiently fire-resistant to be used for body armor inserts.</text>
 	</string>
 	<string id="st_up_kom_c4_name">
 		<text>Fire-resistant bodysuit with nickel inserts</text>
@@ -874,28 +883,40 @@
 		<text>Evacuator bodysuit with lead inserts</text>
 	</string>
 	<string id="st_up_opt_a1_descr">
-		<text>Mounting of an assault scope for close range combat.</text>
+		<text>Mounting of an assault scope for close-range combat.</text>
 	</string>
 	<string id="st_up_opt_a1_name">
 		<text>1.6x reflex sight</text>
 	</string>
 	<string id="st_up_opt_a2_descr">
-		<text>Mounting of an optical scope for medium and long range combat.</text>
+		<text>Mounting of an optical scope for medium and long-range combat.</text>
 	</string>
 	<string id="st_up_opt_a2_name">
 		<text>4.0x optical scope</text>
 	</string>
 	<string id="st_up_opt_a3_descr">
-		<text>Mounting of an optical scope for long range combat.</text>
+		<text>Mounting of an optical scope for long-range combat.</text>
 	</string>
 	<string id="st_up_opt_a3_name">
 		<text>5.0x optical scope</text>
 	</string>
+	<string id="st_up_opt_a3_nimble_descr">
+		<text>Mounting of an optical scope for very long-range combat.</text>
+	</string>
+	<string id="st_up_opt_a3_nimble_name">
+		<text>10.0x optical scope</text>
+	</string>
 	<string id="st_up_opt_a4_descr">
-		<text>Mounting of an optical scope for long range combat.</text>
+		<text>Mounting of an optical scope for long-range combat.</text>
 	</string>
 	<string id="st_up_opt_a4_name">
 		<text>6.0x optical scope</text>
+	</string>
+	<string id="st_up_opt_a4_nimble_descr">
+		<text>Mounting of an optical scope for very long-range combat.</text>
+	</string>
+	<string id="st_up_opt_a4_nimble_name">
+		<text>12.0x optical scope</text>
 	</string>
 	<string id="st_up_opt_b1_descr">
 		<text>A modification made to assault weapons with reflex sights by means of a simple improvement in sight contrast in the yellow range. Important for combat in twilight conditions and dim buildings.</text>
@@ -1015,19 +1036,19 @@
 		<text>Application of a screening coating</text>
 	</string>
 	<string id="st_up_res_b2_descr">
-		<text>A filter with a reinforced anti-corrosive coating with an additional preventing layer for removal of poisons</text>
+		<text>A filter with a reinforced anti-corrosive coating with an additional preventive layer for removal of poisons.</text>
 	</string>
 	<string id="st_up_res_b2_name">
 		<text>Filter for work in contaminated areas</text>
 	</string>
 	<string id="st_up_res_b3_descr">
-		<text>A plexiglass mask can provide partial protection from radiation</text>
+		<text>A plexiglass mask can provide partial protection from radiation.</text>
 	</string>
 	<string id="st_up_res_b3_name">
 		<text>Plexiglass coating</text>
 	</string>
 	<string id="st_up_res_b4_descr">
-		<text>A plexiglass mask can provide partial protection from radiation</text>
+		<text>A plexiglass mask can provide partial protection from radiation.</text>
 	</string>
 	<string id="st_up_res_b4_name">
 		<text>Plexiglass breathing mask</text>
@@ -1039,16 +1060,16 @@
 		<text>Impregnated breathing mask</text>
 	</string>
 	<string id="st_up_res_c1_descr">
-		<text>This beryllium & aluminum matrix provides excellent protection without a significant increase in the helmet's weight.</text>
+		<text>This beryllium and aluminum matrix provides excellent protection without a significant increase in the helmet's weight.</text>
 	</string>
 	<string id="st_up_res_c1_name">
-		<text>Beryllium & aluminum plates</text>
+		<text>Beryllium and aluminum plates</text>
 	</string>
 	<string id="st_up_res_c2_descr">
-		<text>A beryllium & titanium matrix ensures more effective protection without a significant weight increase.</text>
+		<text>A beryllium and titanium matrix ensures more effective protection without a significant weight increase.</text>
 	</string>
 	<string id="st_up_res_c2_name">
-		<text>Beryllium & titanium plates</text>
+		<text>Beryllium and titanium plates</text>
 	</string>
 	<string id="st_up_res_c3_descr">
 		<text>Improved filters maintain the same level of oxygen supply regardless of how contaminated the area is.</text>
@@ -1081,7 +1102,7 @@
 		<text>Reinforced respirator for extreme conditions</text>
 	</string>
 	<string id="st_up_resp_a1_descr">
-		<text>Installation of a night vision device for operations at night or in reduced lightning conditions.</text>
+		<text>Installation of a night vision device for operations at night or in reduced lighting conditions.</text>
 	</string>
 	<string id="st_up_resp_a1_name">
 		<text>First generation night vision device</text>
@@ -1093,7 +1114,7 @@
 		<text>Radioactive and chemical threat prevention system</text>
 	</string>
 	<string id="st_up_resp_a3_name">
-		<text>Steam purification & respiration mask</text>
+		<text>Steam purification and respiration mask</text>
 	</string>
 	<string id="st_up_resp_b1_descr">
 		<text>Installation of a more advanced night vision device for operations in complete darkness.</text>
@@ -1117,7 +1138,7 @@
 		<text>Installation of a more advanced night vision device for operations in complete darkness.</text>
 	</string>
 	<string id="st_up_resp_c1_name">
-		<text>Third generation night vision device</text>
+		<text>Third generation NVD</text>
 	</string>
 	<string id="st_up_resp_c2_descr">
 		<text>Ionized air particles move between the system's electrodes in reverse to the movement of electrons using electricity, creating an ion wind.</text>
@@ -1144,7 +1165,7 @@
 		<text>Reinforced return spring</text>
 	</string>
 	<string id="st_up_ret_a2_descr">
-		<text>Installation of thickeners onto mobile parts of the mechanism ensure that the barrel deviates from the target less during firing.</text>
+		<text>Installation of thickeners onto mobile parts of the mechanism ensures that the barrel deviates from the target less during firing.</text>
 	</string>
 	<string id="st_up_ret_a2_name">
 		<text>Amortization of the return mechanism</text>
@@ -1318,7 +1339,7 @@
 		<text>High-durability, thermal resistant alloys</text>
 	</string>
 	<string id="st_up_stvh_b1_descr">
-		<text>An important modification that protects the weapon from air temperature effects during firing</text>
+		<text>An important modification that protects the weapon from air temperature effects during firing.</text>
 	</string>
 	<string id="st_up_stvh_b1_name">
 		<text>Addition of thermal regulation jackets</text>
@@ -1432,16 +1453,16 @@
 		<text>Sinusoidal rifling of barrel chamber</text>
 	</string>
 	<string id="st_up_tch_a1_descr">
-		<text>Generation A injector, developed by one of Kiev's research institutes, regularly injects the bloodstream with tiny doses of adrenalin, which may be dangerous but may also save your life in an emergency.</text>
+		<text>Generation A injector, developed by one of Kiev's research institutes, regularly injects the bloodstream with tiny doses of adrenaline, which may be dangerous but may also save your life in an emergency.</text>
 	</string>
 	<string id="st_up_tch_a1_name">
-		<text>Fury adrenalin injector</text>
+		<text>Fury adrenaline injector</text>
 	</string>
 	<string id="st_up_tch_a2_descr">
 		<text>A system for removal of condensate with poisons from the purification filter.</text>
 	</string>
 	<string id="st_up_tch_a2_name">
-		<text>A system for removal of poisons</text>
+		<text>A system for removal of poisons.</text>
 	</string>
 	<string id="st_up_tch_a3_descr">
 		<text>A Clear Sky development, this small wave emitter is mounted on the back, effectively increasing blood clotting speed when worn constantly.</text>
@@ -1453,7 +1474,7 @@
 		<text>A system that supplies electricity to the suit's exterior, repelling radioactive and chemical particles.</text>
 	</string>
 	<string id="st_up_tch_a4_name">
-		<text>A built-in dust repellant system</text>
+		<text>A built-in dust repellent system</text>
 	</string>
 	<string id="st_up_tch_b1_descr">
 		<text>Generation B injector, which regularly introduces a coagulation agent into the bloodstream when blood pressure drops significantly.</text>
@@ -1468,7 +1489,7 @@
 		<text>Installation of a thermal regulation system</text>
 	</string>
 	<string id="st_up_tch_b3_descr">
-		<text>This wave emitter is mounted on the chest and considerably increases wound healing speed, immune system strength and the wearer's pain barrier when in constant use.</text>
+		<text>This wave emitter is mounted on the chest and considerably increases bleeding control speed, immune system strength and the wearer's pain barrier when in constant use.</text>
 	</string>
 	<string id="st_up_tch_b3_name">
 		<text>Sun biostimulator</text>
@@ -1486,7 +1507,7 @@
 		<text>Phoenix restoration system</text>
 	</string>
 	<string id="st_up_tch_c2_descr">
-		<text>An integrated system that monitors the wearer's health and supplies vitamins, adrenalin or anabolic substances as required.</text>
+		<text>An integrated system that monitors the wearer's health and supplies vitamins, adrenaline or anabolic substances as required.</text>
 	</string>
 	<string id="st_up_tch_c2_name">
 		<text>Installation of a life support system</text>
@@ -1588,7 +1609,7 @@
 		<text>Installation of an arming component</text>
 	</string>
 	<string id="st_up_usmp_c2_descr">
-		<text>A new technological development that allows a simple adjustment to change the firing mechanism mode - another step towards better ergonomics and easy weapon adjustment.</text>
+		<text>A new technological development that allows a simple adjustment to change the firing mechanism mode - another step toward better ergonomics and easy weapon adjustment.</text>
 	</string>
 	<string id="st_up_usmp_c2_name">
 		<text>"Double" firing mode</text>
@@ -1684,7 +1705,7 @@
 		<text>Additional two-compartment artifact container</text>
 	</string>
 	<string id="st_up_uti_c2_descr">
-		<text>A combat support system built into the whole suit. Used rarely, primarily by the Spetsnaz. Comes preinstalled with adrenaline and blood clotting systems.</text>
+		<text>A combat support system built into the whole suit. Used rarely, primarily by the Spetsnaz. Comes pre-installed with adrenaline and blood clotting systems.</text>
 	</string>
 	<string id="st_up_uti_c2_name">
 		<text>Varyag field support system</text>
@@ -1732,13 +1753,13 @@
 		<text>Protective bolt section sputter</text>
 	</string>
 	<string id="st_up_zat_b4_descr">
-		<text>The purpose of titled grooves on the receiver is to reduce friction and catch small particles, preventing contamination of the bolt section.</text>
+		<text>The purpose of tilted grooves on the receiver is to reduce friction and catch small particles, preventing contamination of the bolt section.</text>
 	</string>
 	<string id="st_up_zat_b4_name">
-		<text>Addition of a longitudinal grooves</text>
+		<text>Addition of longitudinal grooves</text>
 	</string>
 	<string id="st_up_zat_b5_descr">
-		<text>Reducing the gas chamber diameter by means of synthetic thickeners considerable increases bullet speed.</text>
+		<text>Reducing the gas chamber diameter by means of synthetic thickeners considerably increases bullet speed.</text>
 	</string>
 	<string id="st_up_zat_b5_name">
 		<text>Directed gas energy</text>
@@ -1777,7 +1798,7 @@
 		<text>Often used in modern weaponry, a roller locking system reduces recoil and improves groupings.</text>
 	</string>
 	<string id="st_up_zat_c5_name">
-		<text>Change to a roller system with a semifree bolt</text>
+		<text>Change to a roller system with a semi-free bolt</text>
 	</string>
 	<string id="st_up_zath_a1_descr">
 		<text>In absorbing some of the heat, the components reduce weapon temperature changes during firing.</text>
@@ -1888,10 +1909,10 @@
 		<text>Integrated barrel lifting compensator</text>
 	</string>
 	<string id="st_up_zatp_c6_descr">
-		<text>Modernization of the pistol's automatic parts suitable for automatic fire.</text>
+		<text>Modification of the gun's trigger mechanism to reduce recoil.</text>
 	</string>
 	<string id="st_up_zatp_c6_name">
-		<text>Fully automatic firing mode</text>
+		<text>Improved trigger mechanism</text>
 	</string>
 	<string id="st_up_zatp_c7_descr">
 		<text>Improvement of the pistol's automatic parts suitable for three round burst fire.</text>
@@ -1923,17 +1944,23 @@
 	<string id="st_prop_scope_6x">
 		<text>x6 optical scope</text>
 	</string>
+	<string id="st_prop_scope_12x">
+		<text>x12 optical scope</text>
+	</string>
 	<string id="st_prop_scanner">
 		<text>Infrared scanner</text>
 	</string>
 	<string id="st_prop_weightoutfit">
 		<text>Body armor weight</text>
 	</string>
+	<string id="st_prop_weighthelm">
+		<text>Helmet weight</text>
+	</string>	
 	<string id="st_prop_night_vision_2">
-		<text>Second generation night vision device</text>
+		<text>Second generation NVD</text>
 	</string>
 	<string id="st_prop_night_vision_3">
-		<text>Third generation night vision device</text>
+		<text>Third generation NVD</text>
 	</string>
 	<string id="st_prop_scope_attach">
 		<text>Optical scope mount</text>
@@ -1942,10 +1969,10 @@
 		<text>Integrated silencer</text>
 	</string>
 	<string id="st_prop_grenade_launcher">
-		<text>Underbarrel grenade launcher</text>
+		<text>Under-barrel grenade launcher</text>
 	</string>
 	<string id="st_prop_restore_bleeding">
-		<text>Wound healing</text>
+		<text>Bleeding control</text>
 	</string>
 	<string id="st_prop_restore_health">
 		<text>Health restoration</text>
@@ -1966,7 +1993,7 @@
 		<text>Suit durability</text>
 	</string>
 	<string id="st_gauss_cannot_be_repaired">
-		<text>It’s not clear how the weapon works. It can’t be repaired without additional information about its design.</text>
+		<text>It's not clear how the weapon works. It can't be repaired without additional information about its design.</text>
 	</string>
 	<string id="st_upgr_cant_do">
 		<text>The technician cannot perform this modification</text>
@@ -1978,7 +2005,7 @@
 		<text>Not enough money</text>
 	</string>
 	<string id="st_no_buck">
-		<text>Does not use shot</text>
+		<text>No buckshot</text>
 	</string>
 	<string id="st_auto_fire">
 		<text>Automatic fire mode</text>
@@ -1987,36 +2014,36 @@
 		<text>3-round burst mode</text>
 	</string>
 	<string id="st_prop_artefact">
-		<text>Number of containers</text>
+		<text>Artifact containers</text>
 	</string>
 	<string id="st_upgr_vodka">
-		<text>the technician needs vodka</text>
+		<text>The technician needs vodka</text>
 	</string>
 	<string id="st_upgr_toolkit_1">
-		<text>the technician needs tools for basic work</text>
+		<text>The technician needs tools for basic work</text>
 	</string>
 	<string id="st_upgr_toolkit_2">
-		<text>the technician needs tools for fine work</text>
+		<text>The technician needs tools for fine work</text>
 	</string>
 	<string id="st_upgr_toolkit_3">
-		<text>the technician needs tools for calibration</text>
+		<text>The technician needs tools for calibration</text>
 	</string>
 	<string id="st_upgr_condlist">
-		<text>the technician needs additional information</text>
+		<text>The technician needs additional tools</text>
 	</string>
 	<string id="st_upgr_parents">
-		<text>preceding modifications required</text>
+		<text>Preceding modifications required</text>
 	</string>
 	<string id="st_up_arm_c9_name">
 		<text>Armadillo protective coating based on sapphire crystals</text>
 	</string>
 	<string id="st_up_arm_c5_name">
-		<text>Reinforced titanium & beryllium matrix</text>
+		<text>Reinforced titanium and beryllium matrix</text>
 	</string>
 	<string id="st_up_arm_c7_name">
 		<text>Extra carbon fiber coating</text>
 	</string>
 	<string id="st_up_kom_a5_name">
-		<text>Rubberized cloth underlayer</text>
+		<text>Rubberized cloth under-layer</text>
 	</string>
 </string_table>

@@ -79,7 +79,13 @@ fragment_tracer_max_length	= 3
 explode_duration    		= 50			;подолжительность взрыва (с)
 
 ;звуки
-snd_explode 			= weapons\heli_explosion
+snd_explode                                        = heli_explode_sounds
+
+[heli_explode_sounds]
+snd_1_layer             						   = weapons\explosions_helicopter
+snd_2_layer             						   = weapons\explosions_helicopter_distant
+snd_3_layer             						   = weapons\explosions_helicopter_far
+
 ;wallmarks
 wallmark_section		= explosion_marks
 

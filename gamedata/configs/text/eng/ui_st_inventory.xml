@@ -49,7 +49,7 @@
 		<text>detach silencer</text>
 	</string>
 	<string id="st_dress_outfit">
-		<text>wear suit</text>
+		<text>wear outfit</text>
 	</string>
 	<string id="st_drop">
 		<text>drop</text>
@@ -60,23 +60,26 @@
 	<string id="st_eat">
 		<text>eat</text>
 	</string>
+	<string id="st_donate">
+		<text>donate</text>
+	</string>
 	<string id="st_kg">
-		<text>kg</text>
+		<text>kg.</text>
 	</string>
 	<string id="st_move_on_belt">
-		<text>attach to belt</text>
+		<text>put on belt</text>
 	</string>
 	<string id="st_move_to_bag">
-		<text>move to backpack</text>
+		<text>put in backpack</text>
 	</string>
 	<string id="st_move_to_slot">
 		<text>move to slot</text>
 	</string>
 	<string id="st_no_trade_tip_1">
-		<text>The trader isn’t interested in items like this.</text>
+		<text>The trader is not interested in such items.</text>
 	</string>
 	<string id="st_no_trade_tip_2">
-		<text>The item is too damaged to be traded.</text>
+		<text>The item is in too bad condition to sell.</text>
 	</string>
 	<string id="st_play">
 		<text>play</text>
@@ -88,10 +91,10 @@
 		<text>Armor condition</text>
 	</string>
 	<string id="st_ui_main_sensor">
-		<text>Radioactive contamination</text>
+		<text>Radiation contamination</text>
 	</string>
 	<string id="st_undress_outfit">
-		<text>remove suit</text>
+		<text>take off outfit</text>
 	</string>
 	<string id="st_unload_magazine">
 		<text>unload</text>
@@ -100,14 +103,26 @@
 		<text>use</text>
 	</string>
 	<string id="st_weight">
-		<text>Wgt.</text>
+		<text>Weight</text>
 	</string>
 	<string id="ui_ammo_count">
-		<text>Mag. size</text>
+		<text>Mag. capacity</text>
 	</string>
 	<string id="ui_inv_accuracy">
 		<text>Accuracy</text>
 	</string>
+	<string id="ui_inv_upgrades">
+		<text>UPGRADES</text>
+	</string>
+	<string id="ui_inv_properties">
+		<text>SPECIFICATIONS</text>
+	</string>	
+	<string id="ui_inv_info_boost">
+		<text>EFFECTS</text>
+	</string>
+	<string id="ui_inv_info_art">
+		<text>PROPERTIES</text>
+	</string>	
 	<string id="ui_inv_ammo_pistol">
 		<text>Buy basic ammo for pistol (Q)</text>
 	</string>
@@ -124,7 +139,7 @@
 		<text>Cannot buy weapon</text>
 	</string>
 	<string id="ui_inv_count_restr">
-		<text>Amount restrictions</text>
+		<text>Quantity restriction</text>
 	</string>
 	<string id="ui_inv_damage">
 		<text>Damage</text>
@@ -133,19 +148,19 @@
 		<text>Default (F5)</text>
 	</string>
 	<string id="ui_inv_exit">
-		<text>Back</text>
+		<text>Exit</text>
 	</string>
 	<string id="ui_inv_granadelauncher_rifle">
-		<text>Buy underbarrel grenade launcher for rifle (D)</text>
+		<text>Buy rifle grenade launcher (D)</text>
 	</string>
 	<string id="ui_inv_granades_rifle">
-		<text>Buy underbarrel grenade launcher grenades (E)</text>
+		<text>Buy grenades for grenade launcher (E)</text>
 	</string>
 	<string id="ui_inv_handling">
 		<text>Handling</text>
 	</string>
 	<string id="ui_inv_has">
-		<text>Now</text>
+		<text>Currently</text>
 	</string>
 	<string id="ui_inv_health">
 		<text>Health restoration</text>
@@ -154,7 +169,7 @@
 		<text>Heavy</text>
 	</string>
 	<string id="ui_inv_last_buy">
-		<text>Buy last purchased loadout</text>
+		<text>Buy last purchased set</text>
 	</string>
 	<string id="ui_inv_last_buy(F4)">
 		<text>Previous (F4)</text>
@@ -171,41 +186,59 @@
 	<string id="ui_inv_ok">
 		<text>OK</text>
 	</string>
-	<string id="ui_inv_outfit_additional_weight">
-		<text>Weight carried</text>
-	</string>
-	<string id="ui_inv_outfit_burn_protection">
-		<text>Ther. prot.</text>
-	</string>
-	<string id="ui_inv_outfit_chemical_burn_protection">
-		<text>Chem. prot.</text>
-	</string>
-	<string id="ui_inv_outfit_fire_wound_protection">
-		<text>Armor</text>
-	</string>
-	<string id="ui_inv_outfit_radiation_protection">
-		<text>Rad. prot.</text>
-	</string>
-	<string id="ui_inv_outfit_shock_protection">
-		<text>Elec. prot.</text>
-	</string>
-	<string id="ui_inv_outfit_telepatic_protection">
-		<text>Psy prot.</text>
-	</string>
-	<string id="ui_inv_outfit_wound_protection">
-		<text>Impact neg.</text>
-	</string>
-	<string id="ui_inv_power">
-		<text>Energy recovery</text>
-	</string>
+	<string id="ui_inv_outfit_hit_fraction_actor">
+        <text>Rupture protection</text>
+    </string>
+    <string id="ui_inv_outfit_additional_weight">
+        <text>Carry weight</text>
+    </string>
+    <string id="ui_inv_outfit_burn_protection">
+        <text>Thermal protection</text>
+    </string>
+    <string id="ui_inv_outfit_chemical_burn_protection">
+        <text>Chemical protection</text>
+    </string>
+    <string id="ui_inv_outfit_fire_wound_protection">
+        <text>Armor</text>
+    </string>
+    <string id="ui_inv_outfit_radiation_protection">
+        <text>Radiation protection</text>
+    </string>
+    <string id="ui_inv_outfit_shock_protection">
+        <text>Shock protection</text>
+    </string>
+    <string id="ui_inv_outfit_telepatic_protection">
+        <text>Psy-protection</text>
+    </string>
+    <string id="ui_inv_outfit_strike_protection">
+        <text>Impact protection</text>
+    </string>
+    <string id="ui_inv_outfit_wound_protection">
+        <text>Rupture</text>
+    </string>
+    <string id="ui_inv_outfit_explosion_protection">
+        <text>Explosion</text>
+    </string>
+    <string id="ui_inv_outfit_thirst_restore">
+        <text>Hydration</text>
+    </string>
+    <string id="ui_inv_outfit_satiety_restore">
+        <text>Satiety</text>
+    </string>
+    <string id="ui_inv_outfit_sleep_restore">
+        <text>Wakefulness</text>
+    </string>
+    <string id="ui_inv_power">
+        <text>Stamina recovery</text>
+    </string>	
 	<string id="ui_inv_preset1(F1)">
-		<text>Loadout 1 (F1)</text>
+		<text>Set 1 (F1)</text>
 	</string>
 	<string id="ui_inv_preset2(F2)">
-		<text>Loadout 2 (F2)</text>
+		<text>Set 2 (F2)</text>
 	</string>
 	<string id="ui_inv_preset3(F3)">
-		<text>Loadout 3 (F3)</text>
+		<text>Set 3 (F3)</text>
 	</string>
 	<string id="ui_inv_radiation">
 		<text>Radiation</text>
@@ -214,25 +247,31 @@
 		<text>Rank restriction</text>
 	</string>
 	<string id="ui_inv_rate_of_fire">
-		<text>Fire rate</text>
+		<text>Rate of fire</text>
 	</string>
+	<string id="ui_bullet_speed">
+		<text>Bullet speed</text>
+	</string>
+	<string id="st_bullet_speed">
+		<text>m/s</text>
+	</string>	
 	<string id="ui_inv_reset_items(C)">
 		<text>Clear (C)</text>
 	</string>
 	<string id="ui_inv_rifles">
-		<text>Assault rifles</text>
+		<text>Rifles</text>
 	</string>
 	<string id="ui_inv_satiety">
-		<text>Hunger elimination</text>
+		<text>Satiety</text>
 	</string>
 	<string id="ui_inv_scope_rifle">
 		<text>Buy optical scope for rifle (S)</text>
 	</string>
 	<string id="ui_inv_sell_items(X)">
-		<text>Sell all items in backpack (X)</text>
+		<text>Sell all items from backpack (X)</text>
 	</string>
 	<string id="ui_inv_shotguns">
-		<text>Rifles</text>
+		<text>Shotguns</text>
 	</string>
 	<string id="ui_inv_silencer_pistol">
 		<text>Buy silencer for pistol (A)</text>
@@ -247,13 +286,13 @@
 		<text>Time</text>
 	</string>
 	<string id="ui_inv_you_already_have">
-		<text>Already got one</text>
+		<text>Already have</text>
 	</string>
 	<string id="ui_st_err_gs_not_available">
-		<text>Online S.T.A.L.K.E.R. services are not accessible.</text>
+		<text>Online services S.T.A.L.K.E.R. are unavailable.</text>
 	</string>
 	<string id="ui_st_err_sb_master_server_conn_fail">
-		<text>Cannot connect to master server.</text>
+		<text>Could not connect to master server</text>
 	</string>
 	<string id="ui_st_outfit_protect">
 		<text>Protection:</text>
@@ -262,93 +301,75 @@
 		<text>Default</text>
 	</string>
 	<string id="ui_st_preset_stored_to">
-		<text>Purchased loadout saved as</text>
+		<text>Purchased set saved as</text>
 	</string>
 	<string id="ui_total_weight">
 		<text>Total weight:</text>
-	</string>
-	<string id="ui_total_volume">
-		<text>Volume:</text>
 	</string>
 	<string id="st_drink">
 		<text>drink</text>
 	</string>
 	<string id="ui_inv_outfit_power_restore">
-		<text>Energy recovery</text>
-	</string>
+		<text>Stamina recovery</text>
+	</string>	
 	<string id="st_ui_bleeding_sensor">
 		<text>Bleeding</text>
 	</string>
 	<string id="ui_inv_weight">
-		<text>Maximum weight</text>
+		<text>Max weight</text>
 	</string>
 	<string id="st_ui_health_sensor">
-		<text>Health</text>
+		<text>Health condition:</text>
 	</string>
 	<string id="ui_ammo_types">
-		<text>Ammo</text>
+		<text>Ammo types</text>
 	</string>
 	<string id="ui_inv_effect_time">
 		<text>Duration</text>
 	</string>
 	<string id="ui_inv_seconds_short">
-		<text>sec</text>
+		<text>sec.</text>
+	</string>
+	<string id="ui_inv_units_short">
+		<text>unt.</text>
 	</string>
 	<string id="ui_inv_survive_surge">
-		<text>Allows you to survive an emission</text>
-	</string>
-	<string id="st_undress_helmet">
-		<text>wear helmet</text>
+		<text>Allows you to survive an emission or psy-storm</text>
 	</string>
 	<string id="st_dress_helmet">
-		<text>remove helmet</text>
+		<text>wear helmet</text>
 	</string>
-	<string id="st_inv_sort_all">
-		<text>All</text>
+	<string id="st_undress_helmet">
+		<text>take off helmet</text>
 	</string>
-	<string id="st_inv_sort_all_hint">
-		<text>Show all items</text>
+	<string id="st_unequip">
+		<text>put in backpack</text>
 	</string>
-	<string id="st_inv_sort_weapons">
-		<text>Weapons</text>
+	<string id="st_open">
+		<text>open</text>
 	</string>
-	<string id="st_inv_sort_weapons_hint">
-		<text>Show weapons only</text>
+	<string id="ui_inv_af_condition">
+		<text>Charge</text>
 	</string>
-	<string id="st_inv_sort_ammo">
-		<text>Ammo</text>
+	<string id="ui_st_usable_parts">
+		<text>Parts available</text>
 	</string>
-	<string id="st_inv_sort_ammo_hint">
-		<text>Show ammo only</text>
+	<string id="ui_st_repairable_equipment">
+		<text>Requires repair</text>
 	</string>
-	<string id="st_inv_sort_armor">
-		<text>Armor</text>
+	<string id="st_proc">
+        <text>%</text>
+    </string>	
+	<string id="st_pcs">
+        <text>pcs.</text>
+    </string>	
+	<string id="st_undress_backpack">
+		<text>take off backpack</text>
 	</string>
-	<string id="st_inv_sort_armor_hint">
-		<text>Show armor only</text>
+	<string id="st_dress_backpack">
+		<text>wear backpack</text>
 	</string>
-	<string id="st_inv_sort_devices">
-		<text>Devices</text>
-	</string>
-	<string id="st_inv_sort_devices_hint">
-		<text>Show devices only</text>
-	</string>
-	<string id="st_inv_sort_consumables">
-		<text>Consumables</text>
-	</string>
-	<string id="st_inv_sort_consumables_hint">
-		<text>Show consumables only</text>
-	</string>
-	<string id="st_inv_sort_artefacts">
-		<text>Trophies</text>
-	</string>
-	<string id="st_inv_sort_artefacts_hint">
-		<text>Show only artifacts</text>
-	</string>
-	<string id="st_inv_sort_attachments">
-		<text>Attachments</text>
-	</string>
-	<string id="st_inv_sort_attachments_hint">
-		<text>Show attachments only</text>
-	</string>
+	<string id="st_merge_stack">
+		<text>combine</text>
+	</string>	
 </string_table>

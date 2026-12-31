@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>	
+
+	<string id="ui_st_sleep">
+		<text>При критической усталости, персонажу нужно 8 часов сна</text>
+	</string>
+	
+	<string id="ui_mm_menu_clicks">
+		<text>Звуки кликов в меню</text>
+	</string>	
+	
+	<string id="ui_mm_hold_breath">
+		<text>Задержка дыхания</text>
+	</string>
+	
+	<string id="ui_mm_scope_notify">
+		<text>Подсказка о задержке дыхания</text>
+	</string>
+	
+	<string id="ui_mm_suppression">
+		<text>Эффект подавления</text>
+	</string>	
+
+	<string id="ui_st_move_items">
+		<text>Для перемещения или покупки нескольких предметов за раз удерживайте (левый ALT) и наведите курсор на нужный предмет.\n \nТакже можно объединять расходные предметы с разным количеством использований - через контекстное меню или перетаскиванием предметов.\n \nДополнительно можно разрядить всё оружие в инвентаре, удерживая клавишу ($$ACTION_CUSTOM14$$). Оружие, находящееся в слотах, не разряжается, а сама функция доступна только в инвентаре.\n \nДля быстрого выбрасывания предметов наведите курсор на нужный предмет и нажмите клавишу ($$ACTION_DROP$$).</text>
+	</string>
+	
+	<string id="st_new_game_msg">
+		<text>Перед началом игры, настоятельно рекомендуется ознакомиться с файлами "FAQ" и "Особенности, советы и недочеты" (в папке Readme RUS), а также со "Справочником" в КПК. Удачной игры!</text>
+	</string>	
+	
+	<string id="ui_st_unbind">
+		<text>Чтобы сбросить определённую клавишу, наведите на неё курсор и нажмите %c[255,216,186,140]ПКМ</text>
+	</string>
+	
+	<string id="ui_st_defaults">
+		<text>Чтобы сбросить все настройки, удалите %c[255,216,186,140]user.ltx %c[default]из папки %c[255,216,186,140]datafiles%c[default].\n \nТакже появились всплывающие подсказки для большинства опций (нужно навести курсор на название самой опции)</text>
+	</string>
+
+	<string id="ui_st_hint_opt">
+		<text>Некоторые опции в данном разделе, станут доступны только после начала игрового процесса</text>
+	</string>
+	
+	<string id="ui_mm_cryray_particle_mod">
+		<text>Плавность партиклов</text>
+	</string>
+	
+	<string id="ui_mm_cryray_particle_mod_hint">
+		<text>Регулирует частоту обновления партиклов в игре. Чем выше значение, тем плавнее их отображение.\n \nПо умолчанию: %c[255,216,186,140]"100"</text>
+	</string>
+	
+	<string id="ui_mm_cryray_optimize_shadow">
+		<text>Оптимизация теней</text>
+	</string>
+	
+	<string id="ui_mm_cryray_optimize_shadow_hint">
+		<text>Оптимизирует дальность прорисовки теней для повышения производительности.\n \nПо умолчанию: %c[255,216,186,140]"Включено"\n \n%c[default]Влияние на FPS: %c[ui_green]низкое</text>
+	</string>
+	
+	<string id="ui_mm_cryray_font_shadow">
+		<text>Тени шрифтов</text>
+	</string>
+	
+	<string id="ui_mm_cryray_font_shadow_hint">
+		<text>Включает или отключает отображение теней у шрифтов в игре.\n \nПо умолчанию: %c[255,216,186,140]"Включено"</text>
+	</string>
+	
+	<string id="ui_mm_cryray_static_geom">
+		<text>Дальность стат. объектов</text>
+	</string>
+	
+	<string id="ui_mm_cryray_static_geom_hint">
+		<text>Отвечает за дальность видимости статических (неподвижных) объектов. Чем выше значение, тем больше дальность видимости.\n \nПо умолчанию: %c[255,216,186,140]"1"\n \n%c[default]Влияние на FPS: %c[ui_green]низкое</text>
+	</string>	
+	
+	<string id="ui_mm_cryray_dynamic_geom">
+		<text>Дальность динам. объектов</text>
+	</string>	
+	
+	<string id="ui_mm_cryray_dynamic_geom_hint">
+		<text>Отвечает за дальность видимости динамических (подвижных) объектов. Чем выше значение, тем больше дальность видимости.\n \nПо умолчанию: %c[255,216,186,140]"1"\n \n%c[default]Влияние на FPS: %c[ui_green]низкое</text>
+	</string>		
+	
+	<string id="ui_mm_cryray_graphics_opt_3">
+		<text>Качество текстур в дали</text>
+	</string>
+	
+	<string id="ui_mm_cryray_graphics_opt_3_hint">
+		<text>Отвечает за качество и дальность отрисовки текстур на расстоянии.\n \nПо умолчанию: %c[255,216,186,140]"62"\n \n%c[default]Влияние на FPS: %c[ui_green]очень низкое</text>
+	</string>	
+	
+	<string id="ui_mm_cryray_graphics_opt_5">
+		<text>Анизотропная фильтрация</text>
+	</string>
+	
+	<string id="ui_mm_cryray_graphics_opt_5_hint">
+		<text>Это технология, которая улучшает отображение текстур, когда они расположены в поле видимости под косым углом или на расстоянии.\n \nПо умолчанию: %c[255,216,186,140]"8"\n \n%c[default]Влияние на FPS: %c[ui_green]низкое</text>
+	</string>	
+	
+	<string id="ui_mm_cryray_graphics_opt_9">
+		<text>Тип сглаживания</text>
+	</string>
+	
+	<string id="ui_mm_cryray_graphics_opt_9_hint">
+		<text>Это технология, которая уменьшает «зубчатые» края (aliasing) на объектах, делая линии и контуры более плавными и реалистичными.\n \nПо умолчанию: %c[255,216,186,140]"Отключено"\n \n%c[default]Влияние на FPS: %c[ui_orange]высокое</text>
+	</string>	
+	
+	<string id="ui_mm_cryray_graphics_opt_20">
+		<text>Лучи солнца</text>
+	</string>
+	
+	<string id="ui_mm_cryray_graphics_opt_20_hint">
+		<text>Данная опция отвечает за отображение объемных лучей от солнечного света.\n \nПо умолчанию: %c[255,216,186,140]"Объемные"\n \n%c[default]Влияние на FPS: %c[ui_yellow]среднее</text>
+	</string>	
+	
+	<string id="ui_mm_cryray_graphics_opt_24">
+		<text>Счетчик FPS</text>
+	</string>
+	
+	<string id="ui_mm_cryray_graphics_opt_24_hint">
+		<text>Отображение счетчика FPS в левом нижнем углу экрана.\n \nПо умолчанию: %c[255,216,186,140]"Включено"</text>
+	</string>	
+	
+	<string id="ui_mm_cryray_graphics_opt_33">
+		<text>Тень от игрока</text>
+	</string>
+	
+	<string id="ui_mm_cryray_graphics_opt_33_hint">
+		<text>Данная опция отвечает за отображение тени от игрока.\n \nПо умолчанию: %c[255,216,186,140]"Отключено"\n \n%c[default]Влияние на FPS: %c[ui_green]очень низкое</text>
+	</string>	
+	
+	<string id="ui_mm_cryray_graphics_opt_34">
+		<text>Тень от травы</text>
+	</string>
+	
+	<string id="ui_mm_cryray_graphics_opt_34_hint">
+		<text>Данная опция отвечает за отображение теней от травы.\n \nПо умолчанию: %c[255,216,186,140]"Отключено"\n \n%c[default]Влияние на FPS: %c[ui_green]низкое</text>
+	</string>	
+
+	<string id="ui_mm_cryray_graphics_opt_101">
+		<text>Размытие в прицеле</text>
+	</string>
+	
+	<string id="ui_mm_cryray_graphics_opt_101_hint">
+		<text>Отвечает за размытие изображения во время прицеливания.\n \nПо умолчанию: %c[255,216,186,140]"Отключено"</text>
+	</string>	
+	
+	<string id="ui_mm_cryray_graphics_opt_102">
+		<text>Размытие в перезарядке</text>
+	</string>
+	
+	<string id="ui_mm_cryray_graphics_opt_102_hint">
+		<text>Отвечает за размытие изображения во время перезарядки.\n \nПо умолчанию: %c[255,216,186,140]"Включено"</text>
+	</string>	
+	
+	<string id="ui_mm_cryray_graphics_opt_103">
+		<text>Размытие для погоды</text>
+	</string>
+	
+	<string id="ui_mm_cryray_graphics_opt_103_hint">
+		<text>Отвечает за размытие изображения на горизонте.\n \nПо умолчанию: %c[255,216,186,140]"Включено"</text>
+	</string>	
+	
+	<string id="ui_mm_cryray_graphics_opt_104">
+		<text>Верт. синхронизация</text>
+	</string>
+	
+	<string id="ui_mm_cryray_graphics_opt_104_hint">
+		<text>Эта технология предназначена для устранения разрывов изображения. Она синхронизирует частоту обновления изображения монитора с частотой кадров в игре.\n \nПо умолчанию: %c[255,216,186,140]"Отключено"</text>
+	</string>
+	
+	<string id="ui_mm_cryray_3d_scopes">
+		<text>PiP прицелы</text>
+	</string>
+	
+	<string id="ui_mm_cryray_3d_scopes_hint">
+		<text>Включает отображение PiP (картинка в картинке) прицелов.\n \nПо умолчанию: %c[255,216,186,140]"Включено"\n \n%c[default]Влияние на FPS: %c[ui_red]очень высокое</text>
+	</string>	
+	
+	<string id="ui_mm_cryray_dof_animator">
+		<text>Размытие для предметов</text>
+	</string>
+	
+	<string id="ui_mm_cryray_dof_animator_hint">
+		<text>Отвечает за размытие изображения во время проигрывания анимаций предметов (медицина, провизия и прочее).\n \nПо умолчанию: %c[255,216,186,140]"Включено"</text>
+	</string>	
+
+	<string id="ui_mm_cryray_mipbias">
+		<text>Резкость текстур</text>
+	</string>
+	
+	<string id="ui_mm_cryray_mipbias_hint">
+		<text>Влияет на уровень детализации и четкости текстур, применяемых к 3D-моделям и поверхностям в игровом мире.\n \nПо умолчанию: %c[255,216,186,140]"0"\n \n%c[default]Влияние на FPS: %c[ui_green]очень низкое</text>
+	</string>	
+
+	<string id="ui_mm_cryray_mask_hud">
+		<text>Шейдер противогаза</text>
+	</string>
+	
+	<string id="ui_mm_cryray_mask_hud_hint">
+		<text>Отвечает за отображение эффекта "запотевших краев" и капель во время дождя при надевании шлемов или костюмов со встроенным шлемом.\n \nПо умолчанию: %c[255,216,186,140]"Включено"\n \n%c[default]Влияние на FPS: %c[ui_yellow]среднее</text>
+	</string>		
+	
+	<string id="ui_mm_monitor">
+		<text>Режим окна</text>
+	</string>
+	
+	<string id="ui_mm_need_restart_level">
+		<text>Для вступления изменений в силу нужна перезагрузка уровня. Можно выполнить сохранение и загрузку текущего игрового прогресса</text>
+	</string>
+	
+	<string id="sunshafts_off">
+		<text>Отключены</text>
+	</string>
+	
+	<string id="sunshafts_screen_space">
+		<text>Экранные</text>
+	</string>
+	
+	<string id="sunshafts_volumetric">
+		<text>Объемные</text>
+	</string>
+	
+	<string id="sunshafts_combine">
+		<text>Экранные+Объемные</text>
+	</string>
+	
+	<string id="windowed">
+		<text>Оконный</text>
+	</string>
+	
+	<string id="windowed_borderless">
+		<text>Безграничный</text>
+	</string>
+	
+	<string id="fullscreen">
+		<text>Полноэкранный</text>
+	</string>
+	
+	<string id="off">
+		<text>Отключено</text>
+	</string>
+	
+	<string id="ui_mm_cryray_map_zoom">
+		<text>Масштаб миникарты</text>
+	</string>
+	
+	<string id="fxaa">
+		<text>FXAA</text>
+	</string>
+	
+	<string id="smaa">
+		<text>SMAA</text>
+	</string>
+	
+	<string id="ui_mm_pdaoff">
+		<text>Помехи в КПК</text>
+	</string>
+	
+	<string id="ui_mm_pdaoff1">
+		<text>Откл. КПК в подземках</text>
+	</string>
+	
+	<string id="ui_mm_sprint">
+		<text>Спринт по удержанию</text>
+	</string>
+	
+	<string id="ui_mm_lookout">
+		<text>Наклоны по нажатию</text>
+	</string>	
+	
+	<string id="ui_mm_gameplay_ui">
+		<text>Интерфейс</text>
+	</string>
+	
+	<string id="ui_mm_fov_scope">
+		<text>Угол обзора в прицеле</text>
+	</string>
+	
+	<string id="ui_mm_dead_body_collision">
+		<text>Коллизия тел</text>											
+	</string>
+	
+	<string id="ui_mm_actor_hit">
+		<text>Эффект ранения</text>
+	</string>
+	
+	<string id="ui_mm_actor_bleeding">
+		<text>Эффект кровотечения</text>
+	</string>
+	
+	<string id="ui_mm_actor_effects">
+		<text>Эффекты самочувствия</text>
+	</string>
+	
+	<string id="ui_mm_actor_death_first_eye">
+		<text>Смерть от 1-го лица</text>
+	</string>
+	
+	<string id="ui_mm_cop_pickup_mode">
+		<text>Подбор всех предметов</text>
+	</string>
+	
+	<string id="ui_mm_update_loot_pick_soc">
+		<text>Обновление инвентаря</text>
+	</string>
+	
+	<string id="ui_mm_wallmarks">
+		<text>Следы пуль на телах</text>
+	</string>
+	
+	<string id="ui_mm_mode_crosshair">
+		<text>Тип прицела</text>
+	</string>
+	
+	<string id="standart_crosshair">
+		<text>стандартный</text>
+	</string>
+	
+	<string id="collide_crosshair">
+		<text>коллизия</text>
+	</string>
+	
+	<string id="inertion_crosshair">
+		<text>инерция</text>
+	</string>
+	
+	<string id="ui_mm_type_crosshair">
+		<text>Тип перекрестия</text>
+	</string>
+	
+	<string id="type_crosshair_0">
+		<text>стандартный</text>
+	</string>
+	
+	<string id="type_crosshair_1">
+		<text>точка</text>
+	</string>
+	
+	<string id="type_crosshair_2">
+		<text>компактный</text>
+	</string>
+	
+	<string id="type_crosshair_3">
+		<text>компактный альт.</text>
+	</string>
+	
+	<string id="ui_mm_disable_minimap">
+		<text>Отключить миникарту</text>
+	</string>
+	
+	<string id="actor_only">
+		<text>игрок</text>
+	</string>
+	
+	<string id="full">
+		<text>все</text>
+	</string>
+	
+	<string id="af_deterioration_cond">
+		<text>Потеря заряда</text>
+	</string>
+
+	<string id="npc_dead_character_use">
+		<text>Обыскать труп ($$ACTION_USE$$)</text>
+	</string>
+
+	<string id="monster_dead_character_use">
+		<text>Осмотреть ($$ACTION_USE$$)</text>
+	</string>
+	
+	<string id="ui_inv_thirst">
+		<text>Насыщение</text>
+	</string>
+	
+	<string id="ui_inv_sleep">
+		<text>Бодрость</text>
+	</string>
+	
+	<string id="st_pda_change_spot_hint">
+		<text>Изменить название метки</text>
+	</string>
+	
+	<string id="st_pda_delete_spot">
+		<text>Удалить метку</text>
+	</string>
+	
+	<string id="st_zone">
+		<text>Карта обновлена: %s</text>
+	</string>
+	
+	<string id="ui_mm_discord">
+		<text>Discord интеграция</text>
+	</string>
+	
+	<string id="ui_mm_fast_travel">
+		<text>Быстрые перемещения</text>
+	</string>	
+	
+	<string id="st_ui_pda_companion">
+		<text>Напарник</text>
+	</string>
+	
+	<string id="ui_mm_aim_toggle">
+		<text>Прицеливание по нажатию</text>
+	</string>
+	
+	<string id="ui_minimap_alpha">
+		<text>Непрозрачность миникарты</text>
+	</string>
+	
+	<string id="ui_camera_shake">
+		<text>Раскачка камеры</text>
+	</string>
+	
+	<string id="ui_mm_render_setup">
+		<text>Настройки изображения</text>
+	</string>
+	
+	<string id="ui_mm_fov_setup">
+		<text>Настройки камеры</text>
+	</string>
+	
+	<string id="ui_mm_other_setup">
+		<text>Настройки миникарты</text>
+	</string>
+	
+	<string id="ui_mm_sound_base">
+		<text>Основные настройки</text>
+	</string>
+	
+	<string id="ui_mm_sound_other">
+		<text>Дополнительные настройки</text>
+	</string>
+	
+	<string id="ui_mm_mouse_sense_aim">
+		<text>Чувствительность 3D-линзы</text>
+	</string>
+	
+	<string id="st_loading_shaders_cryray_engine">
+		<text>Загрузка шейдеров...</text>
+	</string>
+	
+	<string id="st_loading_geometry_cryray_engine">
+		<text>Загрузка геометрии...</text>
+	</string>
+	
+	<string id="st_loading_spatial_db_cryray_engine">
+		<text>Загрузка пространственной базы данных...</text>
+	</string>
+	
+	<string id="st_loading_details_cryray_engine">
+		<text>Загрузка деталей локации...</text>
+	</string>
+	
+	<string id="st_loading_cform_cryray_engine">
+		<text>Загрузка форм геометрии...</text>
+	</string>
+	
+	<string id="st_creating_new_game_cryray_engine">
+		<text>Создание новой игры...</text>
+	</string>
+	
+	<string id="st_loading_alife_simulator_cryray_engine">
+		<text>Загрузка алайф симуляции...</text>
+	</string>
+	
+	<string id="st_client_synchronising_cryray_engine">
+		<text>Синхронизация объектов...</text>
+	</string>
+	
+	<string id="st_loading_ai_objects_cryray_engine">
+		<text>Загрузка логики живых объектов...</text>
+	</string>	
+	
+	<string id="st_client_spawning_cryray_engine">
+		<text>Синхронизация клиента...</text>
+	</string>
+	
+	<string id="st_loading_textures_cryray_engine">
+		<text>Загрузка текстур...</text>
+	</string>
+	
+	<string id="st_server_starting_cryray_engine">
+		<text>Старт сервера...</text>
+	</string>
+	
+	<string id="st_loading_lights_cryray_engine">
+		<text>Загрузка света...</text>
+	</string>
+	
+	<string id="st_loading_saved_game_cryray_engine">
+		<text>Загрузка сохранения:</text>
+	</string>	
+	
+	<string id="st_task_info">
+		<text>Дополнительная информация:</text>
+	</string>	
+	
+</string_table>

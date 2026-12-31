@@ -1,3 +1,10 @@
+#include "ambient_channels\blowout_channels.ltx"
+#include "ambient_channels\backgrounds.ltx"
+#include "ambient_channels\zaton_channels.ltx"
+#include "ambient_channels\jupiter_channels.ltx"
+#include "ambient_channels\pripyat_channels.ltx"
+#include "ambient_channels\ugrnd_channels.ltx"
+
 [aes_explosions_1]
         max_distance                     = 40.000000
         min_distance                     = 20.000000
@@ -44,94 +51,97 @@
         sounds                           = ambient\rnd_outdoor\dist_gun3_1, ambient\rnd_outdoor\dist_gun3_2, ambient\rnd_outdoor\dist_gun3_2, ambient\rnd_outdoor\dist_gun3_3, ambient\rnd_outdoor\dist_gun3_3, ambient\rnd_outdoor\dist_gun3_4, ambient\rnd_outdoor\dist_gun3_5
  
 [birds_1]
-        max_distance                     = 40.000000
+        max_distance                     = 540.000000
         min_distance                     = 20.000000
         period0                          = 1000
-        period1                          = 10000
-        period2                          = 5000
-        period3                          = 20000
-        sounds                           = ambient\rnd_outdoor\new_birds1_1, ambient\rnd_outdoor\new_birds1_2
- 
+        period1                          = 30000
+        period2                          = 2000
+        period3                          = 30000
+        sounds                           = ambient\rnd_outdoor\new_birds1_1, ambient\rnd_outdoor\new_birds1_2, ambient\outdoors\woodpecker_1, ambient\outdoors\woodpecker_2, ambient\outdoors\woodpecker_3, ambient\outdoors\mantabat_distant_1, ambient\outdoors\mantabat_distant_2, ambient\outdoors\mantabat_distant_3, ambient\outdoors\mantabat_distant_4, ambient\outdoors\mantabat_distant_5, ambient\outdoors\mantabat_distant_6, ambient\outdoors\mantabat_distant_7, ambient\outdoors\birds\Chickadee_1, ambient\outdoors\birds\Chickadee_2, ambient\outdoors\birds\Chickadee_3, ambient\outdoors\birds\Chickadee_4, ambient\outdoors\birds\Chickadee_5, ambient\outdoors\birds\Chickadee_6, ambient\outdoors\birds\Chickadee_7, ambient\outdoors\birds\Chickadee_8, ambient\outdoors\birds\Chickadee_9, ambient\outdoors\birds\Chickadee_10, ambient\outdoors\birds\Chickadee_11, ambient\outdoors\birds\Chickadee_12, ambient\outdoors\birds\Chickadee_13, ambient\outdoors\birds\Chickadee_14, ambient\outdoors\birds\Chickadee_15, ambient\outdoors\birds\Chickadee_16, ambient\outdoors\birds\Jay_1, ambient\outdoors\birds\Jay_2, ambient\outdoors\birds\Jay_3, ambient\outdoors\birds\Jay_4, ambient\outdoors\birds\Jay_5, ambient\outdoors\birds\Jay_6, ambient\outdoors\birds\Jay_7, ambient\outdoors\birds\Jay_8, ambient\outdoors\birds\Jay_9, ambient\outdoors\birds\Jay_10, ambient\outdoors\birds\Jay_11, ambient\outdoors\birds\Jay_12, ambient\outdoors\birds\Jay_13, ambient\outdoors\birds\Jay_14, ambient\outdoors\birds\Jay_15, ambient\outdoors\birds\Jay_16, ambient\outdoors\birds\Quail_1, ambient\outdoors\birds\Quail_2, ambient\outdoors\birds\Quail_3, ambient\outdoors\birds\Quail_4, ambient\outdoors\birds\Raven_1, ambient\outdoors\birds\Raven_2, ambient\outdoors\birds\Raven_3, ambient\outdoors\birds\Raven_4, ambient\outdoors\birds\Raven_5, ambient\outdoors\birds\Raven_6, ambient\outdoors\birds\Sparrow_1, ambient\outdoors\birds\Sparrow_2, ambient\outdoors\birds\Sparrow_3, ambient\outdoors\birds\Sparrow_4, ambient\outdoors\birds\Sparrow_5, ambient\outdoors\birds\Sparrow_6, ambient\outdoors\birds\Sparrow_7, ambient\outdoors\birds\Sparrow_8, ambient\outdoors\birds\Sparrow_9, ambient\outdoors\birds\Sparrow_10, ambient\outdoors\birds\Sparrow_11, ambient\outdoors\birds\Sparrow_12, ambient\outdoors\birds\Sparrow_13, ambient\outdoors\birds\Sparrow_14, ambient\outdoors\birds\Sparrow_15, ambient\outdoors\birds\Sparrow_16, ambient\outdoors\birds\Sparrow_17, ambient\outdoors\birds\Sparrow_18, ambient\outdoors\birds\Sparrow_19, ambient\outdoors\birds\Sparrow_20, ambient\outdoors\birds\Sparrow_21, ambient\outdoors\birds\Sparrow_22, ambient\outdoors\birds\Sparrow_23, ambient\outdoors\birds\Sparrow_24, ambient\outdoors\birds\Towhee_1, ambient\outdoors\birds\Towhee_2, ambient\outdoors\birds\Towhee_3, ambient\outdoors\birds\Towhee_4, ambient\outdoors\birds\Towhee_5, ambient\outdoors\birds\Towhee_6, ambient\outdoors\birds\Wabler_1, ambient\outdoors\birds\Wabler_2, ambient\outdoors\birds\Wabler_3, ambient\outdoors\birds\Wabler_4, ambient\outdoors\birds\Wabler_5, ambient\outdoors\birds\Wabler_6, ambient\outdoors\b\bmp, ambient\outdoors\b\bmp1, ambient\outdoors\b\bmp2, ambient\outdoors\b\bmp3, ambient\outdoors\b\bmp4, ambient\outdoors\b\bmp5, ambient\outdoors\b\bmp6, ambient\outdoors\b\bmp7, ambient\outdoors\b\bmp8, ambient\outdoors\b\bmp9, ambient\outdoors\b\bmp10, ambient\outdoors\b\bmp11, ambient\outdoors\b\bmp12, ambient\outdoors\b\bmp13, ambient\outdoors\b\bmp14, ambient\outdoors\b\cfc, ambient\outdoors\b\cfc1, ambient\outdoors\b\cfc2, ambient\outdoors\b\cfc3, ambient\outdoors\b\cfc4, ambient\outdoors\b\cfc5, ambient\outdoors\b\cfc6, ambient\outdoors\b\cfc7, ambient\outdoors\b\dfp, ambient\outdoors\b\mfc, ambient\outdoors\b\pfc, ambient\outdoors\b\pfc1, ambient\outdoors\b\bc, ambient\outdoors\b\bc1, ambient\outdoors\b\bc2, ambient\outdoors\b\bc3 
+
+
 [birds_2]
-        max_distance                     = 40.000000
+        max_distance                     = 540.000000
         min_distance                     = 20.000000
         period0                          = 1000
-        period1                          = 10000
-        period2                          = 5000
-        period3                          = 20000
-        sounds                           = ambient\rnd_outdoor\new_birds2_1, ambient\rnd_outdoor\new_birds2_2
+        period1                          = 30000
+        period2                          = 2000
+        period3                          = 30000
+        sounds                           = ambient\rnd_outdoor\new_birds2_1, ambient\rnd_outdoor\new_birds2_2, ambient\outdoors\woodpecker_1, ambient\outdoors\woodpecker_2, ambient\outdoors\woodpecker_3, ambient\outdoors\mantabat_distant_1, ambient\outdoors\mantabat_distant_2, ambient\outdoors\mantabat_distant_3, ambient\outdoors\mantabat_distant_4, ambient\outdoors\mantabat_distant_5, ambient\outdoors\mantabat_distant_6, ambient\outdoors\mantabat_distant_7, ambient\outdoors\birds\Chickadee_1, ambient\outdoors\birds\Chickadee_2, ambient\outdoors\birds\Chickadee_3, ambient\outdoors\birds\Chickadee_4, ambient\outdoors\birds\Chickadee_5, ambient\outdoors\birds\Chickadee_6, ambient\outdoors\birds\Chickadee_7, ambient\outdoors\birds\Chickadee_8, ambient\outdoors\birds\Chickadee_9, ambient\outdoors\birds\Chickadee_10, ambient\outdoors\birds\Chickadee_11, ambient\outdoors\birds\Chickadee_12, ambient\outdoors\birds\Chickadee_13, ambient\outdoors\birds\Chickadee_14, ambient\outdoors\birds\Chickadee_15, ambient\outdoors\birds\Chickadee_16, ambient\outdoors\birds\Jay_1, ambient\outdoors\birds\Jay_2, ambient\outdoors\birds\Jay_3, ambient\outdoors\birds\Jay_4, ambient\outdoors\birds\Jay_5, ambient\outdoors\birds\Jay_6, ambient\outdoors\birds\Jay_7, ambient\outdoors\birds\Jay_8, ambient\outdoors\birds\Jay_9, ambient\outdoors\birds\Jay_10, ambient\outdoors\birds\Jay_11, ambient\outdoors\birds\Jay_12, ambient\outdoors\birds\Jay_13, ambient\outdoors\birds\Jay_14, ambient\outdoors\birds\Jay_15, ambient\outdoors\birds\Jay_16, ambient\outdoors\birds\Quail_1, ambient\outdoors\birds\Quail_2, ambient\outdoors\birds\Quail_3, ambient\outdoors\birds\Quail_4, ambient\outdoors\birds\Raven_1, ambient\outdoors\birds\Raven_2, ambient\outdoors\birds\Raven_3, ambient\outdoors\birds\Raven_4, ambient\outdoors\birds\Raven_5, ambient\outdoors\birds\Raven_6, ambient\outdoors\birds\Sparrow_1, ambient\outdoors\birds\Sparrow_2, ambient\outdoors\birds\Sparrow_3, ambient\outdoors\birds\Sparrow_4, ambient\outdoors\birds\Sparrow_5, ambient\outdoors\birds\Sparrow_6, ambient\outdoors\birds\Sparrow_7, ambient\outdoors\birds\Sparrow_8, ambient\outdoors\birds\Sparrow_9, ambient\outdoors\birds\Sparrow_10, ambient\outdoors\birds\Sparrow_11, ambient\outdoors\birds\Sparrow_12, ambient\outdoors\birds\Sparrow_13, ambient\outdoors\birds\Sparrow_14, ambient\outdoors\birds\Sparrow_15, ambient\outdoors\birds\Sparrow_16, ambient\outdoors\birds\Sparrow_17, ambient\outdoors\birds\Sparrow_18, ambient\outdoors\birds\Sparrow_19, ambient\outdoors\birds\Sparrow_20, ambient\outdoors\birds\Sparrow_21, ambient\outdoors\birds\Sparrow_22, ambient\outdoors\birds\Sparrow_23, ambient\outdoors\birds\Sparrow_24, ambient\outdoors\birds\Towhee_1, ambient\outdoors\birds\Towhee_2, ambient\outdoors\birds\Towhee_3, ambient\outdoors\birds\Towhee_4, ambient\outdoors\birds\Towhee_5, ambient\outdoors\birds\Towhee_6, ambient\outdoors\birds\Wabler_1, ambient\outdoors\birds\Wabler_2, ambient\outdoors\birds\Wabler_3, ambient\outdoors\birds\Wabler_4, ambient\outdoors\birds\Wabler_5, ambient\outdoors\birds\Wabler_6, ambient\outdoors\b\bmp, ambient\outdoors\b\bmp1, ambient\outdoors\b\bmp2, ambient\outdoors\b\bmp3, ambient\outdoors\b\bmp4, ambient\outdoors\b\bmp5, ambient\outdoors\b\bmp6, ambient\outdoors\b\bmp7, ambient\outdoors\b\bmp8, ambient\outdoors\b\bmp9, ambient\outdoors\b\bmp10, ambient\outdoors\b\bmp11, ambient\outdoors\b\bmp12, ambient\outdoors\b\bmp13, ambient\outdoors\b\bmp14, ambient\outdoors\b\cfc, ambient\outdoors\b\cfc1, ambient\outdoors\b\cfc2, ambient\outdoors\b\cfc3, ambient\outdoors\b\cfc4, ambient\outdoors\b\cfc5, ambient\outdoors\b\cfc6, ambient\outdoors\b\cfc7, ambient\outdoors\b\dfp, ambient\outdoors\b\mfc, ambient\outdoors\b\pfc, ambient\outdoors\b\pfc1, ambient\outdoors\b\bc, ambient\outdoors\b\bc1, ambient\outdoors\b\bc2, ambient\outdoors\b\bc3 
  
 [birds_3]
-        max_distance                     = 40.000000
+        max_distance                     = 540.000000
         min_distance                     = 20.000000
         period0                          = 1000
-        period1                          = 10000
-        period2                          = 5000
-        period3                          = 20000
-        sounds                           = ambient\rnd_outdoor\new_birds3_1, ambient\rnd_outdoor\new_birds3_2
+        period1                          = 30000
+        period2                          = 2000
+        period3                          = 30000
+        sounds                           = ambient\rnd_outdoor\new_birds3_1, ambient\rnd_outdoor\new_birds3_2, ambient\outdoors\woodpecker_1, ambient\outdoors\woodpecker_2, ambient\outdoors\woodpecker_3, ambient\outdoors\mantabat_distant_1, ambient\outdoors\mantabat_distant_2, ambient\outdoors\mantabat_distant_3, ambient\outdoors\mantabat_distant_4, ambient\outdoors\mantabat_distant_5, ambient\outdoors\mantabat_distant_6, ambient\outdoors\mantabat_distant_7, ambient\outdoors\birds\Chickadee_1, ambient\outdoors\birds\Chickadee_2, ambient\outdoors\birds\Chickadee_3, ambient\outdoors\birds\Chickadee_4, ambient\outdoors\birds\Chickadee_5, ambient\outdoors\birds\Chickadee_6, ambient\outdoors\birds\Chickadee_7, ambient\outdoors\birds\Chickadee_8, ambient\outdoors\birds\Chickadee_9, ambient\outdoors\birds\Chickadee_10, ambient\outdoors\birds\Chickadee_11, ambient\outdoors\birds\Chickadee_12, ambient\outdoors\birds\Chickadee_13, ambient\outdoors\birds\Chickadee_14, ambient\outdoors\birds\Chickadee_15, ambient\outdoors\birds\Chickadee_16, ambient\outdoors\birds\Jay_1, ambient\outdoors\birds\Jay_2, ambient\outdoors\birds\Jay_3, ambient\outdoors\birds\Jay_4, ambient\outdoors\birds\Jay_5, ambient\outdoors\birds\Jay_6, ambient\outdoors\birds\Jay_7, ambient\outdoors\birds\Jay_8, ambient\outdoors\birds\Jay_9, ambient\outdoors\birds\Jay_10, ambient\outdoors\birds\Jay_11, ambient\outdoors\birds\Jay_12, ambient\outdoors\birds\Jay_13, ambient\outdoors\birds\Jay_14, ambient\outdoors\birds\Jay_15, ambient\outdoors\birds\Jay_16, ambient\outdoors\birds\Quail_1, ambient\outdoors\birds\Quail_2, ambient\outdoors\birds\Quail_3, ambient\outdoors\birds\Quail_4, ambient\outdoors\birds\Raven_1, ambient\outdoors\birds\Raven_2, ambient\outdoors\birds\Raven_3, ambient\outdoors\birds\Raven_4, ambient\outdoors\birds\Raven_5, ambient\outdoors\birds\Raven_6, ambient\outdoors\birds\Sparrow_1, ambient\outdoors\birds\Sparrow_2, ambient\outdoors\birds\Sparrow_3, ambient\outdoors\birds\Sparrow_4, ambient\outdoors\birds\Sparrow_5, ambient\outdoors\birds\Sparrow_6, ambient\outdoors\birds\Sparrow_7, ambient\outdoors\birds\Sparrow_8, ambient\outdoors\birds\Sparrow_9, ambient\outdoors\birds\Sparrow_10, ambient\outdoors\birds\Sparrow_11, ambient\outdoors\birds\Sparrow_12, ambient\outdoors\birds\Sparrow_13, ambient\outdoors\birds\Sparrow_14, ambient\outdoors\birds\Sparrow_15, ambient\outdoors\birds\Sparrow_16, ambient\outdoors\birds\Sparrow_17, ambient\outdoors\birds\Sparrow_18, ambient\outdoors\birds\Sparrow_19, ambient\outdoors\birds\Sparrow_20, ambient\outdoors\birds\Sparrow_21, ambient\outdoors\birds\Sparrow_22, ambient\outdoors\birds\Sparrow_23, ambient\outdoors\birds\Sparrow_24, ambient\outdoors\birds\Towhee_1, ambient\outdoors\birds\Towhee_2, ambient\outdoors\birds\Towhee_3, ambient\outdoors\birds\Towhee_4, ambient\outdoors\birds\Towhee_5, ambient\outdoors\birds\Towhee_6, ambient\outdoors\birds\Wabler_1, ambient\outdoors\birds\Wabler_2, ambient\outdoors\birds\Wabler_3, ambient\outdoors\birds\Wabler_4, ambient\outdoors\birds\Wabler_5, ambient\outdoors\birds\Wabler_6, ambient\tuman\birds_cuckoo_3, ambient\outdoors\b\bmp, ambient\outdoors\b\bmp1, ambient\outdoors\b\bmp2, ambient\outdoors\b\bmp3, ambient\outdoors\b\bmp4, ambient\outdoors\b\bmp5, ambient\outdoors\b\bmp6, ambient\outdoors\b\bmp7, ambient\outdoors\b\bmp8, ambient\outdoors\b\bmp9, ambient\outdoors\b\bmp10, ambient\outdoors\b\bmp11, ambient\outdoors\b\bmp12, ambient\outdoors\b\bmp13, ambient\outdoors\b\bmp14, ambient\outdoors\b\cfc, ambient\outdoors\b\cfc1, ambient\outdoors\b\cfc2, ambient\outdoors\b\cfc3, ambient\outdoors\b\cfc4, ambient\outdoors\b\cfc5, ambient\outdoors\b\cfc6, ambient\outdoors\b\cfc7, ambient\outdoors\b\dfp, ambient\outdoors\b\mfc, ambient\outdoors\b\pfc, ambient\outdoors\b\pfc1, ambient\outdoors\b\bc, ambient\outdoors\b\bc1, ambient\outdoors\b\bc2, ambient\outdoors\b\bc3 
  
 [bkwind_1]
-        max_distance                     = 60.000000
-        min_distance                     = 30.000000
+        max_distance                     = 160.000000
+        min_distance                     = 40.000000
         period0                          = 1000
-        period1                          = 20000
-        period2                          = 0
-        period3                          = 2000
-        sounds                           = ambient\outdoors\dist_wind_short_1, ambient\outdoors\dist_wind_short_2, ambient\outdoors\dist_wind_short_3
+        period1                          = 30000
+        period2                          = 2000
+        period3                          = 30000
+        sounds                           = ambient\outdoors\wind, ambient\outdoors\wind1, ambient\outdoors\wind2, ambient\outdoors\wind3, ambient\outdoors\wind4, ambient\outdoors\wind5, ambient\outdoors\wind6,  ambient\outdoors\wind7, ambient\outdoors\wind8, ambient\outdoors\wind9, ambient\outdoors\wind10, ambient\outdoors\wind11, ambient\outdoors\wind12, ambient\outdoors\wind13, ambient\outdoors\wind14, ambient\outdoors\dist_wind_short_1, ambient\outdoors\dist_wind_short_2, ambient\outdoors\dist_wind_short_3, ambient\outdoors\dmc_storm_wind_whistling_1, ambient\outdoors\dmc_storm_wind_whistling_2, ambient\outdoors\dmc_storm_wind_whistling_3, ambient\outdoors\dmc_storm_wind_whistling_4, ambient\outdoors\b\s
  
 [bkwind_2]
-        max_distance                     = 60.000000
-        min_distance                     = 30.000000
+        max_distance                     = 160.000000
+        min_distance                     = 40.000000
         period0                          = 1000
-        period1                          = 20000
-        period2                          = 1000
-        period3                          = 3000
-        sounds                           = ambient\outdoors\dist_wind_short_1, ambient\outdoors\dist_wind_short_2, ambient\outdoors\dist_wind_short_3
+        period1                          = 30000
+        period2                          = 2000
+        period3                          = 30000
+        sounds                           = ambient\outdoors\wind, ambient\outdoors\wind1, ambient\outdoors\wind2, ambient\outdoors\wind3, ambient\outdoors\wind4, ambient\outdoors\wind5, ambient\outdoors\wind6,  ambient\outdoors\wind7, ambient\outdoors\wind8, ambient\outdoors\wind9, ambient\outdoors\wind10, ambient\outdoors\wind11, ambient\outdoors\wind12, ambient\outdoors\wind13, ambient\outdoors\wind14, ambient\outdoors\dist_wind_short_1, ambient\outdoors\dist_wind_short_2, ambient\outdoors\dist_wind_short_3, ambient\outdoors\dmc_storm_wind_whistling_1, ambient\outdoors\dmc_storm_wind_whistling_2, ambient\outdoors\dmc_storm_wind_whistling_3, ambient\outdoors\dmc_storm_wind_whistling_4, ambient\outdoors\b\s
  
 [crickets_1]
-        max_distance                     = 60.000000
-        min_distance                     = 30.000000
+        max_distance                     = 500.000000
+        min_distance                     = 20.000000
         period0                          = 1000
-        period1                          = 10000
-        period2                          = 1000
-        period3                          = 4000
-        sounds                           = ambient\rnd_outdoor\crickets_1, ambient\rnd_outdoor\crickets_2, ambient\rnd_outdoor\crickets_3
+        period1                          = 30000
+        period2                          = 2000
+        period3                          = 30000
+        sounds                           = ambient\rnd_outdoor\crickets_1, ambient\rnd_outdoor\crickets_2, ambient\rnd_outdoor\crickets_3, ambient\outdoors\b\fc, ambient\outdoors\b\fc1, ambient\outdoors\b\fc2, ambient\outdoors\b\fc3 
  
 [crickets_2]
-        max_distance                     = 60.000000
-        min_distance                     = 30.000000
+        max_distance                     = 500.000000
+        min_distance                     = 20.000000
         period0                          = 1000
-        period1                          = 5000
-        period2                          = 1000
-        period3                          = 2000
-        sounds                           = ambient\rnd_outdoor\crickets_1, ambient\rnd_outdoor\crickets_2, ambient\rnd_outdoor\crickets_3
+        period1                          = 30000
+        period2                          = 2000
+        period3                          = 30000
+        sounds                           = ambient\rnd_outdoor\crickets_1, ambient\rnd_outdoor\crickets_2, ambient\rnd_outdoor\crickets_3, ambient\outdoors\b\fc, ambient\outdoors\b\fc1, ambient\outdoors\b\fc2, ambient\outdoors\b\fc3 
  
 [crows_1]
-        max_distance                     = 50.000000
+        max_distance                     = 500.000000
         min_distance                     = 20.000000
         period0                          = 1000
-        period1                          = 10000
-        period2                          = 10000
+        period1                          = 30000
+        period2                          = 2000
         period3                          = 30000
-        sounds                           = ambient\rnd_outdoor\crow1, ambient\rnd_outdoor\crow2, ambient\rnd_outdoor\crow3
+        sounds                           = ambient\rnd_outdoor\rnd_crow_1, ambient\rnd_outdoor\rnd_crow_2, ambient\rnd_outdoor\rnd_crow_3, ambient\rnd_outdoor\rnd_crow_4, ambient\rnd_outdoor\rnd_crow_5, ambient\rnd_outdoor\rnd_crow_6, ambient\rnd_outdoor\rnd_crow_7, ambient\rnd_outdoor\rnd_crow_8, ambient\rnd_outdoor\rnd_crow_9, ambient\rnd_outdoor\rnd_crow_10, ambient\rnd_outdoor\rnd_crow_11, ambient\rnd_outdoor\rnd_crow_12, ambient\rnd_outdoor\rnd_crow_13, ambient\rnd_outdoor\rnd_crow_14, ambient\rnd_outdoor\rnd_crow_15, ambient\outdoors\woodpecker_1, ambient\outdoors\woodpecker_2, ambient\outdoors\woodpecker_3, ambient\tuman\bird_crow_distant_01, ambient\tuman\bird_crow_distant_02, ambient\tuman\bird_crow_distant_03, ambient\tuman\bird_crow_distant_04, ambient\tuman\bird_crow_distant_05, ambient\tuman\bird_crow_distant_06, ambient\tuman\bird_crow_forest_01, ambient\tuman\bird_crow_forest_02, ambient\tuman\bird_crow_forest_03, ambient\tuman\bird_crow_forest_04, ambient\tuman\bird_crow_forest_05, ambient\tuman\bird_crow_forest_06, ambient\tuman\bird_crow_forest_07, ambient\tuman\bird_crow_forest_08, ambient\tuman\bird_crow_forest_09, ambient\tuman\bird_crow_forest_10, ambient\tuman\bird_crow_forest_11, ambient\tuman\bird_crow_forest_12, ambient\tuman\bird_crow_forest_13, ambient\tuman\bird_crow_forest_14, ambient\tuman\bird_crow_forest_15, ambient\tuman\bird_crow_forest_16, ambient\tuman\bird_crow_forest_17, ambient\tuman\bird_rock_ptarmigan_01, ambient\tuman\bird_rock_ptarmigan_02, ambient\tuman\bird_rock_ptarmigan_03, ambient\tuman\bird_rock_ptarmigan_04, ambient\tuman\bird_rock_ptarmigan_05, ambient\tuman\bird_rock_ptarmigan_06, ambient\tuman\bird_rock_ptarmigan_07, ambient\tuman\bird_rock_ptarmigan_08, ambient\tuman\bird_rock_ptarmigan_09,ambient\tuman\bird_rock_ptarmigan_10, ambient\tuman\bird_rock_ptarmigan_11, ambient\tuman\bird_rock_ptarmigan_12, ambient\tuman\bird_rock_ptarmigan_13, ambient\tuman\bird_rock_ptarmigan_14, ambient\outdoors\b\bmp, ambient\outdoors\b\bmp1, ambient\outdoors\b\cfc, ambient\outdoors\b\cfc1, ambient\outdoors\b\cfc2, ambient\outdoors\b\cfc3, ambient\outdoors\b\bc, ambient\outdoors\b\bc1, ambient\outdoors\b\bc2, ambient\outdoors\b\bc3 
+
 
 [crows_2]
-        max_distance                     = 40.000000
+        max_distance                     = 200.000000
         min_distance                     = 20.000000
         period0                          = 1000
-        period1                          = 10000
-        period2                          = 5000
-        period3                          = 20000
-        sounds                           = ambient\rnd_outdoor\n_crow_1, ambient\rnd_outdoor\n_crow_2, ambient\rnd_outdoor\n_crow_3, ambient\rnd_outdoor\n_crow_4, ambient\rnd_outdoor\n_crow_5, ambient\rnd_outdoor\n_crow_6
+        period1                          = 30000
+        period2                          = 2000
+        period3                          = 30000
+        sounds                           = ambient\tuman\bird_crow_forest_01, ambient\tuman\bird_crow_forest_02, ambient\tuman\bird_crow_forest_03, ambient\tuman\bird_crow_forest_04, ambient\tuman\bird_crow_forest_05, ambient\tuman\bird_crow_forest_06, ambient\tuman\bird_crow_forest_07, ambient\tuman\bird_crow_forest_08, ambient\tuman\bird_crow_forest_09, ambient\tuman\bird_crow_forest_10, ambient\tuman\bird_crow_forest_11, ambient\tuman\bird_crow_forest_12, ambient\tuman\bird_crow_forest_13, ambient\tuman\bird_crow_forest_14, ambient\tuman\bird_crow_forest_15, ambient\tuman\bird_crow_forest_16, ambient\tuman\bird_crow_forest_17, ambient\tuman\bird_rock_ptarmigan_01, ambient\tuman\bird_rock_ptarmigan_02, ambient\tuman\bird_rock_ptarmigan_03, ambient\tuman\bird_rock_ptarmigan_04, ambient\tuman\bird_rock_ptarmigan_05, ambient\tuman\bird_rock_ptarmigan_06, ambient\tuman\bird_rock_ptarmigan_07, ambient\tuman\bird_rock_ptarmigan_08, ambient\tuman\bird_rock_ptarmigan_09,ambient\tuman\bird_rock_ptarmigan_10, ambient\tuman\bird_rock_ptarmigan_11, ambient\tuman\bird_rock_ptarmigan_12, ambient\tuman\bird_rock_ptarmigan_13, ambient\tuman\bird_rock_ptarmigan_14, ambient\outdoors\b\bmp, ambient\outdoors\b\bmp1, ambient\outdoors\b\cfc, ambient\outdoors\b\cfc1, ambient\outdoors\b\cfc2, ambient\outdoors\b\cfc3, ambient\outdoors\b\bc, ambient\outdoors\b\bc1, ambient\outdoors\b\bc2, ambient\outdoors\b\bc3 
+
 
 [crows_2a]
-        max_distance                     = 40.000000
-        min_distance                     = 15.000000
+        max_distance                     = 200.000000
+        min_distance                     = 20.000000
         period0                          = 1000
-        period1                          = 10000
-        period2                          = 3000
-        period3                          = 15000
-        sounds                           = ambient\rnd_outdoor\n_crow_1, ambient\rnd_outdoor\n_crow_2, ambient\rnd_outdoor\n_crow_3, ambient\rnd_outdoor\n_crow_4, ambient\rnd_outdoor\n_crow_5, ambient\rnd_outdoor\n_crow_6
+        period1                          = 30000
+        period2                          = 2000
+        period3                          = 30000
+        sounds                           = ambient\rnd_outdoor\n_crow_1, ambient\rnd_outdoor\n_crow_2, ambient\rnd_outdoor\n_crow_3, ambient\rnd_outdoor\n_crow_4, ambient\rnd_outdoor\n_crow_5, ambient\rnd_outdoor\n_crow_6, ambient\tuman\bird_raven_01, ambient\tuman\bird_raven_02, ambient\tuman\bird_raven_03, ambient\tuman\bird_raven_04, ambient\tuman\bird_raven_05, ambient\tuman\bird_raven_06, ambient\tuman\bird_raven_07, ambient\tuman\bird_raven_08, ambient\tuman\bird_raven_09, ambient\tuman\bird_raven_10, ambient\tuman\bird_raven_11, ambient\tuman\bird_raven_12, ambient\tuman\bird_raven_13, ambient\tuman\bird_raven_14, ambient\tuman\bird_raven_15, ambient\tuman\bird_rock_ptarmigan_01, ambient\tuman\bird_rock_ptarmigan_02, ambient\tuman\bird_rock_ptarmigan_03, ambient\tuman\bird_rock_ptarmigan_04, ambient\tuman\bird_rock_ptarmigan_05, ambient\tuman\bird_rock_ptarmigan_06, ambient\tuman\bird_rock_ptarmigan_07, ambient\tuman\bird_rock_ptarmigan_08, ambient\tuman\bird_rock_ptarmigan_09,ambient\tuman\bird_rock_ptarmigan_10, ambient\tuman\bird_rock_ptarmigan_11, ambient\tuman\bird_rock_ptarmigan_12, ambient\tuman\bird_rock_ptarmigan_13, ambient\tuman\bird_rock_ptarmigan_14, ambient\outdoors\b\bmp, ambient\outdoors\b\bmp1, ambient\outdoors\b\cfc, ambient\outdoors\b\cfc1, ambient\outdoors\b\cfc2, ambient\outdoors\b\cfc3, ambient\outdoors\b\bc, ambient\outdoors\b\bc1, ambient\outdoors\b\bc2, ambient\outdoors\b\bc3 
 
 [dark_1]
         max_distance                     = 60.000000
@@ -140,7 +150,7 @@
         period1                          = 20000
         period2                          = 20000
         period3                          = 40000
-        sounds                           = ambient\rnd_outdoor\rnd_dark, ambient\rnd_outdoor\rnd_dark0, ambient\rnd_outdoor\rnd_dark1, ambient\rnd_outdoor\rnd_dark2
+        sounds                           = ambient\rnd_outdoor\rnd_dark, ambient\rnd_outdoor\rnd_dark0, ambient\rnd_outdoor\rnd_dark1, ambient\rnd_outdoor\rnd_dark2, ambient\rnd_outdoor\night_scream_1, ambient\rnd_outdoor\night_scream_2, ambient\rnd_outdoor\night_scream_3
 [darkwind_1]
         max_distance                     = 240.000000
         min_distance                     = 220.000000
@@ -148,25 +158,26 @@
         period1                          = 20000
         period2                          = 331000
         period3                          = 333000
-        sounds                           = ambient\rnd_outdoor\rnd_darkwind3, ambient\rnd_outdoor\rnd_darkwind4, ambient\rnd_outdoor\rnd_darkwind5
+        sounds                           = ambient\outdoors\wind, ambient\outdoors\wind1, ambient\outdoors\wind2, ambient\outdoors\wind3, ambient\outdoors\wind4, ambient\outdoors\wind5, ambient\outdoors\wind6,  ambient\outdoors\wind7, ambient\outdoors\wind8, ambient\outdoors\wind9, ambient\outdoors\wind10, ambient\outdoors\wind11, ambient\outdoors\wind12, ambient\outdoors\wind13, ambient\outdoors\wind14, ambient\rnd_outdoor\rnd_darkwind3, ambient\rnd_outdoor\rnd_darkwind4, ambient\rnd_outdoor\rnd_darkwind5, ambient\rnd_outdoor\rnd_darkwind6
  
 [default]
         max_distance                     = 600.000000
         min_distance                     = 300.000000
-        period0                          = 5000
-        period1                          = 10000
-        period2                          = 5000
-        period3                          = 10000
-        sounds                           = ambient\rnd_outdoor\rnd_boar
+        period0                          = 1000
+        period1                          = 30000
+        period2                          = 2000
+        period3                          = 30000
+        sounds                           = ambient\outdoors\InsectDay_1, ambient\outdoors\InsectDay_2, ambient\outdoors\InsectDay_3, ambient\outdoors\InsectDay_4, ambient\outdoors\InsectDay_5, ambient\outdoors\InsectDay_6, ambient\outdoors\InsectDay_7, ambient\outdoors\InsectDay_8, ambient\outdoors\InsectDay_9, ambient\outdoors\InsectDay_10, ambient\outdoors\InsectDay_11, ambient\outdoors\InsectDay_12, ambient\outdoors\InsectDay_13, ambient\outdoors\InsectDay_14, ambient\outdoors\InsectDay_15, ambient\tuman\bird_rock_ptarmigan_01, ambient\tuman\bird_rock_ptarmigan_02, ambient\tuman\bird_rock_ptarmigan_03, ambient\tuman\bird_rock_ptarmigan_04, ambient\tuman\bird_rock_ptarmigan_05, ambient\tuman\bird_rock_ptarmigan_06, ambient\tuman\bird_rock_ptarmigan_07, ambient\tuman\bird_rock_ptarmigan_08, ambient\tuman\bird_rock_ptarmigan_09,ambient\tuman\bird_rock_ptarmigan_10, ambient\tuman\bird_rock_ptarmigan_11, ambient\tuman\bird_rock_ptarmigan_12, ambient\tuman\bird_rock_ptarmigan_13, ambient\tuman\bird_rock_ptarmigan_14, ambient\tuman\bird_woodpacker_chirp_01, ambient\tuman\bird_woodpacker_chirp_02, ambient\tuman\bird_woodpacker_chirp_03, ambient\tuman\bird_woodpacker_chirp_04, ambient\tuman\bird_woodpacker_chirp_05, ambient\tuman\bird_woodpacker_chirp_06, ambient\tuman\bird_woodpacker_chirp_07, ambient\tuman\bird_woodpacker_chirp_08, ambient\tuman\bird_woodpacker_chirp_09, ambient\tuman\bird_woodpacker_chirp_10, ambient\tuman\bird_woodpacker_drums_01, ambient\tuman\bird_woodpacker_drums_02, ambient\tuman\bird_woodpacker_drums_03, ambient\tuman\bird_woodpacker_drums_04, ambient\tuman\bird_woodpacker_drums_05, ambient\tuman\bird_woodpacker_drums_06, ambient\tuman\bird_woodpacker_drums_07, ambient\tuman\bird_woodpacker_drums_08, ambient\tuman\bird_woodpacker_drums_09, ambient\tuman\bird_woodpacker_drums_10, ambient\tuman\bird_woodpacker_drums_11, ambient\tuman\bird_woodpacker_drums_12, ambient\tuman\bird_woodpacker_drums_13, ambient\tuman\bird_woodpacker_drums_14, ambient\tuman\bird_woodpacker_drums_15, ambient\outdoors\b\bmp, ambient\outdoors\b\bmp1, ambient\outdoors\b\bmp2, ambient\outdoors\b\bmp3, ambient\outdoors\b\bmp4, ambient\outdoors\b\bmp5, ambient\outdoors\b\bmp6, ambient\outdoors\b\bmp7, ambient\outdoors\b\bmp8, ambient\outdoors\b\bmp9, ambient\outdoors\b\bmp10, ambient\outdoors\b\bmp11, ambient\outdoors\b\bmp12, ambient\outdoors\b\bmp13, ambient\outdoors\b\bmp14, ambient\outdoors\b\cfc, ambient\outdoors\b\cfc1, ambient\outdoors\b\cfc2, ambient\outdoors\b\cfc3, ambient\outdoors\b\dfp, ambient\outdoors\b\mfc, ambient\outdoors\b\pfc, ambient\outdoors\b\pfc1, ambient\outdoors\b\bc, ambient\outdoors\b\bc1, ambient\outdoors\b\bc2, ambient\outdoors\b\bc3 
+
  
 [dogs_1]
         max_distance                     = 60.000000
         min_distance                     = 20.000000
         period0                          = 1000
-        period1                          = 20000
-        period2                          = 10000
+        period1                          = 30000
+        period2                          = 2000
         period3                          = 30000
-        sounds                           = ambient\rnd_outdoor\rnd_dog, ambient\rnd_outdoor\rnd_dog1, ambient\rnd_outdoor\rnd_dog2
+        sounds                           = ambient\outdoors\wind, ambient\outdoors\wind1, ambient\outdoors\wind2, ambient\outdoors\wind3, ambient\outdoors\wind4, ambient\outdoors\wind5, ambient\outdoors\wind6,  ambient\outdoors\wind7, ambient\outdoors\wind8, ambient\outdoors\wind9, ambient\outdoors\wind10, ambient\outdoors\wind11, ambient\outdoors\wind12, ambient\outdoors\wind13, ambient\outdoors\wind14
  
 [flies_1]
         max_distance                     = 60.000000
@@ -178,13 +189,40 @@
         sounds                           = ambient\rnd_outdoor\rnd_flies_1, ambient\rnd_outdoor\rnd_flies_2, ambient\rnd_outdoor\rnd_flies_3
  
 [gunshots_1]
-        max_distance                     = 100.000000
+        max_distance                     = 200.000000
         min_distance                     = 20.000000
         period0                          = 1000
         period1                          = 20000
         period2                          = 30000
         period3                          = 60000
-        sounds                           = ambient\rnd_outdoor\rnd_shooting_1, ambient\rnd_outdoor\rnd_shooting_2, ambient\rnd_outdoor\rnd_shooting_4, ambient\rnd_outdoor\rnd_shooting_5, ambient\rnd_outdoor\rnd_shooting_7
+        sounds                           = ambient\rnd_outdoor\rnd_shooting_1, ambient\rnd_outdoor\rnd_shooting_2, ambient\rnd_outdoor\rnd_shooting_4, ambient\rnd_outdoor\rnd_shooting_5, ambient\rnd_outdoor\rnd_shooting_7, ambient\rnd_outdoor\rnd_shooting_8
+ 
+[fog]
+        max_distance                     = 360.000000
+        min_distance                     = 20.000000
+        period0                          = 1000
+        period1                          = 30000
+        period2                          = 2000
+        period3                          = 30000
+        sounds                           = ambient\tuman\fog_ambient_cricket_1, ambient\tuman\fog_ambient_cricket_2, ambient\tuman\fog_ambient_cricket_3, ambient\tuman\fog_ambient_mutant_1, ambient\tuman\fog_ambient_mutant_2, ambient\tuman\fog_bird_7, ambient\tuman\fog_bird_8, ambient\tuman\fog_bird_9, ambient\tuman\fog_cricket_1, ambient\tuman\fog_cricket_2, ambient\tuman\fog_crow_1, ambient\tuman\fog_crow_2, ambient\tuman\fog_crow_3, ambient\tuman\fog_crow_4, ambient\tuman\fog_crow_5, ambient\tuman\fog_crow_6, ambient\tuman\fog_crow_7, ambient\tuman\fog_crow_8, ambient\tuman\fog_crow_9, ambient\tuman\fog_crow_10, ambient\tuman\fog_crow_11, ambient\tuman\fog_crow_12, ambient\tuman\fog_crow_13, ambient\tuman\fog_crow_14, ambient\tuman\fog_crow_15, ambient\tuman\fog_drone_1, ambient\tuman\fog_drone_2, ambient\tuman\fog_growl_1, ambient\tuman\fog_growl_2, ambient\tuman\fog_helicopter, ambient\tuman\fog_helicopter_2, ambient\tuman\fog_raven_1, ambient\tuman\fog_raven_2, ambient\tuman\fog_raven_3, ambient\tuman\fog_raven_4, ambient\rnd_outdoor\night_scream_1, ambient\rnd_outdoor\night_scream_2, ambient\rnd_outdoor\night_scream_3, ambient\tuman\fog_effect_1, ambient\tuman\fog_effect_2, ambient\tuman\fog_effect_3, ambient\tuman\fog_effect_4, ambient\tuman\fog_effect_5, ambient\tuman\fog_effect_6, ambient\tuman\fog_effect_7, ambient\tuman\fog_effect_8, ambient\tuman\fog_effect_9, ambient\tuman\fog_effect_10, ambient\tuman\bird_rock_ptarmigan_01, ambient\tuman\bird_rock_ptarmigan_02, ambient\tuman\bird_rock_ptarmigan_03, ambient\tuman\bird_rock_ptarmigan_04, ambient\tuman\bird_rock_ptarmigan_05, ambient\tuman\bird_rock_ptarmigan_06, ambient\tuman\bird_rock_ptarmigan_07, ambient\tuman\bird_rock_ptarmigan_08, ambient\tuman\bird_rock_ptarmigan_09,ambient\tuman\bird_rock_ptarmigan_10, ambient\tuman\bird_rock_ptarmigan_11, ambient\tuman\bird_rock_ptarmigan_12, ambient\tuman\bird_rock_ptarmigan_13, ambient\tuman\bird_rock_ptarmigan_14, ambient\tuman\birds_cuckoo_3, ambient\tuman\birds_cuckoo_6, ambient\tuman\birds_cuckoo_9, ambient\tuman\birds_cuckoo_14, ambient\outdoors\b\bc, ambient\outdoors\b\bc1, ambient\outdoors\b\bc2, ambient\outdoors\b\bc3 
+ 
+[fog_day]
+        max_distance                     = 260.000000
+        min_distance                     = 20.000000
+        period0                          = 1000
+        period1                          = 30000
+        period2                          = 2000
+        period3                          = 30000
+        sounds                           = ambient\tuman\fog_ambient_cricket_1, ambient\tuman\fog_ambient_cricket_2, ambient\tuman\fog_ambient_cricket_3, ambient\tuman\fog_ambient_gunfire_1, ambient\tuman\fog_ambient_gunfire_2, ambient\tuman\fog_ambient_gunfire_3, ambient\tuman\fog_ambient_gunfire_4, ambient\tuman\fog_ambient_gunfire_5, ambient\tuman\fog_ambient_gunfire_6, ambient\tuman\fog_ambient_gunfire_7, ambient\tuman\fog_ambient_gunfire_8, ambient\tuman\fog_ambient_gunfire_9, ambient\tuman\fog_ambient_gunfire_10, ambient\tuman\fog_ambient_gunfire_11, ambient\tuman\fog_ambient_gunfire_12, ambient\tuman\fog_ambient_gunfire_13, ambient\tuman\fog_ambient_gunfire_14, ambient\tuman\fog_ambient_gunfire_15, ambient\tuman\fog_ambient_gunfire_16, ambient\tuman\fog_ambient_gunfire_17, ambient\tuman\fog_ambient_gunfire_18, ambient\tuman\fog_ambient_gunfire_19, ambient\tuman\fog_ambient_mutant_1, ambient\tuman\fog_ambient_mutant_2, ambient\tuman\fog_bird_7, ambient\tuman\fog_bird_8, ambient\tuman\fog_bird_9, ambient\tuman\fog_cricket_1, ambient\tuman\fog_cricket_2, ambient\tuman\fog_crow_1, ambient\tuman\fog_crow_2, ambient\tuman\fog_crow_3, ambient\tuman\fog_crow_4, ambient\tuman\fog_crow_5, ambient\tuman\fog_crow_6, ambient\tuman\fog_crow_7, ambient\tuman\fog_crow_8, ambient\tuman\fog_crow_9, ambient\tuman\fog_crow_10, ambient\tuman\fog_crow_11, ambient\tuman\fog_crow_12, ambient\tuman\fog_crow_13, ambient\tuman\fog_crow_14, ambient\tuman\fog_crow_15, ambient\tuman\fog_drone_1, ambient\tuman\fog_drone_2, ambient\tuman\fog_growl_1, ambient\tuman\fog_growl_2, ambient\tuman\fog_helicopter, ambient\tuman\fog_helicopter_2, ambient\tuman\fog_raven_1, ambient\tuman\fog_raven_2, ambient\tuman\fog_raven_3, ambient\tuman\fog_raven_4, ambient\rnd_outdoor\night_scream_1, ambient\rnd_outdoor\night_scream_2, ambient\rnd_outdoor\night_scream_3, ambient\tuman\fog_effect_1, ambient\tuman\fog_effect_2, ambient\tuman\fog_effect_3, ambient\tuman\fog_effect_4, ambient\tuman\fog_effect_5, ambient\tuman\fog_effect_6, ambient\tuman\fog_effect_7, ambient\tuman\fog_effect_8, ambient\tuman\fog_effect_9, ambient\tuman\fog_effect_10, ambient\tuman\birds_cuckoo_3, ambient\tuman\birds_cuckoo_6, ambient\tuman\birds_cuckoo_9, ambient\tuman\birds_cuckoo_14, ambient\outdoors\b\s, ambient\outdoors\b\bc, ambient\outdoors\b\bc1, ambient\outdoors\b\bc2, ambient\outdoors\b\bc3 
+ 
+[fog_night]
+        max_distance                     = 260.000000
+        min_distance                     = 20.000000
+        period0                          = 1000
+        period1                          = 30000
+        period2                          = 2000
+        period3                          = 30000
+        sounds                           = ambient\tuman\fog_ambient_night_1, ambient\tuman\fog_ambient_night_2, ambient\tuman\fog_ambient_night_3, ambient\tuman\fog_ambient_night_4, ambient\tuman\fog_ambient_night_5, ambient\tuman\fog_ambient_night_6, ambient\tuman\fog_ambient_night_7, ambient\tuman\fog_ambient_night_8, ambient\tuman\fog_ambient_night_9, ambient\tuman\fog_ambient_night_10, ambient\tuman\fog_ambient_night_11, ambient\tuman\fog_ambient_night_12, ambient\tuman\fog_ambient_night_13, ambient\rnd_outdoor\night_scream_1, ambient\rnd_outdoor\night_scream_2, ambient\rnd_outdoor\night_scream_3, ambient\tuman\fog_effect_1, ambient\tuman\fog_effect_2, ambient\tuman\fog_effect_3, ambient\tuman\fog_effect_4, ambient\tuman\fog_effect_5, ambient\tuman\fog_effect_6, ambient\tuman\fog_effect_7, ambient\tuman\fog_effect_8, ambient\tuman\fog_effect_9, ambient\tuman\fog_effect_10
  
 [hospital]
         max_distance                     = 30.000000
@@ -193,16 +231,16 @@
         period1                          = 7000
         period2                          = 3000
         period3                          = 7000
-        sounds                           = ambient\rnd_outdoor\rnd_boar1, ambient\rnd_outdoor\rnd_boar, ambient\rnd_outdoor\rnd_boar2, ambient\rnd_outdoor\rnd_boar3, ambient\rnd_outdoor\rnd_darkwind4, ambient\rnd_outdoor\rnd_darkwind5, ambient\rnd_outdoor\rnd_darkwind4, ambient\rnd_outdoor\rnd_darkwind5, ambient\rnd_outdoor\rnd_darkwind4, ambient\rnd_outdoor\rnd_darkwind5, ambient\rnd_outdoor\rnd_darkwind4, ambient\rnd_outdoor\rnd_darkwind5, ambient\rnd_outdoor\rnd_dog, ambient\rnd_outdoor\rnd_dog1, ambient\rnd_outdoor\rnd_dog2, ambient\rnd_outdoor\rnd_dog3, ambient\rnd_outdoor\rnd_krik6, ambient\rnd_outdoor\rnd_krik8, ambient\rnd_outdoor\rnd_krik9, ambient\rnd_outdoor\rnd_moan, ambient\rnd_outdoor\rnd_moan1, ambient\rnd_outdoor\rnd_moan2, ambient\rnd_outdoor\rnd_moan1, ambient\rnd_outdoor\rnd_moan2, ambient\rnd_outdoor\rnd_shooting_4, ambient\rnd_outdoor\rnd_shooting_4, ambient\rnd_outdoor\rnd_shooting_7, ambient\rnd_outdoor\rnd_shooting_1, ambient\rnd_outdoor\rnd_krik3, ambient\rnd_outdoor\rnd_shooting_9, ambient\rnd_outdoor\rnd_shooting_3, ambient\rnd_outdoor\rnd_swamp, ambient\rnd_outdoor\rnd_wind_tree, ambient\rnd_outdoor\rnd_wind_tree
+        sounds                           = ambient\rnd_outdoor\rnd_boar1, ambient\rnd_outdoor\rnd_boar, ambient\rnd_outdoor\rnd_boar2, ambient\rnd_outdoor\rnd_boar3, ambient\rnd_outdoor\rnd_darkwind4, ambient\rnd_outdoor\rnd_darkwind5, ambient\rnd_outdoor\rnd_darkwind4, ambient\rnd_outdoor\rnd_darkwind5, ambient\rnd_outdoor\rnd_darkwind4, ambient\rnd_outdoor\rnd_darkwind5, ambient\rnd_outdoor\rnd_darkwind4, ambient\rnd_outdoor\rnd_darkwind5, ambient\rnd_outdoor\rnd_krik6, ambient\rnd_outdoor\rnd_krik8, ambient\rnd_outdoor\rnd_krik9, ambient\rnd_outdoor\rnd_moan, ambient\rnd_outdoor\rnd_moan1, ambient\rnd_outdoor\rnd_moan2, ambient\rnd_outdoor\rnd_moan1, ambient\rnd_outdoor\rnd_moan2, ambient\rnd_outdoor\rnd_shooting_4, ambient\rnd_outdoor\rnd_shooting_4, ambient\rnd_outdoor\rnd_shooting_7, ambient\rnd_outdoor\rnd_shooting_1, ambient\rnd_outdoor\rnd_krik3, ambient\rnd_outdoor\rnd_shooting_9, ambient\rnd_outdoor\rnd_shooting_3, ambient\rnd_outdoor\rnd_swamp, ambient\rnd_outdoor\rnd_wind_tree, ambient\rnd_outdoor\rnd_wind_tree
  
 [howling_1]
-        max_distance                     = 60.000000
+        max_distance                     = 600.000000
         min_distance                     = 20.000000
         period0                          = 1000
         period1                          = 20000
         period2                          = 20000
         period3                          = 40000
-        sounds                           = ambient\rnd_outdoor\rnd_howling_1, ambient\rnd_outdoor\rnd_howling_2, ambient\rnd_outdoor\bdog_howling_1, ambient\rnd_outdoor\bdog_howling_2
+        sounds                           = ambient\tuman\fog_effect_1, ambient\tuman\fog_effect_2, ambient\tuman\fog_effect_3, ambient\tuman\fog_effect_4, ambient\tuman\fog_effect_5, ambient\tuman\fog_effect_6, ambient\tuman\fog_effect_7, ambient\tuman\fog_effect_8, ambient\tuman\fog_effect_9, ambient\tuman\fog_effect_10
  
 [indoor]
         max_distance                     = 30.000000
@@ -214,12 +252,12 @@
         sounds                           = ambient\underground\strange_noise_1, ambient\underground\strange_noise_2, ambient\underground\strange_noise_3, ambient\underground\rnd_rat_panic_1, ambient\underground\rnd_rat_panic_2, ambient\underground\rnd_rat_panic_3
  
 [marsh_bkg_1]
-        max_distance                     = 31.000000
-        min_distance                     = 30.000000
-        period0                          = 0
-        period1                          = 0
-        period2                          = 0
-        period3                          = 0
+        max_distance                     = 551.000000
+        min_distance                     = 50.000000
+        period0                          = 1
+        period1                          = 1
+        period2                          = 1
+        period3                          = 1
         sounds                           = ambient\background\marsh_bkg_1
  
 [moans_1]
@@ -241,22 +279,31 @@
         sounds                           = ambient\rnd_outdoor\moan_1, ambient\rnd_outdoor\moan_2, ambient\rnd_outdoor\moan_3, ambient\rnd_outdoor\moan_4
  
 [night_bkg_1]
-        max_distance                     = 31.000000
+        max_distance                     = 531.000000
         min_distance                     = 30.000000
-        period0                          = 0
-        period1                          = 0
+        period0                          = 1
+        period1                          = 1
         period2                          = 1
         period3                          = 1
         sounds                           = ambient\background\night_bkg_1
  
+[fog_bkg_1]
+        max_distance                     = 531.000000
+        min_distance                     = 30.000000
+        period0                          = 1
+        period1                          = 1
+        period2                          = 1
+        period3                          = 1
+        sounds                           = ambient\background\fog_bkg_1
+ 
 [owls_1]
-        max_distance                     = 60.000000
+        max_distance                     = 560.000000
         min_distance                     = 20.000000
         period0                          = 1000
-        period1                          = 20000
-        period2                          = 10000
+        period1                          = 30000
+        period2                          = 2000
         period3                          = 30000
-        sounds                           = ambient\rnd_outdoor\owl_1, ambient\rnd_outdoor\owl_2, ambient\rnd_outdoor\owl_3, ambient\rnd_outdoor\owl_high_1, ambient\rnd_outdoor\owl_high_2
+        sounds                           = ambient\rnd_outdoor\owl_1, ambient\rnd_outdoor\owl_2, ambient\rnd_outdoor\owl_3, ambient\rnd_outdoor\owl_high_1, ambient\rnd_outdoor\owl_high_2, ambient\tuman\bird_night_barred_owl_01, ambient\tuman\bird_night_barred_owl_02, ambient\tuman\bird_night_barred_owl_03, ambient\tuman\bird_night_barred_owl_04, ambient\tuman\bird_night_barred_owl_05, ambient\tuman\bird_night_barred_owl_06, ambient\tuman\bird_owl_01, ambient\tuman\bird_owl_02, ambient\tuman\bird_owl_03, ambient\tuman\bird_owl_04, ambient\tuman\bird_owl_05, ambient\tuman\bird_owl_06, ambient\tuman\bird_owl_07, ambient\outdoors\b\bo, ambient\outdoors\b\bo1, ambient\outdoors\b\bo2, ambient\outdoors\b\bo3, ambient\outdoors\b\bo4, ambient\outdoors\b\bo5 
  
 [stancia1]
         max_distance                     = 600.000000
@@ -277,13 +324,13 @@
         sounds                           = ambient\rnd_outdoor\rnd_darkwind1, ambient\rnd_outdoor\rnd_darkwind2, ambient\rnd_outdoor\rnd_darkwind3, ambient\rnd_outdoor\rnd_darkwind4, ambient\rnd_outdoor\rnd_darkwind5, ambient\rnd_outdoor\rnd_dark, ambient\rnd_outdoor\rnd_dark1, ambient\rnd_outdoor\rnd_dark2, ambient\rnd_outdoor\rnd_dark3, ambient\rnd_outdoor\rnd_dark4, ambient\rnd_outdoor\rnd_dark5, ambient\rnd_outdoor\rnd_rock1, ambient\rnd_outdoor\rnd_rock2, ambient\rnd_outdoor\rnd_rock3, ambient\rnd_outdoor\rnd_rock4, ambient\rnd_outdoor\rnd_drone2, ambient\rnd_outdoor\rnd_drone1, ambient\rnd_outdoor\rnd_drone2
  
 [swampwind_1]
-        max_distance                     = 60.000000
+        max_distance                     = 560.000000
         min_distance                     = 40.000000
         period0                          = 1000
         period1                          = 20000
         period2                          = 10000
         period3                          = 20000
-        sounds                           = ambient\outdoors\swamp_wind_short_1, ambient\outdoors\swamp_wind_short_2
+        sounds                           = ambient\outdoors\swamp_wind_short_1, ambient\outdoors\swamp_wind_short_2, ambient\outdoors\swamp_creature1_1, ambient\outdoors\swamp_creature1_2, ambient\outdoors\swamp_creature1_3, ambient\outdoors\swamp_creature1_4, ambient\outdoors\swamp_creature2_1, ambient\outdoors\swamp_creature2_2, ambient\outdoors\swamp_creature2_3, ambient\outdoors\swamp_creature2_4, ambient\outdoors\swamp_creature2_5, ambient\outdoors\swamp_creature3_1, ambient\outdoors\swamp_creature3_2, ambient\outdoors\swamp_creature3_3, ambient\outdoors\swamp_footsteps_1, ambient\outdoors\swamp_footsteps_2, ambient\outdoors\swamp_footsteps_3, ambient\outdoors\swamp_footsteps_4, ambient\outdoors\wind, ambient\outdoors\wind1, ambient\outdoors\wind2, ambient\outdoors\wind3, ambient\outdoors\wind4, ambient\outdoors\wind5, ambient\outdoors\wind6,  ambient\outdoors\wind7, ambient\outdoors\wind8, ambient\outdoors\wind9, ambient\outdoors\wind10, ambient\outdoors\wind11, ambient\outdoors\wind12, ambient\outdoors\wind13, ambient\outdoors\wind14
 
 [ugnd_breath]
         max_distance                     = 30.000000
@@ -312,18 +359,10 @@
         period3                          = 30000
         sounds                           = ambient\underground\rnd_metal1, ambient\underground\rnd_metal2, ambient\underground\rnd_metal3
  
-[ugnd_bkg_1]
-        max_distance                     = 31.000000
-        min_distance                     = 30.000000
-        period0                          = 0
-        period1                          = 0
-        period2                          = 1
-        period3                          = 1
-        sounds                           = ambient\background\underground_bkg_1
 
 [wind_bkg_1]
-        max_distance                     = 31.000000
-        min_distance                     = 30.000000
+        max_distance                     = 51.000000
+        min_distance                     = 50.000000
         period0                          = 0
         period1                          = 0
         period2                          = 0
@@ -338,4 +377,3 @@
         period2                          = 30000
         period3                          = 60000
         sounds                           = ambient\x18\x18_noise_1, ambient\x18\x18_noise_2, ambient\x18\x18_hit_1, ambient\x18\x18_hit_2, ambient\x18\x18_hit_3, ambient\x18\x18_hit_4, ambient\x18\x18_hit_5, ambient\x18\x18_hit_6
- 

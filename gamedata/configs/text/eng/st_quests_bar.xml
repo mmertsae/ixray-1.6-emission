@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<!-- FIND ARTIFACT FOR BARMAN TASK -->
+	<string id="bar_visitors_barman_stalker_trader_task_1_name">
+		<text>Find the %s Artifact for Barkeep</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_1_text">
+		<text>Barkeep wants you to find the %s artifact for him.</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_1_about">
+		<text>Stalker, I want you to get something for me; an artifact, to be precise. Would you like to help me out?</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_1_fetch_about">
+		<text>%c[ui_8]I'm looking for the %c[ui_orange]%s%c[ui_8] artifact. If you find one, bring it back to me, and I will pay you well.</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_1_fetch_finish">
+		<text>Great job, stalker. Here's what I promised.</text>
+	</string>
+
+	<!-- ASSASSINATE MERC OR MILITARY FOR BARMAN TASK -->
+	<string id="bar_visitors_barman_stalker_trader_task_2_name">
+		<text>Kill the Bounty Hunter for Barkeep</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_2_text">
+		<text>Barkeep wants a stalker gone.</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_2_about">
+		<text>%c[ui_8]A good stalker got into trouble. A bounty has been put on his head, and now he's afraid to even stick his nose outside the Bar. I need someone who can convince the bounty hunter to leave the guy alone, if you know what I mean. It might not be easy, but I promise to pay well. Will you take it?</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_2_finish">
+		<text>Excellent work. Here is your reward.</text>
+	</string>
+
+	<!-- HEAD HUNTING FOR BARMAN TASK -->
+	<string id="bar_visitors_barman_stalker_trader_task_3_name">
+		<text>Kill Scum for Barkeep</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_3_text">
+		<text>Collect %s from killed enemies for Barkeep.</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_3_about">
+		<text>Deal with the punks of the group that terrorizes the local stalkers and bring back their patches as proof.</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_3_fetch_about">
+		<text>%c[ui_8]The local stalkers are having a lot of trouble with bandit gangs and groups of mercenaries in the areas surrounding the Bar - they're robbing and killing my clients. And that, as you can understand, is bad for business, for my business. I offer a reward if you help reduce the number of these scum. %c[ui_orange]%s%c[ui_8] from the bodies will serve as proof of a job well done.</text>
+	</string>
+	<string id="bar_visitors_barman_stalker_trader_task_3_fetch_finish">
+		<text>Well done, stalker! One less gang of bandits.</text>
+	</string>
+
+	<!-- ASSAULT FREEDOM OR MONOLITH TERRITORY FOR DUTY LEADER TASK -->
+	<string id="bar_dolg_leader_task_1_name">
+		<text>Capture the Territory for Voronin</text>
+	</string>
+	<string id="bar_dolg_leader_task_1_text">
+		<text>You have been tasked to capture the enemy camp and report back to General Voronin after the job is done.</text>
+	</string>
+	<string id="bar_dolg_leader_task_1_about">
+		<text>%c[ui_8]Anarchists and fanatics have become more active lately and are increasingly taking over camps that matter to us. One of these camps needs to be brought under our control. The mission won't be easy. If you're ready, I'll mark the coordinates on your map.</text>
+	</string>
+	<string id="bar_dolg_leader_task_1_finish">
+		<text>The task is done? Good job.</text>
+	</string>
+
+	<!-- ASSAULT BANDIT OR MERC TERRITORY FOR DUTY LEADER TASK -->
+	<string id="bar_dolg_leader_task_2_name">
+		<text>Eliminate the Camp for Voronin</text>
+	</string>
+	<string id="bar_dolg_leader_task_2_text">
+		<text>You have been tasked to eliminate the enemy and report back to General Voronin after the job is done.</text>
+	</string>
+	<string id="bar_dolg_leader_task_2_about">
+		<text>%c[ui_8]The patrols spotted an enemy buildup at the outskirts of our base - and that's something we can't afford. The task is to eliminate all hostile forces and report back when it's done.</text>
+	</string>
+	<string id="bar_dolg_leader_task_2_finish">
+		<text>The job is done? Here is your reward.</text>
+	</string>
+
+	<!-- HEAD HUNTING FOR DUTY LEADER TASK -->
+	<string id="bar_dolg_leader_task_3_name">
+		<text>Long-Standing Feud</text>
+	</string>
+	<string id="bar_dolg_leader_task_3_text">
+		<text>Collect %s from killed Freedomers for Voronin.</text>
+	</string>
+	<string id="bar_dolg_leader_task_3_about">
+		<text>Kill several Freedom stalkers and bring their patches as proof.</text>
+	</string>
+	<string id="bar_dolg_leader_task_3_fetch_about">
+		<text>%c[ui_8]I pay for the heads of our old enemies. %c[ui_orange]%s%c[ui_8] will serve as proof of the duty fulfilled.</text>
+	</string>
+	<string id="bar_dolg_leader_task_3_fetch_finish">
+		<text>Good job! Here is your payment.</text>
+	</string>
+
+	<!-- GET ITEM FROM STASH FOR DUTY LEADER TASK -->
+	<string id="bar_dolg_leader_task_4_name">
+		<text>Retrieve the USB Stick and Deliver it to Voronin</text>
+	</string>
+	<string id="bar_dolg_leader_task_4_text">
+		<text>Go to the specified location, retrieve the USB stick from the stash, and deliver it to Voronin.</text>
+	</string>
+	<string id="bar_dolg_leader_task_4_about">
+		<text>%c[ui_8]One of our fighters has infiltrated the anarchists' base to gather intelligence. The agent is forced to act with extreme caution, avoiding unnecessary contact with our people and leaving information in special drop points. I have the coordinates of a stash where you need to retrieve a flash drive with the data. Will you take the job?</text>
+	</string>
+	<string id="bar_dolg_leader_task_4_finish">
+		<text>Excellent, you did well. Here's your reward.</text>
+	</string>
+
+	<!-- ASSASSINATE BANDIT FOR DUTY TRADER TASK -->
+	<string id="bar_dolg_general_petrenko_stalker_task_1_name">
+		<text>Assassinate a Bandit for Petrenko</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_1_text">
+		<text>Colonel Petrenko has ordered you to find and eliminate one of the Bandits.</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_1_about">
+		<text>%c[ui_8]I have a list of criminals that need to be...taken care of. VIP, informants or just plain scum. Extract information if you can, otherwise kill-on-sight.</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_1_finish">
+		<text>Great! You do us proud. Here is what I promised.</text>
+	</string>
+
+	<!-- ASSASSINATE FREEDOM FOR DUTY TRADER TASK -->
+	<string id="bar_dolg_general_petrenko_stalker_task_2_name">
+		<text>Assassinate a Freedomer for Petrenko</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_2_text">
+		<text>Colonel Petrenko has ordered you to find and eliminate one of the Freedomers.</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_2_about">
+		<text>%c[ui_8]There are some high-ranking Freedom members and squad leaders who are too "curious" and should be taught a lesson.</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_2_finish">
+		<text>Great! Here is your reward.</text>
+	</string>
+
+	<!-- HUNT MUTANTS FOR DUTY TRADER TASK -->
+	<string id="bar_dolg_general_petrenko_stalker_task_3_name">
+		<text>Eliminate Mutant Threat for Petrenko</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_3_text">
+		<text>Mutants have been spotted near this location, making the area dangerous. You have been tasked to eliminate the mutant threat within the area. Report back after the job is done.</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_3_about">
+		<text>%c[ui_8]Are you an avid hunter? We've been looking for someone to clear out mutants in areas that our faction frequents. Would you like the job?</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_3_finish">
+		<text>Fantastic! Here is your payment.</text>
+	</string>
+
+	<!-- FIND MUTANT PARTS FOR DUTY TRADER TASK -->
+	<string id="bar_dolg_general_petrenko_stalker_task_4_name">
+		<text>Collect %s for Petrenko</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_4_text">
+		<text>Petrenko says he will pay well if I can bring him %s.</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_4_about">
+		<text>I have a bounty out on a mutant. Are you interested?</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_4_fetch_about">
+		<text>%c[ui_8]We are always hunting for dangerous mutants in the Zone. Kill one of those and bring me its %c[ui_orange]%s%c[ui_8] and I will pay you well, stalker.</text>
+	</string>
+	<string id="bar_dolg_general_petrenko_stalker_task_4_fetch_finish">
+		<text>Ah, another threat eliminated. Well done, stalker.</text>
+	</string>
+
+	<!-- FIND LEVEL 1 TOOLKIT FOR DUTY MECHANIC TASK -->
+	<string id="bar_visitors_stalker_mechanic_task_1_name">
+		<text>Find %s for Mangun</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_1_text">
+		<text>%s are required by Mangun to install basic equipment upgrades. You should bring them back to him if you find any.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_1_about">
+		<text>I can really use a good set of tools, stalker...and maybe some money. If you are interested in helping me out, I will tell you what I am looking for.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_1_fetch_about">
+		<text>%c[ui_8]I need a set of %c[ui_orange]%s%c[ui_8]. It should contain what I need. If you can bring some back for me, I will be grateful, I will even offer you a discount from here on out.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_1_fetch_finish">
+		<text>Cool dude...here is a little payment for what you did. I'll also give you a good discount!</text>
+	</string>
+
+	<!-- FIND LEVEL 2 TOOLKIT FOR DUTY MECHANIC TASK -->
+	<string id="bar_visitors_stalker_mechanic_task_2_name">
+		<text>Find %s for Mangun</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_2_text">
+		<text>%s are required by Mangun to install advanced equipment upgrades. You should bring them back to him if you find any.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_2_about">
+		<text>Hey, dude, if you happen to find some more advanced tools I will give you a discount. Will you keep a lookout for me?</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_2_fetch_about">
+		<text>%c[ui_8]I need a set of %c[ui_orange]%s%c[ui_8]. It should contain what I need. If you can bring some back for me, I will be grateful, I will even offer you a discount from here on out.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_2_fetch_finish">
+		<text>Great...GREAT! Now maybe I can make some damn money. I'm gonna be BIG time, stalker...if I can just get my act together. Here is the payment, as usual, and I will offer you a discount as well.</text>
+	</string>
+
+	<!-- FIND LEVEL 3 TOOLKIT FOR DUTY MECHANIC TASK -->
+	<string id="bar_visitors_stalker_mechanic_task_3_name">
+		<text>Find %s for Mangun</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_3_text">
+		<text>%s are required by Mangun to install expert equipment upgrades. You should bring them back to him if you find any.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_3_about">
+		<text>Hey, dude, if you happen to find some more advanced tools I will give you a discount. Will you keep a lookout for me?</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_3_fetch_about">
+		<text>%c[ui_8]I need a set of %c[ui_orange]%s%c[ui_8]. It should contain what I need. If you can bring some back for me, I will be grateful, I will even offer you a discount from here on out.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_3_fetch_finish">
+		<text>Great...GREAT! Now maybe I can make some damn money. I'm gonna be BIG time, stalker...if I can just get my act together. Here is the payment, as usual, and I will offer you a discount as well.</text>
+	</string>
+
+	<!-- FIND WEAPON FOR DUTY MECHANIC TASK -->
+	<string id="bar_visitors_stalker_mechanic_task_4_name">
+		<text>Find a %s for Mangun</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_4_text">
+		<text>Mangun asked for a %s. It needs to be in good condition.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_4_about">
+		<text>I need a certain gun. If you are interested in the job, I will give you more details. What do you say?</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_4_fetch_about">
+		<text>%c[ui_8]For weapon modifications, I need good condition pistols and rifles. Right now I am looking for a %c[ui_orange]%s%c[ui_8]. If you find one - bring it to me! To improve the weapon's condition, use a %c[ui_orange]Gunsmith kit%c[ui_8] or ask for my help, but it won't be free.</text>
+	</string>
+	<string id="bar_visitors_stalker_mechanic_task_4_fetch_finish">
+		<text>Great! Exactly what I need.</text>
+	</string>
+
+</string_table>

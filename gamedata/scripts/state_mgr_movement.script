@@ -1,22 +1,14 @@
-function printf()
-end
 
---' РџР•Р Р•РњР•Р©Р•РќРР•
---' РјС‹ СѓР¶Рµ РЅР°С…РѕРґРёРјСЃСЏ РІ РЅРµРѕР±С…РѕРґРёРјРѕРј СЃРѕСЃС‚РѕСЏРЅРёРё?
+--' ПЕРЕМЕЩЕНИЕ
+--' мы уже находимся в необходимом состоянии?
 class "eva_state_mgr_movement" (property_evaluator)
 function eva_state_mgr_movement:__init(name, st) super (nil, name)
 	self.st = st
 end
 function eva_state_mgr_movement:evaluate()
---	printf("MOVE: %s",utils.to_str((state_lib.states[self.st.target_state].movement == nil) or
---		   (state_lib.states[self.st.target_state].movement == self.object:target_movement_type())))
---	printf("MOVE: %s",utils.to_str(self.object:target_movement_type()))
-		   
-	return (state_lib.states[self.st.target_state].movement == nil) or
-		   (state_lib.states[self.st.target_state].movement == self.object:target_movement_type())
---		   (state_lib.states[self.st.target_state].movement == self.object:movement_type())		   
+	return state_lib.states[self.st.target_state].movement == nil or state_lib.states[self.st.target_state].movement == self.object:target_movement_type() and not self.object:is_body_turning()
 end
---' РЅСѓР¶РЅРѕ Р»Рё РЅР°Рј РёРґС‚Рё
+--' нужно ли нам идти
 class "eva_state_mgr_movement_walk" (property_evaluator)
 function eva_state_mgr_movement_walk:__init(name, st) super (nil, name)
 	self.st = st
@@ -24,7 +16,7 @@ end
 function eva_state_mgr_movement_walk:evaluate()
 	return state_lib.states[self.st.target_state].movement == move.walk
 end
---' РЅСѓР¶РЅРѕ Р»Рё РЅР°Рј Р±РµР¶Р°С‚СЊ
+--' нужно ли нам бежать
 class "eva_state_mgr_movement_run" (property_evaluator)
 function eva_state_mgr_movement_run:__init(name, st) super (nil, name)
 	self.st = st
@@ -32,7 +24,7 @@ end
 function eva_state_mgr_movement_run:evaluate()
 	return state_lib.states[self.st.target_state].movement == move.run
 end
---' РЅСѓР¶РЅРѕ Р»Рё РЅР°Рј СЃС‚РѕСЏС‚СЊ
+--' нужно ли нам стоять
 class "eva_state_mgr_movement_stand" (property_evaluator)
 function eva_state_mgr_movement_stand:__init(name, st) super (nil, name)
 	self.st = st
@@ -40,7 +32,7 @@ end
 function eva_state_mgr_movement_stand:evaluate()
 	return state_lib.states[self.st.target_state].movement == move.stand
 end
---' СЃС‚РѕРёРј Р»Рё РјС‹
+--' стоим ли мы
 class "eva_state_mgr_movement_stand_now" (property_evaluator)
 function eva_state_mgr_movement_stand_now:__init(name, st) super (nil, name)
 	self.st = st
@@ -51,13 +43,13 @@ function eva_state_mgr_movement_stand_now:evaluate()
 end
 
 
---' Р’РєР»СЋС‡Р°РµРј С…РѕРґСЊР±Сѓ
+--' Включаем ходьбу
 class "act_state_mgr_movement_walk" (action_base)
 function act_state_mgr_movement_walk:__init(name, st) super (nil, name)
 	self.st = st
 end
 function act_state_mgr_movement_walk:initialize()
-	
+
 	action_base.initialize(self)
 	--printf("MOVEMENT TYPE IS --- %s setting MOVEMENT TYPE --- WALK", tostring(self.object:movement_type()))
 	self.object:set_movement_type(move.walk)
@@ -71,7 +63,7 @@ end
 function act_state_mgr_movement_walk:finalize()
 	action_base.finalize(self)
 end
---' Р’РєР»СЋС‡Р°РµРј Р±РµРі
+--' Включаем бег
 class "act_state_mgr_movement_run" (action_base)
 function act_state_mgr_movement_run:__init(name, st) super (nil, name)
 	self.st = st
@@ -90,7 +82,7 @@ end
 function act_state_mgr_movement_run:finalize()
 	action_base.finalize(self)
 end
---' Р’РєР»СЋС‡Р°РµРј СЃС‚РѕСЏРЅРёРµ РЅР° РјРµСЃС‚Рµ
+--' Включаем стояние на месте
 class "act_state_mgr_movement_stand" (action_base)
 function act_state_mgr_movement_stand:__init(name, st) super (nil, name)
 	self.st = st
@@ -123,14 +115,14 @@ function act_state_mgr_movement_stand_turn:__init(name, st) super (nil, name)
 	self.st = st
 end
 function act_state_mgr_movement_stand_turn:initialize()
-	
+
 	action_base.initialize(self)
-	
+
 	state_mgr_direction.turn(self.object, self.st)
-	--printf("MOVEMENT TYPE IS --- %s setting MOVEMENT TYPE --- stand", tostring(self.object:movement_type()))	
+	--printf("MOVEMENT TYPE IS --- %s setting MOVEMENT TYPE --- stand", tostring(self.object:movement_type()))
 	self.object:set_movement_type(move.stand)
-	
-	
+
+
 end
 
 function act_state_mgr_movement_stand_turn:execute()
@@ -152,7 +144,7 @@ function act_state_mgr_movement_stand_search:initialize()
 	action_base.initialize(self)
 	--printf("MOVEMENT TYPE IS --- %s setting MOVEMENT TYPE --- stand", tostring(self.object:movement_type()))
 	self.object:set_movement_type(move.stand)
-	printf("SET_SIGHT!!!act_state_mgr_movement_stand_search:initialize()")
+	--printf("SET_SIGHT!!!act_state_mgr_movement_stand_search:initialize()")
 	self.object:set_sight(state_mgr_direction.look_position_type(self.object, self.st), nil, 0)
 
 end
@@ -177,7 +169,7 @@ function act_state_mgr_movement_walk_turn:initialize()
 	--'self.object:movement_enabled(true)
 	--printf("MOVEMENT TYPE IS --- %s setting MOVEMENT TYPE --- WALK", tostring(self.object:movement_type()))
 	state_mgr_direction.turn(self.object, self.st)
- 
+
 end
 function act_state_mgr_movement_walk_turn:execute()
 	action_base.execute(self)
@@ -200,9 +192,9 @@ function act_state_mgr_movement_walk_search:initialize()
 --	printf("ENABLING MOVEMENT !!!!!")
 	--'self.object:movement_enabled(true)
 	--printf("MOVEMENT TYPE IS --- %s setting MOVEMENT TYPE --- WALK", tostring(self.object:movement_type()))
-	printf("SET_SIGHT!!!act_state_mgr_movement_walk_search:initialize()")
+	--printf("SET_SIGHT!!!act_state_mgr_movement_walk_search:initialize()")
 	self.object:set_sight(state_mgr_direction.look_position_type(self.object, self.st), nil, 0)
-	
+	--callstack()
 end
 function act_state_mgr_movement_walk_search:execute()
 	action_base.execute(self)
@@ -226,7 +218,7 @@ function act_state_mgr_movement_run_turn:initialize()
 	--'self.object:movement_enabled(true)
 	--printf("MOVEMENT TYPE IS --- %s setting MOVEMENT TYPE --- RUN", tostring(self.object:movement_type()))
 	state_mgr_direction.turn(self.object, self.st)
- 
+
 end
 function act_state_mgr_movement_run_turn:execute()
 	action_base.execute(self)
@@ -249,9 +241,9 @@ function act_state_mgr_movement_run_search:initialize()
 --	printf("ENABLING MOVEMENT !!!!!")
 	--'self.object:movement_enabled(true)
 	--printf("MOVEMENT TYPE IS --- %s setting MOVEMENT TYPE --- RUN", tostring(self.object:movement_type()))
-	printf("SET_SIGHT!!!act_state_mgr_movement_run_search:initialize()")
+	--printf("SET_SIGHT!!!act_state_mgr_movement_run_search:initialize()")
 	self.object:set_sight(state_mgr_direction.look_position_type(self.object, self.st), nil, 0)
-	
+
 end
 function act_state_mgr_movement_run_search:execute()
 	action_base.execute(self)

@@ -26,9 +26,11 @@ function opt_gameplay:InitControls(x, y, xml, handler)
 	end
 	handler:addComboBox(self, true, "ui_mm_lang", "language", 4, false, system_depends.sdNothing)
 	handler:addComboBox(self, true, "st_quicksaves_count", "g_quicksaves_count", 4, false, system_depends.sdNothing)
-	handler:addTrack(self, true, "ui_mm_fov", "fov", 0.5, false, "float", true, system_depends.sdNothing)
-
+	
 	handler:lineFrame(self, true, "st_gameplay_settings")
+	handler:addTrack(self, true, "iwp_opt_fov", "fov", 0.5, false, "float", true, system_depends.sdNothing)
+	handler:addTrack(self, true, "iwp_opt_hud_fov", "hud_fov", 0.5, false, "float", true, system_depends.sdNothing)
+	handler:addTrack(self, true, "iwp_opt_ads_fov", "ads_fov", 0.5, false, "float", true, system_depends.sdNothing)
 
 	handler:addTrack(self, true, "ui_mm_bobbing_factor", "g_bobbing_factor", 0.1, false, "float", true, system_depends.sdNothing, nil, 10)
 	handler:addCheck(self, true, "ui_mm_hit_slowmo", "g_hit_slowmo", system_depends.sdNothing)
@@ -39,12 +41,18 @@ function opt_gameplay:InitControls(x, y, xml, handler)
 	handler:addCheck(self, true, "ui_mm_show_weapon", "hud_weapon", system_depends.sdNothing)
 	handler:addCheck(self, true, "ui_mm_crouch_toggle", "g_crouch_toggle", system_depends.sdNothing)
 	handler:addCheck(self, true, "ui_mm_simplified_pickup", "cl_cod_pickup_mode", system_depends.sdNothing)
-	handler:addCheck(self, true, "st_autosaves_enabled", "g_autosaves_enabled", system_depends.sdNothing)
-	handler:addTrack(self, true, "st_autosaves_interval", "g_autosaves_interval", 1, false, "int", true, system_depends.sdNothing, nil)
+
+	handler:addCheck(self, true, "ui_mm_show_tracers", "g_use_tracers", system_depends.sdNothing)
+	handler:addComboBox(self, true, "ui_mm_dead_body_collision", "g_dead_body_collision", 3, false, system_depends.sdNothing)
+	handler:addCheck(self, true, "ui_mm_wallmarks", "xrGame_wallmarks", system_depends.sdNothing)
+	handler:addCheck(self, true, "ui_mm_suppression", "g_suppression_toggle", system_depends.sdNothing)
+	handler:addCheck(self, true, "ui_mm_hold_breath", "g_breath_toggle", system_depends.sdNothing)
 
 	handler:lineFrame(self, true, "st_ui_settings")
 
 	handler:addCheck(self, true, "ui_mm_show_crosshair", "hud_crosshair", system_depends.sdNothing)
+	handler:addComboBox(self, true, "ui_mm_mode_crosshair", "mode_crosshair", 3, false, system_depends.sdNothing)
+	handler:addComboBox(self, true, "ui_mm_type_crosshair", "type_crosshair", 4, false, system_depends.sdNothing)
 	handler:addCheck(self, true, "ui_mm_dyn_crosshair", "cl_dynamiccrosshair", system_depends.sdNothing)
 	handler:addCheck(self, true, "ui_mm_crosshair_distance", "hud_crosshair_dist", system_depends.sdNothing)
 	handler:addCheck(self, true, "ui_mm_tips", "hud_info", system_depends.sdNothing)

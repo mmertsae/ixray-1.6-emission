@@ -1,0 +1,66 @@
+function on_game_start()
+    RegisterScriptCallback("on_key_press", on_key_press)
+end
+
+local kick_timer = nil
+local kick_duration = 500
+local kick_button = DIK_keys.DIK_F
+
+function on_key_press(key)
+	local bind = dik_to_bind(key)
+	if (bind == key_bindings.kCUSTOM4 or key == kick_button) then
+		if kick_timer and time_global() - kick_timer < kick_duration then
+			return
+		end
+        local target = level.get_target_obj()
+        if target then
+            use_kick(target, db.actor)
+			kick_timer = time_global()
+        end
+    end
+end
+
+function use_kick(obj, who)
+	if not IsMonster(obj) or db.actor.power < 0.14 then
+		return
+	end
+	local cls = obj:clsid()
+	local looted = utils.se_obj_load_var(obj:id(),obj:name(),"looted")
+	local power_hit = (math.random(30,50)/100)
+	local impulse_kick = 200
+	local power_kick = (math.random(25,30)/100)
+	if not looted and not obj:alive() or obj:position():distance_to(db.actor:position()) > 1.85 then
+		return
+	end	
+	if (cls == clsid.tushkano_s or cls == clsid.rat_s or cls == clsid.dog_s or cls == clsid.cat_s or cls == clsid.pseudodog_s) then
+		if (cls == clsid.tushkano_s or cls == clsid.rat_s) and obj:alive() then
+			obj:kill(who)
+		end
+		if check_exo_sect() then
+			power_hit = (math.random(60,80)/100)
+			impulse_kick = 500
+			power_kick = (math.random(15,20)/100)
+		end
+		if (cls == clsid.tushkano_s or cls == clsid.rat_s) then
+			impulse_kick = 1200
+			if check_exo_sect() then
+				impulse_kick = 2000
+			end
+		end
+		local pos = who:position()
+		local h = hit()
+		h.power = power_hit
+		h.direction = obj:position():sub(vector():set(pos.x,pos.y+0.3,pos.z))
+		h.bone = "bip01_spine"
+		h.draftsman = who
+		h.impulse = impulse_kick
+		h.type = hit.wound
+		-- printf("power_hit:" .. tostring(h.power))
+		-- printf("impulse_kick:" .. tostring(h.impulse))
+		obj:hit(h)
+		level.add_cam_effector("camera_effects\\weapon\\b725_shoot.anm", math.random(3000, 5000), false, "")
+		play_cache_sounds("monsters\\leg_hit_", 1, 5)
+		db.actor.power = -power_kick
+		-- printf("power_kick:" .. tostring(power_kick))
+	end
+end

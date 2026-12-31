@@ -1,0 +1,374 @@
+--=============================================================
+--
+-- FUNCTIONS FOR DIALOGS ON ESCAPE (CORDON) MAP
+--	CoC 1.3.11
+--
+--	Modified by: DoctorX
+--	Last revised: March 18, 2016
+--
+--=============================================================
+local tm = task_manager.get_task_manager()
+local task_info = tm.task_info
+-- ------------------------------------------------------------------------------------------------
+-- FANATIC-
+
+
+function esc_2_12_stalker_fanat_about_quest(a,b)
+	local npc = dialogs.who_is_npc(a,b)
+	if (npc:has_info("npcx_is_companion") == true) then
+		return false
+	end
+
+	return xr_conditions.has_task_not_completed(nil,nil,{"esc_m_trader_task_1"})
+end
+
+
+function actor_dont_has_esc_m_trader_task_2(a,b)
+	return not xr_conditions.has_task_not_completed(nil,nil,{"esc_m_trader_task_1"})
+end
+
+
+function actor_has_esc_m_trader_task_2(a,b)
+	return xr_conditions.has_task_not_completed(nil,nil,{"esc_m_trader_task_1"})
+end
+
+
+function set_esc_2_12_stalker_fanat_as_companion(a,b)
+	local npc = dialogs.who_is_npc(a,b)
+	local squad = get_object_squad(npc)
+	if not (squad) then
+		return
+	end
+	axr_companions.companion_squads[squad.id] = squad
+	for k in squad:squad_members() do
+		local npc = k.id and (db.storage[k.id] and db.storage[k.id].object or level.object_by_id(k.id))
+		if (npc) then
+			utils.se_obj_save_var(k.id,k.object:name(),"companion",true)
+			utils.se_obj_save_var(k.id,k.object:name(),"companion_cannot_dismiss",true)
+			utils.se_obj_save_var(k.id,k.object:name(),"companion_cannot_teleport",true)
+			axr_companions.setup_companion_logic(npc,db.storage[k.id],false,true)
+		end
+	end
+end
+
+
+-- ------------------------------------------------------------------------------------------------
+-- NIMBLE-
+
+
+function actor_has_mar_base_owl_stalker_trader_task_1_pda(a,b)
+	return db.actor:object("mar_base_owl_stalker_trader_task_1_pda") ~= nil or false
+end
+
+
+function actor_dont_has_mar_base_owl_stalker_trader_task_1_pda(a,b)
+	return db.actor:object("mar_base_owl_stalker_trader_task_1_pda") == nil or false
+end
+
+
+function mar_base_owl_stalker_trader_task_1_give_reward(a,b)
+	--esc_2_12_stalker_nimble_mar_base_owl_stalker_trader_task_1
+	local itm = db.actor:object("mar_base_owl_stalker_trader_task_1_pda")
+	local npc = dialogs.who_is_npc(a,b)
+	dialogs.relocate_item_section(npc, "mar_base_owl_stalker_trader_task_1_pda", "out", 1)
+	if (itm) then
+		local sim = alife()
+		local se_itm = sim:object(itm:id())
+		sim:release(se_itm, true)
+	end
+	dialogs.relocate_money_to_actor(a,b,7500)
+	task_manager.get_task_manager():set_task_completed("mar_base_owl_stalker_trader_task_1")
+	xr_effects.inc_faction_goodwill_to_actor(db.actor, nil, {"csky", 50})
+	xr_effects.inc_faction_goodwill_to_actor(db.actor, nil, {"stalker", 50})
+end
+
+
+------------------------------------------------------------------------------
+nimble_trade_instead = false
+esc_2_12_buy_item_table = nil
+item_count_by_category = nil
+esc_2_12_costs_table = nil
+local nimble_max_items = 0
+function init_nimble_tables()
+	if (esc_2_12_buy_item_table) then 
+		return
+	end
+	
+	esc_2_12_costs_table = {}
+	item_count_by_category = {}
+	esc_2_12_buy_item_table = {}
+	
+	local ini = ini_file("plugins\\nimble_orders.ltx")
+	nimble_trade_instead = ini:r_bool_ex("settings","nimble_trade_instead",false)
+	nimble_max_items = ini:r_float_ex("settings","item_count") or 0
+	for i=1,nimble_max_items do 
+		item_count_by_category[i] = ini:r_float_ex("item_count","category_"..i) or 1
+		local str = ini:r_string_ex("costs_table","category_"..i) or "700, 1400, 2800"
+		local t = parse_names(str)
+		
+		esc_2_12_costs_table[i] = {}
+		esc_2_12_costs_table[i].prepay_agreed = tonumber(t[1]) or 700 
+		esc_2_12_costs_table[i].prepay_refused = tonumber(t[2]) or 1400 
+		esc_2_12_costs_table[i].cost = tonumber(t[3]) or 2800
+		
+		esc_2_12_buy_item_table[i] = {}
+		
+		local sec = "buy_item_table_"..i
+		local count = ini:line_count(sec)
+		t = empty_table(t)
+		for n=1,count do 
+			local value = ini:r_string_ex(sec,"item"..n)
+			if (value) then
+				local item_list = value ~= "" and alun_utils.str_explode(value,",") or {}
+				table.insert(t,{item=item_list})
+			end
+		end
+		
+		esc_2_12_buy_item_table[i] = t
+	end
+	--alun_utils.print_table(esc_2_12_buy_item_table,"nimble")
+end 
+
+function nimble_can_trade(a,b)
+	init_nimble_tables()
+	return nimble_trade_instead == true
+end 
+
+function nimble_cant_trade(a,b)
+	return not nimble_can_trade()
+end 
+
+function esc_2_12_randomize_item(first_speaker, second_speaker)
+	init_nimble_tables()
+	for i = 1,nimble_max_items do
+		if has_alife_info("esc_2_12_processing_category_"..tostring(i)) then
+			local esc_2_12_available_items_table = {}
+			for j = 1, item_count_by_category[i] do
+				if not has_alife_info("esc_2_12_done_item_"..tostring(i).."_"..tostring(j)) then
+					table.insert(esc_2_12_available_items_table, j)
+				end
+			end
+			give_info("esc_2_12_ordered_item_"..tostring(i).."_"..tostring(esc_2_12_available_items_table[math.random(1,#esc_2_12_available_items_table)]))
+		end
+	end
+end
+
+
+function esc_2_12_give_prepay(first_speaker, second_speaker)
+	init_nimble_tables()
+	for i = 1,nimble_max_items do
+		if has_alife_info("esc_2_12_processing_category_"..tostring(i))  then
+			if not has_alife_info("esc_2_12_order_refused") then
+				dialogs.relocate_money_from_actor(first_speaker, second_speaker, esc_2_12_costs_table[i].prepay_agreed)
+				return
+			end
+			dialogs.relocate_money_from_actor(first_speaker, second_speaker, esc_2_12_costs_table[i].prepay_refused)
+			return
+		end
+	end
+end
+
+
+function esc_2_12_has_prepay(first_speaker, second_speaker)
+	init_nimble_tables()
+	for i = 1,nimble_max_items do
+		if has_alife_info("esc_2_12_processing_category_"..tostring(i))  then
+			if not has_alife_info("esc_2_12_order_refused") then
+				return db.actor:money() >= esc_2_12_costs_table[i].prepay_agreed
+			end
+			return db.actor:money() >= esc_2_12_costs_table[i].prepay_refused
+		end
+	end
+end
+
+
+function esc_2_12_hasnt_prepay(first_speaker, second_speaker)
+	return not esc_2_12_has_prepay(first_speaker, second_speaker)
+end
+
+
+function esc_2_12_buy_item(first_speaker, second_speaker)
+	init_nimble_tables()
+	for i = 1,nimble_max_items do
+		if has_alife_info("esc_2_12_processing_category_"..tostring(i)) then
+			for j = 1,#esc_2_12_buy_item_table[i] do
+				if has_alife_info("esc_2_12_ordered_item_"..tostring(i).."_"..tostring(j)) then
+					for k,v in pairs(esc_2_12_buy_item_table[i][j].item) do
+						dialogs.relocate_item_section_to_actor(first_speaker, second_speaker,v)
+					end
+					dialogs.relocate_money_from_actor(first_speaker, second_speaker, esc_2_12_costs_table[i].cost)
+					disable_info("esc_2_12_processing_category_"..tostring(i))
+					disable_info("esc_2_12_ordered_item_"..tostring(i).."_"..tostring(j))
+					give_info("esc_2_12_done_item_"..tostring(i).."_"..tostring(j))
+					break
+				end
+			end
+			local category_finishing = true
+			for j = 1,#esc_2_12_buy_item_table[i] do
+				if not has_alife_info("esc_2_12_done_item_"..tostring(i).."_"..tostring(j)) then
+					category_finishing = false
+					break
+				end
+			end
+			if category_finishing == true then
+				give_info("esc_2_12_finishing_category_"..tostring(i))
+			end
+			return
+		end
+	end
+end
+
+
+function esc_2_12_refuse_item(first_speaker, second_speaker)
+	init_nimble_tables()
+	for i = 1,nimble_max_items do
+		if has_alife_info("esc_2_12_processing_category_"..tostring(i)) then
+			for j = 1,#esc_2_12_buy_item_table[i] do
+				if has_alife_info("esc_2_12_ordered_item_"..tostring(i).."_"..tostring(j)) then
+					disable_info("esc_2_12_processing_category_"..tostring(i))
+					disable_info("esc_2_12_ordered_item_"..tostring(i).."_"..tostring(j))
+					give_info("esc_2_12_done_item_"..tostring(i).."_"..tostring(j))
+					break
+				end
+			end
+			local category_finishing = true
+			for j = 1,#esc_2_12_buy_item_table[i] do
+				if not has_alife_info("esc_2_12_done_item_"..tostring(i).."_"..tostring(j)) then
+					category_finishing = false
+					break
+				end
+			end
+			if category_finishing == true then
+				give_info("esc_2_12_finishing_category_"..tostring(i))
+			end
+			return
+		end
+	end
+end
+
+function esc_2_12_has_item_cost(first_speaker, second_speaker)
+	init_nimble_tables()
+	for i = 1,nimble_max_items do
+		if has_alife_info("esc_2_12_processing_category_"..tostring(i)) then
+			return db.actor:money() >= esc_2_12_costs_table[i].cost
+		end
+	end
+	return false
+end
+
+function esc_2_12_hasnt_item_cost(first_speaker, second_speaker)
+	return not esc_2_12_has_item_cost(first_speaker, second_speaker)
+end
+
+--Получаем награду за квест "Топливный кризис"
+function give_reward_final_history_cryzis_fuel(a,b)
+	dialogs.relocate_item_section_to_actor(a,b, "wpn_bizon", 1)
+	dialogs.relocate_item_section_to_actor(a,b, "sil_pbs1", 1)
+	dialogs.relocate_item_section_to_actor(a,b, "ammo_9x18_pmm", 3)
+	dialogs.relocate_item_section_to_actor(a,b, "itm_outfit_toolkit", 1)
+	dialogs.relocate_item_section_to_actor(a,b, "medkit_army", 1)
+	dialogs.relocate_item_section_to_actor(a,b, "bandage_army", 2)
+	dialogs.relocate_item_section_to_actor(a,b, "antirad", 1)
+	dialogs.relocate_money_to_actor(a,b,7000)
+	game_relations.change_factions_community_num("stalker",db.actor:id(), 50)
+	if (task_info and task_info["esc_m_trader_task_unique"]) then
+		task_manager.get_task_manager():set_task_completed("esc_m_trader_task_unique")
+	end	
+end
+
+--Проверка на имущество канистр в количестве 3 штук
+function actor_has_canister_fuel(a,b)
+	local cnt = 0
+	local needed = 3
+
+	local function itr(actor, item)
+		if (item:section() == "canister_fuel") then
+			cnt = cnt + 1
+		end
+	end
+
+	db.actor:iterate_inventory(itr, db.actor)
+	-- log("total_cnt: " .. tostring(cnt))
+	return cnt >= needed
+end
+
+--Отдаём канистры
+function give_from_actor_canister_fuel(a,b)
+	dialogs.relocate_item_section_from_actor(a,b, "canister_fuel", 3)
+end
+
+----------------Канистры - ВПИШИ КООРДИНАТЫ!!!
+function spawn_kanisters(a,b)
+    local pos = vector()
+--Точка "Зал ожидания"
+	pos:set(105.25038909912,-0.58091855049133,-558.49963378906)
+	alife():create("canister_fuel",pos,496027,1121)
+
+--Точка "За трансформатором"
+	pos:set(100.80433654785,-0.88646936416626,-592.22698974609)
+	alife():create("canister_fuel",pos,488810,1121)
+
+--Точка "В курилке, около скамейки"
+	pos:set(127.0952835083,-0.99728798866272,-568.677734375)
+	alife():create("canister_fuel",pos,518285,1121)
+	task_manager.get_task_manager():give_task("esc_m_trader_task_unique")
+end 
+
+--Квест "Для ремонта - это база"
+
+--Спавним Набор инструментов
+function spawn_kit_mech(a,b)
+	local dev_based_instrument_positions =
+	{	
+	--Первая позиция
+	{ lid = 296502, gid = 446, pos = { -5.4921684265137,1.8887946605682,297.70837402344 } },
+
+	--Вторая позиция
+	{ lid = 298292, gid = 446, pos = { -2.8096809387207,0.86476439237595,296.66586303711 } },
+	
+	--Третья позиция
+	{ lid = 295579, gid = 446, pos = { -5.8436274528503,3.2565560340881,295.54449462891 } },
+	
+	--Четвёртая позиция
+	{ lid = 298290, gid = 446, pos = { -2.3238899707794,0.86865812540054,294.99377441406 } },
+	
+	--Пятая позиция
+	{ lid = 296502, gid = 446, pos = { -4.6982545852661,0.86916273832321,296.80389404297 } },
+	}
+	local selected_position = dev_based_instrument_positions[math.random(#dev_based_instrument_positions)]
+	alife():create("dev_based_instrument", vector():set(selected_position.pos[1], selected_position.pos[2], selected_position.pos[3]), selected_position.lid, selected_position.gid)
+    task_manager.get_task_manager():give_task("find_instruments_for_furgon")
+end 
+
+--Проверка на имущество набора
+function actor_has_kit_mech(a,b)
+	if db.actor:object("dev_based_instrument") ~= nil then 
+		return true 
+	end 
+	return false
+end
+
+function actor_dont_has_kit_mech(a,b)
+	if db.actor:object("dev_based_instrument") == nil then 
+		return true 
+	end 
+	return false
+end
+
+--Отдаём набор
+function give_from_actor_kit_mech(a,b)
+	dialogs.relocate_item_section_from_actor(a,b, "dev_based_instrument", 1)
+end
+
+--Получаем награду за квест "Для ремонта - это база"
+function give_reward_final_kit_mech(a,b)
+	dialogs.relocate_item_section_to_actor(a,b, "medkit", 2)
+	dialogs.relocate_item_section_to_actor(a,b, "bandage", 2)
+	dialogs.relocate_item_section_to_actor(a,b, "antirad", 3)
+	dialogs.relocate_item_section_to_actor(a,b, "helm_respirator_2", 1)
+	dialogs.relocate_money_to_actor(a,b,3000)
+	game_relations.change_factions_community_num("stalker",db.actor:id(), 50)
+	if (task_info and task_info["find_instruments_for_furgon"]) then
+		task_manager.get_task_manager():set_task_completed("find_instruments_for_furgon")
+	end	
+end

@@ -1,5 +1,5 @@
 function normal(shader, t_base, t_second, t_detail)
-  shader:begin("model_distort_inv", "base_lplanes")
+  shader:begin("model_distort_inv", "iwp_collimsight")
       :fog(false)
       :zb(true, false)
       :blend(true, blend.srcalpha, blend.one)

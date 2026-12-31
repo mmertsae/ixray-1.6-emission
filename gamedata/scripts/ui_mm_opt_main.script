@@ -95,6 +95,8 @@ function options_dialog:InitControls()
 	self.tab_input				= self.xml:InitTab("main_dialog:tab_input_type", self.dialog)
 	self:Register				(self.tab_input, "tab_input")
 
+	self.iwp_hint = self.xml:InitTextWnd("iwp_hint", self)
+	self.iwp_hint:Show(false)
 	self.message_box			= CUIMessageBoxEx()
 	self:Register				(self.message_box, "mb")
 
@@ -433,6 +435,79 @@ function options_dialog:OnGamepadKey(dik, gamepad_action)
 	return res
 end
 
+local option_hints = {
+	g_game_difficulty = "ui_hint_difficulty",
+	g_quicksaves_count = "ui_hint_quicksave_cnt",
+	g_important_save = "ui_hint_important_save",
+	hud_weapon = "ui_hint_show_weapon",
+	cl_cod_pickup_mode = "ui_hint_cop_pickup_mode",
+	g_use_tracers = "ui_hint_show_tracers",
+	xrGame_wallmarks = "ui_hint_wallmarks",
+	g_suppression_toggle = "ui_hint_suppression",
+	hud_crosshair = "ui_hint_show_crosshair",
+	cl_dynamiccrosshair = "ui_hint_dyn_crosshair",
+	hud_crosshair_dist = "ui_hint_crosshair_distance",
+	hud_info = "ui_hint_tips",
+	hud_draw = "ui_hint_hud_draw",
+	g_dead_body_collision = "iwp_hint_g_dead_body_collision",
+	g_breath_toggle = "iwp_hint_g_breath_toggle",
+	mode_crosshair = "iwp_hint_mode_crosshair",
+	type_crosshair = "iwp_hint_type_crosshair",
+	language = "iwp_hint_language",
+	fov = "iwp_hint_fov",
+	hud_fov = "iwp_hint_hud_fov",
+	ads_fov = "iwp_hint_ads_fov",
+	g_bobbing_factor = "iwp_hint_g_bobbing_factor",
+	g_hit_slowmo = "iwp_hint_g_hit_slowmo",
+	wpn_aim_toggle = "iwp_hint_wpn_aim_toggle",
+	g_crouch_toggle = "iwp_hint_g_crouch_toggle",
+	rs_fps_show = "iwp_hint_rs_fps_show",
+	hud_minimap = "iwp_hint_hud_minimap",
+	hud_hide_quick_slots = "iwp_hint_hud_hide_quick_slots",
+	g_3d_scopes = "iwp_hint_g_3d_scopes",
+	snd_volume_eff = "iwp_hint_snd_volume_eff",
+	snd_volume_shooting = "iwp_hint_snd_volume_shooting",
+	snd_volume_music = "iwp_hint_snd_volume_music",
+	snd_device = "iwp_hint_snd_device",
+	g_dynamic_music = "iwp_hint_g_dynamic_music",
+	snd_efx = "iwp_hint_snd_efx",
+	renderer = "iwp_hint_renderer",
+	_preset = "iwp_hint__preset",
+	vid_mode = "iwp_hint_vid_mode",
+	rs_v_sync = "iwp_hint_rs_v_sync",
+	rs_c_brightness = "iwp_hint_rs_c_brightness",
+	rs_c_contrast = "iwp_hint_rs_c_contrast",
+	rs_c_gamma = "iwp_hint_rs_c_gamma",
+	rs_fullscreen = "iwp_hint_rs_fullscreen",
+	r__detail_radius = "iwp_hint_r__detail_radius",
+	rs_vis_distance = "iwp_hint_rs_vis_distance",
+	r__geometry_lod = "iwp_hint_r__geometry_lod",
+	r_aa = "iwp_hint_r_aa",
+	r4_hud_shadows = "iwp_hint_r4_hud_shadows",
+	mouse_sens = "iwp_hint_mouse_sens",
+}
+
+function options_dialog:UpdateIwpHint(tab)
+	local key
+	if tab and tab.focusList and not main_menu.in_controller_mode() then
+		for _, row in ipairs(tab.focusList) do
+			local container = row[3]
+			if row[4] and container and container:IsShown() and container:IsCursorOverWindow() then
+				key = option_hints[row[4]]
+				break
+			end
+		end
+	end
+	if key ~= self.iwp_last_hint then
+		self.iwp_last_hint = key
+		local message = key and game.translate_string(key) or ""
+		-- Old IWP strings also list defaults that no longer apply to this profile.
+		local summary = string.match(message, "^[^\n]+") or ""
+		self.iwp_hint:SetText(summary)
+		self.iwp_hint:Show(key ~= nil and message ~= key and summary ~= "")
+	end
+end
+
 function options_dialog:Update()
 	CUIScriptWnd.Update(self)
 	
@@ -445,6 +520,8 @@ function options_dialog:Update()
 	self.dlg_video_adv.btn_simply:Show(not main_menu.in_controller_mode())
 		
 	local curTab = self:GetCurTabWnd()
+	self:UpdateIwpHint(curTab)
+	if not curTab or not curTab.focusList or not curTab.focusList[self.focusIndex] then return end
 	local elementCap = curTab.focusList[self.focusIndex][1]
 	if main_menu.in_controller_mode() then 
 		elementCap:SetTextColor(self.selection_text_color)
@@ -873,13 +950,13 @@ function options_dialog:OnElementGpadHold(element, right)
 	end
 end
 
-function options_dialog:addControl(wnd, cap, elem, crl)
+function options_dialog:addControl(wnd, cap, elem, crl, command)
 	if wnd:WindowName() ~= "dlg_video_adv" then
 		wnd.scroll_v:AddWindow(crl, true)
 		crl:SetAutoDelete(false)
 	end
 	if cap ~= nil and elem ~= nil then
-		table.insert(wnd.focusList, {cap, elem, crl} )
+		table.insert(wnd.focusList, {cap, elem, crl, command} )
 	end
 end
 	
@@ -931,7 +1008,7 @@ function options_dialog:addTrack(wnd, prec, text, command, step, invert, mode, s
 	end
 	temp:SetStep(step)
 	tempText:SetTextST(text)
-	self:addControl(wnd, tempText, temp, _st)
+	self:addControl(wnd, tempText, temp, _st, command)
 	return temp
 end
 
@@ -948,7 +1025,7 @@ function options_dialog:addCheck(wnd, prec, text, command, depend, reg_name)
 		self:Register(temp, reg_name)
 	end
 	tempText:SetTextST(text)
-	self:addControl(wnd, tempText, temp, _st)
+	self:addControl(wnd, tempText, temp, _st, command)
 	return temp
 end
 
@@ -967,7 +1044,7 @@ function options_dialog:addComboBox(wnd, prec, text, command, list_length, show_
 		self:Register(temp, reg_name)
 	end
 	tempText:SetTextST(text)
-	self:addControl(wnd, tempText, temp, _st)
+	self:addControl(wnd, tempText, temp, _st, command)
 	return temp
 end
 

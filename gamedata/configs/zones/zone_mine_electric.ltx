@@ -27,10 +27,10 @@ idle_big_particles			= anomaly2\electra_damage_02_smoke
 entrance_small_particles	= anomaly2\electra_entrance_small
 entrance_big_particles		= anomaly2\emi_entrance_big_00
 
-idle_sound			= anomaly\electra_idle1; anomaly_gravy_idle
-blowout_sound		= anomaly\electra_blast1
-hit_sound			= anomaly\electra_hit
-entrance_sound		= anomaly\electra_hit
+idle_sound			= anomaly\electric_idle, anomaly\electric_idle1
+blowout_sound		= anomaly\electric_blast, anomaly\electric_blast1
+hit_sound			= anomaly\electric_hit
+entrance_sound		= anomaly\electric_entrance, anomaly\electric_entrance1, anomaly\electric_entrance2, anomaly\electric_entrance3 
 
 blowout_light		= on
 light_color		    = 0.8,0.9,1
@@ -69,18 +69,22 @@ shape_edge_color		= 32, 32, 32, 255
 
 [zone_mine_electric_weak]:zone_mine_electric
 $spawn 						= "zones\mine_electric_weak"
-max_start_power		= 0.8
+max_start_power		= 0.2
 
 
 [zone_mine_electric_average]:zone_mine_electric
 $spawn 						= "zones\mine_electric_average"
-max_start_power		= 0.8
+max_start_power		= 0.4
 
 
 [zone_mine_electric_strong]:zone_mine_electric
 $spawn 						= "zones\mine_electric_strong"
-max_start_power		= 0.8
+max_start_power		= 0.6
 
+idle_sound			= anomaly\electric_strong_idle, anomaly\electric_strong_idle1
+blowout_sound		= anomaly\electric_strong_blast, anomaly\electric_strong_blast1
+hit_sound			= anomaly\electric_hit
+entrance_sound		= anomaly\electric_strong_entrance, anomaly\electric_strong_entrance1, anomaly\electric_strong_entrance2, anomaly\electric_strong_entrance3 
 
 
 [zone_mine_static]:zone_base
@@ -98,6 +102,11 @@ $spawn 			= "zones\scenes\mine_static_average"
 
 [zone_mine_static_strong]:zone_mine_electric_strong, zone_mine_static
 $spawn 			= "zones\scenes\mine_static_strong"
+
+idle_sound			= anomaly\electric_strong_idle, anomaly\electric_strong_idle1
+blowout_sound		= anomaly\electric_strong_blast, anomaly\electric_strong_blast1
+hit_sound			= anomaly\electric_hit
+entrance_sound		= anomaly\electric_strong_entrance, anomaly\electric_strong_entrance1, anomaly\electric_strong_entrance2, anomaly\electric_strong_entrance3 
 
 
 
@@ -119,3 +128,8 @@ max_start_power		= 1.20
 [zone_witches_galantine_strong]:zone_witches_galantine
 $spawn 			= "zones\mp\witches_galantine_strong"
 max_start_power		= 2.00
+
+idle_sound			= anomaly\electric_strong_idle, anomaly\electric_strong_idle1
+blowout_sound		= anomaly\electric_strong_blast, anomaly\electric_strong_blast1
+hit_sound			= anomaly\electric_hit
+entrance_sound		= anomaly\electric_strong_entrance, anomaly\electric_strong_entrance1, anomaly\electric_strong_entrance2, anomaly\electric_strong_entrance3 

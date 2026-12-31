@@ -1,0 +1,771 @@
+
+-- ###################################
+-- Created by FFx0001, special for IWP
+-- ###################################
+
+local foods = {
+	"bread",
+	"kolbasa",
+	"snickers",
+}
+
+local conserva = {
+	"conserva",
+}
+
+local bottle = {
+	"drug_anabiotic",
+	"vodka",
+}
+
+local water = {
+	"flyaga",
+	"flyaga1",	
+	"drug_booster",
+	"mineral_water",
+}	
+
+local energy = {
+	"energy_drink",
+	"energy_drink1",
+}	
+
+local drugs = {
+	"drug_antidot",
+	"drug_sleep",
+	"drug_psy_blockade",
+	"drug_radioprotector",
+}
+
+local medkits = {
+	"medkit",
+	"medkit_army",
+	"medkit_scientic",
+}
+
+local bandage = {
+	"bandage",
+	"bandage_army",
+}
+
+local stim = {
+	"antirad",
+	"drug_coagulant",
+}	
+
+local meats = {
+	"mutant_part_flesh_meat",
+	"mutant_part_boar_chop",
+	"mutant_part_dog_meat",
+	"mutant_part_psevdodog_meat",
+	"mutant_part_krovosos_meat",
+	"mutant_part_chimera_meat",
+	"mutant_part_tushkano_meat",
+	"mutant_part_boar_chop_cook",
+	"mutant_part_chimera_meat_cook",
+	"mutant_part_dog_meat_cook",
+	"mutant_part_flesh_meat_cook",
+	"mutant_part_krovosos_meat_cook",
+	"mutant_part_psevdodog_meat_cook",
+	"mutant_part_tushkano_meat_cook",
+	"mutant_part_boar_leg",
+	"mutant_part_burer_hand",
+	"mutant_part_cat_tail",
+	"mutant_part_chimera_claw",
+	"mutant_part_chimera_kogot",
+	"mutant_part_controller_glass",
+	"mutant_part_controller_hand",
+	"mutant_part_dog_tail",
+	"mutant_part_flesh_eye",
+	"mutant_part_fracture_hand",
+	"mutant_part_krovosos_jaw",
+	"mutant_part_pseudogigant_eye",
+	"mutant_part_pseudogigant_hand",
+	"mutant_part_psevdodog_tail",
+	"mutant_part_snork_leg",
+	"mutant_part_tushkano_head",
+	"mutant_part_zombi_hand",
+}
+
+local repairkit = {
+	"itm_repairkit_tier_1",
+	"itm_repairkit_tier_2",
+	"itm_repairkit_tier_3",
+}
+
+local toolkit = {
+	"itm_outfit_toolkit",
+	"main_story_1_quest_case",
+	"quest_item_3",
+	"quest_item_4",
+	"itm_gunsmith_toolkit",
+	"dev_based_instrument",
+}
+
+local docs = {
+	"main_story_2_lab_x18_documents",
+	"main_story_3_lab_x16_documents",
+	"main_story_4_lab_x10_documents",
+	"main_story_5_lab_x8_documents",
+	"main_story_6_jup_ug_documents",
+	"main_story_7_mon_con_documents",
+	"quest_item_1",
+	"documents_for_sakharov",
+	"pri_decoder_documents",
+	"quest_item_1",
+	"quest_item_3",
+	"quest_item_9",
+}	
+
+local keys = {
+	"cit_doctors_key",
+}	
+
+local gasmasks = {
+	"helm_respirator",
+	"helm_respirator_2",
+	"helm_m40",
+	"helm_respirator_half",
+}
+
+local mask = {
+	"helm_facemask",
+}	
+
+local detectors = {
+	"detector_simple",
+	"detector_advanced",
+	"detector_elite",
+	"detector_scientific",
+	"itm_pda_common",
+	"itm_pda_rare",
+	"quest_item_2",
+	"mar_base_owl_stalker_trader_task_1_pda",
+	"jup_b32_scanner_device_prectine",		
+	"itm_pda_uncommon",
+	"quest_item_2",
+	"quest_item_4",
+	"quest_item_5",
+	"quest_item_6",
+	"quest_item_7",
+	"quest_item_8",
+}
+
+local backpack = {
+	"itm_backpack",
+	"itm_sleepbag",
+	"itm_actor_backpack",
+}
+
+local psy_helmet = {
+	"good_psy_helmet",
+	"bad_psy_helmet",
+}
+
+-- ############# AMMO
+
+local ammo_low = {
+    "ammo_9x18_fmj",
+    "ammo_9x18_pmm",
+    "ammo_9x19_fmj",
+    "ammo_9x19_pbp",
+    "ammo_9x21",
+    "ammo_11.43x23_fmj",
+    "ammo_11.43x23_hydro",
+    "ammo_7.62x25",
+    "ammo_5.7x28_fmj",
+    "ammo_44mag",
+    "ammo_44mag_boom",
+    "ammo_50ae",
+}
+
+local ammo_buck = {
+    "ammo_12x70_buck",
+    "ammo_12x76_zhekan",
+}
+
+local ammo_medium = {
+    "ammo_5.45x39_ap",
+    "ammo_5.45x39_fmj",
+    "ammo_5.56x45_ap",
+    "ammo_5.56x45_ss190",
+    "ammo_9x39_ap",
+    "ammo_9x39_pab9",
+}
+
+local ammo_average = {
+    "ammo_7.62x39_fmj",
+    "ammo_7.62x39_ap",
+    "ammo_7.62x51_fmj",
+    "ammo_7.62x51_ap",
+    "ammo_7.62x54_7h1",
+}
+
+local ammo_heavy = {
+    "ammo_12.7x55_fmj",
+    "ammo_12.7x55_ap",
+    "ammo_300_win",
+    "ammo_338_lm",
+}
+
+local ammo_gauss = {
+    "ammo_gauss",
+    "ammo_gauss_cardan",
+}
+
+local ammo_rpg = {
+    "ammo_og-7b",
+}
+
+local ammo_pkm = {
+    "ammo_pkm_100",
+}
+
+local ammo_vog = {
+    "ammo_vog-25",
+    "ammo_vog-25p",
+    "ammo_m209",
+    "ammo_m397a1",
+}
+
+local wpn_pistol = {
+	"wpn_beretta",
+	"wpn_colt1911",
+	"wpn_coltm45a1",
+	"wpn_desert_eagle",
+	"wpn_desert_eagle_nimble",
+	"wpn_fort",
+	"wpn_fort_snag",
+	"wpn_fiveseven",
+	"wpn_glock",
+	"wpn_glock18",
+	"wpn_hpsa",
+	"wpn_pb",
+	"wpn_pm",
+	"wpn_pm_actor",
+	"wpn_rsh12",
+	"wpn_sig220",
+	"wpn_sig220_nimble",
+	"wpn_sr1m",
+	"wpn_taurus",
+	"wpn_tt33",
+	"wpn_usp",
+	"wpn_usp_nimble",
+	"wpn_walther",
+}
+
+local wpn_shotgun = {
+	"wpn_b725",
+	"wpn_bm16",
+	"wpn_bm16_full",
+	"wpn_mp133",
+	"wpn_mp153",
+	"wpn_mp43",
+	"wpn_mp43_full",
+	"wpn_mts255",
+	"wpn_protecta",
+	"wpn_protecta_nimble",
+	"wpn_saiga12",
+	"wpn_saiga12m",
+	"wpn_spas12",
+	"wpn_spas12_nimble",
+	"wpn_usas12",
+	"wpn_toz34",
+	"wpn_toz34_hunter",
+	"wpn_wincheaster1300",
+	"wpn_wincheaster1300_trapper",
+}
+
+local wpn_dmr = {
+	"wpn_g28",
+	"wpn_sks",
+	"wpn_vpo101",
+	"wpn_svd",
+	"wpn_svd_nimble",
+	"wpn_svu",
+	"wpn_svu_nimble",
+	"wpn_sig550_sniper",
+	"wpn_wa2000",
+}
+
+local wpn_rifle = {
+	"wpn_abakan",
+	"wpn_ak12",
+	"wpn_ak74",
+	"wpn_ak74_rpm",
+	"wpn_ak103",
+	"wpn_ak74u",
+	"wpn_ak74u_snag",
+	"wpn_aug",
+	"wpn_aug_a3",
+	"wpn_ash12",
+	"wpn_bizon",
+	"wpn_fn2000",
+	"wpn_fn2000_nimble",
+	"wpn_g36",
+	"wpn_g36_nimble",
+	"wpn_galil",
+	"wpn_galil31",
+	"wpn_groza",
+	"wpn_groza_nimble",
+	"wpn_l85",
+	"wpn_lr300",
+	"wpn_mdr",
+	"wpn_mdr_drum",
+	"wpn_mp5",
+	"wpn_mp5_nimble",
+	"wpn_mp9",
+	"wpn_p90",
+	"wpn_rpk",
+	"wpn_rpk74",
+	"wpn_rpk74m",
+	"wpn_rpk16",
+	"wpn_sa58",
+	"wpn_scarh",
+	"wpn_sig550",
+	"wpn_sig550_luckygun",
+	"wpn_sr2m",
+	"wpn_val",
+	"wpn_val_nimble",
+	"wpn_vector",
+	"wpn_vityaz",
+	"wpn_vintorez",
+	"wpn_vintorez_nimble",
+}
+
+local wpn_sniper = {
+	"wpn_awm",
+	"wpn_dvl_10",
+	"wpn_mosin",
+	"wpn_m700",
+	"wpn_sv98",
+	"wpn_sv98m",
+}
+
+local wpn_lmg = {
+	"wpn_pkm",
+	"wpn_pkm_zulus",
+	"wpn_m249",
+}
+
+local wpn_launcher = {
+	"wpn_rg-6",
+	"wpn_m320",
+	"wpn_rgm40",
+}
+
+local wpn_special = {
+	"wpn_rpg7",
+	"wpn_gauss",
+	"wpn_gauss_comp",
+}
+
+local grenage_classes = {
+	clsid.wpn_grenade_f1_s,
+	clsid.wpn_grenade_rgd5_s,
+	clsid.wpn_grenade_f1,
+	clsid.wpn_grenade_rgd5,
+}
+
+local artefact_classes = {
+	clsid.art_bast_artefact,
+	clsid.art_black_drops,
+	clsid.art_dummy,
+	clsid.art_electric_ball,
+	clsid.art_faded_ball,
+	clsid.art_galantine,
+	clsid.art_gravi,
+	clsid.art_gravi_black,
+	clsid.art_mercury_ball,
+	clsid.art_needles,
+	clsid.art_rusty_hair,
+	clsid.art_thorn,
+	clsid.art_zuda,
+	clsid.artefact,
+	clsid.artefact_s,
+}
+
+function on_game_start()
+	RegisterScriptCallback("on_game_load",on_game_load)
+end
+
+function on_game_load()
+    ffx_sound_triggers.reset_sound_options()
+	AddSoundTrigger(
+		nil, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		{clsid.equ_stalker_s, clsid.equ_stalker}, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\items\\outfit_pickup_", 3), -- звуки взятия
+		GenerateRandomTable("interface\\items\\outfit_out_backpack_", 3)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		psy_helmet, -- секции предметов включаемые
+		MergeTablesValues(gasmasks, mask), -- секции предметов исключаемые
+		{clsid.equ_helmet_s, clsid.helmet}, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\items\\helmet_pickup_", 2), -- звуки взятия
+		GenerateRandomTable("interface\\items\\helmet_out_backpack_", 2)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		backpack, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		{clsid.equ_backpack_s, clsid.equ_backpack}, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\items\\backpack_pickup_", 4), -- звуки взятия
+		GenerateRandomTable("interface\\items\\backpack_out_backpack_", 4)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		nil, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		artefact_classes, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\artefact_pickup", -- звуки взятия
+		"interface\\items\\artefact_out_backpack"  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		foods, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\food_pickup", -- звуки взятия
+		"interface\\items\\food_out_backpack"  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		conserva, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\items\\conserva_pickup_", 5), -- звуки взятия
+		GenerateRandomTable("interface\\items\\conserva_out_backpack_", 3)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		bottle, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\waterglass_pickup", -- звуки взятия
+		"interface\\items\\waterglass_out_backpack"  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		water, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\items\\waterbottle_pickup_", 3), -- звуки взятия
+		GenerateRandomTable("interface\\items\\waterbottle_out_backpack_", 3)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		energy, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\energy_drink_pickup", -- звуки взятия
+		GenerateRandomTable("interface\\items\\energy_drink_out_backpack_", 3)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		drugs, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\items\\vitaminbottle_pickup_", 3), -- звуки взятия
+		GenerateRandomTable("interface\\items\\vitaminbottle_out_backpack_", 3)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		medkits, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\medkit_pickup", -- звуки взятия
+		"interface\\items\\medkit_out_backpack"  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		bandage, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\med_bandage_pickup", -- звуки взятия
+		"interface\\items\\med_bandage_out_backpack"  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		stim, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\stimulator_pickup", -- звуки взятия
+		"interface\\items\\stimulator_out_backpack"  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		meats, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\items\\meat_pickup_", 5), -- звуки взятия
+		GenerateRandomTable("interface\\items\\meat_out_backpack_", 3)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		nil, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		{clsid.wpn_knife_s, clsid.wpn_knife}, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\bigknife_pickup", -- звуки взятия
+		"interface\\items\\bigknife_out_backpack"  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		repairkit, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\spec_instrument_pickup", -- звуки взятия
+		"interface\\items\\spec_instrument_out_backpack"  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		toolkit, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\spec_case_pickup", -- звуки взятия
+		"interface\\items\\spec_case_out_backpack"  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		docs, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\document_pickup", -- звуки взятия
+		"interface\\items\\document_out_backpack"  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		keys, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\keys_pickup", -- звуки взятия
+		"interface\\items\\keys_out_backpack"  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		gasmasks, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\gasmask_pickup", -- звуки взятия
+		"interface\\items\\gasmask_out_backpack"  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		detectors, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\items\\detector_pickup_", 3), -- звуки взятия
+		GenerateRandomTable("interface\\items\\item_out_backpack_", 3)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		ammo_low, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\ammo\\p_a_pickup", 3), -- звуки взятия
+		GenerateRandomTable("interface\\ammo\\p_a_out_backpack", 3)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		ammo_buck, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\ammo\\d_a_pickup", 3), -- звуки взятия
+		GenerateRandomTable("interface\\ammo\\d_a_out_backpack", 3)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		ammo_medium, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\ammo\\r_a_pickup", 3), -- звуки взятия
+		GenerateRandomTable("interface\\ammo\\r_a_out_backpack", 3)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		ammo_average, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\ammo\\h_a_pickup", 3), -- звуки взятия
+		GenerateRandomTable("interface\\ammo\\h_a_out_backpack", 3)  -- звуки выбрасывания
+	)
+
+	AddSoundTrigger(
+		ammo_heavy, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\ammo\\s_a_pickup", 4), -- звуки взятия
+		GenerateRandomTable("interface\\ammo\\s_a_out_backpack", 4)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		ammo_pkm, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\ammo\\u_a_pickup", 3), -- звуки взятия
+		GenerateRandomTable("interface\\ammo\\u_a_out_backpack", 3)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		ammo_gauss, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\ammo\\s_a_pickup", 4), -- звуки взятия
+		GenerateRandomTable("interface\\ammo\\s_a_out_backpack", 4)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		ammo_rpg, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\ammo\\lh_a_pickup", 3), -- звуки взятия
+		GenerateRandomTable("interface\\ammo\\lh_a_out_backpack", 3)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		ammo_vog, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\ammo\\l_a_pickup", 3), -- звуки взятия
+		GenerateRandomTable("interface\\ammo\\l_a_out_backpack", 3)  -- звуки выбрасывания
+	)
+	
+	AddSoundTrigger(
+		{"wpn_mine"}, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		grenage_classes, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		GenerateRandomTable("interface\\ammo\\grenade_pickup", 3), -- звуки взятия
+		GenerateRandomTable("interface\\ammo\\grenade_out_backpack", 3)  -- звуки выбрасывания
+	)
+
+	AddSoundTrigger(
+		wpn_pistol, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\wpn\\wpn_pistol_pickup", -- звуки взятия
+		"interface\\wpn\\wpn_pistol_out_backpack"  -- звуки выбрасывания
+	)
+
+	AddSoundTrigger(
+		wpn_shotgun, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\wpn\\wpn_shotgun_pickup", -- звуки взятия
+		"interface\\wpn\\wpn_shotgun_out_backpack"  -- звуки выбрасывания
+	)
+
+	AddSoundTrigger(
+		wpn_dmr, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\wpn\\wpn_dmr_pickup", -- звуки взятия
+		"interface\\wpn\\wpn_dmr_out_backpack"  -- звуки выбрасывания
+	)
+
+	AddSoundTrigger(
+		wpn_rifle, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\wpn\\wpn_rifle_pickup", -- звуки взятия
+		"interface\\wpn\\wpn_rifle_out_backpack"  -- звуки выбрасывания
+	)
+
+	AddSoundTrigger(
+		wpn_sniper, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\wpn\\wpn_sniper_pickup", -- звуки взятия
+		"interface\\wpn\\wpn_sniper_out_backpack"  -- звуки выбрасывания
+	)	
+	
+	AddSoundTrigger(
+		wpn_lmg, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\wpn\\wpn_machinegun_pickup", -- звуки взятия
+		"interface\\wpn\\wpn_machinegun_out_backpack"  -- звуки выбрасывания
+	)	
+	
+	AddSoundTrigger(
+		wpn_launcher, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\wpn\\wpn_launcher_pickup", -- звуки взятия
+		"interface\\wpn\\wpn_launcher_out_backpack"  -- звуки выбрасывания
+	)	
+
+	AddSoundTrigger(
+		wpn_special, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		nil, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\wpn\\wpn_special_pickup", -- звуки взятия
+		"interface\\wpn\\wpn_special_out_backpack"  -- звуки выбрасывания
+	)	
+
+	AddSoundTrigger(
+		nil, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		{clsid.wpn_grenade_launcher_s, clsid.wpn_grenade_launcher}, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\grenade_launcher_pickup", -- звуки взятия
+		"interface\\items\\grenade_launcher_out_backpack"  -- звуки выбрасывания
+	)	
+
+	AddSoundTrigger(
+		nil, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		{clsid.wpn_scope_s, clsid.wpn_scope}, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\scope_pickup", -- звуки взятия
+		"interface\\items\\scope_out_backpack"  -- звуки выбрасывания
+	)	
+
+	AddSoundTrigger(
+		nil, -- секции предметов включаемые
+		nil, -- секции предметов исключаемые
+		{clsid.wpn_silencer_s, clsid.wpn_silencer}, -- классы предметов включаемые
+		nil, -- классы предметов исключаемые
+		"interface\\items\\silencer_pickup", -- звуки взятия
+		"interface\\items\\silencer_out_backpack"  -- звуки выбрасывания
+	)	
+end

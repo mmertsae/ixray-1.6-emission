@@ -1,0 +1,555 @@
+;---------------------------------------------------------------------------------------------
+;       BASE
+;---------------------------------------------------------------------------------------------
+[helmet_base]
+GroupControlSection                      = spawn_group
+discovery_dependency                     =
+$prefetch                                = 32
+class                                    = E_HLMET
+cform                                    = skeleton
+
+inv_grid_width                           = 2
+inv_grid_height                          = 2
+upgr_icon_width                          = 312
+upgr_icon_height                         = 168
+
+slot                                     = 11
+
+default_to_ruck                          = false
+glass_present                            = true
+sprint_allowed                           = true
+
+burn_protection                          = 0.0
+shock_protection                         = 0.0
+radiation_protection                     = 0.0
+chemical_burn_protection                 = 0.0
+telepatic_protection                     = 0.0
+strike_protection                        = 0.0
+explosion_protection                     = 0.0
+wound_protection                         = 0.0
+
+hit_fraction_actor                       = 1.00
+bones_koeff_protection                   = actor_helm_respirator
+
+control_inertion_factor                  = 1.00
+power_loss                               = 0.10 ;Снижение общего запаса выносливости
+
+
+;---------------------------------------------------------------------------------------------
+;       RESPIRATOR
+;---------------------------------------------------------------------------------------------
+[helm_respirator]:helmet_base
+$spawn                                   = "outfit\helm_respirator"
+visual                                   = dynamics\outfit\helm_respirator
+
+inv_name                                 = st_helm_respirator
+inv_name_short                           = st_helm_respirator
+description                              = st_helm_respirator_descr
+
+inv_weight                               = 1.00
+
+inv_grid_x                               = 6
+inv_grid_y                               = 13
+upgr_icon_x                              = 20
+upgr_icon_y                              = 619
+upgr_icon_width                          = 106
+upgr_icon_height                         = 149
+
+cost                                     = 12000
+
+immunities_sect                          = sect_helm_respirator_immunities
+
+burn_protection                          = 0.0500 ; 25%
+shock_protection                         = 0.2000 ; 25%
+radiation_protection                     = 0.0075 ; 25%
+chemical_burn_protection                 = 0.0500 ; 25%
+telepatic_protection                     = 0.0
+
+upgrades                                 = up_gr_firstab_helm_respirator
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_helm_respirator
+
+[sect_helm_respirator_immunities]
+burn_immunity                            = 0.08
+strike_immunity                          = 0.0
+shock_immunity                           = 0.0
+wound_immunity                           = 0.08
+wound_2_immunity                         = 0.08
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.08
+explosion_immunity                       = 0.15
+fire_wound_immunity                      = 0.1
+
+
+;---------------------------------------------------------------------------------------------
+;       RESPIRATOR (OLD)
+;---------------------------------------------------------------------------------------------
+[helm_respirator_2]:helmet_base
+$spawn                                   = "outfit\helm_respirator_2"
+visual                                   = dynamics\outfit\helm_respirator
+
+inv_name                                 = st_helm_respirator_old
+inv_name_short                           = st_helm_respirator_old
+description                              = st_helm_respirator_old_descr
+
+inv_weight                               = 1.00
+
+inv_grid_x                               = 20
+inv_grid_y                               = 30
+upgr_icon_x                              = 401
+upgr_icon_y                              = 1129
+upgr_icon_width                          = 104
+upgr_icon_height                         = 141
+
+cost                                     = 8000
+
+immunities_sect                          = sect_helm_respirator_m10_immunities
+
+burn_protection                          = 0.0400 ; 20%
+shock_protection                         = 0.1600 ; 20%
+radiation_protection                     = 0.0060 ; 20%
+chemical_burn_protection                 = 0.0400 ; 20%
+telepatic_protection                     = 0.0
+
+upgrades                                 = up_gr_firstab_helm_respirator_old
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_helm_respirator
+
+[sect_helm_respirator_m10_immunities]
+burn_immunity                            = 0.085
+strike_immunity                          = 0.0
+shock_immunity                           = 0.0
+wound_immunity                           = 0.085
+wound_2_immunity                         = 0.085
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.085
+explosion_immunity                       = 0.2
+fire_wound_immunity                      = 0.15
+
+
+;---------------------------------------------------------------------------------------------
+;       RESPIRATOR (MASK)
+;---------------------------------------------------------------------------------------------
+[helm_respirator_half]:helmet_base
+$spawn                                   = "outfit\helm_respirator_half"
+visual                                   = dynamics\outfit\helm_respirator
+
+inv_name                                 = st_helm_respirator_mask
+inv_name_short                           = st_helm_respirator_mask
+description                              = st_helm_respirator_mask_descr
+
+inv_weight                               = 0.50
+
+inv_grid_x                               = 22
+inv_grid_y                               = 30
+upgr_icon_x                              = 277
+upgr_icon_y                              = 1129
+upgr_icon_width                          = 107
+upgr_icon_height                         = 141
+
+cost                                     = 4000
+
+glass_present                            = false
+
+immunities_sect                          = sect_helm_respirator_half_immunities
+
+burn_protection                          = 0.0
+shock_protection                         = 0.0
+radiation_protection                     = 0.0030 ; 10%
+chemical_burn_protection                 = 0.0200 ; 10%
+telepatic_protection                     = 0.0
+
+bones_koeff_protection                   =
+
+upgrades                                 =
+installed_upgrades                       =
+upgrade_scheme                           =
+
+[sect_helm_respirator_half_immunities]
+burn_immunity                            = 0.07
+strike_immunity                          = 0.0
+shock_immunity                           = 0.0
+wound_immunity                           = 0.06
+wound_2_immunity                         = 0.06
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.07
+explosion_immunity                       = 0.25
+fire_wound_immunity                      = 0.20
+
+
+;---------------------------------------------------------------------------------------------
+;       RESPIRATOR (RAG)
+;---------------------------------------------------------------------------------------------
+[helm_facemask]:helmet_base
+$spawn                                   = "outfit\helm_facemask"
+visual                                   = dynamics\repair\textile_patch_b
+
+inv_name                                 = st_helm_facemask
+inv_name_short                           = st_helm_facemask
+description                              = st_helm_facemask_descr
+
+glass_present                            = false
+
+inv_weight                               = 0.1
+
+inv_grid_x                               = 22
+inv_grid_y                               = 32
+upgr_icon_x                              = 795
+upgr_icon_y                              = 622
+upgr_icon_width                          = 100
+upgr_icon_height                         = 138
+
+cost                                     = 500
+
+immunities_sect                          = sect_helm_facemask_immunities
+
+burn_protection                          = 0.0
+shock_protection                         = 0.0
+radiation_protection                     = 0.0015 ; 5%
+chemical_burn_protection                 = 0.0100 ; 5%
+telepatic_protection                     = 0.0
+
+bones_koeff_protection                   =
+
+power_loss                               = 0.0 ;Снижение общего запаса выносливости
+
+upgrades                                 =
+installed_upgrades                       =
+upgrade_scheme                           =
+
+[sect_helm_facemask_immunities]
+burn_immunity                            = 0.20
+strike_immunity                          = 0.0
+shock_immunity                           = 0.20
+wound_immunity                           = 0.20
+wound_2_immunity                         = 0.20
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.20
+explosion_immunity                       = 0.3
+fire_wound_immunity                      = 0.25
+
+
+;---------------------------------------------------------------------------------------------
+;       RESPIRATOR (S10)
+;---------------------------------------------------------------------------------------------
+[helm_m40]:helmet_base
+$spawn                                   = "outfit\helm_m40"
+visual                                   = dynamics\outfit\helm_m40
+
+inv_name                                 = st_helm_respirator_s10
+inv_name_short                           = st_helm_respirator_s10
+description                              = st_helm_respirator_s10_descr
+
+inv_weight                               = 1.50
+
+inv_grid_x                               = 2
+inv_grid_y                               = 13
+upgr_icon_x                              = 350
+upgr_icon_y                              = 771
+upgr_icon_width                          = 158
+upgr_icon_height                         = 149
+
+cost                                     = 16000
+
+immunities_sect                          = sect_helm_respirator_s10_immunities
+
+burn_protection                          = 0.0400 ; 20%
+shock_protection                         = 0.1600 ; 20%
+radiation_protection                     = 0.0060 ; 20%
+chemical_burn_protection                 = 0.0400 ; 20%
+telepatic_protection                     = 0.0
+
+bones_koeff_protection                   = actor_helm_merc_respirator
+
+upgrades                                 = up_gr_firstab_helm_respirator_s10
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_helm_respirator
+
+[sect_helm_respirator_s10_immunities]
+burn_immunity                            = 0.08
+strike_immunity                          = 0.0
+shock_immunity                           = 0.0
+wound_immunity                           = 0.06
+wound_2_immunity                         = 0.06
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.08
+explosion_immunity                       = 0.1
+fire_wound_immunity                      = 0.075
+
+
+;---------------------------------------------------------------------------------------------
+;       СТАЛЬНОЙ ШЛЕМ
+;---------------------------------------------------------------------------------------------
+[helm_hardhat]:helmet_base
+$spawn                                   = "outfit\helm_hardhat"
+visual                                   = dynamics\outfit\helm_hardhat
+
+inv_name                                 = st_helm_hardhat
+inv_name_short                           = st_helm_hardhat
+description                              = st_helm_hardhat_descr
+
+inv_weight                               = 2.00
+
+inv_grid_x                               = 0
+inv_grid_y                               = 13
+upgr_icon_x                              = 474
+upgr_icon_y                              = 619
+upgr_icon_width                          = 149
+upgr_icon_height                         = 143
+
+cost                                     = 12000
+
+immunities_sect                          = sect_helm_hardhat_immunities
+
+burn_protection                          = 0.0
+shock_protection                         = 0.0
+radiation_protection                     = 0.0
+chemical_burn_protection                 = 0.0
+telepatic_protection                     = 0.0500 ; 50%
+
+bones_koeff_protection                   = actor_helm_hardhat
+
+power_loss                               = 0.0 ;Снижение общего запаса выносливости
+
+upgrades                                 = up_gr_firstab_helm_hardhat, up_gr_seconab_helm_hardhat
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_helm_hardhat
+
+[sect_helm_hardhat_immunities]
+burn_immunity                            = 0.08
+strike_immunity                          = 0.0
+shock_immunity                           = 0.0
+wound_immunity                           = 0.05
+wound_2_immunity                         = 0.05
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.08
+explosion_immunity                       = 0.075
+fire_wound_immunity                      = 0.05
+
+
+;---------------------------------------------------------------------------------------------
+;       ТАКТИЧЕСКИЙ ШЛЕМ
+;---------------------------------------------------------------------------------------------
+[helm_tactic]:helmet_base
+$spawn                                   = "outfit\helm_tactic"
+visual                                   = dynamics\outfit\helm_tactic
+
+inv_name                                 = st_helm_tactic
+inv_name_short                           = st_helm_tactic
+description                              = st_helm_tactic_descr
+
+inv_weight                               = 3.50
+
+inv_grid_x                               = 8
+inv_grid_y                               = 13
+upgr_icon_x                              = 325
+upgr_icon_y                              = 619
+upgr_icon_width                          = 136
+upgr_icon_height                         = 143
+
+cost                                     = 28000
+
+nightvision_sect                         = effector_nightvision_1
+
+immunities_sect                          = sect_helm_tactic_immunities
+
+burn_protection                          = 0.0300 ; 15%
+shock_protection                         = 0.1200 ; 15%
+radiation_protection                     = 0.0045 ; 15%
+chemical_burn_protection                 = 0.0300 ; 15%
+telepatic_protection                     = 0.0500 ; 50%
+
+bones_koeff_protection                   = actor_helm_tactic
+
+power_loss                               = 0.20 ;Снижение общего запаса выносливости
+
+upgrades                                 = up_gr_firstab_helm_tactic, up_gr_seconab_helm_tactic
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_helm_tactic
+
+[sect_helm_tactic_immunities]
+burn_immunity                            = 0.08
+strike_immunity                          = 0.0
+shock_immunity                           = 0.0
+wound_immunity                           = 0.04
+wound_2_immunity                         = 0.04
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.08
+explosion_immunity                       = 0.065
+fire_wound_immunity                      = 0.04
+
+
+;---------------------------------------------------------------------------------------------
+;       ШЛЕМ "СФЕРА М12"
+;---------------------------------------------------------------------------------------------
+[helm_battle]:helmet_base
+$spawn                                   = "outfit\helm_battle"
+visual                                   = dynamics\outfit\helm_battle
+
+inv_name                                 = st_helm_battle
+inv_name_short                           = st_helm_battle
+description                              = st_helm_battle_descr
+
+inv_weight                               = 4.00
+
+inv_grid_x                               = 18
+inv_grid_y                               = 12
+upgr_icon_x                              = 150
+upgr_icon_y                              = 619
+upgr_icon_width                          = 162
+upgr_icon_height                         = 143
+
+cost                                     = 36000
+
+nightvision_sect                         = effector_nightvision_2
+
+immunities_sect                          = sect_helm_battle_immunities
+
+burn_protection                          = 0.0300 ; 15%
+shock_protection                         = 0.1200 ; 15%
+radiation_protection                     = 0.0045 ; 15%
+chemical_burn_protection                 = 0.0300 ; 15%
+telepatic_protection                     = 0.0500 ; 50%
+
+bones_koeff_protection                   = actor_helm_battle
+
+power_loss                               = 0.20 ;Снижение общего запаса выносливости
+
+upgrades                                 = up_gr_firstab_helm_battle, up_gr_seconab_helm_battle
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_helm_battle
+
+[sect_helm_battle_immunities]
+burn_immunity                            = 0.07
+strike_immunity                          = 0.0
+shock_immunity                           = 0.0
+wound_immunity                           = 0.04
+wound_2_immunity                         = 0.04
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.07
+explosion_immunity                       = 0.06
+fire_wound_immunity                      = 0.04
+
+
+;---------------------------------------------------------------------------------------------
+;       ШЛЕМ "СФЕРА М12" "ДОЛГА"
+;---------------------------------------------------------------------------------------------
+[helm_tactic_2]:helmet_base
+$spawn                                   = "outfit\helm_tactic_2"
+visual                                   = dynamics\outfit\helm_tactic_2
+
+inv_name                                 = st_helm_tactic_2
+inv_name_short                           = st_helm_tactic_2
+description                              = st_helm_tactic_2_descr
+
+inv_weight                               = 4.50
+
+inv_grid_x                               = 20
+inv_grid_y                               = 32
+upgr_icon_x                              = 373
+upgr_icon_y                              = 950
+upgr_icon_width                          = 135
+upgr_icon_height                         = 142
+
+cost                                     = 48000
+
+nightvision_sect                         = effector_nightvision_2
+
+immunities_sect                          = sect_helm_tactic_2_immunities
+
+burn_protection                          = 0.0400 ; 20%
+shock_protection                         = 0.1600 ; 20%
+radiation_protection                     = 0.0060 ; 20%
+chemical_burn_protection                 = 0.0400 ; 20%
+telepatic_protection                     = 0.0500 ; 50%
+
+bones_koeff_protection                   = actor_helm_duty_battle
+
+power_loss                               = 0.20 ;Снижение общего запаса выносливости
+
+upgrades                                 = up_gr_firstab_helm_battle_dolg, up_gr_seconab_helm_battle_dolg
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_helm_battle
+
+[sect_helm_tactic_2_immunities]
+burn_immunity                            = 0.07
+strike_immunity                          = 0.0
+shock_immunity                           = 0.0
+wound_immunity                           = 0.04
+wound_2_immunity                         = 0.04
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.07
+explosion_immunity                       = 0.05
+fire_wound_immunity                      = 0.035
+
+
+;---------------------------------------------------------------------------------------------
+;       ШЛЕМ "ЗАСЛОН"
+;---------------------------------------------------------------------------------------------
+[helm_protective]:helmet_base
+$spawn                                   = "outfit\helm_protective"
+visual                                   = dynamics\outfit\helm_protective
+
+inv_name                                 = st_helm_protective
+inv_name_short                           = st_helm_protective
+description                              = st_helm_protective_descr
+
+inv_weight                               = 3.0
+
+inv_grid_x                               = 4
+inv_grid_y                               = 13
+upgr_icon_x                              = 639
+upgr_icon_y                              = 619
+upgr_icon_width                          = 119
+upgr_icon_height                         = 148
+
+cost                                     = 25000
+
+immunities_sect                          = sect_helm_protective_immunities
+
+burn_protection                          = 0.0600 ; 30%
+shock_protection                         = 0.2400 ; 30%
+radiation_protection                     = 0.0090 ; 30%
+chemical_burn_protection                 = 0.0600 ; 30%
+telepatic_protection                     = 0.0500 ; 50%
+
+bones_koeff_protection                   = actor_helm_protective
+
+power_loss                               = 0.30 ;Снижение общего запаса выносливости
+
+upgrades                                 = up_gr_firstab_helm_protective, up_gr_seconab_helm_protective
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_helm_protective
+
+[sect_helm_protective_immunities]
+burn_immunity                            = 0.04
+strike_immunity                          = 0.0
+shock_immunity                           = 0.005
+wound_immunity                           = 0.05
+wound_2_immunity                         = 0.05
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.0
+chemical_burn_immunity                   = 0.04
+explosion_immunity                       = 0.1
+fire_wound_immunity                      = 0.075
+
+
+;---------------------------------------------------------------------------------------------
+;       JOKER RESPIRATOR
+;---------------------------------------------------------------------------------------------
+[helm_respirator_joker]:helm_respirator
+
+
+;---------------------------------------------------------------------------------------------
+;       SNAG HARDHAT
+;---------------------------------------------------------------------------------------------
+[helm_hardhat_snag]:helm_hardhat

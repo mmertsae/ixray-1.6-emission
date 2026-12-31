@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="st_prop_contrast_bino">
+		 <text>Оптический дальномер</text>
+	</string>
+	<string id="st_prop_kratnost_bino">
+		 <text>Увеличение кратности</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_weight_name">
+		 <text>Уменьшение веса</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_weight_descr">
+		 <text>Замена стандартных материалов на более облегчённые.</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_10x_name">
+		 <text>Увеличение кратности</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_10x_descr">
+		 <text>Увеличение кратности бинокля для повышения дальности видимости\n \nА также установка оптического дальномера, который определяет расстояние до объекта в центре прицела и отображает результат в метрах.</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_detect_name">
+		 <text>Установка ДЖФ</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_detect_descr">
+		 <text>Установка ДЖФ (Детектора жизненных форм) позволит быстро определять живых существ в поле зрения.</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_night_name">
+		 <text>Оптический дальномер</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_night_descr">
+		 <text>Установка оптического дальномера, который определяет расстояние до объекта в центре прицела и отображает результат в метрах.</text>
+	</string>
+</string_table>

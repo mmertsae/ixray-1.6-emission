@@ -1,0 +1,31 @@
+local tm = 0
+local locker = false
+
+local function clear()
+    tm, locker = 0, false
+end
+function on_game_start()
+    clear()
+    RegisterScriptCallback("actor_on_net_destroy", clear)
+    RegisterScriptCallback("actor_on_update", controller_process_update) 
+end
+
+function controller_process_update()
+    if db.actor and db.actor:alive() and tm < time_global() then
+        tm = time_global() + 250
+		local target = level.get_target_obj()
+		if not locker and target and target:id() and target:clsid() == clsid.controller_s and target:alive() then
+			local dist = target:position():distance_to(db.actor:position())
+			if dist < 50 and math.random(0, 100) < ((((50 - dist) * 100) / 50) / 100) * 80 then
+				local anim = "camera_effects\\contr_"..math.random(1, 12)..".anm"
+                if not getFS():exist("$game_anims$", anim) then return end
+                level.add_cam_effector(anim, math.random(1100, 2500), false, "ffx_contr.end_animation")
+				locker = true
+            end
+        end
+    end
+end
+
+function end_animation()
+	locker = false
+end

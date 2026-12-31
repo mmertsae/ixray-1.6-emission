@@ -16,15 +16,16 @@ icon					= ui_npc_monster_mutant_boar
 ;------------------------------------------------------------------------
 Scheduled				= on								 ; option for ALife Simulator
 Human		     		= off								 ; option for ALife Simulator
-Health					= 400								 ; option for ALife Simulator
+Health					= 5000								 ; option for ALife Simulator
 MinSpeed				= 1.0								 ; option for ALife Simulator
 MaxSpeed				= 5.0								 ; option for ALife Simulator
 going_speed				= 3;4.5								 ; option for ALife Simulator
 current_level_going_speed		= 3;2					; option for ALife Simulator
 search_speed			= 1.5						         ; option for ALife Simulator
 
-MaxHealthValue		    = 200								 ; range [0..200]
-DynamicObjectsCount		= 32
+spawn_phantom 		= m_phantom_boar
+can_spawn_phantom 	= false
+
 smart_terrain_choose_interval	= 00:15:00
 Spawn_Inventory_Item_Section = mutant_boar_leg
 Spawn_Inventory_Item_Probability = 0.0
@@ -115,11 +116,11 @@ attack_effector			= m_boar_attack_effector
 attack_params			= m_boar_attack_params
 ;attack parameters
 MinAttackDist			= 2.6
-MaxAttackDist			= 3.2
+MaxAttackDist			= 4.0
 as_min_dist				= 1.6
 as_step					= 0.5
 
-Run_Attack_Dist			= 3.5,		4.0
+Run_Attack_Dist			= 4.0,		6.0
 Run_Attack_Delay		= 1000,		3000
 
 Melee_Rotation_Factor	= 2.2
@@ -196,21 +197,19 @@ sound_steal				= monsters\biting\def_
 sound_panic				= monsters\boar\boar_panic_
 sound_growling			= monsters\biting\def_
 sound_die_in_anomaly	= monsters\boar\boar_anomaly_
+sound_distant_idle			= monsters\boar\boar_distant_
 
 killer_clsids				= Z_MINCER,Z_GALANT,ZS_BFUZZ,ZS_MBALD,ZS_GALAN,ZS_MINCE
 
-sound_distant_idle			= monsters\boar\boar_idle_
-distant_idle_sound_delay	= 80000
-distant_idle_sound_range	= 100.0
+idle_sound_delay		= 50000 ;50000	;20000	;15000
+eat_sound_delay			= 2000	;3000
+attack_sound_delay		= 4000	;2000; 5000	;2000
 
-;Frequency of sounds to be played
-idle_sound_delay		= 18000
-eat_sound_delay			= 5000
-attack_sound_delay		= 4000
+distant_idle_sound_delay = 150000
+distant_idle_sound_range = 50.0
 
-SoundThreshold			= 0.06             ; range [0..1]
-max_hear_dist			= 60
-
+SoundThreshold		 = 0.06             ; range [0..1]
+max_hear_dist		 = 250
 ;-------------------------------------------------------------------------
 ; Morale
 ;-------------------------------------------------------------------------
@@ -266,10 +265,10 @@ actor_restrictor		= medium_monster ;medium_monster,stalker,none
 step_params				= m_boar_step_params
 LegsCount				= 4
 
-DayTime_Begin					= 0			; эрўрыр фэ  фы  ьюэёЄЁр
-DayTime_End						= 21		; ъюэхЎ фэ  фы  ьюэёЄЁр
+DayTime_Begin					= 3			; эрўрыр фэ  фы  ьюэёЄЁр
+DayTime_End						= 23		; ъюэхЎ фэ  фы  ьюэёЄЁр
 
-distance_to_corpse				= 2.1		; фшёЄ. фю ЄЁєяр, яЁш ъюЄюЁющ юэ яхЁхїюфшЄ т ёюёЄю эшх хфv
+distance_to_corpse				= 30		; фшёЄ. фю ЄЁєяр, яЁш ъюЄюЁющ юэ яхЁхїюфшЄ т ёюёЄю эшх хфv
 
 terrain							= boar_terrain
 
@@ -284,7 +283,7 @@ species				= boar
 ; Vision
 ;------------------------------------------------------------------------
 eye_fov						= 110	;130
-eye_range					= 40	;60
+eye_range					= 80	;60
 
 vision_free_section			= boar_vision_free
 vision_danger_section		= boar_vision_danger
@@ -293,26 +292,28 @@ vision_danger_section		= boar_vision_danger
 ; иначе возникают артефакты с потерей видимости при переходе от денжера во фри.
 
 [boar_vision_free]
-min_view_distance   		= 0.51				; коэффициент, который множится на eye_range, в зависимости от угла
-max_view_distance	 		= 1.01				; коэффициент, который множится на eye_range, в зависимости от угла
-visibility_threshold	 	= 100.01			; значение, при достижении суммой которого объект считается видимым
-always_visible_distance 	= 0.31
-time_quant					= 0.0011
-decrease_value				= 0.011				; значение, на которое уменьшается вес, если объект попал в фрустум, но отсёкся по каким-то причинам
-velocity_factor		     	= 0.51
-luminocity_factor			= 0.51 				; фактор освещения (только для Актёра)
-transparency_threshold		= 0.251
+min_view_distance   		= 0.4				; min range of cone based on eye_range
+max_view_distance	 		= 0.7				; max range of cone based on eye_range
+visibility_threshold	 	= 30				;Threshold in which object becomes visible based on factors
+always_visible_distance 	= 0					;Distance object is always considered visible (float)
+time_quant					= 0.005				;step increment to for sight calculations
+decrease_value				= 0.1 				;Decrease over time to overall threshold
+velocity_factor		     	= 0.6				;Higher value = greater bonus to detection speed when target is moving (depended on movement speed)
+luminocity_factor			= 0.8				;Low value = easier to see at night
+transparency_threshold	 	= 0.3 			    ;Low value = easier to see through objects
+still_visible_time          = 0 				;The time (milliseconds) that the object is still considered visible , even if it is not in the frustum (u32)
 
 [boar_vision_danger]
-min_view_distance   		= 0.5				; коэффициент, который множится на eye_range, в зависимости от угла
-max_view_distance	 		= 1.0				; коэффициент, который множится на eye_range, в зависимости от угла
-visibility_threshold	 	= 100.0				; значение, при достижении суммой которого объект считается видимым
-always_visible_distance 	= 0.3
-time_quant					= 0.001
-decrease_value				= 0.01				; значение, на которое уменьшается вес, если объект попал в фрустум, но отсёкся по каким-то причинам
-velocity_factor		     	= 0.5
-luminocity_factor			= 0.5 				; фактор освещения (только для Актёра)
-transparency_threshold		= 0.25
+min_view_distance   		= 0.4				; min range of cone based on eye_range
+max_view_distance	 		= 1.0				; max range of cone based on eye_range
+visibility_threshold	 	= 20				;Threshold in which object becomes visible based on factors
+always_visible_distance 	= 0					;Distance object is always considered visible (float)
+time_quant					= 0.0055			;step increment to for sight calculations
+decrease_value				= 0.1				;Decrease over time to overall threshold
+velocity_factor		     	= 1.0				;Higher value = greater bonus to detection speed when target is moving (depended on movement speed)
+luminocity_factor			= 0.8				;Low value = easier to see at night
+transparency_threshold	 	= 0.3				;Low value = easier to see through objects (if greater then 1 then enemies are blind)
+still_visible_time          = 0					;The time (milliseconds) that the object is still considered visible , even if it is not in the frustum (u32)
 
 ;===========================================================================
 ; ATTACK PARAMS
@@ -361,24 +362,23 @@ ce_power			= 2.5; 2.0			; power
 ;=================================================================================
 ; Boar Damage
 ;=================================================================================
-[m_Boar_damage]
+[m_boar_damage]
 ;bone_name		 = <hit_scale>,-1,<wound_scale>
 ;<hit_scale>	- коэфф. изменения хита (уменьшения здоровья)
 ;<wound_scale>	- коэфф. изменения величины открытой раны
 
 default				= 0.5, -1, 0.3
 
-bip01_pelvis 		= 1.0, -1, 0.3
-bip01_spine 		= 1.0, -1, 0.3
-bip01_spine1 		= 1.0, -1, 0.3
+bip01_pelvis 		= 0.8, -1, 0.3
+bip01_spine 		= 0.6, -1, 0.3
+bip01_spine1 		= 0.6, -1, 0.3
 bip01_spine2		= 1.0, -1, 0.3
 bip01_l_upperarm	= 1.0, -1, 0.3
 bip01_r_upperarm	= 1.0, -1, 0.3
 bip01_l_thigh		= 1.0, -1, 0.3
 bip01_r_thigh		= 1.0, -1, 0.3
-bip01_neck 			= 1.5, -1, 1.5
-bip01_head	 		= 1.5, -1, 0.3
-
+bip01_neck 			= 0.55, -1, 1.5
+bip01_head	 		= 0.3, -1, 0.1
 
 [boar_critical_wound_bones_head]
 bip01_pelvis
@@ -449,12 +449,34 @@ bip01_tail1
 ;-------------------------------------------------------------------------------------------------------------
 ;	anim			| Cycles | time1 | power1 | time2 | power2 | time3 | power3 | time4 | power4 |
 ;-------------------------------------------------------------------------------------------------------------
-stand_walk_fwd_0 	=	  5,    0.01,   1,           0.5,     0.7,    0.15,   1.0,     0.5,   1.0
-stand_walk_fwd_dmg_0	=  	  4,	0.2,    1,	     0.25,    0.7,    0.5,    1.0,     0.7,   1.0
-stand_run_fwd_0	 	=  	  1,	0.01,   1,	     0.05,    0.7,    0.2,    1.0,     0.2,   0.2
-stand_run_dmg_0		=	  4,	0.2,    1,	     0.25,    0.7,    0.7,    1.0,     0.7,   1.0
-stand_steal_0		=	  1,	0.2,    1,	     0.25,    0.7,    0.7,    1.0,     0.7,   1.0
-stand_drag_0		=	  1,	0.2,    1,	     0.25,    0.7,    0.7,    1.0,     0.7,   1.0
+stand_walk_fwd_0 		=   5,    0.92,    0.17,   0.45,    0.14    ;;;;;------,0.10,    0.2,    0.60,    0.2 ;bugged
+stand_walk_fwd_dmg_0	=   1,    0.01,    0.17,   0.00,    0.0,    0.10,    0.12,   0.62,    0.35
+stand_run_fwd_0	 		=   1,    0.35,    0.55,   0.55,    0.45,   0.01,    0.42,   0.90,    0.38
+stand_run_dmg_0			=   1,    0.30,    0.45,   0.00,    0.0,    0.16,    0.35,   0.01,    0.6
+stand_steal_0			=   2,    0.88,    0.09,   0.37,    0.09,   0.13,    0.09,   0.56,    0.09
+stand_drag_0			=   1,    0.01,    0.1,    0.52,    0.1,    0.01,    0.1,    0.34,    0.1
+
+stand_jump_left_0		=   1,    0.72,    0.45,   0.78,    0.4,    0.90,    0.5,    0.42,    0.55		;not used
+stand_jump_right_0		=   1,    0.76,    0.4,    0.66,    0.45,   0.78,    0.5,    0.72,    0.52		;not used
+stand_run_look_left_0	=   1,    0.40,    0.35,   0.55,    0.30,   0.01,    0.32,   0.90,    0.35		;side attack jumps
+stand_run_look_right_0	=   1,    0.40,    0.32,   0.55,    0.35,   0.01,    0.38,   0.90,    0.27		;side attack jumps
+stand_turn_ls_0			=   1,    0.35,    0.12,   0.70,    0.1,    0.25,    0.1,    0.62,    0.1
+stand_turn_rs_0			=   1,    0.80,    0.1,    0.55,    0.12,   0.45,    0.1,    0.50,    0.1
+
+lie_eat_0				=   1,    0.00,    0.0,    0.38,    0.1,    0.00,    0.0,    0.00,    0.0
+lie_stand_up_0			=   1,    0.31,    0.1,    0.87,    0.1,    0.94,    0.1,    0.74,    0.1
+lie_to_sleep_0			=   1,    0.62,    0.1,    0.97,    0.1,    0.00,    0.0,    0.00,    0.0
+stand_attack_0			=   1,    0.00,    0.0,    0.70,    0.35,   0.00,    0.0,    0.00,    0.0
+stand_attack_1			=   1,    0.90,    0.35,   0.53,    0.35,   0.00,    0.0,    0.00,    0.0
+stand_attack_2			=   1,    0.90,    0.3,    0.53,    0.35,   0.00,    0.0,    0.00,    0.0
+stand_attack_run_0		=   2,    0.40,    0.5,    0.55,    0.01,   0.5,     0.01,   0.90,    0.5
+stand_attack_run_left_0	=   1,    0.40,    0.35,   0.55,    0.3,    0.01,    0.3,    0.90,    0.32		;after the attack
+stand_attack_run_right_0=   1,    0.40,    0.35,   0.55,    0.25,   0.01,    0.27,   0.90,    0.3		;after the attack
+stand_check_corpse_0	=   1,    0.67,    0.1,    0.53,    0.1,    0.92,    0.1,    0.00,    0.0
+stand_eat_1				=   1,    0.00,    0.0,    0.82,    0.1,    0.00,    0.0,    0.00,    0.0
+stand_idle_2			=   1,    0.32,    0.1,    0.24,    0.1,    0.91,    0.1,    0.73,    0.1
+stand_lie_down_0		=   1,    0.39,    0.1,    0.17,    0.1,    0.60,    0.1,    0.82,    0.1
+stand_scared_0			=   1,    0.06,    0.15,   0.90,    0.23,   0.05,    0.2,   0.88,    0.17
 
 
 ;===========================================================================
@@ -464,24 +486,19 @@ stand_drag_0		=	  1,	0.2,    1,	     0.25,    0.7,    0.7,    1.0,     0.7,   1.
 burn_immunity			= 1.0								;коэффициенты иммунитета
 strike_immunity			= 0.8
 shock_immunity			= 0.8
-wound_immunity			= 0.5
+wound_immunity			= 0.35
 radiation_immunity		= 0.0
 telepatic_immunity		= 1.0
 chemical_burn_immunity	= 0.8
-explosion_immunity		= 0.15
-fire_wound_immunity		= 0.8
+explosion_immunity		= 0.35
+fire_wound_immunity		= 0.35
 
 ;*********************************************************************************
 ; PROTECTIONS
 ;*********************************************************************************
 [boar_protections]
-skin_armor				= 0.5
+
 hit_fraction_monster	= 0.3
-
-
-
-
-
 
 ;*********************************************************************************
 ; BASE PROFILES
@@ -501,17 +518,20 @@ immunities_sect		= boar_immunities_normal
 attack_params		= boar_attack_params_normal
 spec_rank			= normal
 community			= boar
+MaxHealthValue         = 1.0              ; range [0..200]
+
+skin_armor				= 0.5
 
 [boar_immunities_normal]
 burn_immunity			= 0.2
 strike_immunity			= 0.2
 shock_immunity			= 0.2
-wound_immunity			= 0.4
+wound_immunity			= 0.28
 radiation_immunity		= 0.0
 telepatic_immunity		= 0.0
 chemical_burn_immunity	= 0.2
-explosion_immunity		= 0.3
-fire_wound_immunity		= 0.85
+explosion_immunity		= 0.28
+fire_wound_immunity		= 0.28
 
 [boar_attack_params_normal]
 ;---------------------------------------------------------------------------------------------------------------------------------------------
@@ -527,8 +547,6 @@ stand_attack_run_0 =    0.40,		0.65,	      1800,        0.0, 1.0, 2.0,	 -1.0, 1.
 stand_attack_run_left_0  =   0.40,		0.65,	      1800,        0.0, 1.0, 2.0,	 -1.0, 1.0, -1.0, 1.0,	3.2
 stand_attack_run_right_0 =   0.40,		0.65,	      1800,        0.0, 1.0, 2.0,	 -1.0, 1.0, -1.0, 1.0,	3.2
 
-
-
 [boar_strong]:m_boar_e
 $spawn				= "monsters\boars\boar_03_strong"
 visual				= monsters\mutant_boar\mutant_boar_strong
@@ -539,6 +557,24 @@ immunities_sect		= boar_immunities_strong
 attack_params		= boar_attack_params_strong
 spec_rank			= strong
 community			= boar
+MaxHealthValue         = 1.25              ; range [0..200]
+
+skin_armor				= 0.7
+
+sound_idle				= monsters\strong\boar\boar_idle_			; idle_
+sound_eat				= monsters\boar\boar_eat_			; eat_
+sound_aggressive		= monsters\strong\boar\boar_aggressive_	; attack_
+sound_attack_hit		= monsters\strong\boar\boar_attack_
+sound_take_damage		= monsters\strong\boar\boar_pain_			; hit_
+sound_die				= monsters\strong\boar\boar_death_			; die_
+sound_bkgnd				= monsters\biting\def_
+sound_threaten			= monsters\boar\boar_threaten_
+sound_landing			= monsters\boar\landing_
+sound_steal				= monsters\biting\def_
+sound_panic				= monsters\boar\boar_panic_
+sound_growling			= monsters\biting\def_
+sound_die_in_anomaly	= monsters\boar\boar_anomaly_
+sound_distant_idle			= monsters\boar\boar_distant_
 
 ;*********************************************************************************
 ; STRONG PROFILE
@@ -547,12 +583,12 @@ community			= boar
 burn_immunity			= 0.1
 strike_immunity			= 0.1
 shock_immunity			= 0.1
-wound_immunity			= 0.5
+wound_immunity			= 0.23
 radiation_immunity		= 0.0
 telepatic_immunity		= 0.0
 chemical_burn_immunity	= 0.1
-explosion_immunity		= 0.3
-fire_wound_immunity		= 0.7
+explosion_immunity		= 0.23
+fire_wound_immunity		= 0.23
 
 [boar_attack_params_strong]
 ;---------------------------------------------------------------------------------------------------------------------------------------------
@@ -567,3 +603,132 @@ stand_attack_2 =	  	0.20,		0.7,	      50,        0.0, 1.0, 2.0,	 -0.8, 0.8, -1.0
 stand_attack_run_0 =    0.40,		0.7,	      1800,        0.0, 1.0, 2.0,	 -1.0, 1.0, -1.0, 1.0,				  3.2
 stand_attack_run_left_0  =   0.40,		0.7,	      1800,        0.0, 1.0, 2.0,	 -1.0, 1.0, -1.0, 1.0,	3.2
 stand_attack_run_right_0 =   0.40,		0.7,	      1800,        0.0, 1.0, 2.0,	 -1.0, 1.0, -1.0, 1.0,	3.2
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;Boar population - Borovos 2013;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;include new meshes, new parameters for each population
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;------------- Weak ---------------
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[boar_01a_weak]:m_boar_e
+$spawn				= "monsters\boars\boar_01a_weak"
+visual				= monsters\mutant_boar\mutant_boar_small
+corpse_visual			= monsters\mutant_boar\mutant_boar_small_dead
+MaxHealthValue         = 0.75              ; range [0..200]
+
+skin_armor				= 0.33
+
+panic_threshold		= 0.3
+
+immunities_sect		= boar_immunities_weak
+attack_params		= boar_attack_params_weak
+
+[boar_immunities_weak]
+burn_immunity			= 0.3
+strike_immunity			= 0.3
+shock_immunity			= 0.3
+wound_immunity			= 0.4
+radiation_immunity		= 0.0
+telepatic_immunity		= 0.0
+chemical_burn_immunity	= 0.3
+explosion_immunity		= 0.4
+fire_wound_immunity		= 0.4
+
+[boar_attack_params_weak]
+;---------------------------------------------------------------------------------------------------------------------------------------------
+;	anim			| time[0..1] | hit_power | impulse | impulse_dir (x,y,z)  |	Field of hit_test  (left,right, bottom, top ) |	Test Dist
+;---------------------------------------------------------------------------------------------------------------------------------------------
+;Bite
+stand_attack_0 =	  	0.30,		0.55,	      40,        0.0, 0.5, 0.5,	 -1.0, 1.0, -1.0, 1.0,					  2.3
+;Bite2
+stand_attack_1 =	  	0.30,		0.55,	      40,        0.0, 0.5, 0.5,	 -1.0, 1.0, -1.0, 1.0,					  2.3
+;Right Leg Attack
+stand_attack_2 =	  	0.30,		0.55,	      40,        0.0, 1.0, 2.0,	 -0.8, 0.8, -1.0, 1.0,					  2.5
+stand_attack_run_0 =    0.40,		0.55,	      1600,        0.0, 1.0, 2.0,	 -1.0, 1.0, -1.0, 1.0,					  3.2
+stand_attack_run_left_0  =   0.40,		0.55,	      1600,        0.0, 1.0, 2.0,	 -1.0, 1.0, -1.0, 1.0,	3.2
+stand_attack_run_right_0 =   0.40,		0.55,	      1600,        0.0, 1.0, 2.0,	 -1.0, 1.0, -1.0, 1.0,	3.2
+
+[boar_02a_weak]:boar_01a_weak
+$spawn				= "monsters\boars\boar_02a_weak"
+visual				= monsters\mutant_boar\mutant_boar2_small
+corpse_visual			= monsters\mutant_boar\mutant_boar2_small_dead
+MaxHealthValue         = 0.75              ; range [0..200]
+
+panic_threshold		= 0.3
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;------------- Strong -------------
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[boar_02a_strong]:boar_strong
+$spawn				= "monsters\boars\boar_02a_strong"
+visual				= monsters\mutant_boar\mutant_boar2
+corpse_visual			= monsters\mutant_boar\mutant_boar2_dead
+MaxHealthValue         = 1.25              ; range [0..200]
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;------------- Hard ---------------
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[boar_01a_hard]:m_boar_e
+$spawn				= "monsters\boars\boar_01a_hard"
+visual				= monsters\mutant_boar\mutant_boar_big
+corpse_visual			= monsters\mutant_boar\mutant_boar_big_dead
+MaxHealthValue         = 1.33              ; range [0..200]
+panic_threshold		= 0.01
+
+immunities_sect		= boar_immunities_hard
+attack_params		= boar_attack_params_hard
+
+sound_idle				= monsters\strong\boar\boar_idle_			; idle_
+sound_eat				= monsters\boar\boar_eat_			; eat_
+sound_aggressive		= monsters\strong\boar\boar_aggressive_	; attack_
+sound_attack_hit		= monsters\strong\boar\boar_attack_
+sound_take_damage		= monsters\strong\boar\boar_pain_			; hit_
+sound_die				= monsters\strong\boar\boar_death_			; die_
+sound_bkgnd				= monsters\biting\def_
+sound_threaten			= monsters\boar\boar_threaten_
+sound_landing			= monsters\boar\landing_
+sound_steal				= monsters\biting\def_
+sound_panic				= monsters\boar\boar_panic_
+sound_growling			= monsters\biting\def_
+sound_die_in_anomaly	= monsters\boar\boar_anomaly_
+sound_distant_idle			= monsters\boar\boar_distant_
+
+
+[boar_immunities_hard]
+burn_immunity			= 0.07
+strike_immunity			= 0.07
+shock_immunity			= 0.07
+wound_immunity			= 0.25
+radiation_immunity		= 0.0
+telepatic_immunity		= 0.0
+chemical_burn_immunity	= 0.07
+explosion_immunity		= 0.14
+fire_wound_immunity		= 0.35
+
+[boar_attack_params_hard]
+;---------------------------------------------------------------------------------------------------------------------------------------------
+;	anim			| time[0..1] | hit_power | impulse | impulse_dir (x,y,z)  |	Field of hit_test  (left,right, bottom, top ) |	Test Dist
+;---------------------------------------------------------------------------------------------------------------------------------------------
+;Bite
+stand_attack_0 =	  	0.20,		0.8,	      60,        0.0, 0.5, 0.5,	 -1.0, 1.0, -1.0, 1.0,					  2.3
+;Bite2
+stand_attack_1 =	  	0.20,		0.8,	      60,        0.0, 0.5, 0.5,	 -1.0, 1.0, -1.0, 1.0,					  2.3
+;Right Leg Attack
+stand_attack_2 =	  	0.20,		0.8,	      60,        0.0, 1.0, 2.0,	 -0.8, 0.8, -1.0, 1.0,					  2.5
+stand_attack_run_0 =    0.40,		0.8,	      2100,        0.0, 1.0, 2.0,	 -1.0, 1.0, -1.0, 1.0,				  3.2
+stand_attack_run_left_0  =   0.40,		0.8,	      2100,        0.0, 1.0, 2.0,	 -1.0, 1.0, -1.0, 1.0,	3.2
+stand_attack_run_right_0 =   0.40,		0.8,	      2100,        0.0, 1.0, 2.0,	 -1.0, 1.0, -1.0, 1.0,	3.2
+
+
+[boar_02a_hard]:boar_01a_hard
+$spawn				= "monsters\boars\boar_02a_hard"
+visual				= monsters\mutant_boar\mutant_boar2_big
+corpse_visual			= monsters\mutant_boar\mutant_boar_big2_dead
+MaxHealthValue         = 1.33              ; range [0..200]

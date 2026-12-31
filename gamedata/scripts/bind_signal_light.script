@@ -1,13 +1,5 @@
-local use_light = false
-
-function set_use_light_state(flag)
-	use_light = flag
-end
-
 function init(obj)
-	printf("_bp: init(): name='%s'", obj:name())
-
-	db.storage[obj:id()] = { }
+	db.storage[obj:id()] = db.storage[obj:id()] and empty_table(db.storage[obj:id()]) or {}
 	local new_binder = signal_light_binder(obj)
 	obj:bind_object(new_binder)
 end
@@ -57,7 +49,7 @@ function signal_light_binder:update(delta)
 		end
 		return
 	end
-	-- Ð“Ð»Ð°Ð²Ð½Ñ‹Ð¹ Ñ†Ð¸ÐºÐ» Ð¿Ð¾Ð»ÐµÑ‚Ð° ÑÐ¸Ð³Ð½Ð°Ð»ÐºÐ¸
+	-- Ãëàâíûé öèêë ïîëåòà ñèãíàëêè
 	if fly_time > 28500 then
 		self:stop()
 		return
@@ -72,7 +64,7 @@ function signal_light_binder:update(delta)
 		if self.slow_fly_started ~= true then
 			self:slow_fly()
 			obj:start_particles("weapons\\light_signal", "link")
-			obj:get_hanging_lamp():turn_on()
+			obj:get_hanging_lamp():turn_off()
 		end
 	end
 
@@ -86,6 +78,9 @@ function signal_light_binder:net_spawn(data)
 end
 
 function signal_light_binder:net_destroy()
+	-- if (self.slow_fly_started) then 
+		-- self:stop_light()
+	-- end
 	db.signal_light[self.object:name()] = nil
 	object_binder.net_destroy(self)
 end
@@ -101,10 +96,8 @@ function signal_light_binder:launch()
 
 	local obj = self.object
 	obj:set_const_force(vector():set(0,1,0), 180, 1500)
-	if obj and use_light then
-		obj:start_particles("weapons\\light_signal", "link")
-		obj:get_hanging_lamp():turn_on()
-	end
+	obj:start_particles("weapons\\light_signal", "link")
+	obj:get_hanging_lamp():turn_off()
 
 	self.start_time = time_global()
 	self.slow_fly_started = false
@@ -140,7 +133,7 @@ function signal_light_binder:save(packet)
 	set_save_marker(packet, "save", false, "signal_light_binder")
 	object_binder.save(self, packet)
 	if self.start_time == nil then
-		packet:w_u32(-1)
+		packet:w_u32(4294967296)
 	else
 		packet:w_u32(time_global()-self.start_time)
 	end

@@ -1,7 +1,7 @@
 <w>
     <file name="ui\ui_numpad">
 
-    <texture id="ui_numpad_lockframe" x="0" y="0" width="339" height="369" />
+    <texture id="ui_numpad_lockframe" x="0" y="0" width="338" height="369" />
     <texture id="ui_numpad_key07" x="339" y="0" width="72" height="45" />
     <texture id="ui_numpad_key04" x="339" y="45" width="72" height="45" />
     <texture id="ui_numpad_key01" x="339" y="90" width="72" height="45" />

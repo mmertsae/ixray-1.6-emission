@@ -1,0 +1,7 @@
+<w>
+    <file name="ui\ui_enemy_new">
+		<texture id="ui_enemy_new_bg" x="42" y="347" width="400" height="40" />
+		<texture id="ui_enemy_new_progress" x="44" y="412" width="396" height="36" />
+	</file>
+</w>
+

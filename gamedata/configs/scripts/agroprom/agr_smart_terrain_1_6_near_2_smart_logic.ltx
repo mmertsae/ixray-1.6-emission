@@ -1,0 +1,29 @@
+[walker@generic]
+gather_items_enabled = false
+help_wounded_enabled = false
+corpse_detection_enabled = false
+turn_on_campfire = false
+
+[logic@agr_military_colonel_kovalski]
+suitable = {=check_npc_name(agr_smart_terrain_1_6_near_2_military_colonel_kovalski)} true
+prior = 200
+active = walker@agr_military_colonel_kovalski
+level_spot = trader_uniq
+trade = misc\trade\trade_kovalski.ltx
+can_select_weapon = false
+
+[walker@agr_military_colonel_kovalski]:walker@generic
+path_walk = agr_duty_commander_walk
+path_look = agr_duty_commander_look
+use_camp = false
+meet = meet@agr_military_colonel_kovalski
+combat_ignore_cond = {=actor_enemy =check_enemy_name(actor)} false, true
+combat_ignore_keep_when_attacked = true
+invulnerable = {!actor_enemy} true, false
+
+[meet@agr_military_colonel_kovalski]
+close_anim = ward
+close_distance = 3
+close_victim = actor
+use = {=actor_enemy} false, true
+trade_enable = true

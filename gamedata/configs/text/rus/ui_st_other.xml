@@ -12,44 +12,14 @@
 	<string id="Btn_Yes">
 		<text>Да</text>
 	</string>
-	<string id="bad">
-		<text>Плохо</text>
-	</string>
-	<string id="enemy">
-		<text>Враг</text>
-	</string>
-	<string id="excellent">
-		<text>Отлично</text>
-	</string>
-	<string id="experienced">
-		<text>Опытный</text>
-	</string>
-	<string id="friendly">
-		<text>Друг</text>
-	</string>
 	<string id="global_map">
 		<text>Карта Зоны</text>
-	</string>
-	<string id="good">
-		<text>Хорошо</text>
-	</string>
-	<string id="indifferent">
-		<text>Безразлично</text>
-	</string>
-	<string id="master">
-		<text>Мастер</text>
 	</string>
 	<string id="mm_mp_pda_hunt">
 		<text>Бонус за КПК</text>
 	</string>
 	<string id="mp_only_one_voting">
 		<text>Разрешено только одно активное голосование</text>
-	</string>
-	<string id="neutral">
-		<text>Нейтрал</text>
-	</string>
-	<string id="novice">
-		<text>Новичок</text>
 	</string>
 	<string id="st_game">
 		<text>Игра</text>
@@ -123,17 +93,11 @@
 	<string id="st_video">
 		<text>Видео</text>
 	</string>
-	<string id="terrible">
-		<text>Ужасно</text>
-	</string>
 	<string id="ui_inv_repair">
 		<text>Починить</text>
 	</string>
 	<string id="ui_st_cant_run_r2">
 		<text>Вы не можете запустить второй рендер на вашем компьютере</text>
-	</string>
-	<string id="ui_st_community">
-		<text>Группировка</text>
 	</string>
 	<string id="ui_st_conn_cdkey_disabled">
 		<text>Ошибка соединения: Ваш CD-key заблокирован. Свяжитесь со службой поддержки.</text>
@@ -190,13 +154,13 @@
 		<text>был отключён защитой BattlEye:</text>
 	</string>
 	<string id="ui_st_kicked_by_server">
-		<text>Отключён. Причина - </text>
+		<text>Отключён. Причина -</text>
 	</string>
 	<string id="ui_st_leave">
 		<text>Уйти</text>
 	</string>
 	<string id="ui_st_load_game_confirm">
-		<text>Загрузка игры приведёт к потере несохраненных данных. Желаете продолжить?</text>
+		<text>Загрузка игры приведёт к потере несохранённых данных. Желаете продолжить?</text>
 	</string>
 	<string id="ui_st_mins">
 		<text>мин.</text>
@@ -219,23 +183,17 @@
 	<string id="ui_st_price">
 		<text>Цена</text>
 	</string>
-	<string id="ui_st_rank">
-		<text>Ранг</text>
-	</string>
-	<string id="ui_st_relation">
-		<text>Отношение</text>
-	</string>
-	<string id="ui_st_reputation">
-		<text>Репутация</text>
-	</string>
 	<string id="ui_st_secs">
+		<text>сек.</text>
+	</string>
+	<string id="mp_si_sec">
 		<text>сек.</text>
 	</string>
 	<string id="ui_st_select_one_map">
 		<text>Пожалуйста, выберите хотя бы одну карту</text>
 	</string>
 	<string id="ui_st_take_all">
-		<text>Взять всё</text>
+		<text>Взять всё ($$ACTION_SPRINT_TOGGLE$$)</text>
 	</string>
 	<string id="ui_st_time_remains">
 		<text>Осталось</text>
@@ -249,15 +207,6 @@
 	<string id="ui_total_price">
 		<text>Всего</text>
 	</string>
-	<string id="very_bad">
-		<text>оч. плохо</text>
-	</string>
-	<string id="very_good">
-		<text>оч. хорошо</text>
-	</string>
-	<string id="veteran">
-		<text>Ветеран</text>
-	</string>
 	<string id="ui_st_inv_repair">
 		<text>Ремонт</text>
 	</string>
@@ -269,6 +218,21 @@
 	</string>
 	<string id="st_save_uni_travel_generic">
 		<text>переход по локации</text>
+	</string>
+    <string id="st_travel_lost">
+		<text>Вы не можете здесь пройти. \nДорога перекрыта мощным пси-излучением.</text>
+  	</string>
+    <string id="st_gate_closed">
+		<text>Вы не можете здесь пройти. \nВорота закрыты.</text>
+  	</string>
+    <string id="st_travel_closed">
+		<text>Вы не знаете дорогу.</text>
+  	</string>
+	<string id="st_level_changer_descr">
+        <text>Перейти на другую локацию?</text>
+ 	</string>	
+  	<string id="st_future_maps_descr">
+    	<text>Вы не можете здесь пройти.</text>
 	</string>
 	<string id="st_save_uni_travel_zat_to_jup">
 		<text>переход с Затона на «Янов»</text>
@@ -466,7 +430,7 @@
 		<text>опасная пещера</text>
 	</string>
 	<string id="ui_st_upgrade">
-		<text>Ремонт/модификация</text>
+		<text>Ремонт/модификация ($$ACTION_SPRINT_TOGGLE$$)</text>
 	</string>
 	<string id="ui_st_buy">
 		<text>Купить</text>
@@ -475,7 +439,7 @@
 		<text>Продать</text>
 	</string>
 	<string id="ui_st_trade">
-		<text>Торговля</text>
+		<text>Торговля ($$ACTION_SPRINT_TOGGLE$$)</text>
 	</string>
 	<string id="ui_st_exit_hint">
 		<text>Закрыть окно ($$ACTION_USE$$)</text>
@@ -497,5 +461,158 @@
 	</string>
 	<string id="st_save_pri_a28_evacuation_heli">
 		<text>отлёт вертолётов эвакуации</text>
+ 	</string>
+
+	<string id="st_set_companion_to_attack_state">
+		<text>Агрессивный режим</text>
+	</string>
+	<string id="st_set_companion_to_ignore_combat_state">
+		<text>Пассивный режим</text>
+	</string>
+	<string id="st_set_companion_to_attack_only_actor_combat_enemy_state">
+		<text>Режим охраны</text>
+	</string>
+	<string id="st_set_companion_to_wait_state">
+		<text>Режим ожидания</text>
+	</string>
+	<string id="st_set_companion_to_follow_state">
+		<text>Режим следования</text>
+	</string>
+	<string id="st_set_companion_to_patrol_state">
+		<text>Патрулирование</text>
+	</string>
+	<string id="st_move_to_point">
+		<text>Следовать к точке</text>
+	</string>
+	<string id="st_hold_then_release">
+		<text>Держите, затем отпустите</text>
+	</string>
+		<string id="st_enable_looting">
+		<text>Разрешено брать трофеи с тел</text>
+	</string>
+	<string id="st_disable_looting">
+		<text>Мародёрство запрещено</text>
+	</string>	
+	<string id="st_set_companion_to_loot_corpse_state">
+		<text>Обыск убитых</text>
+	</string>
+	<string id="st_set_companion_to_loot_items_state">
+		<text>Собирательство</text>
+	</string>
+	<string id="st_companion_state_stealth_enabled">
+		<text>Открытое передвижение</text>
+	</string>
+	<string id="st_companion_state_stealth_disabled">
+		<text>Скрытное перемещение</text>
+	</string>
+	<string id="st_set_companion_to_stealth_state">
+		<text>Скрытность</text>
+	</string>
+	<!-- Sleep deprivation -->
+	<string id="st_sleep_awake">
+		<text>Вы не можете спать. Вы ещё не устали.</text>
+	</string>
+	<string id="st_sleep_awake_wired">
+		<text>Вы не можете спать в данном режиме игры.</text>
+	</string>
+	<string id="st_sleep_power">
+		<text>Вы не можете спать пока действует энергетик.</text>
+	</string>
+	<string id="st_sleep_health">
+		<text>Сейчас это невозможно! У Вас критическое состояние.</text>
+	</string>
+	<string id="st_sleep_bleeding">
+		<text>Сейчас это невозможно! У Вас опасное кровотечение.</text>
+	</string>
+	<string id="st_sleep_bleeding_irradiated">
+		<text>Сейчас это невозможно! Вы облучены и истекаете кровью.</text>
+	</string>
+	<string id="st_sleep_bleeding_irradiated_health">
+		<text>Сейчас это невозможно! У Вас облучение, критическое состояние и кровотечение.</text>
+	</string>
+	<string id="st_sleep_deprived">
+		<text>Вас убили. Вы уже не проснётесь.</text>
+	</string>
+	<string id="st_sleep_event">
+		<text>Это невозможно во время катаклизма!</text>
+	</string>
+	<string id="st_sleep_exhausted">
+		<text>Вы устали и должны отдохнуть.</text>
+	</string>
+	<string id="st_sleep_exhausted_final">
+        <text>Вы крайне истощены - необходим отдых!</text>
+	</string>
+	<string id="st_sleep_irradiated">
+		<text>Сейчас это невозможно! У Вас высокий уровень облучения.</text>
+	</string>
+	<string id="st_sleep_satiety">
+		<text>Вы не можете спать пока голодны.</text>
+	</string>		
+	
+	<!-- Stash placement -->
+	<string id="st_stash_created">
+		<text>Тайник создан</text>
+	</string>
+	<string id="st_stash_removed">
+		<text>Тайник убран</text>
+	</string>
+	<string id="st_stash_placed">
+		<text>Рюкзак сброшен</text>
+	</string>
+	<string id="st_stash_unsafe">
+		<text>Здесь небезопасно создавать тайник</text>
+	</string>
+	
+	<!-- Miscellaneous -->
+	<string id="st_body_decayed">
+		<text>Тело слишком повреждено</text>
+	</string>
+	<string id="st_body_looted">
+		<text>Ничего полезного</text>
+	</string>
+	<string id="st_invalid_position">
+		<text>Позиция вне AI-сетки</text>
+	</string>
+	<string id="st_lamp_disconnected">
+		<text>Фонарь снят</text>
+	</string>
+	<string id="st_lamp_equipped">
+		<text>Фонарь подключён</text>
+	</string>
+	<string id="st_travel_event">
+		<text>Путешествовать опасно - поблизости много врагов</text>
+	</string>
+	<string id="st_sleep_combat">
+		<text>Спать опасно - поблизости много врагов</text>
+	</string>	
+	<string id="st_travel_emission">
+		<text>Нельзя путешествовать во время катаклизма</text>
+	</string>	
+	<string id="st_travel_overloaded">
+		<text>Вы слишком перегружены</text>
+	</string>
+	<string id="st_travel_already_here">
+		<text>Вы уже в пункте назначения</text>
+	</string>
+	<string id="st_wish_granted">
+		<text> ЖЕЛАНИЕ ИСПОЛНЕНО ! </text>
+	</string>
+	<string id="st_curious_stash">
+		<text>%c[ui_orange]Уникальный тайник</text>
+	</string>
+	<string id="st_reward_stash">
+		<text>Тайник за задание</text>
+	</string>
+	<string id="st_task_stash">
+		<text>%c[ui_orange]Тайник по заданию</text>
+	</string>
+	<string id="st_pda_stash">
+		<text>%c[ui_orange]Тайник за найденный КПК</text>
+	</string>
+	<string id="st_surrender_stash">
+		<text>Тайник сдавшегося сталкера.</text>
+	</string>
+	<string id="tutorial_campfire_blocked">
+		<text>Для взаимодействия с костром, освободите руки</text>
 	</string>
 </string_table>

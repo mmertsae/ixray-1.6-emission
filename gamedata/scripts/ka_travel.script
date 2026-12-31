@@ -1,0 +1,629 @@
+------------------------------
+-- Immersive Travel
+-- author: SpikensbroR
+------------------------------
+
+smarts = {
+	zaton = "zat_stalker_base_smart",
+	jupiter = "jup_b41",
+	jupiter_2 = "jup_a12",
+	yantar = "yan_smart_terrain_6_4",
+	cordon = "esc_smart_terrain_2_12",
+	bar = "bar_visitors",
+	warehouses = "mil_smart_terrain_7_10",
+	city = "cit_killers",
+	agroprom = "agr_smart_terrain_1_6",
+	swamp = "mar_smart_terrain_base",
+	darkvalley = "val_smart_terrain_7_4"
+}
+
+local relations = {
+	zaton = {"stalker"},
+	jupiter = {"ecolog"},
+	jupiter_2 = {"bandit"},
+	yantar = {"ecolog"},
+	cordon = {"stalker"},
+	bar = {"dolg", "stalker"},
+	warehouses = {"freedom"},
+	city = {"killer"},
+	agroprom = {"army"},
+	swamp = {"csky"},
+	darkvalley = {"bandit"}
+}
+
+local function get_smart_by_name(name)
+	local sim = alife()
+	
+	for i=1,65534 do 
+		local smart = sim:object(i)
+		if (smart and smart:clsid() == clsid.smart_terrain and smart:name() == name) then
+			return smart
+		end
+	end
+	
+	return nil
+end
+
+local function teleport_to(smart_key)
+	local smart = get_smart_by_name(smarts[smart_key])
+	local dist = db.actor:position():distance_to(smart.position)
+	
+	level.change_game_time(0,math.floor(dist/1000)+math.random(0,2),math.random(1,59))
+	surge_manager.get_surge_manager().time_forwarded = true
+	psi_storm_manager.get_psi_storm_manager().time_forwarded = true
+	level_weathers.get_weather_manager():forced_weather_change()
+	
+	ChangeLevel(smart.position, smart.m_level_vertex_id, smart.m_game_vertex_id, vector():set(0,0,0),true)
+end
+
+local function can_travel(cost)
+	-- Prevent travel if an emission or psi-storm currently ongoing.
+	if (xr_conditions.surge_started() or surge_manager.is_presurge_active()) then
+		return false
+	end
+
+	return db.actor:money() > cost
+end
+
+local travel_routes = {
+    cordon = {
+		zaton = 10000,
+		jupiter = 8000,
+		warehouses = 5000,
+		city = 5500,	
+		bar = 4000,
+		yantar = 3000,
+		darkvalley = 3000,		
+		agroprom = 2500,
+		swamp = 1500		
+    },
+	
+    swamp = {
+		zaton = 11000,
+		jupiter = 9000,
+		warehouses = 6000,
+		city = 6500,		
+		bar = 4500,
+		yantar = 3000,
+		darkvalley = 4000,
+		agroprom = 2000,
+		cordon = 1500
+    },
+	
+    agroprom = {
+		zaton = 9500,
+		jupiter = 7500,
+		warehouses = 3500,
+		city = 3000,		
+		bar = 2500, 
+		yantar = 1500,
+		darkvalley = 3000,		
+		swamp = 2000,
+		cordon = 2500
+    },
+
+    darkvalley = {
+		zaton = 8500,
+		jupiter = 6500,
+		jupiter_2 = 6500,
+		warehouses = 3000,
+		city = 3500,		
+		bar = 3000,
+		yantar = 4000,
+		agroprom = 3000, --no need		
+		swamp = 4000,
+		cordon = 3000
+    },	
+
+    yantar = {
+		zaton = 9000,
+		jupiter = 7000,
+		warehouses = 3000,
+		city = 1500,		
+		bar = 2000,
+		darkvalley = 4000,
+		agroprom = 1500,		
+		swamp = 3000,
+		cordon = 4000
+    },
+	
+    bar = {
+		zaton = 6500,
+		jupiter = 4500,
+		warehouses = 1500,
+		city = 3000,		
+		yantar = 2000,
+		darkvalley = 3000,
+		agroprom = 3000,		
+		swamp = 4500,
+		cordon = 4000
+    },
+	
+    city = {
+		zaton = 7000,
+		jupiter = 5000,
+		jupiter_2 = 5000,
+		warehouses = 1500,
+		bar = 3000,	
+		yantar = 1500,
+		darkvalley = 3500,
+		agroprom = 3000,		
+		swamp = 6500, 
+		cordon = 6000
+    },
+	
+    warehouses = {
+		zaton = 5500,
+		jupiter = 3500,
+		jupiter_2 = 3500,
+		city = 1500,
+		bar = 1500,		
+		yantar = 3500,
+		darkvalley = 3000,
+		agroprom = 3500,
+		swamp = 6000,
+		cordon = 5000
+    },
+	
+    jupiter = {
+		zaton = 1500,
+		warehouses = 3500,
+		city = 4000, 
+		bar = 4500,		
+		yantar = 7000,
+		darkvalley = 6500,
+		agroprom = 7500,
+		swamp = 9000,
+		cordon = 10000
+    },
+	
+    jupiter_2 = {
+		zaton = 1500,
+		warehouses = 3500,
+		city = 4000, 
+		bar = 4500,		
+		yantar = 7000,
+		darkvalley = 6500,
+		agroprom = 7500,
+		swamp = 9000,
+		cordon = 10000
+    },
+	
+    zaton = {
+		jupiter = 1500,
+		warehouses = 5500,
+		city = 7000,
+		bar = 6500,		
+		yantar = 8500,
+		darkvalley = 7000,
+		agroprom = 9500,		
+		swamp = 11000,
+		cordon = 10000
+    }
+}
+
+local function get_current_level_key()
+    local level_name = level.name()
+
+    if level_name == "zaton" then return "zaton" end
+    if level_name == "jupiter" then return "jupiter" end
+    if level_name == "l08_yantar" then return "yantar" end
+    if level_name == "l01_escape" then return "cordon" end
+    if level_name == "l05_bar" then return "bar" end
+    if level_name == "l07_military" then return "warehouses" end
+    if level_name == "l03_agroprom" then return "agroprom" end
+    if level_name == "k00_marsh" then return "swamp" end
+    if level_name == "l04_darkvalley" then return "darkvalley" end
+    if level_name == "l09_deadcity" then return "city" end
+
+    return nil
+end
+
+local function get_travel_cost_for(smart_key)
+    local from = get_current_level_key()
+    if not from then return nil end
+
+    local routes_from = travel_routes[from]
+    if not routes_from then return nil end
+
+    local cost = routes_from[smart_key]
+    if not cost then return nil end
+
+    -- скидка
+    if has_alife_info("achieved_heavy_pockets") then
+        cost = math.floor(cost * 0.8)
+    end
+
+    return cost
+end
+
+local function travel_to(a, b, smart_key)
+	local cost = get_travel_cost_for(smart_key)
+
+	-- финальная проверка (ПОСЛЕ торговли)
+	if not cost or db.actor:money() < cost then
+		-- можно добавить уведомление
+		if a and b then
+			dialogs.break_dialog(a, b)
+		end
+		news_manager.send_tip(db.actor, "not_enough_money_actor", nil, "not_enough_money", nil, nil)
+		return
+	end
+
+	dialogs.break_dialog(a, b)
+	dialogs.relocate_money_from_actor(a, b, cost)
+	teleport_to(smart_key)
+end
+
+local function text_travel_cost_for(smart_key)
+	return strformat(game.translate_string("ka_travel_dialog_cost"), get_travel_cost_for(smart_key))
+end
+
+local function in_proximity_of(smart_key)
+	local smart = get_smart_by_name(smarts[smart_key])
+	local dist = db.actor:position():distance_to(smart.position)
+	
+	if smart_key == "cordon" or smart_key == "jupiter_2" then
+		return dist <= 90
+	else
+		return dist <= 45
+	end
+end
+
+local function is_enemy(smart_key)
+	local factions = relations[smart_key]
+	for key, value in pairs(factions) do
+		if (game_relations.is_factions_enemies(character_community(db.actor):sub(7), value)) then
+			return true
+		end
+	end
+	
+	return false
+end
+
+local function is_smart_visited(smart_key)
+	local smart_name = smarts[smart_key]
+	return xr_statistic.actor_statistic.smart_terrain_visited[smart_name] == true
+end
+
+local function can_travel_to(smart_key)
+	return can_travel(get_travel_cost_for(smart_key))
+end
+
+-- Zaton
+
+function text_travel_to_zaton(a, b)
+	return text_travel_cost_for("zaton")
+end
+
+function can_travel_to_zaton_hard(a, b)
+	if (in_proximity_of("zaton")) then
+		return false
+	end
+	
+	if (is_enemy("zaton")) then
+		return false
+	end
+	
+	if not (is_smart_visited("zaton")) then
+		return false
+	end	
+	
+	return true
+end
+
+function can_travel_to_zaton_soft(a, b)
+	return can_travel_to("zaton")
+end
+
+function travel_to_zaton(a, b)
+	travel_to(a, b, "zaton")
+end
+
+-- Jupiter
+
+function text_travel_to_jupiter(a, b)
+	return text_travel_cost_for("jupiter")
+end
+
+function can_travel_to_jupiter_hard(a, b)
+	if (in_proximity_of("jupiter")) then
+		return false
+	end
+	
+	if (is_enemy("jupiter")) then
+		return false
+	end
+	
+	if not (is_smart_visited("jupiter")) then
+		return false
+	end	
+	
+	if get_current_level_key() == "jupiter" then
+		return false
+	end	
+	
+	return true
+end
+
+function can_travel_to_jupiter_soft(a, b)
+	return can_travel_to("jupiter")
+end
+
+function travel_to_jupiter(a, b)
+	travel_to(a, b, "jupiter")
+end
+
+-- Yantar
+
+function text_travel_to_yantar(a, b)
+	return text_travel_cost_for("yantar")
+end
+
+function can_travel_to_yantar_hard(a, b)
+	if (in_proximity_of("yantar")) then
+		return false
+	end
+		
+	if (is_enemy("yantar")) then
+		return false
+	end
+	
+	if not (is_smart_visited("yantar")) then
+		return false
+	end
+	
+	return true
+end
+
+function can_travel_to_yantar_soft(a, b)
+	return can_travel_to("yantar")
+end
+
+function travel_to_yantar(a, b)
+	travel_to(a, b, "yantar")
+end
+
+-- Cordon
+
+function text_travel_to_cordon(a, b)
+	return text_travel_cost_for("cordon")
+end
+
+function can_travel_to_cordon_hard(a, b)
+	if (in_proximity_of("cordon")) then
+		return false
+	end
+	
+	if (is_enemy("cordon")) then
+		return false
+	end
+	
+	if not (is_smart_visited("cordon")) then
+		return false
+	end	
+	
+	return true
+end
+
+function can_travel_to_cordon_soft(a, b)
+	return can_travel_to("cordon")
+end
+
+function travel_to_cordon(a, b)
+	travel_to(a, b, "cordon")
+end
+
+-- Bar
+
+function text_travel_to_bar(a, b)
+	return text_travel_cost_for("bar")
+end
+
+function can_travel_to_bar_hard(a, b)
+	if (in_proximity_of("bar")) then
+		return false
+	end
+	
+	if (is_enemy("bar")) then
+		return false
+	end
+	
+	if not (is_smart_visited("bar")) then
+		return false
+	end		
+	
+	return true
+end
+
+function can_travel_to_bar_soft(a, b)
+	return can_travel_to("bar")
+end
+
+function travel_to_bar(a, b)
+	travel_to(a, b, "bar")
+end
+
+-- Army warehouses
+
+function text_travel_to_warehouses(a, b)
+	return text_travel_cost_for("warehouses")
+end
+
+function can_travel_to_warehouses_hard(a, b)
+	if (in_proximity_of("warehouses")) then
+		return false
+	end
+	
+	if (is_enemy("warehouses")) then
+		return false
+	end
+	
+	if not (is_smart_visited("warehouses")) then
+		return false
+	end	
+	
+	return true
+end
+
+function can_travel_to_warehouses_soft(a, b)
+	return can_travel_to("warehouses")
+end
+
+function travel_to_warehouses(a, b)
+	travel_to(a, b, "warehouses")
+end
+
+-- Dead city
+
+function text_travel_to_city(a, b)
+	return text_travel_cost_for("city")
+end
+
+function can_travel_to_city_hard(a, b)
+	if (in_proximity_of("city")) then
+		return false
+	end
+	
+	if (is_enemy("city")) then
+		return false
+	end
+	
+	if not (is_smart_visited("city")) then
+		return false
+	end	
+	
+	return true
+end
+
+function can_travel_to_city_soft(a, b)
+	return can_travel_to("city")
+end
+
+function travel_to_city(a, b)
+	travel_to(a, b, "city")
+end
+
+-- Agroprom
+
+function text_travel_to_agroprom(a, b)
+	return text_travel_cost_for("agroprom")
+end
+
+function can_travel_to_agroprom_hard(a, b)
+	if (in_proximity_of("agroprom")) then
+		return false
+	end
+	
+	if (is_enemy("agroprom")) then
+		return false
+	end
+	
+	if not (is_smart_visited("agroprom")) then
+		return false
+	end	
+	
+	return true
+end
+
+function can_travel_to_agroprom_soft(a, b)
+	return can_travel_to("agroprom")
+end
+
+function travel_to_agroprom(a, b)
+	travel_to(a, b, "agroprom")
+end
+
+-- Great swamp
+
+function text_travel_to_swamp(a, b)
+	return text_travel_cost_for("swamp")
+end
+
+function can_travel_to_swamp_hard(a, b)
+	if (in_proximity_of("swamp")) then
+		return false
+	end
+	
+	if (is_enemy("swamp")) then
+		return false
+	end
+	
+	if not (is_smart_visited("swamp")) then
+		return false
+	end	
+	
+	return true
+end
+
+function can_travel_to_swamp_soft(a, b)
+	return can_travel_to("swamp")
+end
+
+function travel_to_swamp(a, b)
+	travel_to(a, b, "swamp")
+end
+
+-- DarkValley
+
+function text_travel_to_darkvalley(a, b)
+	return text_travel_cost_for("darkvalley")
+end
+
+function can_travel_to_darkvalley_hard(a, b)
+	if (in_proximity_of("darkvalley")) then
+		return false
+	end
+	
+	if (is_enemy("darkvalley")) then
+		return false
+	end
+	
+	if not (is_smart_visited("darkvalley")) then
+		return false
+	end	
+	
+	return true
+end
+
+function can_travel_to_darkvalley_soft(a, b)
+	return can_travel_to("darkvalley")
+end
+
+function travel_to_darkvalley(a, b)
+	travel_to(a, b, "darkvalley")
+end
+
+-- Jupiter_2
+
+function text_travel_to_jupiter_2(a, b)
+	return text_travel_cost_for("jupiter_2")
+end
+
+function can_travel_to_jupiter_2_hard(a, b)
+	if (in_proximity_of("jupiter_2")) then
+		return false
+	end
+	
+	if (is_enemy("jupiter_2")) then
+		return false
+	end
+	
+	if not (is_smart_visited("jupiter_2")) then
+		return false
+	end	
+	
+	if get_current_level_key() == "jupiter" then
+		return false
+	end	
+	
+	return true
+end
+
+function can_travel_to_jupiter_2_soft(a, b)
+	return can_travel_to("jupiter_2")
+end
+
+function travel_to_jupiter_2(a, b)
+	travel_to(a, b, "jupiter_2")
+end

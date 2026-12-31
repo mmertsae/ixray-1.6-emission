@@ -1,0 +1,68 @@
+<w>
+	<form_cooking_action_azm x="327" y="230" width="375" height="275" stretch="1">
+		<texture>ui_cooking_action_menu</texture>
+		<btn_krovosos_meat x="17" y="65" width="105" height="26">                
+            <text font="letterica18">mutant_krovosos</text>     
+	    <text_color>
+			<e r="255" g="255" b="255" a="255"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>
+        </btn_krovosos_meat>
+		<btn_boar_meat x="132" y="65" width="105" height="26">              
+            <text font="letterica18">mutant_boar</text>    
+	    <text_color>
+			<e r="255" g="255" b="255" a="255"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>			
+        </btn_boar_meat>
+		<btn_himera_meat x="247" y="65" width="105" height="26">                
+            <text font="letterica18">mutant_chimera</text>     
+	    <text_color>
+			<e r="255" g="255" b="255" a="255"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>			
+        </btn_himera_meat>		
+		<btn_dog_meat x="17" y="144" width="105" height="26">               
+            <text font="letterica18">mutant_dog</text>    
+	    <text_color>
+			<e r="255" g="255" b="255" a="255"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>			
+        </btn_dog_meat>
+		<btn_flash_meat x="132" y="144" width="105" height="26">             
+            <text font="letterica18">mutant_flesh</text>        
+	    <text_color>
+			<e r="255" g="255" b="255" a="255"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>
+        </btn_flash_meat>
+		<btn_psedodog_meat x="247" y="144" width="105" height="26">                 
+            <text font="letterica18">mutant_pseudodog</text>   
+	    <text_color>
+			<e r="255" g="255" b="255" a="255"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>			
+        </btn_psedodog_meat>	
+		<btn_tushkan_meat x="17" y="222" width="105" height="26">                 
+            <text font="letterica18">mutant_tushkano</text>  
+	    <text_color>
+			<e r="255" g="255" b="255" a="255"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>			
+        </btn_tushkan_meat>	
+		<btn_save x="132" y="222" width="105" height="26">          
+            <text font="letterica18">mutant_save</text>   
+	    <text_color>
+			<e r="255" g="255" b="255" a="255"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>			
+        </btn_save>  
+		<btn_close x="247" y="222" width="105" height="26">          
+            <text font="letterica18">mutant_back</text>       
+	    <text_color>
+			<e r="255" g="255" b="255" a="255"/>
+			<h r="255" g="180" b="0" a="230"/>
+		</text_color>			
+        </btn_close>     
+	</form_cooking_action_azm>
+</w>

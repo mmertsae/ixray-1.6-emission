@@ -1,0 +1,92 @@
+local ref_WND = nil
+local timer = 0
+local is_in_zoom = false
+local binocular_timer = 0
+local binocular_delay = 150 -- задержка появления, мс
+
+local w = 800
+local h = 30
+local x = (1024 / 2) - (w / 2)
+local y = 420
+
+local r = 240
+local g = 217
+local b = 182
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_weapon_zoom_in", function () is_in_zoom = true end)
+    RegisterScriptCallback("actor_on_weapon_zoom_out", function () is_in_zoom = false end)
+	RegisterScriptCallback("actor_on_net_destroy", function () hideIndicators() binocular_timer = 0 end)
+	RegisterScriptCallback("actor_on_update", actor_on_update)
+end
+
+function actor_on_update()
+	if timer < time_global() then
+		timer = time_global() + 100
+		on_tick()
+	end
+end
+
+function has_binoc_rangefinder()
+	local item = db.actor:active_item()
+	return item and item:section() == "wpn_binoc" and item:has_upgrade("up_binoc_upg_10x")
+end
+
+function on_tick()
+	if is_in_zoom and has_binoc_rangefinder() then
+		if binocular_timer == 0 then
+			binocular_timer = time_global() + binocular_delay
+		end
+		if binocular_timer < time_global() then
+			local distance = level.get_target_dist()
+			if distance and distance > 0 then
+				local text = string.format("%03d", math.floor(distance)) .. " " .. (game.translate_string("st_bino_dist"))
+				drawIndicators(text, x, y, w, h, r, g, b)
+			end
+		end
+	else
+		binocular_timer = 0
+		hideIndicators()
+	end
+end
+
+function drawIndicators(text, x, y, w, h, r, g, b)
+	if ref_WND == nil then
+		ref_WND = FFxRangefinder(text, x, y, w, h, r, g, b)
+		get_hud():AddDialogToRender(ref_WND)
+	else
+		ref_WND:SetText(text)
+	end
+end
+
+function hideIndicators()
+	if ref_WND ~= nil then
+		get_hud():RemoveDialogToRender(ref_WND)
+		ref_WND = nil
+	end
+end
+
+class "FFxRangefinder"(CUIScriptWnd)
+function FFxRangefinder:__init(text, x, y, w, h, r, g, b)
+	super()
+
+	self.xml = CScriptXmlInit()
+	self.xml:ParseFile("ui_ffx_bino_dist.xml")
+
+	self.back = self.xml:InitStatic("background", self)
+	self.text_control = self.xml:InitStatic("text_dist", self)
+
+	self.text_control:SetWndPos(vector2():set(x, y))
+	self.text_control:SetWndSize(vector2():set(w, h))
+
+	self.r = r
+	self.g = g
+	self.b = b
+
+	self:SetText(text)
+end
+
+function FFxRangefinder:SetText(text)
+	self.text_control:TextControl():SetText(text)
+	self.text_control:TextControl():SetTextColor(GetARGB(255, self.r, self.g, self.b))
+end

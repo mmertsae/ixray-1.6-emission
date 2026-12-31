@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="st_prop_contrast_bino">
+		 <text>Optical rangefinder</text>
+	</string>
+	<string id="st_prop_kratnost_bino">
+		 <text>Magnification</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_weight_name">
+		 <text>Weight reduction</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_weight_descr">
+		 <text>Replacement of standard materials with lightweight ones.</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_10x_name">
+		 <text>Magnification</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_10x_descr">
+		 <text>Increased magnification of the binoculars to enhance visibility at long distances.\n \nIt also includes the installation of an optical rangefinder, which measures the distance to the target in the center of the scope and displays the result in meters.</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_detect_name">
+		 <text>Life form detector installation</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_detect_descr">
+		 <text>Installation of a Life Form Detector (LFD) will allow you to quickly identify living creatures in your field of view.</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_night_name">
+		 <text>Optical rangefinder</text>
+	</string>
+	<string id="gunsl_binoc_up_upg_night_descr">
+		 <text>Installation of an optical rangefinder, which measures the distance to the target in the center of the scope and displays the result in meters.</text>
+	</string>
+</string_table>

@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+<!------------------- yan_ecolog_kruglov   -------------->
+	<string id="yan_ecolog_kruglov_start_dialog_1">
+		<text>Приветствую, сталкер.</text>
+	</string>
+<!------------------- yan_ecolog_semenov   -------------->
+	<string id="yan_ecolog_semenov_start_dialog_1">
+		<text>Да, Вам что-то нужно?</text>
+	</string>
+	<string id="yan_ecolog_semenov_start_dialog_yan_ecolog_semenov_task_1">
+		<text>Всё ещё недостаточно данных. Нужно найти ещё парочку мутантов.</text>
+	</string>
+<!------------------- yan_ecolog_vasilyev   -------------->
+	<string id="yan_ecolog_vasilyev_start_dialog_1">
+		<text>Здравствуй, сталкер.</text>
+	</string>
+<!------------------- yan_stalker_sakharov -------------->
+	<string id="st_yan_saharov_message_about_storm">
+		<text>Сталкер, помогите нам! Наш бункер находится под атакой зомби! Удивительно, но приборы показывают, что у надвигающегося выброса крайне слабая сигнатура, а это значит, что он практически безвреден!</text>
+	</string>
+	<string id="st_yan_saharov_message_free_upgrade">
+		<text>Сталкер, Вы спасли нас! Наш бункер определённо ждала бы гибель, если бы не Ваша помощь. В качестве благодарности я берусь отладить Вам пси-шлем со скидкой.</text>
+	</string>
+	<string id="yan_stalker_sakharov_start_1">
+		<text>Здравствуйте, молодой человек, что привело Вас ко мне?</text>
+	</string>
+	<string id="yan_stalker_sakharov_player_query_brain_scorcher">
+		<text>Расскажите о Выжигателе Мозгов.</text>
+	</string>
+	<string id="yan_stalker_sakharov_npc_query_brain_scorcher">
+		<text>Хмм, дело в том, что мы пока не подходили близко к объекту, так что большинство того, что мы о знаем об установке - лишь слухи и теории. Единственное, что мы знаем более-менее точно - это последствия её воздействия на человека. Похоже, она неким образом влияет на разум любого, кто подошёл слишком близко. Основными симптомами воздействия являются мигрень, галлюцинации, «туннельное зрение» и, как бы непрофессионально это ни звучало, зомбирование. Я бы назвал эту установку дистанционным пси-излучателем, однако, прежде чем делать какие-либо выводы, необходимо провести более глубокие исследования этой установки.</text>
+	</string>
+	<string id="yan_stalker_sakharov_player_query_psi_helmet">
+		<text>Профессор, мне нужен пси-шлем. Мне нужно пробраться за Выжигатель, а без должной защиты это невозможно.</text>
+	</string>
+	<string id="yan_stalker_sakharov_npc_query_psi_helmet">
+		<text>%c[ui_8]Я полагаю, Вы осознаёте степень риска, не так ли? Впрочем, думаю, иначе Вы бы меня не спрашивали... Ну что же, у нас есть одна модель, над которой мы сейчас работаем, но она ещё не закончена и требует настройки. Мы, конечно, можем отдать Вам прототип прямо сейчас, что обойдётся Вам в %c[ui_orange]20000%c[ui_8] рублей, но в таком случае Вам придётся работать с непроверенным оборудованием, что очень рискованно! Есть ещё один вариант - мы можем ускорить процесс калибровки, но на это потребуются дополнительные средства и время. Это будет стоить %c[ui_orange]35000%c[ui_8] рублей. Мы немедленно приступим к калибровке и где-то через два дня Ваш шлем будет готов.</text>
+	</string>
+	<string id="yan_stalker_sakharov_npc_query_psi_helmet_free">
+		<text>Я полагаю, Вы осознаёте риск нахождения в этих пси-нестабильных районах, не так ли? Впрочем, думаю, иначе Вы бы меня не спрашивали... Ну что же, у нас есть одна модель, над которой мы сейчас работаем, но она ещё не закончена и требует настройки.</text>
+	</string>
+	<string id="yan_stalker_sakharov_player_psi_helmet_1_1">
+		<text>Я не могу столько ждать, давайте прототип.</text>
+	</string>
+	<string id="yan_stalker_sakharov_npc_psi_helmet_1_1">
+		<text>%c[ui_8]Если Вы настаиваете... Но я всё же считаю, что Вам необходимо перестраховаться. Знаете, мне бы не хотелось брать на себя ответственность в случае неудачи... Если во время использования прототипа Вы почувствуете, что защита не работает должным образом - немедленно возвращайтесь к нам, я могу откалибровать шлем в любой момент... Что ж, прототип обойдётся Вам в %c[ui_orange]20000%c[ui_8] рублей.</text>
+	</string>
+	
+	<string id="yan_stalker_sakharov_player_psi_helmet_1_2">
+		<text>Вот деньги. Спасибо, профессор!</text>
+	</string>
+	<string id="yan_stalker_sakharov_npc_psi_helmet_1_2">
+		<text>Хорошо. Но я бы советовал Вам сначала его протестировать. Помогите нам отключить пси-установку в лаборатории к северу отсюда, пожалуйста. Будем надеяться, что он сможет защитить ваше сознание...</text>
+	</string>
+	
+	<string id="yan_stalker_sakharov_player_psi_helmet_1_3">
+		<text>Я всё-таки хотел бы, чтобы Вы закончили свою работу. Не могли бы Вы настроить мой шлем?</text>
+	</string>
+	<string id="yan_stalker_sakharov_npc_psi_helmet_1_3">
+		<text>%c[ui_8]Знали бы Вы, какое облегчение принесли мне и моим коллегам. Калибровка шлема значительно уменьшит риск Вашей смерти, и мы бы не хотели чувствовать себя виновными в том, что продали вам недоделку... \nТак как Вы уже оплатили прототип, окончательная настройка будет стоить вам %c[ui_orange]16000%c[ui_8] рублей и займёт примерно два дня.</text>
+	</string>
+	<string id="yan_stalker_sakharov_npc_psi_helmet_1_3_1">
+		<text>%c[ui_8]Знали бы Вы, какое облегчение принесли мне и моим коллегам. Калибровка шлема значительно уменьшит риск Вашей смерти, и мы бы не хотели чувствовать себя виновными в том, что продали вам недоделку... \nТак как Вы уже оплатили прототип и помогли нам, окончательная настройка будет стоить вам %c[ui_orange]10000%c[ui_8] рублей и займёт примерно два дня.</text>
+	</string>	
+	
+	<string id="yan_stalker_sakharov_player_psi_helmet_2_1">
+		<text>Надеюсь, оно того стоит.</text>
+	</string>
+	<string id="yan_stalker_sakharov_npc_psi_helmet_2_1">
+		<text>%c[ui_8]Не сомневайтесь, молодой человек. Калибровка шлема позволит добиться максимальной защиты от пси-излучения. Вы сможете свободно бродить по всей Зоне, без какого-либо ущерба рассудку! Итак... Шлем обойдётся вам примерно в %c[ui_orange]35000%c[ui_8] рублей.</text>
+	</string>
+	<string id="yan_stalker_sakharov_npc_psi_helmet_2_1_free">
+		<text>%c[ui_8]Не сомневайтесь, молодой человек. Калибровка шлема позволит добиться максимальной защиты от пси-излучения. Вы сможете свободно бродить по всей Зоне, без какого-либо ущерба рассудку, его пси-защитный потенциал будет максимальным. Так как Вы помогли нам, шлем обойдётся вам примерно в %c[ui_orange]20000%c[ui_8] рублей.</text>
+	</string>
+	
+	<string id="yan_stalker_sakharov_player_psi_helmet_2_2">
+		<text>Хорошо, я буду ждать полностью откалиброванного пси-шлема. Колдуйте.</text>
+	</string>
+	<string id="yan_stalker_sakharov_npc_psi_helmet_2_2">
+		<text>Спасибо Вам, сталкер. Я начну калибровку в ближайшее время. Приходите через пару дней.</text>
+	</string>
+	
+	<string id="yan_stalker_sakharov_player_psi_helmet_2_3">
+		<text>Мой шлем уже готов?</text>
+	</string>
+	<string id="yan_stalker_sakharov_npc_psi_helmet_2_3">
+		<text>Да! Держите. Но я бы советовал Вам сначала его протестировать. Помогите нам отключить пси-установку в лаборатории к северу отсюда, пожалуйста. Шлем должен вас защитить.</text>
+	</string>
+	<string id="yan_stalker_sakharov_npc_psi_helmet_2_3_1">
+		<text>Ещё нет, зайдите позже.</text>
+	</string>
+	
+	<string id="yan_stalker_sakharov_player_psi_helmet_3_1">
+		<text>Я подумаю над этим.</text>
+	</string>
+	<string id="yan_stalker_sakharov_npc_psi_helmet_3_1">
+		<text>Отлично. Не волнуйтесь, ваш шлем будет ждать Вас здесь.</text>
+	</string>
+<!------------------- yan_merc_guards --------------------->
+	<string id="yan_merc_guards_start_2">
+		<text>Братан, ты зашёл не в то место! И лучше бы тебе побыстрее свалить, пока мы добрые.</text>
+	</string>
+	<string id="yan_merc_guards_start_3">
+		<text>Ты проблем, что ли, ищешь? Вали, пока цел!</text>
+	</string>
+	<string id="yan_merc_guards_start_4">
+		<text>Потеряйся, пока я тебе пулю в лоб не всадил!</text>
+	</string>
+<!------------------- new quest --------------------->	
+    <string id="yan_ecolog_find_document_lost_group_dialog_0">
+        <text>Профессор, я насчёт пропавшей группы, помните?</text>
+    </string>
+    <string id="yan_ecolog_find_document_lost_group_dialog_1">
+        <text>Да, помню... Неужели Вы их нашли?! Они живы?</text>
+    </string>
+    <string id="yan_ecolog_find_document_lost_group_dialog_2">
+        <text>Нет... Все погибли, и каждый по-своему. Странно только одно - они были разбросаны по разным местам, будто бежали от чего-то или кого-то...</text>
+    </string>
+    <string id="yan_ecolog_find_document_lost_group_dialog_3">
+        <text>Это Зона, молодой человек. Здесь давно перестали удивлять странности и смерть. Тут творятся вещи, что разуму неподвластны.</text>
+    </string>
+    <string id="yan_ecolog_find_document_lost_group_dialog_4">
+        <text>Я смог кое-что от них забрать, возьмите... Это всё, что осталось от пропавшей группы.</text>
+    </string>
+    <string id="yan_ecolog_find_document_lost_group_dialog_5">
+        <text>Хмм.. Почти ничего не понять - записи мутные, данные устаревшие, толку мало. Но за труды спасибо. Возьмите это, в качестве вознаграждения. \nА что насчёт «списанных» сканеров? Вы нашли то, что искали?</text>
+    </string>
+    <string id="yan_ecolog_find_document_lost_group_dialog_6">
+        <text>Да, сканеры были при них. Вот они.</text>
+    </string>
+    <string id="yan_ecolog_find_document_lost_group_dialog_66">
+        <text>Вы насчёт сканеров? Нет, при них ничего не было.</text>
+    </string>
+    <string id="yan_ecolog_find_document_lost_group_dialog_7">
+        <text>Молодой человек, послушайте, я более чем уверен, что та информация, которая имеется сейчас в памяти сканеров, Вам абсолютно не потребуется, а для нашей работы, очень существенно ускорит прогресс. Могли бы Вы отдать их мне на пару дней? Я сосчитаю с них информацию и верну в новом виде.</text>
+    </string>
+    <string id="yan_ecolog_find_document_lost_group_dialog_77">
+        <text>Ясно, если Вы всё же сможете найти их, дайте мне знать.</text>
+    </string>
+    <string id="yan_ecolog_find_document_lost_group_dialog_8">
+        <text>Ну, имейте ввиду, времени у меня мало, так что пожалуйста, не откладывайте это. Держите.</text>
+    </string>
+    <string id="yan_ecolog_find_document_lost_group_dialog_88">
+        <text>Профессор, Вы же умный человек. Поймите, времени у меня совсем на это нет, поэтому нет, сканеры останутся при мне.</text>
+    </string>
+    <string id="yan_ecolog_find_document_lost_group_dialog_9">
+        <text>Спасибо Вам, я прямо сейчас займусь этим, поэтому, извините, мне надо работать.</text>
+    </string>
+    <string id="yan_ecolog_find_document_lost_group_dialog_99">
+        <text>Жаль, что же, Вы получили что искали, всё же спасибо, что нашли группу.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_dialog_0">
+        <text>Профессор, я к Вам по одному деликатному делу пришёл. Слышал у Вас есть сканеры аномалий.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_dialog_1">
+        <text>Да, молодой человек... Раньше такие устройства активно применялись для изучения Зоны. Сейчас же почти ничего не осталось - большинство моделей либо устарели, либо пришли в негодность. К тому же, многие отправили на списание - эффективность их давно поставлена под сомнение.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_dialog_2">
+        <text>Понял... А те, что списаны, есть шанс как-то достать?</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_dialog_3">
+        <text>Под «списанными» я имею в виду... они были потеряны исследовательскими группами в самой Зоне. Последняя полевая группа проводила исследования в области Рыжего леса. Связи сейчас с ними нет и предполагаю, что уже и не будет.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_dialog_4">
+        <text>Я вас понял, Профессор. Ладно, спасибо Вам.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_dialog_5">
+        <text>Подождите молодой человек! Я так понимаю Вам очень нужны эти сканеры. Если вам не составит труда, не могли бы пойти на поиски группы? Заодно и заберёте то, что уже «списанно».</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_dialog_6">
+        <text>Ничего не обещаю, но постараюсь попасть на их след.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_dialog_66">
+        <text>Знаете, я думаю не буду там задерживаться и искать ещё помимо того, что мне нужно. Отправляйте своих людей.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_dialog_666">
+        <text>Жаль, что-же, не отвлекайте меня тогда от работы.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_dialog_7">
+        <text>Послушайте, если Вы всё таки сможете найти группу, у них должны были сохраниться записи с исследований. Так вот, не могли бы Вы собрать эти записи? Очень прошу, соберите их. Это может иметь большое значение для понимания Зоны.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_dialog_8">
+        <text>Хорошо, если при них что-то осталось, то я принесу Вам это.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_dialog_9">
+        <text>Спасибо Вам, я буду ждать Вас, берегите себя.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_lost_group_dialog_0">
+        <text>Профессор, я насчёт сканеров. Они Вам ещё нужны?</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_lost_group_dialog_1">
+        <text>Да молодой человек? Какие сканеры? Покажите.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_lost_group_dialog_2">
+        <text>Ну, вот, те которые были у исследовательской группы.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_lost_group_dialog_3">
+        <text>Вспомнил! Да-да, ещё нужны. Вы можете мне их дать на пару дней? Я уверен, что та информация которая на них сейчас хранится, Вам ни к чему.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_lost_group_dialog_4">
+        <text>Профессор, у меня мало времени, поймите. Если Вы сможете это быстро сделать, то пожалуйста, но не тяните.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_lost_group_dialog_44">
+        <text>Извините профессор, но у меня совсем нету времени на это. Я не отдам Вам сканеры.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_lost_group_dialog_444">
+        <text>Жаль.. А может если я Вам доплачу, всё же дадите, на пару дней? Поймите, нам очень важны работы наших полевых групп.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_lost_group_dialog_4444">
+        <text>А что за доплата?</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_lost_group_dialog_44444">
+        <text>Недавно нам поступили новые образцы боевых стимуляторов для нашей охраны, они помогают нашим бойцам быстрее заживлять раны и эффективней находиться в бою. Я могу «списать» Вам их. Так что?</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_lost_group_dialog_444444">
+        <text>Хорошо, берите и препараты готовьте, буду ждать.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_lost_group_dialog_4444444">
+        <text>Нет профессор, спасибо конечно, но мне они ни к чему. До свидания.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_lost_group_dialog_5">
+        <text>Отлично, я начну работу над ними незамедлительно.</text>
+    </string>
+    <string id="yan_ecolog_find_scanner_lost_group_dialog_6">
+        <text>Жаль, очень жаль.. Ладно, не отвлекайте меня, мне нужно работать.</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_0">
+        <text>Профессор, что насчёт сканеров? Вы закончили перенос информации?</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_1">
+        <text>Да молодой человек, я закончил свою работу, можете забирать.</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_11">
+        <text>Нет, я ещё работаю над ними. Информации очень много, понимаете? Подождите ещё немного.</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_2">
+        <text>Так, хорошо. А где фломастеры, о которых мы договаривались?</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_22">
+        <text>Я надеюсь ничего не сломали?</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_23">
+        <text>Вы что такое говорите? Конечно нет, я лишь считал с памяти всю информацию, ломать такое высокотехнологическое устройство, мне ни к чему!</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_24">
+        <text>Ну, посмотрим. Ладно, мне надо идти.</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_25">
+        <text>Спасибо Вам, что вы согласились, Вы нам очень помогли. Возьмите, в качестве благодарствия вот это. Всего наилучшего!</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_3">
+        <text>Фломастеры? Я не знаю ничего, о чём Вы?</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_4">
+        <text>Я про препараты, боевые стимуляторы которые Вам недавно поступили. Мы договаривались с Вами о том, что я Вам дам сканеры лишь за стимуляторы. Где они?</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_5">
+        <text>Я не знаю ни о каких фломастерах и стимуляторах, возможно Вы ошиблись.</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_6">
+        <text>Ай, черт с тобой, старый ухилянт. До свидания.</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_66">
+        <text>Не прикидывайся, давай стимуляторы сюда, иначе разнесу тут всю твою богодельню.</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_7">
+        <text>Хорошо хорошо, я понял что с Вами шутки плохи, держите, только уберите своё оружие, пожалуйста.</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_77">
+        <text>Приходите ещё!</text>
+    </string>
+    <string id="yan_ecolog_give_scanner_dialog_8">
+        <text>Так бы сразу, нечего тут! До свидания, профессор блин.</text>
+    </string>
+    <string id="yan_ecolog_break_dialog">
+        <text>Из-за разногласий профессор Сахаров не будет с вами говорить какое-то время.</text>
+    </string>
+</string_table>

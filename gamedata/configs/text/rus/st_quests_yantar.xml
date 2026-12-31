@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<!-- FIND DETECTORS FOR KRUGLOV TASK -->
+	<string id="yan_ecolog_kruglov_task_1_name">
+		<text>Найти %s для Круглова</text>
+	</string>
+	<string id="yan_ecolog_kruglov_task_1_text">
+		<text>%s - найти и принести Круглову.</text>
+	</string>
+	<string id="yan_ecolog_kruglov_task_1_about">
+		<text>В условиях Зоны наши приборы и электроника изнашиваются значительно быстрее, чем предполагалось, что вынуждает нас проводить разборку ненужной техники на запчасти. С этой целью я плачу за старые детекторы.</text>
+	</string>
+	<string id="yan_ecolog_kruglov_task_1_fetch_about">
+		<text>%c[ui_8]В условиях Зоны наши приборы и электроника изнашиваются значительно быстрее, чем предполагалось. Транзисторы и диоды выходят из строя с регулярной частотой, что вынуждает нас проводить разборку ненужной техники на запчасти. Старые детекторы здесь подходят идеально. Мне, скажем, нужен %c[ui_orange]%s%c[ui_8]. Принеси их, и я обязательно заплачу.</text>
+	</string>
+	<string id="yan_ecolog_kruglov_task_1_fetch_finish">
+		<text>Отлично! Огромное вам спасибо.</text>
+	</string>
+
+
+	<!-- ESCORT SEMENOV -->
+	<string id="yan_ecolog_semenov_task_1_name">
+		<text>Помочь доценту Семёнову</text>
+	</string>
+	<string id="yan_ecolog_semenov_task_1_text">
+		<text>Нужно сопроводить доцента Семёнова, найти и застрелить несколько мутантов, чтобы учёный мог взять свежие образцы тканей и просканировать тела.</text>
+	</string>
+	<string id="yan_ecolog_semenov_task_1_about">
+		<text>%c[ui_8]Не могли бы вы помочь мне с исследованиями? Нужно собрать образцы тканей мутантов - скажем, от пяти разных особей. Ваша задача: застрелить мутанта и, конечно, обеспечить мою безопасность, пока я буду брать образцы и проводить сканирование. Естественно, я заплачу за вашу работу.</text>
+	</string>
+	<string id="yan_ecolog_semenov_task_1_finish">
+		<text>Спасибо за помощь, сталкер. Я собрал все данные, которые мне нужны. Вот Ваша награда... Заходите ещё в нашу лабораторию.</text>
+	</string>
+
+
+	<!-- FIND ARTEFACT FOR SAKHAROV TASK -->
+	<string id="yan_stalker_sakharov_task_1_name">
+		<text>Найти артефакт %s для Сахарова</text>
+	</string>	
+	<string id="yan_stalker_sakharov_task_1_text">
+		<text>Сахаров просил найти и принести ему артефакт %s.</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_1_about">
+		<text>Мне нужны некоторые образцы артефактов для исследования. Если интересует - расскажу подробнее.</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_1_fetch_about">
+		<text>%c[ui_8]У вас есть шанс внести вклад в науку. Мне нужны некоторые образцы артефактов для исследования. Сейчас я ищу %c[ui_orange]%s%c[ui_8]. Возможно, вы слышали о нём, молодой человек. Если сможете найти и принести его - получите достойное вознаграждение.</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_1_fetch_finish">
+		<text>Благодарю Вас, молодой человек. Вы оказали огромную помощь науке.</text>
+	</string>		
+
+	<!-- FIND RARE ARTEFACT FOR SAKHAROV TASK -->
+	<string id="yan_stalker_sakharov_task_2_name">
+		<text>Найти артефакт %s для Сахарова</text>
+	</string>	
+	<string id="yan_stalker_sakharov_task_2_text">
+		<text>Сахаров просил найти и принести ему артефакт %s.</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_2_about">
+		<text>Мне нужны некоторые образцы артефактов, который крайне редко встречается в данном регионе. Я уверен, что с вашим опытом вы сможете его отыскать.</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_2_fetch_about">
+		<text>%c[ui_8]Послушайте, коллега, для опыта мне требуется образец аномального образования, который крайне редко встречается в данном регионе. Мне нужен артефакт %c[ui_orange]%s%c[ui_8]. Я уверен, что с вашим опытом вы сможете его отыскать. Вы готовы отправиться на поиски?</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_2_fetch_finish">
+		<text>Благодарю Вас, коллега! Ваша помощь науке неоценима.</text>
+	</string>		
+
+	<!-- FIND MUTANT PART FOR SAKHAROV TASK -->
+	<string id="yan_stalker_sakharov_task_3_name">
+		<text>%s - достать образец для Сахарова</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_3_text">
+		<text>%s. Добыть образец ткани мутанта.</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_3_about">
+		<text>Мне нужны некоторые образцы тканей мутантов для исследований. Могу ли я на Вас рассчитывать?</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_3_fetch_about">
+		<text>%c[ui_8]Мне нужны некоторые образцы тканей мутантов для исследований, а именно... %c[ui_orange]%s%c[ui_8]. Имейте в виду, они должны быть как можно более свежими. Как только соберёте всё необходимое - возвращайтесь сюда.</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_3_fetch_finish">
+		<text>Благодарю Вас, молодой человек. Вы даже не представляете насколько полезными могут оказаться эти исследования.</text>
+	</string>
+
+	<!-- FIND RARE MUTANT PART FOR SAKHAROV TASK -->
+	<string id="yan_stalker_sakharov_task_4_name">
+		<text>%s - достать особый образец для Сахарова</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_4_text">
+		<text>%s. Добыть образец ткани редкого мутанта.</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_4_about">
+		<text>Мне нужен опытный охотник для добычи частей ткани редкого и опасного мутанта. Вы готовы помочь науке?</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_4_fetch_about">
+		<text>%c[ui_8]Для научных исследований мне нужен образец тканей особого мутанта, а именно... %c[ui_orange]%s%c[ui_8]. Я понимаю, что эта особь крайне опасна, и вам придётся рисковать жизнью, но подумайте, какую огромную пользу вы сможете принести науке и человечеству! Как только соберёте образец, возвращайтесь сюда как можно скорее. Ваша награда будет вас ждать.</text>
+	</string>
+	<string id="yan_stalker_sakharov_task_4_fetch_finish">
+		<text>Благодарю Вас, молодой человек. Ваша помощь исследованиям неоценима!</text>
+	</string>
+
+
+	<!-- WAIT FOR PSI HELMET CALIBRATION TASK -->
+	<string id="yan_stalker_sakharov_psi_helmet_upgrade_name">
+		<text>Калибровка пси-шлема</text>
+	</string>
+	<string id="yan_stalker_sakharov_psi_helmet_upgrade_text">
+		<text>Профессор Сахаров согласился настроить пси-шлем. Он попросил прийти через несколько дней.</text>
+	</string>
+
+
+	<!-- TURN OFF MIRACLE MACHINE TASK -->
+	<string id="brain_machine_deactivate_name">
+		<text>Отключить пси-установку</text>
+	</string>
+	<string id="brain_machine_deactivate_text">
+		<text>Пси-установка своим излучением закрывает проход между Янтарём и Мёртвым Городом. Для её отключения требуются передовые устройства пси-защиты.</text>
+	</string>
+	
+</string_table>

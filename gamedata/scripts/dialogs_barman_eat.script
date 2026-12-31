@@ -1,0 +1,96 @@
+function barman_vodka(a, b)
+	if not safe_take_money(a, b, 100) then
+		return
+	end
+	dialogs.relocate_item_section_to_actor(a, b, "stopka_barman")
+	drink_vodka()
+end
+
+function barman_drink(a, b)
+	if not safe_take_money(a, b, 200) then
+		return
+	end
+	dialogs.relocate_item_section_to_actor(a, b, "krugka_barman")
+	drink_anim()
+end
+
+function barman_eat(a, b)
+	if not safe_take_money(a, b, 800) then
+		return
+	end
+	dialogs.relocate_item_section_to_actor(a, b, "eat_barman")
+	eat_anim()
+end
+
+function barman_eat_full(a, b)
+	if not safe_take_money(a, b, 1000) then
+		return
+	end
+	dialogs.relocate_item_section_to_actor(a, b, "full_eat_barman")
+	full_anim()
+end
+
+function actor_needs_eat(a, b)
+	if db.actor.satiety < 0.9 then
+		return true
+	end
+	return false
+end
+
+function actor_needs_drink(a, b)
+	if db.actor.thirst < 0.9 then
+		return true
+	end
+	return false
+end
+
+function actor_needs_eat_drink(a, b)
+	if db.actor.satiety < 0.9 and db.actor.thirst < 0.9 then
+		return true
+	end
+	return false
+end
+
+function drink_anim()
+	level.add_cam_effector("camera_effects\\fake.anm", 12, false, "dialogs_barman_eat.end_drink")
+end
+
+function drink_vodka()
+	level.add_cam_effector("camera_effects\\fake.anm", 12, false, "dialogs_barman_eat.end_vodka")
+end
+
+function eat_anim()
+	level.add_cam_effector("camera_effects\\fake.anm", 12, false, "dialogs_barman_eat.end_eat")	
+end
+
+function full_anim()
+	level.add_cam_effector("camera_effects\\fake.anm", 12, false, "dialogs_barman_eat.end_full_eat")
+end
+
+function end_drink()
+	local obj = db.actor:object("krugka_barman")
+	if obj ~= nil then
+		db.actor:eat(obj)
+	end
+end
+
+function end_vodka()
+	local obj = db.actor:object("stopka_barman")
+	if obj ~= nil then
+		db.actor:eat(obj)
+	end
+end
+
+function end_eat()
+	local obj = db.actor:object("eat_barman")
+	if obj ~= nil then
+		db.actor:eat(obj)
+	end
+end
+
+function end_full_eat()
+	local obj = db.actor:object("full_eat_barman")
+	if obj ~= nil then
+		db.actor:eat(obj)
+	end
+end

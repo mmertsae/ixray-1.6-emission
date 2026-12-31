@@ -1,0 +1,279 @@
+;--------------------------------------------------------------------------------------------------
+; ASSAULT DUTY OR MILITARY TERRITORY FOR FREEDOM LEADER TASK-
+
+[mil_smart_terrain_7_7_freedom_leader_stalker_task_1]
+icon = ui_iconsTotal_new_capture_smart
+prior = 2
+storyline = false
+title = mil_smart_terrain_7_7_freedom_leader_stalker_task_1_name
+descr = mil_smart_terrain_7_7_freedom_leader_stalker_task_1_text
+job_descr = mil_smart_terrain_7_7_freedom_leader_stalker_task_1_about
+task_complete_descr = mil_smart_terrain_7_7_freedom_leader_stalker_task_1_finish
+
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = army, dolg
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=find_smart_under_faction_control_new(mil_smart_terrain_7_7_freedom_leader_stalker_task_1_id:army:dolg)%
+on_complete = %=complete_task_inc_goodwill(50:freedom) =reward_random_money(4250:4750) =reward_stash_outfits(true) =inc_task_stage(mil_smart_terrain_7_7_freedom_leader_stalker_task_1) =pstor_reset(mil_smart_terrain_7_7_freedom_leader_stalker_task_1_id) =pstor_reset(mil_smart_terrain_7_7_freedom_leader_stalker_task_1_target_id)%
+on_fail = %=pstor_reset(mil_smart_terrain_7_7_freedom_leader_stalker_task_1_id) =pstor_reset(mil_smart_terrain_7_7_freedom_leader_stalker_task_1_target_id)%
+on_cancel = %=pstor_reset(mil_smart_terrain_7_7_freedom_leader_stalker_task_1_id) =pstor_reset(mil_smart_terrain_7_7_freedom_leader_stalker_task_1_target_id)%
+precondition = {=is_faction_enemy_to_actor(dolg) =all_avail_smart_stayed_squad_count_ge_by_faction(1:nil:false:army:dolg)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; ASSAULT MERC OR MONOLITH TERRITORY FOR FREEDOM LEADER TASK-
+
+[mil_smart_terrain_7_7_freedom_leader_stalker_task_2]
+icon = ui_iconsTotal_new_capture_smart
+prior = 2
+storyline = false
+title = mil_smart_terrain_7_7_freedom_leader_stalker_task_2_name
+descr = mil_smart_terrain_7_7_freedom_leader_stalker_task_2_text
+job_descr = mil_smart_terrain_7_7_freedom_leader_stalker_task_2_about
+task_complete_descr = mil_smart_terrain_7_7_freedom_leader_stalker_task_2_finish
+
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = killer, monolith
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=find_smart_under_faction_control_new(mil_smart_terrain_7_7_freedom_leader_stalker_task_2_id:killer:monolith)%
+on_complete = %=complete_task_inc_goodwill(50:freedom) =reward_random_money(4250:4750) =reward_stash_outfits(true) =inc_task_stage(mil_smart_terrain_7_7_freedom_leader_stalker_task_2) =pstor_reset(mil_smart_terrain_7_7_freedom_leader_stalker_task_2_id) =pstor_reset(mil_smart_terrain_7_7_freedom_leader_stalker_task_2_target_id)%
+on_fail = %=pstor_reset(mil_smart_terrain_7_7_freedom_leader_stalker_task_2_id) =pstor_reset(mil_smart_terrain_7_7_freedom_leader_stalker_task_2_target_id)%
+on_cancel = %=pstor_reset(mil_smart_terrain_7_7_freedom_leader_stalker_task_2_id) =pstor_reset(mil_smart_terrain_7_7_freedom_leader_stalker_task_2_target_id)%
+precondition = {=is_faction_enemy_to_actor(killer) =all_avail_smart_stayed_squad_count_ge_by_faction(1:nil:false:killer:monolith)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; HEAD HUNTING FOR FREEDOM LEADER TASK-
+
+[mil_smart_terrain_7_7_freedom_leader_stalker_task_3]
+icon = ui_inGame2_PD_Drug_Dolga
+prior = 60
+storyline = false
+title = mil_smart_terrain_7_7_freedom_leader_stalker_task_3_name
+title_functor = general_fetch_task
+descr = mil_smart_terrain_7_7_freedom_leader_stalker_task_3_text
+descr_functor = general_fetch_task
+job_descr = mil_smart_terrain_7_7_freedom_leader_stalker_task_3_about
+task_complete_descr = mil_smart_terrain_7_7_freedom_leader_stalker_task_3_fetch_finish
+fetch_descr = mil_smart_terrain_7_7_freedom_leader_stalker_task_3_fetch_about
+fetch_func = %=setup_generic_fetch_task_random(mil_smart_terrain_7_7_freedom_leader_stalker_task_3_fetch:10:12:duty_patch)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:freedom) =reward_stash(true) =reward_and_remove(mil_smart_terrain_7_7_freedom_leader_stalker_task_3_fetch:2.0) =inc_task_stage(mil_smart_terrain_7_7_freedom_leader_stalker_task_3) =reward_random_item(ammo_11.43x23_hydro:ammo_5.56x45_ap:ammo_7.62x51_ap) =reward_random_item(ammo_9x19_pbp:ammo_5.56x45_ap:ammo_7.62x54_7h1)%
+precondition = {=is_faction_enemy_to_actor(dolg)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; GET ITEM FROM STASH FOR FREEDOM LEADER TASK-
+
+[mil_smart_terrain_7_7_freedom_leader_stalker_task_4]
+icon = ui_iconsTotal_new_tutorial_help_wounded
+storyline = false
+prior = 60
+repeat_timeout = 172800
+
+title = mil_smart_terrain_7_7_freedom_leader_stalker_task_4_name
+descr = mil_smart_terrain_7_7_freedom_leader_stalker_task_4_text
+job_descr = mil_smart_terrain_7_7_freedom_leader_stalker_task_4_about
+task_complete_descr = mil_smart_terrain_7_7_freedom_leader_stalker_task_4_finish
+descr_functor = drx_ql_quest_stash_task_target
+
+stage_complete = 1
+target_functor = drx_ql_quest_stash_task_target
+target_functor_params = quest_item_6
+status_functor = drx_ql_quest_stash_task_status
+status_functor_params = quest_item_6
+
+on_init = %=drx_ql_create_quest_stash(quest_item_6)%
+on_complete = %=complete_task_inc_goodwill(50:freedom) =reward_random_money(2750:3750) =remove_item(quest_item_6) =inc_task_stage(mil_smart_terrain_7_7_freedom_leader_stalker_task_4) =pstor_reset(quest_item_6_stash_id)%
+precondition = {=is_faction_enemy_to_actor(dolg)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND ARTEFACT FOR FREEDOM TRADER TASK-
+
+[mil_smart_terrain_7_10_freedom_trader_stalker_task_1]
+icon = ui_inGame2_Kontrakt_s_uchenimi
+prior = 5
+storyline = false
+title = mil_smart_terrain_7_10_freedom_trader_stalker_task_1_name
+title_functor = general_fetch_task
+descr = mil_smart_terrain_7_10_freedom_trader_stalker_task_1_text
+descr_functor = general_fetch_task
+job_descr = mil_smart_terrain_7_10_freedom_trader_stalker_task_1_about
+fetch_descr = mil_smart_terrain_7_10_freedom_trader_stalker_task_1_fetch_about
+task_complete_descr = mil_smart_terrain_7_10_freedom_trader_stalker_task_1_fetch_finish
+fetch_func = %=setup_artefact1_fetch_task(mil_smart_terrain_7_10_freedom_trader_stalker_task_1_fetch)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:freedom) =reward_stash_items(true) =reward_item_cost_mult_and_remove(mil_smart_terrain_7_10_freedom_trader_stalker_task_1_fetch:0.6) =inc_task_stage(mil_smart_terrain_7_10_freedom_trader_stalker_task_1)%
+
+;--------------------------------------------------------------------------------------------------
+; ASSASSINATE MONOLITH FOR FREEDOM TRADER TASK-
+
+[mil_smart_terrain_7_10_freedom_trader_stalker_task_2]
+icon = ui_inGame2_Vizhivshiy_monolit
+prior = 35
+storyline = false
+title = mil_smart_terrain_7_10_freedom_trader_stalker_task_2_name
+descr = mil_smart_terrain_7_10_freedom_trader_stalker_task_2_text
+job_descr = mil_smart_terrain_7_10_freedom_trader_stalker_task_2_about
+task_complete_descr = mil_smart_terrain_7_10_freedom_trader_stalker_task_2_finish
+target_functor = general_bounty_task
+status_functor = bounty_task
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=on_init_bounty_hunt(mil_smart_terrain_7_10_freedom_trader_stalker_task_2:monolith)%
+on_complete = %=complete_task_inc_goodwill(50:freedom) =reward_random_money(4250:5000) =reward_stash_heavy_outfits(true) =inc_task_stage(mil_smart_terrain_7_10_freedom_trader_stalker_task_2)%
+precondition = {+bar_deactivate_radar_done =on_init_bounty_hunt_precondition(mil_smart_terrain_7_10_freedom_trader_stalker_task_2:monolith)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; ASSASSINATE DUTY FOR FREEDOM TRADER TASK-
+
+[mil_smart_terrain_7_10_freedom_trader_stalker_task_3]
+icon = ui_iconsTotal_new_mil_lukash_job
+prior = 40
+storyline = false
+title = mil_smart_terrain_7_10_freedom_trader_stalker_task_3_name
+descr = mil_smart_terrain_7_10_freedom_trader_stalker_task_3_text
+job_descr = mil_smart_terrain_7_10_freedom_trader_stalker_task_3_about
+task_complete_descr = mil_smart_terrain_7_10_freedom_trader_stalker_task_3_finish
+target_functor = general_bounty_task
+status_functor = bounty_task
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=on_init_bounty_hunt(mil_smart_terrain_7_10_freedom_trader_stalker_task_3:dolg)%
+on_complete = %=complete_task_inc_goodwill(50:freedom) =reward_random_money(4500:5500) =reward_stash_ammo(true) =inc_task_stage(mil_smart_terrain_7_10_freedom_trader_stalker_task_3)%
+precondition = {=is_faction_enemy_to_actor(dolg) =on_init_bounty_hunt_precondition(mil_smart_terrain_7_10_freedom_trader_stalker_task_3:dolg)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; HUNT MUTANTS FOR FREEDOM TRADER TASK-
+
+[mil_smart_terrain_7_10_freedom_trader_stalker_task_4]
+icon = ui_iconsTotal_new_gar_kill_boars
+prior = 50
+storyline = false
+title = mil_smart_terrain_7_10_freedom_trader_stalker_task_4_name
+descr = mil_smart_terrain_7_10_freedom_trader_stalker_task_4_text
+job_descr = mil_smart_terrain_7_10_freedom_trader_stalker_task_4_about
+task_complete_descr = mil_smart_terrain_7_10_freedom_trader_stalker_task_4_finish
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = monster
+stage_complete = 1
+repeat_timeout = 86400
+on_init = %=find_smart_under_faction_control_new(mil_smart_terrain_7_10_freedom_trader_stalker_task_4_id:monster)%
+on_complete = %=complete_task_inc_goodwill(50:freedom) =reward_random_money(2000:2250) =reward_stash_ammo(true) =inc_task_stage(mil_smart_terrain_7_10_freedom_trader_stalker_task_4) =pstor_reset(mil_smart_terrain_7_10_freedom_trader_stalker_task_4_id) =pstor_reset(mil_smart_terrain_7_10_freedom_trader_stalker_task_4_target_id) =reward_random_item(ammo_12x70_buck:ammo_12x76_zhekan) =reward_random_item(bandage:medkit)%
+on_fail = %=pstor_reset(mil_smart_terrain_7_10_freedom_trader_stalker_task_4_id) =pstor_reset(mil_smart_terrain_7_10_freedom_trader_stalker_task_4_target_id)%
+on_cancel = %=pstor_reset(mil_smart_terrain_7_10_freedom_trader_stalker_task_4_id) =pstor_reset(mil_smart_terrain_7_10_freedom_trader_stalker_task_4_target_id)%
+precondition = {=all_avail_smart_stayed_squad_count_ge_by_faction(1:nil:false:monster)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 1 TOOLKIT FOR FREEDOM MECHANIC TASK-
+
+[mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1_name
+title_functor = general_fetch_task
+descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1_text
+descr_functor = general_fetch_task
+job_descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1_about
+fetch_descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1_fetch_about
+task_complete_descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1_fetch_finish
+fetch_func = %=setup_generic_fetch_task(mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1_fetch:1:itm_repairkit_tier_1)%
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+stage_complete = 1
+on_complete = %+mil_smart_terrain_7_7_freedom_mechanic_stalker_upgrade_tier_1 =complete_task_inc_goodwill(25:freedom) =reward_item_cost_mult_and_remove(mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1_fetch:0.7) =inc_task_stage(mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1)%
+precondition = {-mil_smart_terrain_7_7_freedom_mechanic_stalker_upgrade_tier_1} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 2 TOOLKIT FOR FREEDOM MECHANIC TASK-
+
+[mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2_name
+title_functor = general_fetch_task
+descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2_text
+descr_functor = general_fetch_task
+job_descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2_about
+fetch_descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2_fetch_about
+task_complete_descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2_fetch_finish
+fetch_func = %=setup_generic_fetch_task(mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2_fetch:1:itm_repairkit_tier_2)%
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+stage_complete = 1
+on_complete = %+mil_smart_terrain_7_7_freedom_mechanic_stalker_upgrade_tier_2 =complete_task_inc_goodwill(50:freedom) =reward_item_cost_mult_and_remove(mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2_fetch:0.7) =inc_task_stage(mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2)%
+precondition = {+mil_smart_terrain_7_7_freedom_mechanic_stalker_upgrade_tier_1 -mil_smart_terrain_7_7_freedom_mechanic_stalker_upgrade_tier_2} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 3 TOOLKIT FOR FREEDOM MECHANIC TASK-
+
+[mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3_name
+title_functor = general_fetch_task
+descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3_text
+descr_functor = general_fetch_task
+job_descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3_about
+fetch_descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3_fetch_about
+fetch_func = %=setup_generic_fetch_task(mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3_fetch:1:itm_repairkit_tier_3)%
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+stage_complete = 1
+task_complete_descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3_fetch_finish
+on_complete = %+mil_smart_terrain_7_7_freedom_mechanic_stalker_upgrade_tier_3 =complete_task_inc_goodwill(75:freedom) =reward_item_cost_mult_and_remove(mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3_fetch:0.7) =inc_task_stage(mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3)%
+precondition = {+mil_smart_terrain_7_7_freedom_mechanic_stalker_upgrade_tier_2 -mil_smart_terrain_7_7_freedom_mechanic_stalker_upgrade_tier_3} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND WEAPON FOR FREEDOM MECHANIC TASK-
+
+[mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4]
+icon = ui_inGame2_Neizvestnoe_oruzhie
+prior = 35
+storyline = false
+title = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4_name
+title_functor = general_fetch_task
+descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4_text
+descr_functor = general_fetch_task
+job_descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4_about
+fetch_descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4_fetch_about
+task_complete_descr = mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4_fetch_finish
+fetch_func = %=setup_weapon2_fetch_task(mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4_fetch)%
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:freedom) =reward_stash_addons(true) =reward_weapon_cost_mult_and_remove(mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4_fetch:0.9) =inc_task_stage(mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND RARE ARTEFACT FOR FREEDOM MEDIC TASK-
+
+[mil_smart_terrain_7_7_freedom_medic_stalker_task_1]
+icon = ui_inGame2_D_gonets_pravosudiya
+prior = 5
+storyline = false
+title = mil_smart_terrain_7_7_freedom_medic_stalker_task_1_name
+title_functor = general_fetch_task
+descr = mil_smart_terrain_7_7_freedom_medic_stalker_task_1_text
+descr_functor = general_fetch_task
+job_descr = mil_smart_terrain_7_7_freedom_medic_stalker_task_1_about
+fetch_descr = mil_smart_terrain_7_7_freedom_medic_stalker_task_1_fetch_about
+task_complete_descr = mil_smart_terrain_7_7_freedom_medic_stalker_task_1_fetch_finish
+fetch_func = %=setup_artefact_health_fetch_task(mil_smart_terrain_7_7_freedom_medic_stalker_task_1_fetch)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 172800
+on_complete = %=complete_task_inc_goodwill(50:freedom) =reward_stash_items(true) =reward_item_cost_mult_and_remove(mil_smart_terrain_7_7_freedom_medic_stalker_task_1_fetch:1.25) =inc_task_stage(mil_smart_terrain_7_7_freedom_medic_stalker_task_1)%
+precondition = {=geologist_functor} true, false

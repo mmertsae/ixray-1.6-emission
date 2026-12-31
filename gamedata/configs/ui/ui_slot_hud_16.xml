@@ -1,0 +1,22 @@
+<w>
+	<!-- <companion_wnd x="175" y="694" width="600" height="86" always_scroll = "0"/> -->
+	<companion_wnd x="940" y="350" width="120" height="600" always_scroll = "0"/>
+	
+	<static_slot_back x="5" y="690" width="42" height="155" stretch="1">
+		<slot_1 x="10" y="-3" width="20" height="25" stretch="1">
+			<texture x="0" y="0" width="20" height="25">ui_hud_icon_artefact</texture>
+		</slot_1>
+		<slot_2 x="40" y="-3" width="20" height="25" stretch="1">
+			<texture x="0" y="0" width="20" height="25" stretch="0">ui_hud_icon_artefact</texture>
+		</slot_2>
+		<slot_3 x="70" y="-3" width="20" height="25" stretch="1">
+			<texture x="0" y="0" width="20" height="22">ui_hud_icon_artefact</texture>
+		</slot_3>
+		<slot_4 x="100" y="-3" width="20" height="25" stretch="1">
+			<texture x="0" y="0" width="20" height="25">ui_hud_icon_artefact</texture>
+		</slot_4>
+		<slot_5 x="130" y="-3" width="20" height="25" stretch="1">
+			<texture x="0" y="0" width="20" height="25">ui_hud_icon_artefact</texture>
+		</slot_5>
+    </static_slot_back>
+</w>

@@ -1,0 +1,262 @@
+function on_game_start()
+	RegisterScriptCallback("on_key_press",on_key_press)
+end
+
+cookingMenu = nil
+
+function on_key_press(key)
+	local bind = dik_to_bind(key)
+    local hud = get_hud()
+    local pos = db.actor:position()
+
+    local near_active_campfire = false
+    for id, binder in pairs(bind_campfire.campfires_all) do
+        if binder and binder.campfire then
+            if pos:distance_to_sqr(binder.object:position()) <= 2 and binder.campfire:is_on() then
+                near_active_campfire = true
+                break
+            end
+        end
+    end
+
+    -- если меню открыто, а рядом нет горящего костра > закрыть меню
+    if cookingMenu and not near_active_campfire then
+		cookingMenu:OnButton_close_clicked()
+        cookingMenu = nil
+    end
+
+    -- проверяем, что нажата клавиша для открытия меню
+	if (bind == key_bindings.kCUSTOM3) then
+        -- если костёр есть и горит
+        -- if near_active_campfire and not db.actor:active_item() then
+        if near_active_campfire then
+            if not cookingMenu then
+                -- создаём меню готовки
+                cookingMenu = form_cooking_action_gui()
+				cookingMenu:ShowDialog(true)
+				show_all_ui(true)
+                hud:HideActorMenu()
+                hud:HidePdaMenu()
+            else
+                -- закрываем меню, если оно уже открыто
+                cookingMenu:OnButton_close_clicked()
+                cookingMenu = nil
+            end
+        end
+    end
+end
+
+class "form_cooking_action_gui" (CUIScriptWnd)
+function form_cooking_action_gui:__init(owner) super()
+	self.owner = owner
+	self:InitControls()
+	self:OnKeyboard()
+	self:InitCallBacks()
+end
+
+function form_cooking_action_gui:__finalize()
+end
+
+function form_cooking_action_gui:InitControls()
+	self:SetWndRect			(Frect():set(0,0,1024,768))
+	local xml, ctrl			= CScriptXmlInit(), CUIWindow()
+	xml:ParseFile			("ui_cooking_elements.xml")
+	self.form_cooking_action_azm    = xml:InitStatic("form_cooking_action_azm",self)     
+	
+	self.button_krovosos_meat = xml:Init3tButton ("form_cooking_action_azm:btn_krovosos_meat",self.form_cooking_action_azm)
+	self:Register (self.button_krovosos_meat, "button_krovosos_meat") 
+	self.button_boar_meat = xml:Init3tButton ("form_cooking_action_azm:btn_boar_meat",self.form_cooking_action_azm)
+	self:Register (self.button_boar_meat, "button_boar_meat") 
+	self.button_himera_meat = xml:Init3tButton ("form_cooking_action_azm:btn_himera_meat",self.form_cooking_action_azm)
+	self:Register (self.button_himera_meat, "button_himera_meat") 
+	self.button_dog_meat = xml:Init3tButton ("form_cooking_action_azm:btn_dog_meat",self.form_cooking_action_azm)
+	self:Register (self.button_dog_meat, "button_dog_meat") 
+	self.button_flash_meat = xml:Init3tButton ("form_cooking_action_azm:btn_flash_meat",self.form_cooking_action_azm)
+	self:Register (self.button_flash_meat, "button_flash_meat")
+	self.button_psedodog_meat = xml:Init3tButton ("form_cooking_action_azm:btn_psedodog_meat",self.form_cooking_action_azm)
+	self:Register (self.button_psedodog_meat, "button_psedodog_meat")
+	self.button_tushkan_meat = xml:Init3tButton ("form_cooking_action_azm:btn_tushkan_meat",self.form_cooking_action_azm)
+	self:Register (self.button_tushkan_meat, "button_tushkan_meat")	
+	
+	self.button_save = xml:Init3tButton ("form_cooking_action_azm:btn_save",self.form_cooking_action_azm)
+	self:Register (self.button_save, "button_save")
+	self.button_close = xml:Init3tButton ("form_cooking_action_azm:btn_close",self.form_cooking_action_azm)
+	self:Register (self.button_close, "button_close")  
+end
+
+function form_cooking_action_gui:InitCallBacks()    
+    self:AddCallback("button_krovosos_meat", ui_events.BUTTON_CLICKED, self.OnButton_krovosos_clicked, self)
+	self:AddCallback("button_boar_meat", ui_events.BUTTON_CLICKED, self.OnButton_boar_clicked, self)
+	self:AddCallback("button_himera_meat", ui_events.BUTTON_CLICKED, self.OnButton_himera_clicked, self)
+	
+	self:AddCallback("button_dog_meat", ui_events.BUTTON_CLICKED, self.OnButton_dog_clicked, self)
+	self:AddCallback("button_flash_meat", ui_events.BUTTON_CLICKED, self.OnButton_flash_clicked, self)
+	self:AddCallback("button_psedodog_meat", ui_events.BUTTON_CLICKED, self.OnButton_psedodog_clicked, self)
+	
+	self:AddCallback("button_tushkan_meat", ui_events.BUTTON_CLICKED, self.OnButton_tushkan_clicked, self)
+	
+	self:AddCallback("button_save", ui_events.BUTTON_CLICKED, self.OnButton_save_clicked, self)
+	self:AddCallback("button_close", ui_events.BUTTON_CLICKED, self.OnButton_close_clicked, self)
+end
+
+function form_cooking_action_gui:Update()
+	CUIScriptWnd.Update(self)
+	if self:IsShown() then
+		self:OnKeyboard()
+	end
+end
+
+function form_cooking_action_gui:OnButton_krovosos_clicked()                
+	krovososMeatCookingFull()
+	db.actor:start_hud_animator("cooking_use")
+end
+
+function form_cooking_action_gui:OnButton_boar_clicked()                
+	boarMeatCookingFull()
+	db.actor:start_hud_animator("cooking_use")
+end
+
+function form_cooking_action_gui:OnButton_himera_clicked()                
+	himeraMeatCookingFull()
+	db.actor:start_hud_animator("cooking_use")
+end
+
+function form_cooking_action_gui:OnButton_dog_clicked()                
+	dogMeatCookingFull()
+	db.actor:start_hud_animator("cooking_use")
+end
+
+function form_cooking_action_gui:OnButton_flash_clicked()                
+	flashMeatCookingFull()
+	db.actor:start_hud_animator("cooking_use")
+end
+
+function form_cooking_action_gui:OnButton_psedodog_clicked()                
+	psedodogMeatCookingFull()
+	db.actor:start_hud_animator("cooking_use")
+end
+
+function form_cooking_action_gui:OnButton_tushkan_clicked()                
+	tushkanMeatCookingFull()
+	db.actor:start_hud_animator("cooking_use")
+end
+
+function form_cooking_action_gui:OnKeyboard()
+	if db.actor:object("mutant_part_krovosos_meat") == nil then
+	    self.button_krovosos_meat:Enable(false)
+	end
+	if db.actor:object("mutant_part_boar_chop") == nil then
+	    self.button_boar_meat:Enable(false)
+	end
+	if db.actor:object("mutant_part_chimera_meat") == nil then
+	    self.button_himera_meat:Enable(false)
+	end
+	if db.actor:object("mutant_part_dog_meat") == nil then
+	    self.button_dog_meat:Enable(false)
+	end
+	if db.actor:object("mutant_part_flesh_meat") == nil then
+	    self.button_flash_meat:Enable(false)
+	end
+	if db.actor:object("mutant_part_psevdodog_meat") == nil then
+	    self.button_psedodog_meat:Enable(false)
+	end
+	if db.actor:object("mutant_part_tushkano_meat") == nil then
+	    self.button_tushkan_meat:Enable(false)
+	end
+end 
+
+function form_cooking_action_gui:OnButton_close_clicked()
+	play_cache_sounds("interface\\menu_mouse_press", nil, nil, false, false)
+	self:HideDialog()
+	self:Show(false)
+    cookingMenu = nil
+end
+
+function krovososMeatCookingFull()
+	item_coocking("mutant_part_krovosos_meat", "mutant_part_krovosos_meat_cook")
+end
+
+function boarMeatCookingFull()
+	item_coocking("mutant_part_boar_chop", "mutant_part_boar_chop_cook")
+end
+
+function himeraMeatCookingFull()
+	item_coocking("mutant_part_chimera_meat", "mutant_part_chimera_meat_cook")
+end
+
+function dogMeatCookingFull()
+	item_coocking("mutant_part_dog_meat", "mutant_part_dog_meat_cook")
+end
+
+function flashMeatCookingFull()
+	item_coocking("mutant_part_flesh_meat", "mutant_part_flesh_meat_cook")
+end
+
+function psedodogMeatCookingFull()
+	item_coocking("mutant_part_psevdodog_meat", "mutant_part_psevdodog_meat_cook")
+end
+
+function tushkanMeatCookingFull()
+	item_coocking("mutant_part_tushkano_meat", "mutant_part_tushkano_meat_cook")
+end
+
+function form_cooking_action_gui:OnButton_save_clicked()                
+	capmfire_saves()
+end
+
+function capmfire_saves()
+	for i=1,65534 do
+		local s = alife():object(i)
+		if s then
+			local o = level.object_by_id(s.id)
+			if o  then
+				local cf = o:get_campfire()
+				if cf and o:position():distance_to(db.actor:position()) < 1.5 then
+				
+					local flist = getFS():file_list_open_ex("$game_saves$",	bit_or(FS.FS_ListFiles,FS.FS_RootOnly),"*".. ui_load_dialog.saved_game_extension)
+					local f_cnt = flist and flist:Size() or 0
+   
+					local inc = 0
+					if (f_cnt > 0) then
+						flist:Sort(FS.FS_sort_by_modif_down)
+		
+						for it=0, f_cnt-1 do
+							local file_name = flist:GetAt(it):NameFull():sub(0,-6):lower()
+				
+							-- grab last modified quicksave increment count
+							local d = tonumber( string.match(file_name, game.translate_string("campfire_autosave") .. " " .. "(%d+)") )
+							if (d) then
+								inc = d
+								break 
+							end
+						end
+					end
+	
+					inc = inc >= axr_main.config:r_value("mm_options","quicksave_cnt",2,5) and 1 or inc + 1
+				
+					get_console():execute("save " .. (user_name() or "") .. " - " .. game.translate_string("campfire_autosave") .. " " .. inc)
+				end
+			end
+		end
+	end
+end
+
+function item_coocking(item_section, item_section_next)
+	local removed = 0
+    local function calc(actor, item)
+        if item:section() == item_section then
+			removed = removed + 1
+            alife():create(item_section_next, actor:position(), 0, 0, actor:id())
+            local so_obj = alife():object(item:id())
+            if so_obj then
+                alife():release(so_obj, true)
+            end
+        end
+    end
+    db.actor:iterate_inventory(calc, db.actor)
+	if (removed > 0) then
+		news_manager.relocate_item(db.actor,"out", item_section, removed)
+		news_manager.relocate_item(db.actor, "in", item_section_next, removed)
+		play_cache_sounds("actor\\cooking")
+	end
+end

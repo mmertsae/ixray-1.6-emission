@@ -1,4 +1,5 @@
 #include "common.hlsli"
+#include "iwp_reticle.hlsli"
 
 struct 	v2p
 {
@@ -7,7 +8,7 @@ struct 	v2p
 	float4 c0: COLOR0;		// sun
 };
 
-uniform	float4 m_hud_params;
+
 
 inline bool isCollimatorActive()
 {
@@ -18,7 +19,7 @@ inline bool isCollimatorActive()
 // Pixel
 float4 main( p_bumped_new I ) : SV_Target
 {
-	float4 color = s_base.Sample(smp_base, I.tcdh.xy);
+	float4 color = s_base.Sample(smp_base, iwp_reticle_uv(I.tcdh.xy, I.hpos.xy));
 
 	if (isCollimatorActive())
 	{

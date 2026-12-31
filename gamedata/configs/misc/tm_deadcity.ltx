@@ -1,0 +1,285 @@
+;--------------------------------------------------------------------------------------------------
+; ASSAULT TERRITORY FOR MERC LEADER TASK-
+
+[cit_killers_merc_trader_stalker_task_1]
+icon = ui_iconsTotal_new_capture_smart
+prior = 2
+storyline = false
+title = cit_killers_merc_trader_stalker_task_1_name
+descr = cit_killers_merc_trader_stalker_task_1_text
+job_descr = cit_killers_merc_trader_stalker_task_1_about
+task_complete_descr = cit_killers_merc_trader_stalker_task_1_finish
+
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = army, dolg, freedom
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=find_smart_under_faction_control_ex_new(cit_killers_merc_trader_stalker_task_1_id:army:dolg:freedom)%
+on_complete = %=complete_task_inc_goodwill(50:killer) =reward_random_money(3750:4250) =reward_stash_heavy_outfits(true) =inc_task_stage(cit_killers_merc_trader_stalker_task_1) =pstor_reset(cit_killers_merc_trader_stalker_task_1_id) =pstor_reset(cit_killers_merc_trader_stalker_task_1_target_id)%
+on_fail = %=pstor_reset(cit_killers_merc_trader_stalker_task_1_id) =pstor_reset(cit_killers_merc_trader_stalker_task_1_target_id)%
+on_cancel = %=pstor_reset(cit_killers_merc_trader_stalker_task_1_id) =pstor_reset(cit_killers_merc_trader_stalker_task_1_target_id)%
+precondition = {=is_faction_enemy_to_actor(army) =is_faction_enemy_to_actor(dolg) =is_faction_enemy_to_actor(freedom) =all_avail_smart_stayed_squad_count_ge_by_faction_ex(1:nil:false:army:dolg:freedom)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND ARTEFACT FOR MERC LEADER TASK-
+
+[cit_killers_merc_trader_stalker_task_2]
+icon = ui_inGame2_Kontrakt_s_uchenimi
+prior = 5
+storyline = false
+title = cit_killers_merc_trader_stalker_task_2_name
+title_functor = general_fetch_task
+descr = cit_killers_merc_trader_stalker_task_2_text
+descr_functor = general_fetch_task
+job_descr = cit_killers_merc_trader_stalker_task_2_about
+fetch_descr = cit_killers_merc_trader_stalker_task_2_fetch_about
+task_complete_descr = cit_killers_merc_trader_stalker_task_2_fetch_finish
+fetch_func = %=setup_artefact2_fetch_task(cit_killers_merc_trader_stalker_task_2_fetch)%
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:killer) =reward_stash_items(true) =reward_item_cost_mult_and_remove(cit_killers_merc_trader_stalker_task_2_fetch:0.75) =inc_task_stage(cit_killers_merc_trader_stalker_task_2)%
+
+;--------------------------------------------------------------------------------------------------
+; ASSASSINATE STALKER FOR MERC LEADER TASK-
+
+[cit_killers_merc_trader_stalker_task_3]
+icon = ui_inGame2_Odin_vistrel
+prior = 35
+storyline = false
+title = cit_killers_merc_trader_stalker_task_3_name
+descr = cit_killers_merc_trader_stalker_task_3_text
+job_descr = cit_killers_merc_trader_stalker_task_3_about
+task_complete_descr = cit_killers_merc_trader_stalker_task_3_finish
+target_functor = general_bounty_task
+status_functor = bounty_task
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=on_init_bounty_hunt(cit_killers_merc_trader_stalker_task_3:stalker)%
+on_complete = %=complete_task_inc_goodwill(50:killer) =reward_random_money(4500:5500) =reward_stash_ammo(true) =inc_task_stage(cit_killers_merc_trader_stalker_task_3)%
+precondition = {=is_faction_enemy_to_actor(stalker) =on_init_bounty_hunt_precondition(cit_killers_merc_trader_stalker_task_3:stalker)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; ASSASSINATE DUTY FOR MERC LEADER TASK-
+
+[cit_killers_merc_trader_stalker_task_4]
+icon = ui_inGame2_Odin_vistrel
+prior = 35
+storyline = false
+title = cit_killers_merc_trader_stalker_task_4_name
+descr = cit_killers_merc_trader_stalker_task_4_text
+job_descr = cit_killers_merc_trader_stalker_task_4_about
+task_complete_descr = cit_killers_merc_trader_stalker_task_4_finish
+target_functor = general_bounty_task
+status_functor = bounty_task
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=on_init_bounty_hunt(cit_killers_merc_trader_stalker_task_4:dolg)%
+on_complete = %=complete_task_inc_goodwill(50:killer) =reward_random_money(4500:5500) =reward_stash_ammo(true) =inc_task_stage(cit_killers_merc_trader_stalker_task_4)%
+precondition = {=is_faction_enemy_to_actor(dolg) =on_init_bounty_hunt_precondition(cit_killers_merc_trader_stalker_task_4:dolg)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; ASSASSINATE FREEDOM FOR MERC LEADER TASK-
+
+[cit_killers_merc_trader_stalker_task_5]
+icon = ui_inGame2_Odin_vistrel
+prior = 35
+storyline = false
+title = cit_killers_merc_trader_stalker_task_5_name
+descr = cit_killers_merc_trader_stalker_task_5_text
+job_descr = cit_killers_merc_trader_stalker_task_5_about
+task_complete_descr = cit_killers_merc_trader_stalker_task_5_finish
+target_functor = general_bounty_task
+status_functor = bounty_task
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=on_init_bounty_hunt(cit_killers_merc_trader_stalker_task_5:freedom)%
+on_complete = %=complete_task_inc_goodwill(50:killer) =reward_random_money(4500:5500) =reward_stash_ammo(true) =inc_task_stage(cit_killers_merc_trader_stalker_task_5)%
+precondition = {=is_faction_enemy_to_actor(freedom) =on_init_bounty_hunt_precondition(cit_killers_merc_trader_stalker_task_5:freedom)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; HEAD HUNTING FOR MERC LEADER TASK-
+
+[cit_killers_merc_trader_stalker_task_6]
+icon = ui_iconsTotal_new_eliminate_squad
+prior = 60
+storyline = false
+title = cit_killers_merc_trader_stalker_task_6_name
+title_functor = general_fetch_task
+descr = cit_killers_merc_trader_stalker_task_6_text
+descr_functor = general_fetch_task
+job_descr = cit_killers_merc_trader_stalker_task_6_about
+task_complete_descr = cit_killers_merc_trader_stalker_task_6_fetch_finish
+fetch_descr = cit_killers_merc_trader_stalker_task_6_fetch_about
+fetch_func = %=setup_generic_fetch_task_random(cit_killers_merc_trader_stalker_task_6_fetch:10:12:army_patch:duty_patch:freedom_patch:monolith_patch)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:killer) =reward_stash(true) =reward_and_remove(cit_killers_merc_trader_stalker_task_6_fetch:2.0) =inc_task_stage(cit_killers_merc_trader_stalker_task_6) =reward_random_item(ammo_11.43x23_hydro:ammo_5.56x45_ap:ammo_7.62x51_ap) =reward_random_item(ammo_5.7x28_fmj:ammo_5.56x45_ap:ammo_9x39_ap)%
+precondition = {=is_faction_enemy_to_actor(dolg) =is_faction_enemy_to_actor(freedom)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND MUTANT MEAT FOR MERC LEADER TASK-
+
+[cit_killers_merc_trader_stalker_task_7]
+icon = ui_iconsTotal_new_artefacts
+prior = 90
+storyline = false
+title = cit_killers_merc_trader_stalker_task_7_name
+title_functor = general_fetch_task
+descr = cit_killers_merc_trader_stalker_task_7_text
+descr_functor = general_fetch_task
+job_descr = cit_killers_merc_trader_stalker_task_7_about
+task_complete_descr = cit_killers_merc_trader_stalker_task_7_fetch_finish
+fetch_descr = cit_killers_merc_trader_stalker_task_7_fetch_about
+fetch_func = %=setup_generic_fetch_task_random(cit_killers_merc_trader_stalker_task_7_fetch:2:4:mutant_part_boar_chop:mutant_part_dog_meat:mutant_part_flesh_meat:mutant_part_psevdodog_meat:mutant_part_krovosos_meat:mutant_part_chimera_meat:mutant_part_boar_chop_cook:mutant_part_dog_meat_cook:mutant_part_flesh_meat_cook:mutant_part_psevdodog_meat_cook:mutant_part_krovosos_meat_cook:mutant_part_chimera_meat_cook)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:killer) =reward_stash(true) =reward_and_remove(cit_killers_merc_trader_stalker_task_7_fetch:1.5) =inc_task_stage(cit_killers_merc_trader_stalker_task_7)%
+
+;--------------------------------------------------------------------------------------------------
+; DESTROY HELICOPTER FOR MERC LEADER TASK-
+
+[cit_killers_merc_trader_stalker_task_8]
+icon = ui_inGame2_Evakuatsiya
+prior = 2
+storyline = false
+title = cit_killers_merc_trader_stalker_task_8_name
+descr = cit_killers_merc_trader_stalker_task_8_text
+job_descr = cit_killers_merc_trader_stalker_task_8_about
+target_functor = cit_killers_merc_trader_stalker_task_target
+precondition = {+bar_deactivate_radar_done =is_faction_enemy_to_actor(army) -lim_heli_destr =heli_enabled =bar_actor_rank_professional} true, false
+on_complete = %+lim_heli_destr =complete_task_inc_goodwill(75:killer) =reward_random_money(25000:30000)%
+can_cancel = false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 1 TOOLKIT FOR MERC MECHANIC TASK-
+
+[cit_killers_merc_mechanic_stalker_task_1]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = cit_killers_merc_mechanic_stalker_task_1_name
+title_functor = general_fetch_task
+descr = cit_killers_merc_mechanic_stalker_task_1_text
+descr_functor = general_fetch_task
+job_descr = cit_killers_merc_mechanic_stalker_task_1_about
+fetch_descr = cit_killers_merc_mechanic_stalker_task_1_fetch_about
+fetch_func = %=setup_generic_fetch_task(cit_killers_merc_mechanic_stalker_task_1_fetch:1:itm_repairkit_tier_1)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = cit_killers_merc_mechanic_stalker_task_1_fetch_finish
+on_complete = %+cit_killers_merc_mechanic_stalker_upgrade_tier_1 =complete_task_inc_goodwill(25:killer) =reward_item_cost_mult_and_remove(cit_killers_merc_mechanic_stalker_task_1_fetch:0.7) =inc_task_stage(cit_killers_merc_mechanic_stalker_task_1)%
+precondition = {-cit_killers_merc_mechanic_stalker_upgrade_tier_1} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 2 TOOLKIT FOR MERC MECHANIC TASK-
+
+[cit_killers_merc_mechanic_stalker_task_2]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = cit_killers_merc_mechanic_stalker_task_2_name
+title_functor = general_fetch_task
+descr = cit_killers_merc_mechanic_stalker_task_2_text
+descr_functor = general_fetch_task
+job_descr = cit_killers_merc_mechanic_stalker_task_2_about
+fetch_descr = cit_killers_merc_mechanic_stalker_task_2_fetch_about
+fetch_func = %=setup_generic_fetch_task(cit_killers_merc_mechanic_stalker_task_2_fetch:1:itm_repairkit_tier_2)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = cit_killers_merc_mechanic_stalker_task_2_fetch_finish
+on_complete = %+cit_killers_merc_mechanic_stalker_upgrade_tier_2 =complete_task_inc_goodwill(50:killer) =reward_item_cost_mult_and_remove(cit_killers_merc_mechanic_stalker_task_2_fetch:0.7) =inc_task_stage(cit_killers_merc_mechanic_stalker_task_2)%
+precondition = {+cit_killers_merc_mechanic_stalker_upgrade_tier_1 -cit_killers_merc_mechanic_stalker_upgrade_tier_2} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 3 TOOLKIT FOR MERC MECHANIC TASK-
+
+[cit_killers_merc_mechanic_stalker_task_3]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = cit_killers_merc_mechanic_stalker_task_3_name
+title_functor = general_fetch_task
+descr = cit_killers_merc_mechanic_stalker_task_3_text
+descr_functor = general_fetch_task
+job_descr = cit_killers_merc_mechanic_stalker_task_3_about
+fetch_descr = cit_killers_merc_mechanic_stalker_task_3_fetch_about
+fetch_func = %=setup_generic_fetch_task(cit_killers_merc_mechanic_stalker_task_3_fetch:1:itm_repairkit_tier_3)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = cit_killers_merc_mechanic_stalker_task_3_fetch_finish
+on_complete = %+cit_killers_merc_mechanic_stalker_upgrade_tier_3 =complete_task_inc_goodwill(75:killer) =reward_item_cost_mult_and_remove(cit_killers_merc_mechanic_stalker_task_3_fetch:0.7) =inc_task_stage(cit_killers_merc_mechanic_stalker_task_3)%
+precondition = {+cit_killers_merc_mechanic_stalker_upgrade_tier_2 -cit_killers_merc_mechanic_stalker_upgrade_tier_3} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND WEAPON FOR MERC MECHANIC TASK-
+
+[cit_killers_merc_mechanic_stalker_task_4]
+icon = ui_inGame2_Neizvestnoe_oruzhie
+prior = 35
+storyline = false
+title = cit_killers_merc_mechanic_stalker_task_4_name
+title_functor = general_fetch_task
+descr = cit_killers_merc_mechanic_stalker_task_4_text
+descr_functor = general_fetch_task
+job_descr = cit_killers_merc_mechanic_stalker_task_4_about
+fetch_descr = cit_killers_merc_mechanic_stalker_task_4_fetch_about
+fetch_func = %=setup_weapon2_fetch_task(cit_killers_merc_mechanic_stalker_task_4_fetch)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = cit_killers_merc_mechanic_stalker_task_4_fetch_finish
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:killer) =reward_stash_addons(true) =reward_weapon_cost_mult_and_remove(cit_killers_merc_mechanic_stalker_task_4_fetch:0.9) =inc_task_stage(cit_killers_merc_mechanic_stalker_task_4)%
+
+;--------------------------------------------------------------------------------------------------
+; GET ITEM FROM STASH FOR MERC MEDIC TASK-
+
+[cit_killers_merc_medic_stalker_task_1]
+icon = ui_inGame2_Osobiy_zakaz
+storyline = false
+prior = 60
+repeat_timeout = 172800
+
+title = cit_killers_merc_medic_stalker_task_1_name
+descr = cit_killers_merc_medic_stalker_task_1_text
+job_descr = cit_killers_merc_medic_stalker_task_1_about
+task_complete_descr = cit_killers_merc_medic_stalker_task_1_finish
+descr_functor = drx_ql_quest_stash_task_target
+
+stage_complete = 1
+target_functor = drx_ql_quest_stash_task_target
+target_functor_params = quest_item_3
+status_functor = drx_ql_quest_stash_task_status
+status_functor_params = quest_item_3
+
+on_init = %=drx_ql_create_quest_stash(quest_item_3)%
+on_complete = %=complete_task_inc_goodwill(50:killer) =reward_random_money(2750:3750) =remove_item(quest_item_3) =inc_task_stage(cit_killers_merc_medic_stalker_task_1) =pstor_reset(quest_item_3_stash_id)%
+
+;--------------------------------------------------------------------------------------------------
+; ASSASSINATE BANDIT OR MILITARY FOR MERC MEDIC TASK-
+
+[cit_killers_merc_medic_stalker_task_2]
+icon = ui_inGame2_Odin_vistrel
+prior = 60
+storyline = false
+title = cit_killers_merc_medic_stalker_task_2_name
+descr = cit_killers_merc_medic_stalker_task_2_text
+job_descr = cit_killers_merc_medic_stalker_task_2_about
+task_complete_descr = cit_killers_merc_medic_stalker_task_2_finish
+target_functor = general_bounty_task
+status_functor = bounty_task
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=on_init_bounty_hunt(cit_killers_merc_medic_stalker_task_2:army:bandit)%
+on_complete = %=complete_task_inc_goodwill(50:killer) =reward_random_money(4500:5500) =reward_stash_ammo(true) =inc_task_stage(cit_killers_merc_medic_stalker_task_2)%
+precondition = {=is_faction_enemy_to_actor(army) =is_faction_enemy_to_actor(bandit) =on_init_bounty_hunt_precondition(cit_killers_merc_medic_stalker_task_2:army:bandit)} true, false

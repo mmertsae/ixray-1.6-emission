@@ -1,0 +1,22 @@
+[logic]
+active = ph_sound
+
+[ph_sound]
+snd = red_forester_radio
+looped = false
+min_idle = 300
+max_idle = 500
+random = true
+;volume = {=surge_started} 0, {-finish_quest_radio} 0, 1
+;on_info = {-finish_quest_radio =radio_enabled} %=play_sound_looped(surge_radio)%
+;on_info2 = {-finish_quest_radio =radio_disabled} %=stop_sound_looped%
+;on_info3 = {+finish_quest_radio} %=stop_sound_looped%
+;on_info4 = {=surge_started =radio_enabled} %=play_sound_looped(surge_radio)%
+;on_info5 = {=surge_started =radio_disabled} %=stop_sound_looped%
+;on_info6 = {=surge_complete =radio_enabled} %=stop_sound_looped%
+;on_info7 = {=surge_complete =radio_disabled} %=stop_sound_looped%
+
+volume = {-finish_quest_radio} 0, 1
+on_info = {-finish_quest_radio =radio_enabled} %=play_sound_looped(surge_radio)%
+on_info2 = {-finish_quest_radio =radio_disabled} %=stop_sound_looped%
+on_info3 = {+finish_quest_radio} %=stop_sound_looped%

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	
+	<string id="encyclopedia_achievements">
+		<text>Achievements</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_completionist">
+		<text>Completionist</text>
+	</string>
+	<string id="encyclopedia_achievements_completionist_text">
+		<text>
+            The %c[0,153,255,255]Completionist%c[0,140,140,140] achievement is awarded after obtaining all available achievements in the game.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nRank points are doubled.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_down_to_earth">
+		<text>Down to Earth</text>
+	</string>
+	<string id="encyclopedia_achievements_down_to_earth_text">
+		<text>
+            The %c[0,153,255,255]Down to Earth%c[0,140,140,140] achievement is awarded after destroying 3 helicopters with small arms or one helicopter with a Gauss rifle or grenade launchers: RPG, RG-6, RGM-40, or HK M320.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nMi-24 helicopters are replaced by Mi-2s.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_duga_free">
+		<text>Duga Free</text>
+	</string>
+	<string id="encyclopedia_achievements_duga_free_text">
+		<text>
+            The %c[0,153,255,255]Duga Free%c[0,140,140,140] achievement - to get this achievement, you need to disable the psy-emitters in Yantar and Radar.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nThe paths through Yantar and Radar, after disabling the psy-emitters, are now open. Because of this, many seasoned stalkers, who previously rarely showed up anywhere, have rushed to the center of the Zone again.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nAn increase in your rank, reputation, and goodwill with all neutral or friendly factions.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_geologist">
+		<text>Geologist</text>
+	</string>
+	<string id="encyclopedia_achievements_geologist_text">
+		<text>
+            To get the %c[0,153,255,255]Geologist%c[0,140,140,140] achievement, you must find at least 75 artifacts.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nSpecial detectors are required to find artifacts.\nTurning on such a device near an anomaly gives you a chance to detect an artifact.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nIncreased chance of artifacts spawning in anomalies. You also have the opportunity to detect (or buy from Noah in Zaton) extremely rare and little-studied artifact samples.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_heavy_pockets">
+		<text>Heavy Pockets</text>
+	</string>
+	<string id="encyclopedia_achievements_heavy_pockets_text">
+		<text>
+            To get the %c[0,153,255,255]Heavy Pockets%c[0,140,140,140] achievement, you must accumulate at least 750,000 rubles.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nMany traders will start offering you special goods if your rank is "Master" and provided you have good relations with their faction (1500 relationship points in the PDA). You will also receive discounts on the services of guides and medics.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_infopreneur">
+		<text>Infopreneur</text>
+	</string>
+	<string id="encyclopedia_achievements_infopreneur_text">
+		<text>
+            The %c[0,153,255,255]Infopreneur%c[0,140,140,140] achievement is awarded after selling at least 50 PDAs with valuable information to traders.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nPDAs can be found on the bodies of dead stalkers and exchanged for information in conversation with traders.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nTraders have slightly increased the reward for brought PDAs. The monetary reward when looting NPCs is also slightly increased.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_mechanized_warfare">
+		<text>Mechanized Warfare</text>
+	</string>
+	<string id="encyclopedia_achievements_mechanized_warfare_text">
+		<text>
+            To get the %c[0,153,255,255]Mechanized Warfare%c[0,140,140,140] achievement, you must deliver all three sets of tools to a single technician.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nTools of all types can be found in stashes or bought from Forester. In addition to the monetary reward for delivering tools, the technician will offer discounts on services.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nThe effectiveness of repair and sewing kits is significantly increased.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_patriarch">
+		<text>Patriarch</text>
+	</string>
+	<string id="encyclopedia_achievements_patriarch_text">
+		<text>
+            To get the %c[0,153,255,255]Patriarch%c[0,140,140,140] achievement, you must reach the "Master" rank.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nRank can be earned by almost any action in the Zone.\nRead more about rank in the "Game Features" section.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nYou will be able to take two additional companions.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_radiotherapy">
+		<text>Radiotherapy</text>
+	</string>
+	<string id="encyclopedia_achievements_radiotherapy_text">
+		<text>
+            The %c[0,153,255,255]Radiotherapy%c[0,140,140,140] achievement can be obtained by surviving 20 emissions and 20 psy-storms.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nEmissions and psy-storms occur at random intervals, which can be changed via the weather options in the main menu.\n
+            \nBoth of these features can be turned off at any time, but you must have them enabled to earn this achievement.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nThere is a chance that you will be able to survive an emission or psy-storm outside of cover without taking special medication.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_rag_and_bone">
+		<text>Rag and Bone</text>
+	</string>
+	<string id="encyclopedia_achievements_rag_and_bone_text">
+		<text>
+            To get the %c[0,153,255,255]Rag and Bone%c[0,140,140,140] achievement, you need to find at least 125 stashes.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nStashes can be found almost anywhere in the Zone. You can also get their coordinates after completing tasks or by looting the corpses of stalkers.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nThe maximum total value of items found in new stashes will be slightly increased. A slightly increased chance of getting stashes for tasks and when looting NPCs (along with an increased chance of more valuable contents in these stashes).
+		</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_silver_or_lead">
+		<text>Silver or Lead</text>
+	</string>
+	<string id="encyclopedia_achievements_silver_or_lead_text">
+		<text>
+            The %c[0,153,255,255]Silver or Lead%c[0,140,140,140] achievement is awarded after eliminating 500 stalkers.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nThe requirements for this achievement can likely be met during normal gameplay. But, if you are intentionally trying to unlock it - be careful and do not kill neutral or friendly stalkers. That is, of course, if you value your reputation.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nYou will receive the coordinates for 2 unique stashes. Surrendered stalkers can sometimes give you coordinates for an additional stash.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_tourist">
+		<text>Tourist</text>
+	</string>
+	<string id="encyclopedia_achievements_tourist_text">
+		<text>
+            The %c[0,153,255,255]Tourist%c[0,140,140,140] achievement is awarded after visiting all 32 locations in the Zone.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nYou will receive the coordinates for 2 unique stashes.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_well_dressed">
+		<text>Well Dressed</text>
+	</string>
+	<string id="encyclopedia_achievements_well_dressed_text">
+		<text>
+            To get the %c[0,153,255,255]Well Dressed%c[0,140,140,140] achievement, you must either kill 500 mutants or collect 250 hunting trophies.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nWhen harvesting trophies, you will be able to obtain additional mutant parts.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_achievements_wishful_thinking">
+		<text>Wishful Thinking</text>
+	</string>
+	<string id="encyclopedia_achievements_wishful_thinking_text">
+		<text>
+            The %c[0,153,255,255]Wishful Thinking%c[0,140,140,140] achievement is available only after defeating ten waves of the Wish Granter's illusions.\n
+            \n%c[0,0,255,30]Reward:%c[0,140,140,140]
+            \nA significant increase in your rank and reputation.
+		</text>
+	</string>
+</string_table>

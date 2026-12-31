@@ -9,6 +9,7 @@
 */
 
 #include "common.hlsli"
+#include "iwp_reticle.hlsli"
 
 uniform float4 m_affects;
 
@@ -31,6 +32,7 @@ uniform float4 m_affects;
 // Vertex to Pixel struct
 struct vf
 {
+    float4 hpos : SV_Position;
     float2 tc0 : TEXCOORD0;
 	
     float3 v_pos : TEXCOORD1;
@@ -94,6 +96,8 @@ void main(in vf I, out IXRayForward O)
 	parallax_tc.x = (parallax_tc.x + (SIZE_FACTOR - 1) / 2) / SIZE_FACTOR;
 	parallax_tc.y = (parallax_tc.y + (SIZE_FACTOR - 1) / 2) / SIZE_FACTOR;
 	
+    parallax_tc = iwp_reticle_uv(parallax_tc, I.hpos.xy);
+
 #ifdef MARK_ADJUST
 	parallax_tc = mark_adjust(parallax_tc);
 #endif

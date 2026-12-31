@@ -2,10 +2,16 @@
 squad_id = 39
 max_population = 1
 respawn_params = respawn@jup_sim_19
+respawn_idle = 45000
 
 [respawn@jup_sim_19]
 spawn_psy_dog
+spawn_contoller
 
 [spawn_psy_dog]
-spawn_squads =  simulation_psy_dog
+spawn_squads = simulation_psy_dog
+spawn_num = 2
+
+[spawn_contoller]
+spawn_squads = simulation_controller
 spawn_num = 1

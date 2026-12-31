@@ -1,0 +1,36 @@
+[logic@yan_vasiliev]
+suitable = {=check_npc_name(yan_ecolog_vasilyev)} true
+trade = misc\trade\trade_medic.ltx
+prior = 200
+active = animpoint@stand
+level_spot = medic
+can_select_weapon = false
+dont_keep_items = true
+
+[animpoint@stand]
+cover_name = yan_medic_smart_cover
+avail_animations = jup_b41_novikov_stand
+use_camp = false
+meet = meet
+combat_ignore_cond = {=actor_enemy =check_enemy_name(actor)} false, true
+combat_ignore_keep_when_attacked = true
+invulnerable = {!actor_enemy} true, false
+gather_items_enabled = false
+help_wounded_enabled = false
+corpse_detection_enabled = false
+reach_movement = run
+
+[meet]
+close_snd_hello = meet_hello
+close_snd_bye    = nil
+close_anim       = nil
+close_victim    = nil
+far_anim       = nil
+far_victim       = nil
+close_distance  = 0
+far_distance    = 0
+close_snd_distance = 3
+abuse           = false
+use = {=actor_enemy} false, true
+allow_break = false
+meet_on_talking = false

@@ -1,0 +1,117 @@
+
+local ref_WND = nil
+local timer = 0
+local is_in_zoom = false
+
+local w = 800 				-- ширина контрола текста
+local h = 30 				-- высота контрола текста
+local x = (1024 / 2) - (w / 2)   	-- отступ с лева контрола текста
+local y = 700				-- отступ с верху контрола текста
+
+local r = 240				-- цвет красный контрола текста
+local g = 217				-- цвет зеленый контрола текста
+local b = 182				-- цвет синий контрола текста
+
+local alpha_decrement = 200 -- скорость затухания имперически
+local fadeout_delay = 1400 -- задержка перед затуханием мс
+local text_translated = "st_hold_breath_msg" -- сюда сунеш стринг тейбл перевода строки текста
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_weapon_zoom_in", function () is_in_zoom = true end)
+    RegisterScriptCallback("actor_on_weapon_zoom_out", function () is_in_zoom = false end)
+	RegisterScriptCallback("actor_on_net_destroy", function () hideIndicators() end)
+	RegisterScriptCallback("actor_on_update", actor_on_update)
+end
+
+function actor_on_update()
+	if timer < time_global() then
+		timer = time_global() + 100
+		on_tick()
+	end
+end
+
+function on_tick()
+	local item_gobj = db.actor:active_item()
+	local g_breath_toggle = get_console():get_bool("g_breath_toggle")
+	if g_breath_toggle and item_gobj and is_in_zoom then
+		drawIndicators(text_translated, x, y, w, h, r, g, b, alpha_decrement, fadeout_delay)
+	else
+		hideIndicators()
+	end
+end
+
+function drawIndicators(text, x, y, w, h, r, g, b, alpha_decrement, fadeout_delay)
+	if ref_WND == nil then
+		ref_WND = FFxScopeNotify(text, x, y, w, h, r, g, b, alpha_decrement, fadeout_delay)
+		get_hud():AddDialogToRender(ref_WND)
+	end
+end
+
+function hideIndicators()
+    if ref_WND ~= nil then
+        get_hud():RemoveDialogToRender(ref_WND)
+        ref_WND = nil
+    end
+end
+
+class "FFxScopeNotify"(CUIScriptWnd)
+	function FFxScopeNotify:__init(text, x, y, w, h, r, g, b, alpha_decrement, fadeout_delay) 
+		super()
+		self.controlls = {}
+		self.text = text
+		self.x = x
+		self.y = y
+		self.w = w
+		self.h = h
+		self.alpha = 255
+		self.r = r
+		self.g = g
+		self.b = b
+		self.alpha_decrement = alpha_decrement
+		
+		if (axr_main.config:r_value("mm_options","enable_scope_notify",1,true) == false) then
+			self.alpha = 0
+		end
+		
+		self.xml = CScriptXmlInit()
+		self.xml:ParseFile("ui_ffx_scope_notify.xml")
+		
+		self.tmr = time_global() + fadeout_delay
+		
+		self:CreateText()
+	end
+
+	function FFxScopeNotify:Update()
+		CUIScriptWnd.Update(self)
+		self:UpdateText()
+		if self.tmr < time_global() then
+			self.alpha = self.alpha - self.alpha_decrement * device().f_time_delta
+			if self.alpha < 0 then
+				self.alpha = 0
+			end
+		end
+	end
+
+	function FFxScopeNotify:CreateText()
+		local name_controll = "st_hold_breath_msg"
+		
+		if self.controlls[name_controll] ~= nil then
+			self:DetachChild(self.controlls[name_controll])
+			self.controlls[name_controll] = nil
+		end
+
+		self.controlls[name_controll] = self.xml:InitStatic("text_product_sans_16_left", self)
+		self.controlls[name_controll]:SetWndPos(vector2():set(self.x, self.y))
+		self.controlls[name_controll]:SetWndSize(vector2():set(self.w, self.h))
+		self.controlls[name_controll]:TextControl():SetText( tostring(game.translate_string(tostring(self.text) or self.text)) )
+		self.controlls[name_controll]:TextControl():SetTextColor(GetARGB(self.alpha, self.r, self.g, self.b))
+		self.controlls[name_controll]:Show(true)
+	end
+	
+	function FFxScopeNotify:UpdateText()
+		local name_controll = "st_hold_breath_msg"
+		self.controlls[name_controll]:SetWndPos(vector2():set(self.x, self.y))
+		self.controlls[name_controll]:SetWndSize(vector2():set(self.w, self.h))
+		self.controlls[name_controll]:TextControl():SetText( tostring(game.translate_string(tostring(self.text) or self.text)) )
+		self.controlls[name_controll]:TextControl():SetTextColor(GetARGB(self.alpha, self.r, self.g, self.b))
+	end

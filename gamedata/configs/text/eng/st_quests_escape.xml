@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<!-- ASSAULT BANDIT BASE FOR SIDOROVICH TASK -->
+	<string id="esc_m_trader_task_1_name">
+		<text>Eliminate Bandit Camp for Sidorovich</text>
+	</string>
+	<string id="esc_m_trader_task_1_text">
+		<text>Stage an assault on the camp and eliminate the bandits that occupy the location.</text>
+	</string>
+	<string id="esc_m_trader_task_1_about">
+		<text>%c[ui_8]A gang of bandits has shown up in the area. These bastards are robbing and killing anyone returning to the camp with loot. It is disrupting local activities for my clients and the stalkers who take refuge in camp. It's hurting business! I need you to "take care" of them. If you want, talk to Fanatic, he may be able to offer you assistance, if he's still alive.</text>
+	</string>
+	<string id="esc_m_trader_task_1_finish">
+		<text>Great work, stalker! You and I will be best of friends if you keep this up! Here is what I promised.</text>
+	</string>
+
+	<!-- ASSASSINATION FOR SIDOROVICH TASK -->
+	<string id="esc_m_trader_task_2_name">
+		<text>Eliminate the Target for Sidorovich</text>
+	</string>
+	<string id="esc_m_trader_task_2_text">
+		<text>Sidorovich contracted you to eliminate the person who crossed him.</text>
+	</string>
+	<string id="esc_m_trader_task_2_about">
+		<text>%c[ui_8]I have a list of outstanding bounties and stalkers that need to be taken care of. Some of them are the worst kind of scum, others just poor fellows who were in the wrong place at the wrong time... But it should not bother you. I just need you to take care of a guy and do the job quietly. What do you say?</text>
+	</string>
+	<string id="esc_m_trader_task_2_finish">
+		<text>Good, you got rid of that asshole! Here is what I promised.</text>
+	</string>
+
+	<!-- FIND ARTIFACT FOR SIDOROVICH TASK -->
+	<string id="esc_m_trader_task_3_name">
+		<text>Find the %s Artifact for Sidorovich</text>
+	</string>
+	<string id="esc_m_trader_task_3_text">
+		<text>Sidorovich wants you to find the %s artifact for him.</text>
+	</string>
+	<string id="esc_m_trader_task_3_about">
+		<text>Artifacts - that's business both inside and outside the Zone. I want you to find an artifact for me. Are you interested?</text>
+	</string>
+	<string id="esc_m_trader_task_3_fetch_about">
+		<text>%c[ui_8]I'm looking for the %c[ui_orange]%s%c[ui_8] artifact. If you find one, bring it back to me, and I will pay you well.</text>
+	</string>
+	<string id="esc_m_trader_task_3_fetch_finish">
+		<text>Great job, stalker. Here's what I promised.</text>
+	</string>
+
+	<!-- GET ITEM FROM STASH FOR NITRO TASK -->
+	<string id="esc_m_trader_task_4_name">
+		<text>Retrieve the Folder and Deliver it to Sidorovich</text>
+	</string>
+	<string id="esc_m_trader_task_4_text">
+		<text>Go to the specified location, retrieve the folder with documents from the stash, and deliver it to Sidorovich.</text>
+	</string>
+	<string id="esc_m_trader_task_4_about">
+		<text>%c[ui_8]One of the stalkers was carrying some documents for me. Risking a run-in with bandits, the guy hid them in a safe place and sent me the coordinates. After that, he never made contact again. I'll figure out what happened to him later - right now I need to check the stash. Bring me the folder with the documents and you'll get compensated for your effort.</text>
+	</string>
+	<string id="esc_m_trader_task_4_finish">
+		<text>Great work! Here, take it, just as I promised.</text>
+	</string>
+
+
+	<!-- ELIMINATE MUTANTS FOR VOLK TASK -->
+	<string id="esc_2_12_stalker_wolf_task_1_name">
+		<text>Hunt Mutants for Wolf</text>
+	</string>
+	<string id="esc_2_12_stalker_wolf_task_1_text">
+		<text>Wolf asked you to purge an area of all mutants in order to ensure the safety of the rookie village, as well as the stalkers who pass through Cordon. Reach the location and eliminate all mutants around the area. Return to Wolf for payment after the job is complete.</text>
+	</string>
+	<string id="esc_2_12_stalker_wolf_task_1_about">
+		<text>%c[ui_8]Stalker, I need someone who is a bit more experienced than the rookies for a task. Cordon is becoming a very dangerous place with all this rampant mutant breeding going on. I need you to hunt around an area that I will mark on your PDA. The job is to kill any mutants you see. If you do this for me, it will earn you some cash. So will you?</text>
+	</string>
+	<string id="esc_2_12_stalker_wolf_task_1_finish">
+		<text>Thank you, the rookies will be much safer now because of you. Here is your payment.</text>
+	</string>
+
+
+	<!-- FIND LEVEL 1 TOOLS FOR MECHANIC TASK -->
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_name">
+		<text>Find %s for Xenotech</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_text">
+		<text>%s are required by Xenotech to install basic equipment upgrades. You should bring them back to him if you find any.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_about">
+		<text>I need a favor, man. A lot of stalkers come by here asking if I can tune their weapons a certain way but I can't. I just don't have the right tools. I would be able to perform upgrades on a greater variety of equipment if I can just get my hands on the right tools. Please, man, will you help me out?</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_fetch_about">
+		<text>%c[ui_8]I need a set of %c[ui_orange]%s%c[ui_8]. It should contain what I need. If you can bring some back for me, I will be grateful. I will even offer you a discount from here on out.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_fetch_finish">
+		<text>Okay, yeah, this is exactly what I need. Here, I promised you payment; take it.</text>
+	</string>
+
+	<!-- FIND LEVEL 2 TOOLS FOR MECHANIC TASK -->
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_name">
+		<text>Find %s for Xenotech</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_text">
+		<text>%s are required by Xenotech to install advanced equipment upgrades. You should bring them back to him if you find any.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_about">
+		<text>My business is booming now. More and more stalkers come to me when they need their weapons fine-tuned. But I could really use more tools. You brought me a quality toolkit last time but I need an even higher quality set. If you are interested, I will tell you what I need.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_fetch_about">
+		<text>%c[ui_8]I need %c[ui_orange]%s%c[ui_8]. If you can bring some back for me, I will be grateful, I will even pay you.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_fetch_finish">
+		<text>Yes, yes! Here is some cash, you deserve it.</text>
+	</string>
+
+	<!-- FIND LEVEL 3 TOOLS FOR MECHANIC TASK -->
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_name">
+		<text>Find %s for Xenotech</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_text">
+		<text>%s are required by Xenotech to install expert equipment upgrades. You should bring them back to him if you find any.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_about">
+		<text>My business is booming now, more and more stalkers come to me when they need their weapon fine-tuned. But I could really use more tools. You brought me a quality toolkit last time but I need an even higher quality set. If you are interested, I will tell you what I need.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_fetch_about">
+		<text>%c[ui_8]I need %c[ui_orange]%s%c[ui_8]. If you can bring some back for me, I will be grateful, I will even pay you.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_fetch_finish">
+		<text>Yes, yes! Here is some cash, you deserve it.</text>
+	</string>
+
+	<!-- FIND WEAPON FOR MECHANIC TASK -->
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_name">
+		<text>Find a %s for Xenotech</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_text">
+		<text>Xenotech asked for a %s. It needs to be in good condition.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_about">
+		<text>I need a certain gun. If you are interested in the job, I will give you more details. What do you say?</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_fetch_about">
+		<text>%c[ui_8]I need a specific weapon. Right now, I'm looking for a %c[ui_orange]%s%c[ui_8] in good condition. I don't think it will be hard for you to find one. If it needs fixing, use a %c[ui_orange]Gunsmith kit%c[ui_8] or you can bring it to me - I'll help, but not for free.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_fetch_finish">
+		<text>Great! Exactly what I need.</text>
+	</string>
+
+	<!-- UNIQUE TASK FOR SIDOROVICH -->
+	<string id="esc_m_trader_task_unique_name">
+		<text>Fuel Crisis</text>
+	</string>
+	<string id="esc_m_trader_task_unique_text">
+		<text>Sidorovich handed out a special assignment to deliver three canisters of scarce fuel from Darkscape, by any means necessary.</text>
+	</string>
+	<!-- FIND BASED INSTRUMENTS FOR MECHANIC TASK -->
+	<string id="m_furgon_task_instrument_go_to_search_name">
+		<text>"The Basics for Repairs" - Find the Tool Kit</text>
+	</string>
+	<string id="m_furgon_task_instrument_go_to_search_descr">
+		<text>Xenotech asked for his tool kit to be retrieved from the old farm, without it he won't be able to do repairs again. The kit should be in the building on the right, on the work table.</text>
+	</string>	
+</string_table>

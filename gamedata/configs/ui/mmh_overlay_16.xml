@@ -1,0 +1,19 @@
+<w>
+    <strip x="362" y="13" width="300" height="59" stretch="1" align="c" a="90" />
+    <tape x="0" y="0" width="300" height="20" stretch="1" align="c" a="90" />
+    <sight x="0" y="17" width="300" height="20" stretch="1" align="c" a="90">
+        <texture>ui\mmertsae\flat_compass</texture>
+    </sight>
+    <bearing x="131" y="42" width="38" height="17" stretch="1">
+        <texture>mmh_heading</texture>
+        <text x="0" y="0" font="letterica16" align="c" vert_align="c" r="234" g="233" b="227" />
+    </bearing>
+    <pin_shade x="0" y="0" width="13" height="18" stretch="1">
+        <texture>mmh_underlay</texture>
+    </pin_shade>
+    <pin x="0" y="0" width="12" height="16" stretch="1" />
+    <distance x="0" y="0" width="50" height="16" stretch="1">
+        <texture>mmh_heading</texture>
+        <text x="0" y="0" font="arial_14" align="c" vert_align="c" r="240" g="238" b="225" />
+    </distance>
+</w>

@@ -1,4 +1,603 @@
+local sysini = system_ini()
+-- npcs and trade and repair
+function npc_is_trader(a,b)
+    local npc = who_is_npc(a, b)
+	local hud = get_hud()
+	if (hud) then
+		hud:HideActorMenu()
+		npc:start_trade(db.actor)
+	end
+end
+ 
+function npc_is_tech(a,b)
+    local npc = who_is_npc(a,b)
+	local hud = get_hud()
+	if (hud) then
+		hud:HideActorMenu()
+		npc:start_upgrade(db.actor)
+	end
+end
 
+function rescue_hostage(a,b)
+	a:stop_talk()
+	b:stop_talk()
+	local npc = who_is_npc(a,b)
+	local squad = get_object_squad(npc)
+	if (squad) then 
+		for k in squad:squad_members() do
+			utils.se_obj_save_var(k.id,k.object:name(),"companion_cannot_teleport",nil)
+			-- xrs_kill_wounded.hostage_list[k.id] = nil
+			axr_task_manager.hostages_by_id[k.id] = nil
+		end
+	else 
+		local se_npc = alife_object(npc:id())
+		if (se_npc) then
+			utils.se_obj_save_var(se_npc.id,se_npc:name(),"companion_cannot_teleport",nil)
+			-- xrs_kill_wounded.hostage_list[se_npc.id] = nil
+			axr_task_manager.hostages_by_id[se_npc.id] = nil
+		end
+	end
+end 
+
+-- Dynamic Ordered Task dialog
+-- AVAILABLE TASKS
+function generate_available_tasks(a,b)
+	local npc = who_is_npc(a, b)
+	axr_task_manager.generate_available_tasks(npc,nil)
+	--printf("generate_available_tasks %s",axr_task_manager.available_tasks[npc:id()] and #axr_task_manager.available_tasks[npc:id()])
+end
+
+function sim_generate_available_tasks(a,b)
+	local npc = who_is_npc(a, b)
+	axr_task_manager.generate_available_tasks(npc,true)
+	--printf("sim_generate_available_tasks %s",axr_task_manager.available_tasks[npc:id()] and #axr_task_manager.available_tasks[npc:id()])
+end
+
+function text_npc_has_task(a,b) 
+	local npc = who_is_npc(a, b)
+	local task_id = axr_task_manager.available_tasks[npc:id()] and axr_task_manager.available_tasks[npc:id()][1] 
+	--printf("text_npc_has_task %s",task_id)
+
+	local on_job_descr = task_id and task_manager.task_ini:r_string_ex(task_id,"on_job_descr")
+	if (on_job_descr) then 
+		local cond = xr_logic.parse_condlist(db.actor,"task_manager","condlist",on_job_descr)
+		if (cond) then 
+			xr_logic.pick_section_from_condlist(db.actor,db.actor,cond)
+		end
+	end
+	
+	-- fetch
+	-- TODO: Refactor for on_job_descr?
+	
+	local fetch = task_id and task_manager.task_ini:r_string_ex(task_id,"fetch_descr")
+	if (fetch) then
+		axr_task_manager.trigger_fetch_func(task_id)
+		return strformat(game.translate_string(fetch),_FETCH_TEXT or "")
+	end	 
+	 
+	return game.translate_string(task_id and task_manager.task_ini:r_string_ex(task_id,"job_descr") or "st_no_available_task")
+end
+
+function npc_has_task(a,b) 
+	local npc = who_is_npc(a, b)
+	--printf("npc_has_task %s",axr_task_manager.available_tasks[npc:id()] and axr_task_manager.available_tasks[npc:id()][1] ~= nil)
+	return axr_task_manager.available_tasks[npc:id()] and axr_task_manager.available_tasks[npc:id()][1] ~= nil
+end
+
+function npc_give_task(a,b)
+	local npc = who_is_npc(a, b)
+	local task_id = axr_task_manager.available_tasks[npc:id()] and axr_task_manager.available_tasks[npc:id()][1] 
+	if (task_id) then
+        task_manager.get_task_manager():give_task(task_id,npc:id())
+	end
+	--printf("npc_give_task %s",task_id)
+end
+
+function npc_skip_task(a,b)
+	local npc = who_is_npc(a, b)
+	if (axr_task_manager.available_tasks[npc:id()]) then
+		table.remove(axr_task_manager.available_tasks[npc:id()],1)
+	end
+	--printf("npc_skip_task %s",axr_task_manager.available_tasks[npc:id()] and #axr_task_manager.available_tasks[npc:id()])
+end
+
+-- FINISHED TASK TURN-IN DIALOG
+function actor_has_finished_task(a,b)
+	local npc = who_is_npc(a, b)
+	
+	axr_task_manager.generate_finished_tasks(npc,nil)
+	
+	--printf("actor_has_finished_task %s",axr_task_manager.finished_tasks[npc:id()] and axr_task_manager.finished_tasks[npc:id()][1] ~= nil)
+	return axr_task_manager.finished_tasks[npc:id()] and axr_task_manager.finished_tasks[npc:id()][1] ~= nil
+end
+
+function sim_actor_has_finished_task(a,b)
+	local npc = who_is_npc(a, b)
+	
+	axr_task_manager.generate_finished_tasks(npc,true)
+	
+	--printf("sim_actor_has_finished_task %s",axr_task_manager.finished_tasks[npc:id()] and axr_task_manager.finished_tasks[npc:id()][1] ~= nil)
+	return axr_task_manager.finished_tasks[npc:id()] and axr_task_manager.finished_tasks[npc:id()][1] ~= nil
+end
+
+function text_npc_task_finish(a,b) 
+	local npc = who_is_npc(a, b)
+	local task_id = axr_task_manager.finished_tasks[npc:id()] and axr_task_manager.finished_tasks[npc:id()][1] 
+	--printf("text_npc_task_finish %s",task_id)
+	return game.translate_string(task_id and task_manager.task_ini:r_string_ex(task_id,"task_complete_descr") or "st_default_task_finished_"..math.random(1,3))
+end
+
+function text_npc_task_finish(a,b) 
+	local npc = who_is_npc(a, b)
+	local task_id = axr_task_manager.finished_tasks[npc:id()] and axr_task_manager.finished_tasks[npc:id()][1] 
+	--printf("text_npc_task_finish %s",task_id)
+	return game.translate_string(task_id and task_manager.task_ini:r_string_ex(task_id,"task_complete_descr") or "st_default_task_finished_"..math.random(1,3))
+end
+
+function npc_set_finished_task_complete(a,b)
+	local npc = who_is_npc(a, b)
+	local task_id = axr_task_manager.finished_tasks[npc:id()] and axr_task_manager.finished_tasks[npc:id()][1]
+	if (task_id) then 
+		task_manager.get_task_manager():set_task_completed(task_id)
+	end
+end
+
+-- CANCEL TASKS 
+
+function actor_has_ongoing_task(a,b)
+	local npc = who_is_npc(a, b)
+	axr_task_manager.generate_ongoing_tasks(npc,nil)
+	return axr_task_manager.ongoing_tasks[npc:id()] and axr_task_manager.ongoing_tasks[npc:id()][1] ~= nil
+end 
+
+function sim_actor_has_ongoing_task(a,b)
+	local npc = who_is_npc(a, b)
+	axr_task_manager.generate_ongoing_tasks(npc,true)
+	return axr_task_manager.ongoing_tasks[npc:id()] and axr_task_manager.ongoing_tasks[npc:id()][1] ~= nil
+end 
+
+function text_npc_has_cancel_task(a,b) 
+	local npc = who_is_npc(a, b)
+	local task_id = axr_task_manager.ongoing_tasks[npc:id()] and axr_task_manager.ongoing_tasks[npc:id()][1] 
+	--printf("text_npc_has_cancel_task %s",task_id)
+	
+	local text = task_id and game.translate_string(task_manager.task_ini:r_string_ex(task_id, "title"))
+	if not (text) then 
+		return game.translate_string("st_task_none_active")
+	end 
+	
+	local fetch = task_id and task_manager.task_ini:r_string_ex(task_id,"fetch_descr")
+	if (fetch) then
+        local sec = utils.load_var(db.actor,task_id.."_fetch")
+        if not (sec) then
+            return text or game.translate_string("st_task_none_active")
+        end
+		local name = game.translate_string(sysini:r_string_ex(sec,"inv_name") or "")
+		return strformat(text,name or "")
+	end	 
+	
+	return text
+end
+
+function npc_has_cancel_task(a,b) 
+	local npc = who_is_npc(a, b)
+	--printf("npc_has_cancel_task %s",axr_task_manager.ongoing_tasks[npc:id()] and axr_task_manager.ongoing_tasks[npc:id()][1] ~= nil)
+	return axr_task_manager.ongoing_tasks[npc:id()] and axr_task_manager.ongoing_tasks[npc:id()][1] ~= nil
+end
+
+function npc_cancel_task(a,b)
+	local npc = who_is_npc(a, b)
+	local task_id = axr_task_manager.ongoing_tasks[npc:id()] and axr_task_manager.ongoing_tasks[npc:id()][1]
+	if (task_id) then
+        task_manager.get_task_manager():set_task_cancelled(task_id)
+	end
+	--printf("npc_cancel_task %s",task_id)
+end
+
+function npc_skip_cancel_task(a,b)
+	local npc = who_is_npc(a, b)
+	if (axr_task_manager.ongoing_tasks[npc:id()]) then
+		table.remove(axr_task_manager.ongoing_tasks[npc:id()],1)
+	end
+	--printf("npc_skip_cancel_task %s",axr_task_manager.ongoing_tasks[npc:id()] and #axr_task_manager.ongoing_tasks[npc:id()])
+end
+
+function text_actor_cancel_task(a,b)
+    local npc = who_is_npc(a, b)
+	local task_id = axr_task_manager.ongoing_tasks[npc:id()] and axr_task_manager.ongoing_tasks[npc:id()][1]
+    return game.translate_string(task_id and task_manager.task_ini:r_string_ex(task_id, "abandoned_reason") or "st_task_default_excuse_cancel_job")
+end
+
+function text_task_cancel(a,b)
+    local npc = who_is_npc(a, b)
+    local task_id = axr_task_manager.ongoing_tasks[npc:id()] and axr_task_manager.ongoing_tasks[npc:id()][1]
+    return game.translate_string(task_id and task_manager.task_ini:r_string_ex(task_id, "abandoned_reply") or "st_default_task_cancel_"..math.random(1,3))
+end
+
+-- This function allows Player to see NPC inventory as if it was a corpse
+-- function free_trade_with_npc(a,b)
+	-- local npc = who_is_npc(a, b)
+	-- if (hud) then
+		-- hud:HideActorMenu()
+		-- npc:use(db.actor)
+	-- end
+-- end
+function free_trade_with_npc(a,b)
+	local npc = who_is_npc(a, b)
+	local se_obj = npc and alife_object(npc:id())
+	if (se_obj) then
+		get_hud():HideActorMenu()
+		if not (utils.se_obj_load_var(se_obj.id,se_obj:name(),"companion_cannot_dismiss")) then
+			if (db.actor:position():distance_to_sqr(se_obj.position) <= 625) then
+				npc:use(db.actor)
+			else 
+				SetHudMsg(game.translate_string("st_pda_cant_trade_dist"),3)
+			end
+		else 
+			SetHudMsg(game.translate_string("st_pda_cant_trade"),3)
+		end
+	end
+end
+
+-- Dynamic Broker dialog
+
+function condition_actor_has_valuable_item(a,b)
+
+	-- local story_done = has_alife_info("story_mode_disabled") or has_alife_info("warlab_deactivate_generators_done") or false
+	
+	local items = { 
+		["itm_pda_common"] = true,
+		["itm_pda_uncommon"] = true, 
+		["itm_pda_rare"] = true
+		-- ["pri_decoder_documents"] = true
+		-- ["main_story_1_quest_case"] = story_done,
+		-- ["main_story_2_lab_x18_documents"] = story_done,
+		-- ["main_story_3_lab_x16_documents"] = story_done,
+		-- ["main_story_4_lab_x10_documents"] = story_done,
+		-- ["main_story_5_lab_x8_documents"] = story_done,
+		-- ["main_story_6_jup_ug_documents"] = story_done,
+		-- ["main_story_7_mon_con_documents"] = story_done
+	}
+	
+	for k,v in pairs(items) do 
+		if (v == true and db.actor:object(k)) then
+			return true 
+		end
+	end
+	
+	return false
+end
+
+function text_actor_has_valuable_item(a,b)
+	local npc = who_is_npc(a, b)
+
+	-- local story_done = has_alife_info("story_mode_disabled") or has_alife_info("warlab_deactivate_generators_done") or false
+	
+	-- local valuable = {
+		-- ["main_story_1_quest_case"] = story_done,
+		-- ["main_story_2_lab_x18_documents"] = story_done,
+		-- ["main_story_3_lab_x16_documents"] = story_done,
+		-- ["main_story_4_lab_x10_documents"] = story_done,
+		-- ["main_story_5_lab_x8_documents"] = story_done,
+		-- ["main_story_6_jup_ug_documents"] = story_done,
+		-- ["main_story_7_mon_con_documents"] = story_done
+		-- ["pri_decoder_documents"] = true
+	-- }
+	
+	-- for k,v in pairs(valuable) do 
+		-- if (v == true and db.actor:object(k)) then 
+			-- return game.translate_string("st_broker_query_valuable")
+		-- end
+	-- end
+
+	local count = 0
+	local function itr(actor,itm)
+		local sec = itm:section()
+		if (sec == "itm_pda_common" or sec == "itm_pda_uncommon" or sec == "itm_pda_rare") then
+			count = count + 1
+		end
+	end
+
+	db.actor:iterate_inventory(itr,db.actor)
+
+	if (count == 1) then
+		return game.translate_string("st_broker_query_pda")
+	end
+
+	return strformat(game.translate_string("st_broker_query_pdas"),count) or game.translate_string("st_broker_query_pda")
+end
+
+function text_trade_npc_pda(a,b)
+    local npc = who_is_npc(a, b)
+
+	-- local story_done = has_alife_info("story_mode_disabled") or has_alife_info("warlab_deactivate_generators_done") or false
+	
+	-- local valuable = {
+		-- ["main_story_1_quest_case"] = story_done,
+		-- ["main_story_2_lab_x18_documents"] = story_done,
+		-- ["main_story_3_lab_x16_documents"] = story_done,
+		-- ["main_story_4_lab_x10_documents"] = story_done,
+		-- ["main_story_5_lab_x8_documents"] = story_done,
+		-- ["main_story_6_jup_ug_documents"] = story_done,
+		-- ["main_story_7_mon_con_documents"] = story_done
+		-- ["pri_decoder_documents"] = true
+	-- }
+	
+	-- for k,v in pairs(valuable) do 
+		-- local item = v == true and db.actor:object(k)
+		-- if (item) then 
+			-- db.actor:transfer_item(item,npc)
+			-- news_manager.relocate_item(db.actor, "out", item:section())
+			-- relocate_money(npc, random_choice(10000,15000,20000,25000), "in")
+			-- local name = game.translate_string(sysini:r_string_ex(item:section(),"inv_name") or "")
+			-- return strformat(game.translate_string("st_broker_trade_valuable"),name)
+		-- end
+	-- end
+	
+    local tbl = { common = 0, uncommon = 0, rare = 0}
+    local function itr(actor,itm)
+        local chk, pda_t = itm:section():match("(itm_pda_)([%l]+)")
+        if chk and tbl[pda_t] then
+			tbl[pda_t] = tbl[pda_t] + 1
+            actor:transfer_item(itm,npc)
+            xr_statistic.inc_counter("pdas_delivered")
+        end
+    end
+    db.actor:iterate_inventory(itr,db.actor)
+
+    local npc_text = ""
+
+    local total_value = 0
+    local pda_bonus_coords = 0
+	local article_chance = 0.99--0.25
+	local has_infopreneur = has_alife_info("achieved_infopreneur")
+	
+    if has_infopreneur then
+        article_chance = article_chance + 0.15
+    end
+	
+	local pda_excluded = {
+		["encyclopedia_documents_agro"] = true,
+		["encyclopedia_documents_x18"] = true,
+		["encyclopedia_documents_x16"] = true,
+		["encyclopedia_documents_x10"] = true,
+		["encyclopedia_documents_x8"] = true,
+		["encyclopedia_documents_jup"] = true,
+		["encyclopedia_documents_mon"] = true
+	}
+
+    local first_line
+    for j,count in pairs(tbl) do
+        if (count > 0) then
+		    local mul = j == "common" and 1 or j == "uncommon" and 2 or j == "rare" and 4
+			local mul2 = j == "common" and 0.5 or j == "uncommon" and 5 or j == "rare" and 10
+
+            news_manager.relocate_item(db.actor, "out", "itm_pda_"..j, count)
+
+            for i=1, count do
+                total_value = total_value + (mul * math.random(350,500))
+
+                if (math.random(1,100) <= mul2) then
+                    pda_bonus_coords = pda_bonus_coords + 1
+				elseif ((math.random(1,100)/100) <= article_chance) then
+					dxr_encyclopedia.unlock_article(nil, pda_excluded)
+                end
+            end
+
+            if (count == 1) then
+                npc_text = game.translate_string("st_broker_npc_about_pda_"..j.."_"..math.random(1,20))
+                first_line = true
+            elseif (count > 1) then
+                for i=1,math.random(count) do
+                    if not (first_line) then
+                        first_line = true
+                        npc_text = game.translate_string("st_broker_npc_about_pda_"..j.."_"..math.random(1,20))
+                    else
+                        npc_text = npc_text .. "\n [...] " .. game.translate_string("st_broker_npc_about_pda_"..j.."_"..math.random(1,20))
+                    end
+                end
+            end
+        end
+    end
+
+    if has_infopreneur then
+        total_value = total_value + math.floor(total_value / 20)
+    end
+
+    relocate_money(npc, total_value, "in")
+
+	local name_full = strformat("%c[orange]%s %c[default](%s)", game.translate_string("st_pda_stash"), game.translate_string(npc:character_name()))	
+
+    if (pda_bonus_coords > 0 and coc_treasure_manager) then
+        npc_text = npc_text .. "\n\n " .. game.translate_string("st_broker_npc_about_pda_bonus_coords")
+
+        for i=1,pda_bonus_coords do
+            coc_treasure_manager.create_random_stash(nil, name_full, nil, "treasure", false, true)
+        end
+    end
+
+    return npc_text
+end
+
+-- Dynamic Surrender dialog
+function victim_is_bounty(a,b)
+	local npc = who_is_npc(a, b)
+	local id = npc:id()
+	for task_id,npc_id in pairs(axr_task_manager.bounties_by_id) do
+		if (id == npc_id) then
+			return true
+		end
+	end
+	return false
+end
+
+function npc_is_surrendered(a,b)
+	local npc = who_is_npc(a, b)
+	local st = db.storage[npc:id()]
+	local po = st and st.victim_surrender and st.victim_surrender < 65534 and level.object_by_id(st.victim_surrender)
+	--printf("npc_is_surrendered: surrendered to %s",st.victim_surrender)
+	if (po) then
+		return true
+	end
+	return false
+end
+
+function npc_is_not_surrendered(a,b)
+	local npc = who_is_npc(a, b)
+	local st = db.storage[npc:id()]
+	local po = st and st.victim_surrender and st.victim_surrender < 65534 and level.object_by_id(st.victim_surrender)
+	if not (po) then
+		return false
+	end
+	return true
+end
+
+function victim_surrender(a,b)
+	local npc = dialogs.who_is_npc(a,b)
+	return utils.load_var(npc,"victim_surrender",false) == true
+end
+
+function victim_no_surrender(a,b)
+	local npc = dialogs.who_is_npc(a,b)
+	return utils.load_var(npc,"victim_surrender",false) == false
+end
+
+function set_victim_surrendered(a,b)
+	local npc = dialogs.who_is_npc(a,b)
+	utils.save_var(npc,"victim_surrender",true)
+end
+
+function surrender_victim_answers_bounty(a,b)
+	local npc = dialogs.who_is_npc(a,b)
+	local id = npc:id()
+
+	local prefix = "default"
+	for task_id,npc_id in pairs(axr_task_manager.bounties_by_id) do
+		if (npc_id == id) then
+			if (task_id == "esc_m_trader_task_2") then
+				prefix = "esc_m_trader"
+			elseif (task_id == "zat_b7_bandit_boss_sultan_task_1") then
+				prefix = "zat_b7_bandit_boss_sultan"
+			end
+		end
+	end
+
+	local r = math.random(1,10)
+	if (r == 1 or r == 2) then
+		r = (math.random(1,100)/100)
+		local sec = "itm_pda_common"
+		if (r <= 0.10) then
+			sec = "itm_pda_rare"
+		elseif (r <= 0.5) then
+			sec = "itm_pda_uncommon"
+		end
+		relocate_item_section_to_actor(a, b, sec, 1)
+		relocate_money_to_actor(a,b,math.random(500,6000))
+		return game.translate_string("st_surrender_victim_answer_"..prefix.."_bounty_1")
+	elseif (r == 3 or r == 4) then
+		return game.translate_string("st_surrender_victim_answer_"..prefix.."_bounty_2")
+	elseif (r == 5) then
+		return game.translate_string("st_surrender_victim_answer_"..prefix.."_bounty_3")
+	elseif (r == 6 or r == 7) then
+		return game.translate_string("st_surrender_victim_answer_"..prefix.."_bounty_4")
+	elseif (r == 8 or r == 9) then
+		return game.translate_string("st_surrender_victim_answer_"..prefix.."_bounty_5")
+	end
+
+	if ((math.random(1,100)/100) < 0.5) then
+		alife():create("medkit_script",npc:position(),0,0,npc:id())
+		xr_wounded.unlock_medkit(npc)
+	end
+
+	return game.translate_string("st_surrender_victim_answer_5")
+end
+
+function surrender_victim_answers_1(a,b)
+	local npc = dialogs.who_is_npc(a,b)
+
+	local r = math.random(1,5)
+
+	if (axr_dynamic_spawn or coc_treasure_manager) and (r <= 2) then
+
+		local function itr(npc,itm)
+			if (IsWeapon(itm)) then
+				local condition = ((math.random(40) + 30) / 100)
+				itm:set_condition(condition)
+				npc:transfer_item(itm,db.actor)
+			end
+		end
+
+		npc:iterate_inventory(itr,npc)
+		
+		local name_full = strformat("%c[orange]%s %c[default](%s)\\n \\n%c[0,155,155,255]%s", npc:character_name(), game.translate_string("actor_" .. (npc:character_community() or "stalker")), game.translate_string("st_surrender_stash"))
+
+		if (coc_treasure_manager) then
+			coc_treasure_manager.create_random_stash(nil, name_full, nil, "treasure", false, true)
+			if (has_alife_info("achieved_silver_or_lead") and ((math.random(1,100)/100) <= 0.33)) then
+				coc_treasure_manager.create_random_stash(nil, name_full, nil, "treasure", false, true)
+			end
+		else
+			axr_dynamic_spawn.random_secret()
+		end
+
+		if (axr_dynamic_spawn.last_secret) then
+			local hint = axr_dynamic_spawn.ini:r_string_ex(axr_dynamic_spawn.last_secret,"hint")
+			hint = hint and " " .. game.translate_string(hint) or ""
+			return game.translate_string("st_surrender_victim_answer_"..math.random(3)) .. hint
+		elseif (coc_treasure_manager and coc_treasure_manager.last_secret) then
+			return game.translate_string("st_surrender_victim_answer_"..math.random(3))
+		else
+			return game.translate_string("st_surrender_victim_answer_5")
+		end
+	elseif (r == 3) then
+		r = (math.random(1,100)/100)
+		local sec = "itm_pda_common"
+		if (r <= 0.10) then
+			sec = "itm_pda_rare"
+		elseif (r <= 0.5) then
+			sec = "itm_pda_uncommon"
+		end
+		relocate_item_section_to_actor(a, b, sec, 1)
+		return game.translate_string("st_surrender_victim_answer_4")
+	elseif (r == 5) then
+		alife():create("medkit_script",npc:position(),0,0,npc:id())
+		xr_wounded.unlock_medkit(npc)
+		return game.translate_string("st_surrender_victim_answer_5")
+	end
+	return game.translate_string("st_surrender_victim_answer_5")
+end
+
+function surrender_victim_answers_2(a,b)
+	local npc = dialogs.who_is_npc(a,b)
+	alife():create("medkit_script",npc:position(),0,0,npc:id())
+	xr_wounded.unlock_medkit(npc)
+	--npc:set_relation(game_object.enemy,db.actor)
+	local function itr(npc,itm)
+		if (IsWeapon(itm)) then
+			local condition = ((math.random(40) + 30) / 100)
+			itm:set_condition(condition)
+			npc:transfer_item(itm,db.actor)
+		end
+	end
+
+	-- xr_statistic.inc_counter("help_wounded")
+
+	npc:iterate_inventory(itr,npc)
+
+	--if (math.random() <= 0.8) then
+		--npc:set_relation(game_object.neutral,db.actor)
+	--end
+
+	db.storage[npc:id()].panicked_to_actor = true
+
+	return game.translate_string("st_surrender_victim_answer_6")
+end
+
+function set_enemy(a,b)
+	local npc = dialogs.who_is_npc(a,b)
+	npc:set_relation(game_object.enemy,db.actor)
+end
+--End Alundaio
 function is_npc_in_current_smart(first_speaker, second_speaker, smart_name)
 	local npc = who_is_npc(first_speaker, second_speaker)
 	local smart = xr_gulag.get_npc_smart(npc)
@@ -14,17 +613,10 @@ end
 function update_npc_dialog(first_speaker, second_speaker)
 	local npc = who_is_npc(first_speaker, second_speaker)
 	local st = db.storage[npc:id()]
-	if not st then
-		return
-	end
-
-	local meet = st.meet
-	if meet and meet.meet_manager then
-		meet.meet_manager:update()
-	end
-
+	st.meet.meet_manager:update()
 	xr_meet.process_npc_usability(npc)
-	xr_motivator.update_logic(npc)
+	--xr_motivator.update_logic(npc)
+	xr_logic.try_switch_to_another_section(npc, st[st.active_scheme], db.actor)
 end
 
 function disable_talk_self(first_speaker, second_speaker)
@@ -35,7 +627,7 @@ function disable_talk_victim(first_speaker, second_speaker)
 end
 
 function punch(first_speaker, second_speaker)
-	--abort("KICK ASS !!!!")
+	--printf("KICK ASS !!!!")
 	--xr_punch.punch[first_speaker:id()] = second_speaker
 	db.storage[second_speaker:id()].punch.enabled = true
 end
@@ -68,9 +660,13 @@ function is_not_wounded(first_speaker, second_speaker, dn)
 	return not is_wounded(first_speaker, second_speaker)
 end
 function actor_have_medkit(first_speaker, second_speaker)
-	return first_speaker:object("medkit") ~= nil or
-			 first_speaker:object("medkit_army") ~= nil or
-			 first_speaker:object("medkit_scientic") ~= nil
+	local med = {"medkit","medkit_army","medkit_scientic"}
+	for k,v in pairs(med) do
+		if (first_speaker:object(v)) then
+			return true
+		end
+	end
+	return false
 end
 function actor_hasnt_medkit(first_speaker, second_speaker)
 	return actor_have_medkit(first_speaker, second_speaker) == false
@@ -78,62 +674,38 @@ end
 function actor_have_bandage(first_speaker, second_speaker)
 	return first_speaker:object("bandage") ~= nil
 end
-function use_quest_medkit(first_speaker, second_speaker)
-	local section
-	if db.actor:object("medkit") ~= nil then
-		section = "medkit"
-	elseif db.actor:object("medkit_army") ~= nil then
-		section = "medkit_army"
-	elseif db.actor:object("medkit_scientic") ~= nil then
-		section = "medkit_scientic"
-	end
-
-	if not section then
-		return false
-	end
-
-	-- These quests leave the wounded scheme as soon as the dialog ends.
-	local npc = who_is_npc(first_speaker, second_speaker)
-	alife():release(alife():object(db.actor:object(section):id()), true)
-	npc.health = system_ini():r_float("medkit_script", "eat_health")
-	xr_logic.pstor_store(npc, "begin_wounded", nil)
-	news_manager.relocate_item(db.actor, "out", section, 1)
-	return true
-end
-
 function transfer_medkit(first_speaker, second_speaker)
-	if first_speaker:object("medkit") ~= nil then
+	local npc = who_is_npc(first_speaker, second_speaker)
 
-		dialogs.relocate_item_section(second_speaker, "medkit", "out")
-		--alife():release(alife():object(second_speaker:object("medkit"):id()), true)
+	xr_wounded.unlock_medkit(npc)
 
-	elseif first_speaker:object("medkit_army") ~= nil then
+	if not (npc:object("medkit_script")) then
+		alife():create("medkit_script", npc:position(), npc:level_vertex_id(), npc:game_vertex_id(), npc:id())
+	end
 
-		dialogs.relocate_item_section(second_speaker, "medkit_army", "out")
-		--alife():release(alife():object(second_speaker:object("medkit_army"):id()), true)
+	local t = {"medkit","medkit_army","medkit_scientic"}
+	for i=1,#t do
+		if (db.actor:object(t[i])) then
+			dialogs.relocate_item_section(npc,t[i],"out")
+			break
+		end
+	end
 
+	if (npc:relation(db.actor) >= game_object.enemy) then
+		npc:set_relation(game_object.neutral,db.actor)
 	else
-
-		dialogs.relocate_item_section(second_speaker, "medkit_scientic", "out")
-		--alife():release(alife():object(second_speaker:object("medkit_scientic"):id()), true)
-
+		npc:set_relation(game_object.friend,db.actor)
 	end
 
-	alife():create("medkit_script", second_speaker:position(), second_speaker:level_vertex_id(), second_speaker:game_vertex_id(), second_speaker:id())
-
-	--' Ð¢ÑƒÑ‚ Ð½Ð°Ð´Ð¾ Ð°Ð½Ð»Ð¾Ñ‡Ð¸Ñ‚ÑŒ Ð°Ð¿Ñ‚ÐµÑ‡ÐºÑƒ Ð´Ð»Ñ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ñ.
-	xr_wounded.unlock_medkit(second_speaker)
-
-	if second_speaker:relation(first_speaker) ~= game_object.enemy then
-		second_speaker:set_relation(game_object.friend, first_speaker)
-	end
-	first_speaker:change_character_reputation(10);
+	xr_statistic.inc_actor_reputation(1)
+	xr_statistic.inc_counter("help_wounded")
 end
 function transfer_bandage(first_speaker, second_speaker)
 	dialogs.relocate_item_section(second_speaker, "bandage", "out")
 	second_speaker:set_relation(game_object.friend, first_speaker)
 end
-function kill_yourself(npc, actor)
+function kill_yourself(first_speaker, second_speaker)
+	local npc = who_is_npc(first_speaker, second_speaker)
 	npc:kill(actor)
 end
 
@@ -145,26 +717,21 @@ function relocate_item_section(victim, section, type, amount)
 		end
 		for i = 1, amount do
 			if type == "in" then
-			--' Ð¢Ñ€Ð°Ð½ÑÑ„ÐµÑ€Ð¸Ñ‚ÑŒ Ð½ÑƒÐ¶Ð½Ð¾ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ ÐºÐ²ÐµÑÑ‚Ð¾Ð²Ñ‹Ðµ Ð¿Ñ€ÐµÐ´Ð¼ÐµÑ‚Ñ‹.
-				if quest_section[section] == true and victim ~= nil and victim:object(section) ~= nil then
-					victim:transfer_item(victim:object(section), db.actor)
-				else
-					alife():create(section,
-								db.actor:position(),
-							db.actor:level_vertex_id(),
-							db.actor:game_vertex_id(),
-							db.actor:id())
-				end
+			--' Òðàíñôåðèòü íóæíî òîëüêî êâåñòîâûå ïðåäìåòû.
+				--if quest_section[section] == true and victim ~= nil and victim:object(section) ~= nil then
+				--	victim:transfer_item(victim:object(section), db.actor)
+				--else
+					alife():create(section,db.actor:position(),db.actor:level_vertex_id(),db.actor:game_vertex_id(),db.actor:id())
+				--end
 			elseif type == "out" then
 				if victim == nil then
-					abort("Couldn't relocate item to NULL")
+					printf("Couldn't relocate item to NULL")
 				end
 				db.actor:transfer_item(db.actor:object(section), victim)
 			end
 		end
-		if death_manager.ammo_sections[section] == true then
-			local ltx = system_ini()
-			local box_size = ltx:r_s32(section, "box_size")
+		if (utils.is_ammo(section)) then
+			local box_size = sysini:r_s32(section, "box_size")
 			amount = amount * box_size
 		end
 		news_manager.relocate_item(db.actor, type, section, amount)
@@ -175,15 +742,16 @@ end
 function relocate_money(victim, num, type)
 	if db.actor then
 		if type == "in" then
+			-- num = utils.round100(num)				
 			db.actor:give_money(num)
-			game_stats.money_quest_update (num)
+			-- game_stats.money_quest_update (num)
 
 		elseif type == "out" then
 			if victim == nil then
-				abort("Couldn't relocate money to NULL")
+				printf("Couldn't relocate money to NULL")
 			end
 			db.actor:transfer_money(num, victim)
-			game_stats.money_quest_update(-num)
+			-- game_stats.money_quest_update(-num)
 		end
 		news_manager.relocate_money(db.actor, type, num)
 	end
@@ -299,112 +867,6 @@ end
 -----------------------------------------------------------------------------------
 -- Community
 -----------------------------------------------------------------------------------
-function actor_in_dolg(actor, npc)
-	for k,v in pairs(sim_board.get_sim_board().players) do
-		if v.community_player == true and v.player_name == "dolg" then
-			return true
-		end
-	end
-	return false
-end
-
-function actor_not_in_dolg(actor, npc)
-	for k,v in pairs(sim_board.get_sim_board().players) do
-		if v.community_player == true and v.player_name == "dolg" then
-			return false
-		end
-	end
-	return true
-end
-
-function actor_set_dolg(actor, npc)
-	printf("ACTOR NOW IN [DOLG] COMMUNITY")
-	sim_board.get_sim_board():set_actor_community("dolg")
-	return true
-end
-
-
-function actor_in_freedom(actor, npc)
-	for k,v in pairs(sim_board.get_sim_board().players) do
-		if v.community_player == true and v.player_name == "freedom" then
-			return true
-		end
-	end
-	return false
-end
-
-function actor_not_in_freedom(actor, npc)
-	for k,v in pairs(sim_board.get_sim_board().players) do
-		if v.community_player == true and v.player_name == "freedom" then
-			return false
-		end
-	end
-	return true
-end
-
-function actor_set_freedom(actor, npc)
-	printf("ACTOR NOW IN [FREEDOM] COMMUNITY")
-	sim_board.get_sim_board():set_actor_community("freedom")
-	return true
-end
-
-
-function actor_in_bandit(actor, npc)
-	for k,v in pairs(sim_board.get_sim_board().players) do
-		if v.community_player == true and v.player_name == "bandit" then
-			return true
-		end
-	end
-	return false
-end
-
-function actor_not_in_bandit(actor, npc)
-	for k,v in pairs(sim_board.get_sim_board().players) do
-		if v.community_player == true and v.player_name == "bandit" then
-			return false
-		end
-	end
-	return true
-end
-
-function actor_set_bandit(actor, npc)
-	printf("ACTOR NOW IN [BANDIT] COMMUNITY")
-	sim_board.get_sim_board():set_actor_community("bandit")
-	return true
-end
-
-
-function actor_in_stalker(actor, npc)
-	for k,v in pairs(sim_board.get_sim_board().players) do
-		if v.community_player == true and v.player_name == "stalker" then
-			return true
-		end
-	end
-	return false
-end
-
-function actor_not_in_stalker(actor, npc)
-	for k,v in pairs(sim_board.get_sim_board().players) do
-		if v.community_player == true and v.player_name == "stalker" then
-			return false
-		end
-	end
-	return true
-end
-
-function actor_set_stalker(actor, npc)
-	printf("ACTOR NOW IN [STALKER] COMMUNITY")
-	sim_board.get_sim_board():set_actor_community("stalker")
-	return true
-end
-
-
-function actor_clear_community(actor, npc)
-	printf("ACTOR NOW IN [NEUTRAL] COMMUNITY")
-	sim_board.get_sim_board():set_actor_community("none")
-	return true
-end
-
 function npc_stalker(first_speaker, second_speaker)
 	local npc = who_is_npc(first_speaker, second_speaker)
 	return character_community(npc) == "stalker"
@@ -425,9 +887,24 @@ function npc_dolg(first_speaker, second_speaker)
 	return character_community(npc) == "dolg"
 end
 
+function npc_killer(first_speaker, second_speaker)
+	local npc = who_is_npc(first_speaker, second_speaker)
+	return character_community(npc) == "killer"
+end
+
 function npc_army(first_speaker, second_speaker)
 	local npc = who_is_npc(first_speaker, second_speaker)
 	return character_community(npc) == "army"
+end
+
+function npc_ecolog(first_speaker, second_speaker)
+	local npc = who_is_npc(first_speaker, second_speaker)
+	return character_community(npc) == "ecolog"
+end
+
+function npc_csky(first_speaker, second_speaker)
+	local npc = who_is_npc(first_speaker, second_speaker)
+	return character_community(npc) == "csky"
 end
 -----------------------------------------------------------------------------------
 -- Money functions
@@ -439,7 +916,7 @@ end
 -----------------------------------------------------------------------------------
 -- TRADE
 -----------------------------------------------------------------------------------
---' Ð˜Ð½Ð¸Ñ†Ð¸Ð°Ð»Ð¸Ð·Ð°Ñ†Ð¸Ñ Ñ‚Ð¾Ñ€Ð³Ð¾Ð²Ð»Ð¸
+--' Èíèöèàëèçàöèÿ òîðãîâëè
 function trade_init(seller, buyer)
 	db.storage[seller:id()].meet.begin_wait_to_see.begin = time_global()/1000
 	xr_position.setPosition(db.storage[seller:id()].meet.Seller,
@@ -462,14 +939,14 @@ function dont_want_trade(seller, buyer)
 end
 
 ----------------------------------------------------------------------------------
--- ÐÐ¾Ð²Ñ‹Ðµ Ñ„ÑƒÐ½ÐºÑ†Ð¸Ð¸ Ñ‚Ñ€Ð°Ð½ÑÑ„ÐµÑ€Ð° Ð¿Ñ€ÐµÐ´Ð¼ÐµÑ‚Ð¾Ð² Ð² Ð´Ð¸Ð°Ð»Ð¾Ð³Ð°Ñ…!!!
+-- Íîâûå ôóíêöèè òðàíñôåðà ïðåäìåòîâ â äèàëîãàõ!!!
 ----------------------------------------------------------------------------------
 
 function relocate_item_section_to_actor(first_speaker, second_speaker, section, amount)
-	-- Ð¡Ð½Ð°Ñ‡Ð°Ð»Ð° Ð²Ñ‹ÑÑÐ½Ð¸Ð¼ ÐºÑ‚Ð¾ Ð¸Ð· Ð½Ð¸Ñ… Ð°ÐºÑ‚ÐµÑ€
+	-- Ñíà÷àëà âûÿñíèì êòî èç íèõ àêòåð
 	local npc = who_is_npc(first_speaker, second_speaker)
 	local v = 0
-	--' Ð¢Ñ€Ð°Ð½ÑÑ„ÐµÑ€Ð¸Ñ‚ÑŒ Ð½ÑƒÐ¶Ð½Ð¾ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ ÐºÐ²ÐµÑÑ‚Ð¾Ð²Ñ‹Ðµ Ð¿Ñ€ÐµÐ´Ð¼ÐµÑ‚Ñ‹.
+	--' Òðàíñôåðèòü íóæíî òîëüêî êâåñòîâûå ïðåäìåòû.
 	if not amount then
 		amount = 1
 	end
@@ -506,9 +983,8 @@ function relocate_item_section_to_actor(first_speaker, second_speaker, section, 
 					db.actor:id())
 		end
 	end
-	if death_manager.ammo_sections[section] == true then
-		local ltx = system_ini()
-		local box_size = ltx:r_s32(section, "box_size")
+	if (utils.is_ammo(section)) then
+		local box_size = sysini:r_s32(section, "box_size")
 		amount = amount * box_size
 	end
 	news_manager.relocate_item(db.actor, "in", section, amount)
@@ -516,17 +992,17 @@ end
 
 function relocate_money_to_actor(first_speaker, second_speaker, num)
 	db.actor:give_money(num)
-	game_stats.money_quest_update (num)
+	-- game_stats.money_quest_update (num)
 	news_manager.relocate_money(db.actor, "in", num)
 end
 
 function relocate_money_from_actor(first_speaker, second_speaker, num)
 	local victim = who_is_npc(first_speaker, second_speaker)
 	if victim == nil then
-		abort("Couldn't relocate money to NULL")
+		printf("Couldn't relocate money to NULL")
 	end
 	db.actor:transfer_money(num, victim)
-	game_stats.money_quest_update(-num)
+	-- game_stats.money_quest_update(-num)
 	news_manager.relocate_money(db.actor, "out", num)
 end
 
@@ -546,10 +1022,9 @@ function who_is_actor(first_speaker, second_speaker)
 	return npc
 end
 
---section - Ð˜Ð¼Ñ ÑÐµÐºÑ†Ð¸Ð¸ Ð´Ð»Ñ Ð¿ÐµÑ€ÐµÐ´Ð°Ñ‡Ð¸; amount - ÐºÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾, Ñ‚Ð°ÐºÐ¶Ðµ Ð¿Ñ€Ð¸Ð½Ð¸Ð¼Ð°ÐµÑ‚ ÑÑ‚Ñ€Ð¸Ð½Ð³ "all"
+--section - Èìÿ ñåêöèè äëÿ ïåðåäà÷è; amount - êîëè÷åñòâî, òàêæå ïðèíèìàåò ñòðèíã "all"
 function relocate_item_section_from_actor(first_speaker, second_speaker, section, amount)
 	local npc = who_is_npc(first_speaker, second_speaker)
-	local actor = who_is_actor(first_speaker, second_speaker)
 	local i = 0
 	--printf("Amount [%s]", tostring(amount))
 	if not amount then
@@ -566,25 +1041,24 @@ function relocate_item_section_from_actor(first_speaker, second_speaker, section
 
 	if amount == "all" then
 		i = -1
-		actor:iterate_inventory(transfer_object_item, nil)
+		db.actor:iterate_inventory(transfer_object_item, nil)
 		amount = (i+1)*(-1)
 		i = 0
 	elseif amount > 1 then
 		i = amount
-		actor:iterate_inventory(transfer_object_item, nil)
+		db.actor:iterate_inventory(transfer_object_item, nil)
 	elseif amount < 1 then
-		abort("Wrong parameters in function 'relocate_item_section_from_actor'!")
+		printf("Wrong parameters in function 'relocate_item_section_from_actor'!")
 	else
-		actor:transfer_item(actor:object(section), npc)
+		db.actor:transfer_item(db.actor:object(section), npc)
 	end
 
 	if i~=0 then
 		assert("Actor do not has enough items! Transferred [%s], needed [%s]", tostring(amount - i), tostring(amount))
 	end
 
-	if death_manager.ammo_sections[db.actor.section] == true then
-		local ltx = system_ini()
-		local box_size = ltx:r_s32(section, "box_size")
+	if (utils.is_ammo(section)) then
+		local box_size = sysini:r_s32(section, "box_size")
 		amount = amount * box_size
 	end
 	news_manager.relocate_item(db.actor, "out", section, amount - i)
@@ -600,11 +1074,7 @@ function npc_has_item(first_speaker, second_speaker, section)
 end
 
 function who_is_npc(first_speaker, second_speaker)
-	local npc = second_speaker
-	if db.actor:id() == npc:id() then
-		npc	= first_speaker
-	end
-	return npc
+	return first_speaker:id() == 0 and second_speaker or first_speaker
 end
 
 --------------------------------------------------------------------------------
@@ -719,11 +1189,11 @@ function disable_ui_only(first_speaker, second_speaker)
 end
 
 function is_surge_running(first_speaker, second_speaker)
-	return surge_manager.get_surge_manager().started == true
+	return xr_conditions.surge_started()
 end
 
 function is_surge_not_running(first_speaker, second_speaker)
-	return surge_manager.get_surge_manager().finished == true
+	return not xr_conditions.surge_started()
 end
 
 ---------------------
@@ -942,9 +1412,7 @@ function medic_magic_potion(first_speaker, second_speaker)
 end
 
 function actor_needs_bless(first_speaker, second_speaker)
-	if db.actor.health < 1 or
-			db.actor.radiation > 0 or
-			db.actor.bleeding > 0 then
+	if db.actor.health < 1 or db.actor.radiation > 0 or db.actor.bleeding > 0 then
 		return true
 	end
 
@@ -992,7 +1460,7 @@ function save_pri_a17_hospital_start(first_speaker, second_speaker)
 end
 
 function save_jup_a10_gonna_return_debt(first_speaker, second_speaker)
-	if not has_alife_info("jup_a10_avtosave") then
+	if has_alife_info("jup_a10_vano_give_task") and not has_alife_info("jup_a10_avtosave") and not has_alife_info("jup_b218_gather_squad_complete") then
 		xr_effects.scenario_autosave(db.actor,nil,{"st_save_jup_a10_gonna_return_debt"})
 		db.actor:give_info_portion("jup_a10_avtosave")
 	end
@@ -1016,4 +1484,301 @@ end
 
 function save_zat_b5_met_with_others(first_speaker, second_speaker)
 	xr_effects.scenario_autosave(db.actor,nil,{"st_save_zat_b5_met_with_others"})
+end
+
+function can_do_alun_riddle_quest(first_speaker, second_speaker)
+	return has_alife_info("alun_riddle_begin") ~= true
+end
+
+-----------------------------------------------------------------------------------
+-- Trade quest documents
+-----------------------------------------------------------------------------------
+local quest_docs = {
+	["main_story_1_quest_case"] = 10000,
+	["main_story_2_lab_x18_documents"] = 13000,
+	["main_story_3_lab_x16_documents"] = 16000,
+	["main_story_4_lab_x10_documents"] = 20000,
+	["main_story_5_lab_x8_documents"] = 13000,
+	["main_story_6_jup_ug_documents"] = 14000,
+	["main_story_7_mon_con_documents"] = 25000,
+}
+
+function actor_has_quest_documents(a,b)
+	return find_documents().is_find
+end
+
+function actor_has_two_quest_documents(a,b)
+	local total = 0
+	for k,v in pairs(find_documents().result) do
+		total = total + v.count
+	end
+	return total > 1
+end
+
+function st_trade_quest_documents(a,b,typ,txt)
+	local npc = who_is_npc(a, b)
+	local npc_name
+	npc_name = npc:section()
+	if npc_name == "m_trader" then
+		npc_name = npc:name()
+	end
+	local str = game.translate_string("st_trade_quest_documents_".. typ .. "_" .. npc_name)
+	str = strformat(str,txt)
+	return str
+end
+
+function st_trade_quest_documents_ask(a,b)
+	return st_trade_quest_documents(a,b,"ask",calc_cost())
+end
+
+function st_trade_quest_documents_answer(a,b)
+	return st_trade_quest_documents(a,b,"answer","")
+end
+
+function st_trade_quest_documents_reward(a,b,txt)
+	local str = game.translate_string("st_trade_quest_documents_reward")
+	str = strformat(str,txt)
+	return str
+end
+
+function st_trade_quest_documents_reward_ask(a,b)
+	return st_trade_quest_documents_reward(a,b,calc_cost())
+end
+
+function find_documents()
+	local is_find = false
+	local result = {}
+	for k,v in pairs(quest_docs) do
+		if db.actor:object(k) then
+			is_find = true
+			if result[k] == nil then
+				result[k] = {cost = 0, count = 0}
+			end
+			result[k].cost = v
+			result[k].count = result[k].count + 1
+		end
+	end
+	return {is_find = is_find, result = result}
+end
+
+function calc_cost()
+	local documents = find_documents()
+	if not documents.is_find then
+		return 0
+	end
+	
+	local cost = 0
+	for k,v in pairs(documents.result) do
+		cost = cost + v.cost
+	end
+	return cost
+end
+
+function trade_quest_documents_reward(a,b)
+	local npc = who_is_npc(a, b)
+	local npc_name = npc:section()
+	local community = npc:character_community()	
+	local final_cost = 0
+
+	for k,v in pairs(find_documents().result) do
+		relocate_item_section_from_actor(a,b,k)
+		final_cost = final_cost + v.cost
+		if npc_name == "m_trader" then
+			game_relations.change_factions_community_num("stalker", db.actor:id(), 75)
+		else
+			game_relations.change_factions_community_num(npc:character_community(), db.actor:id(), 75)
+		end
+	end
+
+	relocate_money_to_actor(a,b,final_cost)
+
+	if npc_name == "m_trader" then
+		community = "stalker"
+	end
+
+	local news_caption = game.translate_string("st_tip")
+	local news_text = strformat(game.translate_string("st_relations_increased"), game.translate_string(community))
+	db.actor:give_talk_message2(news_caption, news_text, "ui_inGame2_Otryad_Skat", "iconed_answer_item")
+end
+
+function actor_has_agro_documents(a,b)
+	if db.actor:object("main_story_1_quest_case") ~= nil then 
+		return true 
+	end 
+	return false
+end
+
+function actor_has_x18_documents(a,b)
+	if db.actor:object("main_story_2_lab_x18_documents") ~= nil then 
+		return true 
+	end 
+	return false
+end
+
+function actor_has_x16_documents(a,b)
+	if db.actor:object("main_story_3_lab_x16_documents") ~= nil then 
+		return true 
+	end 
+	return false
+end
+
+function actor_has_x10_documents(a,b)
+	if db.actor:object("main_story_4_lab_x10_documents") ~= nil then 
+		return true 
+	end 
+	return false
+end
+
+function actor_has_x8_documents(a,b)
+	if db.actor:object("main_story_5_lab_x8_documents") ~= nil then 
+		return true 
+	end 
+	return false
+end
+
+function actor_has_jup_ug_documents(a,b)
+	if db.actor:object("main_story_6_jup_ug_documents") ~= nil then 
+		return true 
+	end 
+	return false
+end
+
+function actor_has_mon_con_documents(a,b)
+	if db.actor:object("main_story_7_mon_con_documents") ~= nil then 
+		return true 
+	end 
+	return false
+end
+
+function give_money_agro_documents(a,b)
+	local npc = who_is_npc(a, b)
+	local npc_name = npc:section()
+	local community = npc:character_community()	
+	if npc_name == "m_trader" then
+		game_relations.change_factions_community_num("stalker", db.actor:id(), 75)
+	else
+		game_relations.change_factions_community_num(npc:character_community(), db.actor:id(), 75)
+	end	
+	if npc_name == "m_trader" then
+		community = "stalker"
+	end
+	relocate_item_section_from_actor(a,b, "main_story_1_quest_case", 1)
+	relocate_money_to_actor(a,b,10000)
+	local news_caption = game.translate_string("st_tip")
+	local news_text = strformat(game.translate_string("st_relations_increased"), game.translate_string(community))
+	db.actor:give_talk_message2(news_caption, news_text, "ui_inGame2_Otryad_Skat", "iconed_answer_item")	
+end
+
+function give_money_x18_documents(a,b)
+	local npc = who_is_npc(a, b)
+	local npc_name = npc:section()
+	local community = npc:character_community()	
+	if npc_name == "m_trader" then
+		game_relations.change_factions_community_num("stalker", db.actor:id(), 75)
+	else
+		game_relations.change_factions_community_num(npc:character_community(), db.actor:id(), 75)
+	end	
+	if npc_name == "m_trader" then
+		community = "stalker"
+	end
+	relocate_item_section_from_actor(a,b, "main_story_2_lab_x18_documents", 1)
+	relocate_money_to_actor(a,b,13000)
+	local news_caption = game.translate_string("st_tip")
+	local news_text = strformat(game.translate_string("st_relations_increased"), game.translate_string(community))
+	db.actor:give_talk_message2(news_caption, news_text, "ui_inGame2_Otryad_Skat", "iconed_answer_item")	
+end
+
+function give_money_x16_documents(a,b)
+	local npc = who_is_npc(a, b)
+	local npc_name = npc:section()
+	local community = npc:character_community()	
+	if npc_name == "m_trader" then
+		game_relations.change_factions_community_num("stalker", db.actor:id(), 75)
+	else
+		game_relations.change_factions_community_num(npc:character_community(), db.actor:id(), 75)
+	end	
+	if npc_name == "m_trader" then
+		community = "stalker"
+	end
+	relocate_item_section_from_actor(a,b, "main_story_3_lab_x16_documents", 1)
+	relocate_money_to_actor(a,b,16000)
+	local news_caption = game.translate_string("st_tip")
+	local news_text = strformat(game.translate_string("st_relations_increased"), game.translate_string(community))
+	db.actor:give_talk_message2(news_caption, news_text, "ui_inGame2_Otryad_Skat", "iconed_answer_item")	
+end
+
+function give_money_x10_documents(a,b)
+	local npc = who_is_npc(a, b)
+	local npc_name = npc:section()
+	local community = npc:character_community()	
+	if npc_name == "m_trader" then
+		game_relations.change_factions_community_num("stalker", db.actor:id(), 75)
+	else
+		game_relations.change_factions_community_num(npc:character_community(), db.actor:id(), 75)
+	end	
+	if npc_name == "m_trader" then
+		community = "stalker"
+	end
+	relocate_item_section_from_actor(a,b, "main_story_4_lab_x10_documents", 1)
+	relocate_money_to_actor(a,b,20000)
+	local news_caption = game.translate_string("st_tip")
+	local news_text = strformat(game.translate_string("st_relations_increased"), game.translate_string(community))
+	db.actor:give_talk_message2(news_caption, news_text, "ui_inGame2_Otryad_Skat", "iconed_answer_item")	
+end
+
+function give_money_x8_documents(a,b)
+	local npc = who_is_npc(a, b)
+	local npc_name = npc:section()
+	local community = npc:character_community()	
+	if npc_name == "m_trader" then
+		game_relations.change_factions_community_num("stalker", db.actor:id(), 75)
+	else
+		game_relations.change_factions_community_num(npc:character_community(), db.actor:id(), 75)
+	end	
+	if npc_name == "m_trader" then
+		community = "stalker"
+	end
+	relocate_item_section_from_actor(a,b, "main_story_5_lab_x8_documents", 1)
+	relocate_money_to_actor(a,b,13000)
+	local news_caption = game.translate_string("st_tip")
+	local news_text = strformat(game.translate_string("st_relations_increased"), game.translate_string(community))
+	db.actor:give_talk_message2(news_caption, news_text, "ui_inGame2_Otryad_Skat", "iconed_answer_item")	
+end
+
+function give_money_jup_ug_documents(a,b)
+	local npc = who_is_npc(a, b)
+	local npc_name = npc:section()
+	local community = npc:character_community()	
+	if npc_name == "m_trader" then
+		game_relations.change_factions_community_num("stalker", db.actor:id(), 75)
+	else
+		game_relations.change_factions_community_num(npc:character_community(), db.actor:id(), 75)
+	end	
+	if npc_name == "m_trader" then
+		community = "stalker"
+	end
+	relocate_item_section_from_actor(a,b, "main_story_6_jup_ug_documents", 1)
+	relocate_money_to_actor(a,b,14000)
+	local news_caption = game.translate_string("st_tip")
+	local news_text = strformat(game.translate_string("st_relations_increased"), game.translate_string(community))
+	db.actor:give_talk_message2(news_caption, news_text, "ui_inGame2_Otryad_Skat", "iconed_answer_item")	
+end
+
+function give_money_mon_con_documents(a,b)
+	local npc = who_is_npc(a, b)
+	local npc_name = npc:section()
+	local community = npc:character_community()	
+	if npc_name == "m_trader" then
+		game_relations.change_factions_community_num("stalker", db.actor:id(), 75)
+	else
+		game_relations.change_factions_community_num(npc:character_community(), db.actor:id(), 75)
+	end	
+	if npc_name == "m_trader" then
+		community = "stalker"
+	end
+	relocate_item_section_from_actor(a,b, "main_story_7_mon_con_documents", 1)
+	relocate_money_to_actor(a,b,25000)
+	local news_caption = game.translate_string("st_tip")
+	local news_text = strformat(game.translate_string("st_relations_increased"), game.translate_string(community))
+	db.actor:give_talk_message2(news_caption, news_text, "ui_inGame2_Otryad_Skat", "iconed_answer_item")	
 end

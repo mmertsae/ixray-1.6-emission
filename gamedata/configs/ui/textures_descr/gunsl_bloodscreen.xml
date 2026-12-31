@@ -1,0 +1,9 @@
+<w>
+    <file name="bloodscreen\bloodscreen_main">
+		<texture id="ui_gunsl_bloodscreen" x="0" y="0" width="512" height="512" stretch="1"/>
+	</file>
+	
+    <file name="hud\vignette">
+		<texture id="ui_vignette" x="0" y="0" width="512" height="256" stretch="1"/>
+	</file>
+</w>

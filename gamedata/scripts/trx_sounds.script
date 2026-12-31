@@ -1,0 +1,101 @@
+local pda_toggle = true
+
+function on_game_start()
+	RegisterScriptCallback("on_key_press",on_key_press)	
+	RegisterScriptCallback("on_mouse_wheel",on_mouse_wheel)	
+	RegisterScriptCallback("on_key_release",on_key_release)
+	RegisterScriptCallback("CUIActorMenu_OnItemFocusReceive",on_item_focus)
+	RegisterScriptCallback("CUIActorMenu_OnItemFocusLost",on_item_lost)
+	RegisterScriptCallback("CUIActorMenu_OnItemFocusedUpdate",on_item_focused_update)
+end
+
+local focused_item = nil
+local quest_items = {
+	["jup_b32_scanner_device_prectine"] = true,
+	["mar_base_owl_stalker_trader_task_1_pda"] = true,
+	["documents_for_sakharov"] = true,
+	["main_story_1_quest_case"] = true,
+	["main_story_2_lab_x18_documents"] = true,
+	["main_story_3_lab_x16_documents"] = true,
+	["main_story_4_lab_x10_documents"] = true,
+	["main_story_5_lab_x8_documents"] = true,
+	["main_story_6_jup_ug_documents"] = true,
+	["main_story_7_mon_con_documents"] = true,
+	["pri_decoder_documents"] = true,
+	["decoder"] = true,
+	["cit_doctors_key"] = true,
+	["cit_doctors_pda"] = true,
+	["good_psy_helmet"] = true,
+	["bad_psy_helmet"] = true,
+	["quest_item_1"] = true,
+	["quest_item_2"] = true,
+	["quest_item_3"] = true,
+	["quest_item_4"] = true,
+	["quest_item_5"] = true,
+	["quest_item_6"] = true,
+	["quest_item_7"] = true,
+	["quest_item_8"] = true,
+	["quest_item_9"] = true,
+	["tech_materials_transistor"] = true,
+	["tech_materials_capacitor"] = true,
+	["tech_materials_acetone"] = true,
+	["tech_rew"] = true,
+	["canister_fuel"] = true,
+	["dev_based_instrument"] = true
+}
+
+function on_item_focus(itm)
+	focused_item = itm
+end
+
+function on_item_lost(itm)
+	focused_item = nil
+end
+
+function on_item_focused_update(itm)
+    focused_item = itm
+end
+
+function on_key_press(key)
+	local pda_menu = ActorMenu.get_pda_menu()
+	local actor_menu = ActorMenu.get_menu_mode()
+	
+	if (pda_menu:IsShown()) and (dik_to_bind(key) == key_bindings.kWPN_FIRE or dik_to_bind(key) == key_bindings.kWPN_ZOOM) then
+		play_cache_sounds("interface\\inv_pda_press", nil, nil, false, false)
+	end
+	if (actor_menu == 1 and focused_item and dik_to_bind(key) == key_bindings.kDROP and not quest_items[focused_item:section()]) then
+		db.actor:drop_item(focused_item)
+		focused_item = nil
+	end	
+	if (actor_menu == 1 or actor_menu == 4) and (focused_item and IsWeapon(focused_item) and dik_to_bind(key) == key_bindings.kCUSTOM14 and focused_item:get_ammo_in_magazine() > 0) then
+		focused_item:unload_magazine(true, true)
+		play_cache_sounds("interface\\unload_weapon_", 1, 4)
+		focused_item = nil
+	end
+end
+
+function on_mouse_wheel(direction)
+	local pda_menu = ActorMenu.get_pda_menu()
+	
+	if (pda_menu:IsShown()) then
+		play_cache_sounds("interface\\inv_pda_wheel", nil, nil, false, false)
+	end
+end
+
+function on_key_release(key)
+	local pda_menu = ActorMenu.get_pda_menu()
+
+	if (pda_menu:IsShown()) and (pda_toggle) then
+		play_cache_sounds("interface\\inv_pda_on", nil, nil, false, false)
+		play_cache_sounds("interface\\inv_pda_static", nil, nil, true, false)
+		pda_toggle = false
+	elseif (pda_menu:IsShown()) and (dik_to_bind(key) == key_bindings.kWPN_FIRE or dik_to_bind(key) == key_bindings.kWPN_ZOOM) then
+		play_cache_sounds("interface\\inv_pda_release", nil, nil, false, false)	
+	elseif (not pda_menu:IsShown()) and (not pda_toggle) then
+		play_cache_sounds("interface\\inv_pda_off", nil, nil, false, false)
+		stop_cache_sounds("interface\\inv_pda_static")
+		pda_toggle = true
+	elseif (dik_to_bind(key) == key_bindings.kSCREENSHOT) then
+		play_cache_sounds("interface\\inv_camera", nil, nil, false, false)
+	end
+end

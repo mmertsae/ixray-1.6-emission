@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+<!-- Medic general -->
+	<string id="st_dm_medic_general_text_0">
+		<text>Мне нужна медицинская помощь.</text>
+	</string>
+	<string id="st_dm_medic_general_text_1_0">
+		<text>Лады. Починить я тебя могу, только влетит тебе это в копеечку. Зато на ноги мигом подниму - есть у меня тут сыворотка одна... А вот если в тебе столько радионуклидов, что тебе и фонарик по ночам в сортире не нужен, то тут сыворотка моя бесполезна. Радиацию я из тебя выведу за отдельную сумму.\nНу так что? Как лечить будем?</text>		
+	</string>
+	<string id="st_dm_medic_general_text_1_1">
+		<text>Давай-ка посмотрим, что с тобой... Мде, мужик, где ж тебя угораздило-то.</text>
+	</string>
+	<string id="st_dm_medic_general_text_1_2">
+		<text>Хорошо, давай мы тебя посмотрим.</text>
+	</string>
+	<string id="st_dm_medic_general_text_1_3">
+		<text>Я тебя без проблем на ноги поставлю... за символическую для здоровья сумму, разумеется.</text>
+	</string>
+	<string id="st_dm_medic_general_text_10_0">
+		<text>Никаких ран, ушибов и заражения... Ты здоров как бык.</text>
+	</string>
+	<string id="st_dm_medic_general_text_10_1">
+		<text>Дай-ка гляну... Хм-м... Да ты вполне здоров.</text>
+	</string>
+	<string id="st_dm_medic_general_text_10_2">
+		<text>Издеваешься, да? Шутник фигов. Всё у тебя в порядке.</text>
+	</string>
+	<string id="st_dm_medic_general_text_10_3">
+		<text>Да у тебя ж здоровье покрепче любой химеры будет.</text>
+	</string>
+	<string id="st_dm_medic_general_text_10_4">
+		<text>Не валяй дурака. Всё с тобой в норме.</text>
+	</string>
+	<string id="st_dm_medic_general_text_2">
+		<text>Заштопай меня. %c[ui_orange][%s руб]</text>
+	</string>
+	<string id="st_dm_medic_general_text_3">
+		<text>Выведи-ка из меня радиацию. %c[ui_orange][%s руб]</text>
+	</string>
+	<string id="st_dm_medic_general_text_4">
+		<text>К черту, давай по полной программе. %c[ui_orange][%s руб]</text>
+	</string>
+	<string id="st_dm_medic_general_text_5">
+		<text>Я передумал.</text>
+	</string>	
+	<string id="st_dm_medic_general_text_6">
+		<text>Ну вот и всё. Как новый! Постарайся впредь быть более осторожным...</text>
+	</string>
+	<string id="st_dm_medic_general_text_7">
+		<text>Понимаю. Тогда приходи, когда надумаешь.</text>
+	</string>
+<!-- Nimble general -->
+	<string id="request_to_no_go_nimble_bar_0">
+		<text>А что у тебя интересного в тех помещениях за охранником?</text>
+	</string>
+	<string id="request_to_no_go_nimble_bar_1">
+		<text>%c[ui_8]Не что, а кто. Человечек один там есть бывалый, он тебе какую хочешь снарягу достать может уникальную. Но сейчас тебе туда нельзя, сначала я должен убедиться в том, что тебе можно доверять, то есть репутация у тебя должна быть %c[ui_orange]хорошая%c[ui_8].</text>
+	</string>
+	<string id="request_to_no_go_nimble_bar_1_0">
+		<text>Ну что, мне теперь можно сходить к этому человеку?</text>
+	</string>
+	<string id="request_to_no_go_nimble_bar_1_1">
+		<text>Хмм, ну да. Я предупрежу Гарика, того человека зовут Шустрый. Прямо и направо по коридору.</text>
+	</string>
+	<string id="request_to_no_go_nimble_bar_2_0">
+		<text>А что у тебя интересного в тех помещениях за охранником?</text>
+	</string>
+	<string id="request_to_no_go_nimble_bar_2_1">
+		<text>Не что, а кто. Человечек один там есть бывалый, он тебе какую хочешь снарягу достать может уникальную. Хм, я знаю тебя как надёжного человека с хорошей репутацией. Можешь сказать Гарику, чтобы пропустил тебя и сходить к этому человеку, которого Шустрым кличут. Прямо и направо по коридору.</text>
+	</string>
+	<string id="request_go_to_nimble">
+		<text>Мне нужно пройти.</text>
+	</string>
+	<string id="st_trader_supplies">
+		<text>В течение следующих двух суток ассортименты у большинства торговцев пополнятся новыми товарами.</text>
+	</string>	
+	<string id="st_uniq_supplies">
+		<text>В течение следующих двух суток ассортименты уникальных торговцев пополнятся новыми товарами.</text>
+	</string>	
+	<string id="st_medic_supplies">
+		<text>В течение следующих двух суток ассортимент у всех медиков и барменов (Борода и Наливайко) будет улучшен.</text>
+	</string>
+	<string id="zat_b18_request_trade_0">
+		<text>Говорят ты в торговцы записался?</text>
+	</string>	
+	<string id="zat_b18_request_trade_1">
+		<text>Правду говорят. Но моя торговля не каждому доступна. Если сумеешь показать себя как матерый охотник за артефактами, тогда подходи, поторгуем.\n\n%c[ui_orange][для торговли требуется разблокировать достижение «Первооткрыватель»]</text>
+	</string>
+	<string id="st_dolg_elite_supplies">
+		<text>За преданную службу делу «Долга» ты заслужил уважение товарищей. В течение следующих двух суток тебе откроется доступ к элитному ассортименту.</text>
+	</string>
+	<string id="st_bandit_elite_supplies">
+		<text>Ну ты и выручил братву! В течение следующих двух суток получишь козырный товар от наших барыг.</text>
+	</string>
+	<string id="st_ecolog_elite_supplies">
+		<text>Ваша помощь в исследовательской работе не осталась незамеченной. В течение следующих двух суток вы получите доступ к особым научным поставкам.</text>
+	</string>
+	<string id="st_freedom_elite_supplies">
+		<text>Хорошо потрудился во имя «Свободы» мэн! В течение следующих двух суток получишь доступ к лучшим стволам и снаряге от наших торговцев.</text>
+	</string>
+	<string id="st_killer_elite_supplies">
+		<text>Работаешь чисто и без лишнего шума. Клиенты довольны - ты заслужил доступ к элитным поставкам. Подходи в ближайшие пару суток.</text>
+	</string>
+	<string id="st_army_elite_supplies">
+		<text>Приказом командования за образцовое выполнение задач ты поощрён. В течение следующих двух суток тебе будет открыт доступ к элитному армейскому снабжению.</text>
+	</string>
+	<string id="st_monolith_elite_supplies">
+		<text>Ты отлично послужил во благо Монолита! Теперь ты получишь доступ к элитному ассортименту в течение следующих двух суток.</text>
+	</string>
+	<string id="st_stalker_elite_supplies">
+		<text>Репутация надёжного сталкера идёт впереди тебя. В течение следующих двух суток торговцы предложат тебе особый ассортимент.</text>
+	</string>
+	<string id="st_csky_elite_supplies">
+		<text>Баланс в Зоне сохранён благодаря твоим действиям. В течение следующих двух суток тебе откроют доступ к особому снаряжению от «Чистого неба».</text>
+	</string>
+	<string id="radio_trader_on">
+		<text>Включи радио.</text>
+	</string>	
+	<string id="radio_trader_off">
+		<text>Выключи радио.</text>
+	</string>
+	<string id="radio_trader_end">
+		<text>...</text>
+	</string>
+	<string id="st_army_tech_quest">
+		<text>%c[ui_orange]Здравия желаю. Мне тут подсказали, что ты умеешь решать весьма специфичные задачи. Если интересует, подходи, обсудим.</text>
+	</string>
+	<string id="st_radar_deactivate_sidor_msg">
+		<text>%c[ui_orange]Внимание всем! Есть важная новость. Выжигатель Мозгов отключён.\nЕсли это не очередная байка, то дорога на север наконец открыта. Только не думайте, что теперь там курорт - головы берегите и снарягу не забывайте.</text>
+	</string>	
+	<string id="st_radar_deactivate_barman_msg">
+		<text>%c[ui_orange]Внимание, сталкеры! Выжигатель Мозгов отключён - дорога на север вновь открыта!\nЯ не знаю, кто это сделал, но, чёрт возьми, он либо безумец, либо легенда.</text>
+	</string>
+	<string id="st_radar_deactivate_saharov_msg">
+		<text>%c[ui_orange]Говорит профессор Сахаров. По нашим данным, установка, известная как Выжигатель Мозгов, прекратила свою работу!\nЭто событие открывает новые возможности для исследований, однако северные районы по-прежнему чрезвычайно опасны. Прошу соблюдать осторожность.</text>
+	</string>
+	<string id="st_dm_barman_eat_start">
+		<text>Мне бы поесть или попить чего-нибудь.</text>
+	</string>
+	<string id="st_dm_barman_eat_menu">
+		<text>Вот, смотри что могу предложить...</text>
+	</string>
+	<string id="st_dm_barman_eat_menu_vodka">
+		<text>Стопка холодной водки. %c[ui_orange][100 руб]</text>
+	</string>	
+	<string id="st_dm_barman_eat_menu_low">
+		<text>Кружка свежей воды. %c[ui_orange][200 руб]</text>
+	</string>
+	<string id="st_dm_barman_eat_menu_med">
+		<text>Комплексный и вкусный обед. %c[ui_orange][800 руб]</text>
+	</string>
+	<string id="st_dm_barman_eat_menu_full">
+		<text>Свежая вода и комплексный обед. %c[ui_orange][1000 руб]</text>
+	</string>
+	<string id="st_dm_barman_eat_end">
+		<text>На здоровье!</text>
+	</string>
+	<string id="st_dm_barman_eat_broke">
+		<text>Я передумал.</text>
+	</string>
+	<string id="st_dm_barman_eat_broke_answer">
+		<text>Ну как надумаешь, подходи.</text>
+	</string>
+</string_table>

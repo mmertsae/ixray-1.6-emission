@@ -1,0 +1,188 @@
+-- #######################################################################################################################
+-- 									ГЛАВНЫЙ СКРИПТОВЫЙ МОДУЛЬ ДВИЖКА
+-- #######################################################################################################################
+--' Главный экспортер\обработчик важных функций мода движка CryRay Engine x64
+--' Авторы: OldSerpskiStalker и _V_O_IN_
+--' ----------------------------------------------------------------------------------------------------------------------
+-- #######################################################################################################################
+--' ----------------------------------------------------------------------------------------------------------------------
+
+--' #[Блоки переменных]
+local time, time_c = 0, time_global() + 500
+local math_random = math.random
+local radiation_time = 0
+local health_time = 0
+local static_isactcondset = false 
+local static_power = false 
+local timer_start
+
+--//' Смерть от первого лица
+function GameOverScript() end
+
+function on_tutor_gameover_start()
+	local death_phrases = {}
+	for i = 1, 10 do
+		table.insert(death_phrases, game.translate_string("st_game_over_" .. i))
+	end
+	
+	local translated = death_phrases[math.random(1, #death_phrases)]
+    local final_text = string.format("%s", translated)
+
+    local hud = get_hud()
+    if hud then
+        local ui = hud:AddCustomStatic("death_random_msg", true)
+        if ui then
+            ui:wnd():TextControl():SetText(final_text)
+        end
+    end
+	
+    db.actor:set_actor_direction(-device().cam_dir:getH())	
+	level.add_cam_effector("camera_effects\\killed_" .. math_random(1,4) .. ".anm", 50001, false, "")	
+    level.add_pp_effector("death_long.ppe", 10002, false)
+    level.remove_pp_effector(8889)
+	
+	if compass and marker then
+		compass.deactivate_compass()
+		marker.deactivate_markers()
+	end
+	
+	stop_random_cache_sounds("actor\\coughing_", 4)
+	
+    if ui_gui_cooking.cookingMenu then
+        ui_gui_cooking.cookingMenu:OnButton_close_clicked()
+        ui_gui_cooking.cookingMenu = nil
+    end	
+    if ui_addon_companion_quick_menu.addonMenu then
+        ui_addon_companion_quick_menu.addonMenu:CloseTheMenu()
+        ui_addon_companion_quick_menu.addonMenu = nil
+    end
+end
+
+--<--------------------------------------------------------------\<--
+--' Убирание рук
+-- Compatibility callbacks for the CryRay-only SSFX menu focus effect.
+function ActorShowMenuOn() end
+function ActorShowMenuOff() end
+function PdaUIShowOn() end
+function PdaUIShowOff() end
+
+local function bleedcondition() 
+	local hud = get_hud()
+	
+	if db.actor.health > 0.31 and db.actor.health < 0.50 and health_time < time_global() then
+		health_time = time_global() + (math_random(64000,80000))
+		play_cache_sounds("actor\\coughing_", 1, 4)
+	end 
+	
+	if db.actor.health < 0.30 and static_isactcondset ~= true then 
+		level.add_pp_effector("low_health.ppe",8889,true)
+		static_isactcondset = true 
+	end
+	
+	if db.actor.health > 0.30 and static_isactcondset ~= false then 
+		level.remove_pp_effector(8889) 
+		static_isactcondset = false 
+	end  	
+	
+	if db.actor.radiation > 0.61 and radiation_time < time_global() then 
+		radiation_time = time_global() + (math_random(20000,30000))
+		play_cache_sounds("detectors\\geiger_", 1, 8)
+		level.remove_pp_effector(8881)
+		level.add_pp_effector("radiation3.ppe",8882,false) 
+	end 
+	
+	if db.actor.radiation < 0.60 then 
+		level.remove_pp_effector(8882) 
+	end 
+	
+	if db.actor.radiation > 0.31 and radiation_time < time_global() then 
+		radiation_time = time_global() + (math_random(25000,35000))
+		play_cache_sounds("detectors\\geiger_", 1, 8)
+		level.remove_pp_effector(8880)
+		level.add_pp_effector("radiation2.ppe",8881,false)
+	end 
+	
+	if db.actor.radiation < 0.30 then 
+		level.remove_pp_effector(8881) 
+	end 
+	
+	if db.actor.radiation > 0.05 and radiation_time < time_global() then 
+		radiation_time = time_global() + (math_random(30000,40000))
+		play_cache_sounds("detectors\\geiger_", 1, 8)
+		level.add_pp_effector("radiation1.ppe",8880,false) 
+	end 
+	
+	if db.actor.radiation < 0.01 then  
+		level.remove_pp_effector(8880)
+	end 
+	
+	if db.actor.power < 0.14 and static_power ~= true then 
+		level.add_pp_effector("low_power.ppe",8891,true) 
+		static_power = true 
+	
+	local custom_static = hud:GetCustomStatic("vignette_start")
+		if not custom_static then
+			hud:AddCustomStatic("vignette_start", true)
+		end
+	end
+	
+	if db.actor.power < 0.14 and db.actor.health < 0.30 then
+		level.remove_pp_effector(8891)
+	end 
+	
+	if db.actor.power > 0.28 and static_power ~= false then   
+		level.remove_pp_effector(8891)
+		static_power = false
+		if hud:GetCustomStatic("vignette_start") then
+			hud:RemoveCustomStatic("vignette_start")
+			hud:AddCustomStatic("vignette_end", true)
+		end	
+	end  
+end
+
+--' Обработчик эффектов
+local function actor_on_update_1(self)
+    if is_god_mode() then
+        return
+    end
+
+	if db.actor then 
+		local tg = time_global() 
+		if tg > (timer_start or 100) then 
+			timer_start = tg + 400 
+			bleedcondition() 
+		end 
+	end 
+		
+	if db.actor.thirst < 0.35 and time_global()>(self.CTimerUpdThirst or 0) and (is_empty(xr_combat_ignore.fighting_with_actor_npcs)) then 
+		self.CTimerUpdThirst = time_global() + (math_random(25000, 32000))
+		play_cache_sounds("actor\\thirst")
+		level.add_pp_effector("thirst.ppe", 25001, false)
+		if math_random(1, 100) < 65 then 
+			db.actor.health = -0.04
+		end
+	end
+			
+	if db.actor.satiety < 0.30 and time_global()>(self.CTimerUpdSatiety or 0) and (is_empty(xr_combat_ignore.fighting_with_actor_npcs)) then 
+		self.CTimerUpdSatiety = time_global() + (math_random(55000, 75000))
+		play_cache_sounds("actor\\satiety")
+		level.add_pp_effector("satiety.ppe", 26002, false)
+		if math_random(1, 100) < 60 then 
+			db.actor.health = -0.05
+		end
+	end
+			
+	if db.actor.sleep < 0.25 and time_global()>(self.CTimerUpdSleep or 0) and (is_empty(xr_combat_ignore.fighting_with_actor_npcs)) then 
+		self.CTimerUpdSleep = time_global() + (math_random(40000, 53000))
+		play_cache_sounds("actor\\sleep")
+		level.add_pp_effector("sleep.ppe", 27003, false)
+		if math_random(1, 100) < 55 then 
+			db.actor.health = -0.03
+		end
+	end
+end
+-->--------------------------------------------------------------\>--
+function on_game_start()
+	--//' Обработчик эффектов
+	RegisterScriptCallback("actor_on_update", actor_on_update_1)
+end

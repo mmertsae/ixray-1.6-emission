@@ -1,237 +1,343 @@
-[wpn_wincheaster1300]: identity_immunities,weapon_probability,default_weapon_params
-GroupControlSection			= spawn_group
-$spawn                   	= "weapons\winchester1300"					; option for Level Editor
-$npc			 			= on				; option for Level Editor
-$prefetch 		 			= 8
-scheduled                	= off              ; option for ALife Simulator
-cform                    	= skeleton
-class                    	= WP_ASHTG
-description					= st_wpn_wincheaster1300_descr
+[wpn_wincheaster1300]:weapon_probability,default_weapon_params,wpn_winchester1300_sounds
+$npc                                               = on
+$prefetch                                          = 8
+$spawn                                             = "weapons\winchester1300"
+ammo_class                                         = ammo_12x70_buck, ammo_12x76_zhekan
+ammo_current                                       = 30
+ammo_elapsed                                       = 0
+ammo_limit                                         = 35
+ammo_mag_size                                      = 9
+ammo_mag_size_ui                                   = 9
+animation_slot                                     = 9
+bullet_speed                                       = 403
+block_bore										   = true
+block_reload									   = true
+cam_return              						   = 0
+cam_relax_speed         						   = 12			;скорость возврата в исходное положение
+cam_relax_speed_ai     							   = 120.75
+cam_dispersion          						   = 4.0		;увеличения угла (в градусах) с первым выстрелом
+cam_dispersion_inc      						   = 1.9	;увеличениe cam_dispersion с каждым выстрелом
+cam_dispersion_frac     						   = 1.3    ;ствол будет подыматься на cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
+cam_max_angle									   = 50.0      ;максимальный угол отдачи
+cam_max_angle_horz      						   = 50.0      ;(degree) maximum shot horizontal degree
+cam_step_angle_horz     						   = 2.6		;(degree) size of step camera moved in horizontal position while shooting
+cform                                              = skeleton
+class                                              = WP_ASHTG
+condition_queue_shot_dec                           = 0.00125
+condition_shot_dec                                 = 0.001
+control_inertion_factor                            = 1.2f
+cost                                               = 13500
+crosshair_inertion                                 = 6.85
+description                                        = st_wpn_wincheaster1300_descr
+ef_main_weapon_type                                = 1
+ef_weapon_type                                     = 9
+fire_dispersion_base                               = 0.3
+fire_dispersion_condition_factor                   = 2
+fire_distance                                      = 140
+fire_modes                                         = 1
+fire_point                                         = 0.0, 0.158, 0.647
+fire_point2                                        = 0.0, 0.158, 0.647
+flame_particles                                    = weapons\new_effects\shtg_bm16
+grenade_launcher_status                            = 0
+GroupControlSection                                = spawn_group
+hand_dependence                                    = 1
+hit_type                                           = fire_wound
+holder_fov_modifier                                = 1.0
+holder_range_modifier                              = 1.0
+hud                                                = wpn_winchester1300_hud
+installed_upgrades                                 = 
+inv_grid_height                                    = 2
+inv_grid_width                                     = 6
+inv_grid_x                                         = 25
+inv_grid_y                                         = 21
+inv_name                                           = st_wpn_wincheaster1300
+inv_name_short                                     = st_wpn_wincheaster1300
+inv_weight                                         = 3.48
+kill_msg_height                                    = 20
+kill_msg_width                                     = 75
+kill_msg_x                                         = 171
+kill_msg_y                                         = 104
+light_color                                        = 0.6,0.5,0.3
+light_disabled                                     = false
+light_range                                        = 7.0
+light_time                                         = 0.07
+light_var_color                                    = 0.1
+light_var_range                                    = 0.7
+max_radius                                         = 30
+min_radius                                         = 0
+misfire_end_condition                              = 0.1
+misfire_end_prob                                   = 0.05
+misfire_probability                                = 0.005
+misfire_start_condition                            = 0.6
+misfire_start_prob                                 = 0.0037
+orientation                                        = 0, -4, 0
+PDM_disp_base 									   = 1.04
+PDM_disp_vel_factor 							   = 1.9
+PDM_disp_accel_factor 							   = 1.9
+PDM_disp_crouch	 								   = 1.0
+PDM_disp_crouch_no_acc 							   = 1.0
+ph_mass                                            = 3
+position                                           = -0.024, -0.100, 0.0
+reload_dof                                         = 0.0, 0.5, 5, 0.9
+reload_empty_dof                                   = 0.0, 0.5, 5, 3.0
+reload_start_dof                         		   = 0.0, 0.5, 5, 0.9
+reload_end_dof                           		   = 0.0, 0.5, 5, 0.5
+rpm                                                = 73.5
+rpm_empty_click                                    = 200
+scheduled                                          = off
+scope_status                                       = 0
+;scope_zoom_factor                                  = 100
+scopes 											   = none
+parent_section  								   = wpn_wincheaster1300
+shell_particles                                    = weapons\12ga
+shell_point                                        = 0.0, 0.180, 0.647
+silencer_status                                    = 0
+single_handed                                      = 0
+slot                                               = 2
+smoke_particles                                    = weapons\generic_weapon_riffle
+startup_ammo                                       = 10
+strap_bone0                                        = bip01_spine2
+strap_bone1                                        = bip01_spine1
+strap_orientation                                  = -15,-9,110
+strap_position                                     = -0.26,-0.10,0.05
+tri_state_reload                                   = on
+upgr_icon_height                                   = 150
+upgr_icon_width                                    = 300
+upgr_icon_x                                        = 1650
+upgr_icon_y                                        = 700
+upgrade_scheme                                     = upgrade_scheme_wincheaster1300
+upgrades                                           = up_gr_firstab_wincheaster1300, up_gr_seconab_wincheaster1300, up_gr_thirdab_wincheaster1300, up_gr_fourtab_wincheaster1300
+visual                                             = dynamics\weapons\wpn_winchester1300\wpn_winchester1300.ogf
+weapon_class                                       = shotgun
+zoom_cam_relax_speed         					   = 10	    ; scope & ironsight
+zoom_cam_relax_speed_ai      					   = 360
+zoom_cam_dispersion          					   = 3.4
+zoom_cam_dispersion_inc      					   = 1.6
+zoom_cam_dispersion_frac     					   = 1.1
+zoom_cam_max_angle           					   = 50.0
+zoom_cam_max_angle_horz      					   = 50.0
+zoom_cam_step_angle_horz     					   = 1.6
+zoom_dof                                           = 0.5, 1.0, 180
+zoom_enabled                                       = true
+zoom_rotate_time                                   = 0.153846
 
-ef_main_weapon_type			= 1
-ef_weapon_type				= 9
+use_mag_scheme 									   = true
+mag_bone_type_0 								   = patron_red, gilza_red
+mag_bone_type_1 								   = patron_blue, gilza_blue
+ammochange_time									   = 0.1
 
-;----------------------------------------------------------------------------
-cost					 	= 2400
-weapon_class			 	= shotgun
-inv_weight					= 3.0
+shell_section_0                                    = shell_12g
+shell_section_1                                    = shell_12g_blue
+shell_time									   	   = 0.4
 
-upgrades                = up_gr_firstab_wincheaster1300, up_gr_seconab_wincheaster1300, up_gr_thirdab_wincheaster1300, up_gr_fourtab_wincheaster1300
-installed_upgrades      =
-upgrade_scheme          = upgrade_scheme_wincheaster1300
-
-;--TTX----------------------------------------------------------------------------
-hit_power        			= 0.51, 0.51, 0.51, 0.51
-hit_impulse      			= 120
-hit_type 					= fire_wound
-fire_distance            	= 100
-bullet_speed			 	= 230			;начальная скорость пули
-rpm                      	= 85            ;60 = 1 секунда
-
-hud                      	= wpn_winchester1300_hud
-
-misfire_probability        = 0.005 ;вероятность осечки при максимальном износе  !!!old - now not working
-;изношенность, при которой появляется шанс осечки
-misfire_start_condition		= 0.6
-;изношеность при которой шанс осечки становится константным
-misfire_end_condition		= 0.1
-;шанс осечки при изношености больше чем misfireStartCondition
-misfire_start_prob	     	= 0
-;шанс осечки при изношености больше чем misfireEndCondition
-misfire_end_prob	     	= 0
-;увеличение изношености при одиночном выстреле
-condition_shot_dec      	= 0.003
-;увеличение изношености при выстреле очередью
-condition_queue_shot_dec	= 0.0035
-
-tri_state_reload			= on
-
-ammo_elapsed		 		= 7
-ammo_mag_size		 		= 7
-ammo_class		 			= ammo_12x70_buck, ammo_12x76_zhekan
-fire_modes					= 1
-
-;--дисперсия----------------------------------------------------------------------------
-;базовая дисперсия
-fire_dispersion_base		= 0.3  ;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
-control_inertion_factor		= 1.3f
-crosshair_inertion			= 6.85
-
-;отдача
-cam_return				= 0
-cam_relax_speed         = 10	;скорость возврата в исходное положение
-cam_relax_speed_ai      = 360
-cam_dispersion          = 3.0	;увеличения угла (в градусах) с каждым выстрелом
-cam_dispersion_inc		= 2.0	;увеличениe cam_dispersion с каждым выстрелом
-cam_dispersion_frac		= 0.7
-cam_max_angle			= 15.0	;максимальный угол отдачи
-cam_max_angle_horz		= 15.0	;(degree) maximum shot horizontal degree
-cam_step_angle_horz		= 3.0	;(degree) size of step camera moved in horizontal position while shooting
-
-PDM_disp_base 				= 0.5
-PDM_disp_vel_factor 		= 2.0
-PDM_disp_accel_factor 		= 2.0
-PDM_disp_crouch	 				= 1.0
-PDM_disp_crouch_no_acc 			= 1.0
-
-zoom_cam_relax_speed		= 10     ; scope & ironsight
-zoom_cam_relax_speed_ai		= 120.75
-zoom_cam_dispersion			= 3.0
-zoom_cam_dispersion_inc		= 2.5
-zoom_cam_dispersion_frac	= 0.7
-zoom_cam_max_angle			= 15.0
-zoom_cam_max_angle_horz		= 15.0
-zoom_cam_step_angle_horz	= 3.0
-
-fire_dispersion_condition_factor = 2.5	;увеличение дисперсии в процентах при максимальном износе
-
-;---DOF-------------------------------------------------------------------------
-zoom_dof					= 0.5, 1.0, 180
-;reload_dof           = 0.0, 0.5, 5, 1.7
-;-------------------------------------------------------------------------------
-holder_range_modifier	= 1.0               ; во сколько раз увеличивается eye_range
-holder_fov_modifier		= 1.0              ; во сколько раз увеличивается eye_fov
-
-min_radius               	= 0
-max_radius               	= 50
-
-hit_probability_gd_novice	= 0.70
-hit_probability_gd_stalker	= 0.70
-hit_probability_gd_veteran	= 0.70
-hit_probability_gd_master	= 0.70
-
-;-------------------------------------------------------------------------------
-position                 	= -0.024, -0.097, 0.
-orientation              	= 0, -4, 0      ;значение устанавливается в градусах
-
-shell_point				= 0.0, 0.180, 0.647
-shell_particles         = weapons\generic_shells_shotgun
-
-fire_point              = 0.0, 0.158, 0.647
-fire_point2				= 0.0, 0.158, 0.647
-hand_dependence 	 		= 1
-single_handed				= 0
-
-slot 				 		= 2		; // secondary
-animation_slot		 		= 9		; type of the animation that will be used
-
-inv_name					= st_wpn_wincheaster1300
-inv_name_short				= st_wpn_wincheaster1300
-
-inv_grid_width				= 5
-inv_grid_height				= 1
-inv_grid_x					= 10
-inv_grid_y					= 5
-
-upgr_icon_x			= 8
-upgr_icon_y			= 533
-upgr_icon_width		= 293
-upgr_icon_height   	= 59
-
-kill_msg_x			= 171
-kill_msg_y			= 104
-kill_msg_width		= 75
-kill_msg_height		= 20
-
-flame_particles		   	= weapons\generic_weapon05
-smoke_particles		   	= weapons\generic_shoot_00
-rpm_empty_click 	   	= 200
-
-;--STRAP PARAMETERS-----------------------------------------------------------------
-;под мишкой
-strap_position         		= -0.26,-0.10,0.05			; position (offset) and orientation of the weapon when it is strapped
-strap_orientation      		= -15,-9,110				; (3rd person view in degrees)
-strap_bone0					= bip01_spine2
-strap_bone1					= bip01_spine1
-
-startup_ammo             	= 10
-visual                   	= dynamics\weapons\wpn_winchester1300\wpn_winchester1300.ogf
-
-light_color		 			= 0.6,0.5,0.3
-light_range		 			= 6.0
-light_var_color		 		= 0.05
-light_var_range		 		= 0.5
-light_time 		 			= 0.2
-
-ph_mass			 			= 3
-
-;addons
-scope_status				= 0
-silencer_status				= 0
-grenade_launcher_status		= 0
-
-zoom_enabled				= true
-scope_zoom_factor	    	= 55
-
-;звуки
-snd_draw					= weapons\generic_draw
-snd_holster					= weapons\generic_holster
-snd_shoot					= weapons\n_spas12_shot
-snd_empty					= weapons\generic_empty
-snd_reload					= weapons\spas12_reload_end
-snd_shoot_duplet			= weapons\n_spas12_shot
-
-snd_open_weapon            = weapons\draw_silent
-snd_add_cartridge			= weapons\spas12_reload
-snd_close_weapon        = weapons\spas12_reload_end
+use_device_anims 								   = true
 
 [wpn_winchester1300_hud]:hud_base
+aim_hud_offset_pos								   = -0.001200,0.000000,0.008400
+aim_hud_offset_rot								   = -0.007500,0.000000,0.000000
+aim_hud_offset_pos_16x9							   = -0.001200,0.000000,0.008400
+aim_hud_offset_rot_16x9							   = -0.007500,0.000000,0.000000
+anm_open_empty                                     = mp133_reload_empty_start
+anm_add_cartridge_empty                            = m590_reload_empty, reload_empty
+anm_close_empty                                    = m590_reload_end
+anm_open                                           = m590_reload_start
+anm_add_cartridge                                  = m590_reload, reload
+anm_close                                          = m590_reload_end
+anm_reload_misfire				   				   = m590_misfire, misfire
+anm_bore                                           = mp133_idle
+anm_hide                                           = mp133_holster
+anm_idle                                           = mp133_idle
+anm_idle_aim                                       = mp133_idle_aim
+anm_idle_moving_slow                               = mp133_moving_slow
+anm_idle_moving                                    = mp133_moving
+anm_idle_moving_crouch                             = mp133_crouch
+anm_idle_aim_moving             				   = mp133_moving_aim
+anm_shots                                          = m590_shoot
+anm_show                                           = mp133_draw
+anm_shots_when_aim                                 = m590_shoot_aim
 
-shell_point			= 0.02,0.072,0.228
-shell_dir                     	= 0.0, 1.0, 0.0
-shell_bone			= wpn_body
+anm_sprint_start         						   = mp133_sprint_start
+anm_sprint_idle         						   = mp133_sprint
+anm_sprint_end         						   	   = mp133_sprint_end
 
+anm_switch_device                                  = mp133_flash
+anm_gasmask                                        = mp133_clear
 
-fire_point		= 0, 0.075, 0.937
-fire_bone			= wpn_body
+attach_place_idx                                   = 0
+fire_point										   = 0.000000,0.000000,0.142499
+fire_bone      									   = muzzle
+fire_point2										   = 0,0,0
+fire_bone2										   = muzzle
+hands_orientation                                  = 0,0,0
+hands_orientation_16x9				    		   = 0,0,0
+hands_position									   = 0.060925,0.050225,-0.154374
+hands_position_16x9								   = 0.060925,0.050225,-0.154374
+item_position									   = 0,0,0
+item_orientation								   = 0,0,0
+item_visual                                        = dynamics\weapons\wpn_winchester1300\wpn_winchester1300_hud
+; shell_point										   = 0.01,0.01,-0.04
+shell_point										   = 0.07,0.01,-0.04
+shell_dir       								   = 0,1,0
+shell_bone										   = wpn_body
+zoom_hide_crosshair                                = true
 
+anim_aim_start 									   = aim_start_shotgun, 1, 1, 0.14, 0.15
+anim_aim_idle  									   = aim_idle_shotgun, 1, 1, 0.2, 0.2
+anim_aim_end   									   = aim_end_shotgun, 1, 1, 0.14, 0.15
+; IX-Ray HUD aliases
+anm_idle_sprint = mp133_sprint
+anm_idle_sprint_end = mp133_sprint_end
+anm_idle_sprint_start = mp133_sprint_start
+anm_shots_aim = m590_shoot_aim
 
-attach_place_idx		= 0
-item_visual                   	= dynamics\weapons\wpn_winchester1300\wpn_winchester1300_hud
+[wpn_wincheaster1300_trapper]:wpn_wincheaster1300,wpn_winchester1300_trapper_sounds
+ammo_mag_size                                      = 11
+ammo_mag_size_ui                                   = 11
+bullet_speed                                       = 435
+$spawn                                             = "weapons\wpn_wincheaster1300_trapper"
+cam_return              						   = 0
+cam_relax_speed         						   = 11			;скорость возврата в исходное положение
+cam_relax_speed_ai     							   = 120.75
+cam_dispersion          						   = 3.9		;увеличения угла (в градусах) с первым выстрелом
+cam_dispersion_inc      						   = 1.8	;увеличениe cam_dispersion с каждым выстрелом
+cam_dispersion_frac     						   = 1.2    ;ствол будет подыматься на cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
+cam_max_angle									   = 50.0      ;максимальный угол отдачи
+cam_max_angle_horz      						   = 50.0      ;(degree) maximum shot horizontal degree
+cam_step_angle_horz     						   = 2.5		;(degree) size of step camera moved in horizontal position while shooting
+condition_queue_shot_dec                           = 0.0012
+condition_shot_dec                                 = 0.0009
+cost                                               = 40000
+control_inertion_factor                            = 1.2f
+description                                        = st_wpn_wincheaster1300_trapper_descr
+fire_distance                                      = 170
+fire_dispersion_base                               = 0.27
+hud                                                = wpn_winchester1300_trapper_hud
+inv_grid_height                                    = 1
+inv_grid_width                                     = 6
+inv_grid_x                                         = 36
+inv_grid_y                                         = 28
+inv_name                                           = st_wpn_wincheaster1300_trapper
+inv_weight                                         = 3.8
+max_radius                                         = 165
+min_radius                                         = 0
+upgr_icon_height                                   = 150
+upgr_icon_width                                    = 400
+upgr_icon_x                                        = 0
+upgr_icon_y                                        = 850
+rpm                                                = 75
+scope_status                                       = 2
+scopes 											   = ac10632, eot, microt1
+parent_section  								   = wpn_wincheaster1300_trapper
+position                                           = -0.024, -0.080, -0.01
+reload_dof                                         = 0.0, 0.5, 5, 0.9
+reload_empty_dof                                   = 0.0, 0.5, 5, 3.0
+reload_start_dof                         		   = 0.0, 0.5, 5, 0.9
+reload_end_dof                           		   = 0.0, 0.5, 5, 0.5
+visual                                             = dynamics\weapons\wpn_winchester1300\wpn_winchester1300_trapper.ogf
+PDM_disp_base 									   = 0.96
+PDM_disp_vel_factor 							   = 1.7
+PDM_disp_accel_factor 							   = 1.7
+PDM_disp_crouch	 								   = 1.0
+PDM_disp_crouch_no_acc 							   = 1.0
+zoom_cam_relax_speed         					   = 9	    ; scope & ironsight
+zoom_cam_relax_speed_ai      					   = 360
+zoom_cam_dispersion          					   = 3.3
+zoom_cam_dispersion_inc      					   = 1.5
+zoom_cam_dispersion_frac     					   = 1.0
+zoom_cam_max_angle           					   = 50.0
+zoom_cam_max_angle_horz      					   = 50.0
+zoom_cam_step_angle_horz     					   = 1.5
 
-hands_position				= -0.119500,-0.120500,0.185001
-hands_orientation			= 1.050001,1.700001,3.449997
+[wpn_winchester1300_trapper_hud]:wpn_winchester1300_hud
+aim_hud_offset_pos_16x9							   = -0.003500,0.000700,0.000000
+aim_hud_offset_rot_16x9							   = -0.017500,0.002500,0.000000
+aim_hud_offset_pos								   = -0.003500,0.000700,0.000000
+aim_hud_offset_rot								   = -0.017500,0.002500,0.000000
+anm_open_empty                                     = m870_reload_empty_start, idle
+anm_add_cartridge_empty                            = m870_reload_empty, reload_empty
+anm_close_empty                                    = m870_reload_end, idle
+anm_open                                           = m870_reload_start, idle
+anm_add_cartridge                                  = m870_reload, reload
+anm_close                                          = m870_reload_end, idle
+anm_reload_misfire				   				   = m870_misfire, misfire
+anm_bore                                           = m870_idle
+anm_hide                                           = m870_holster
+anm_idle                                           = m870_idle
+anm_idle_aim                                       = m870_idle_aim
+anm_idle_moving_slow                               = m870_moving_slow
+anm_idle_moving                                    = m870_moving
+anm_idle_moving_crouch                             = m870_crouch
+anm_idle_aim_moving             				   = m870_moving_aim
+anm_shots                                          = m870_shoot
+anm_show                                           = m870_draw
+anm_shots_when_aim                                 = m870_shoot_aim
 
+anm_sprint_start         						   = m870_sprint_start
+anm_sprint_idle         						   = m870_sprint
+anm_sprint_end         						   	   = m870_sprint_end
 
+anm_switch_device                                  = m870_flash
+anm_gasmask                                        = m870_clear
 
-hands_position_16x9				= -0.131500,-0.138500,0.187499
-hands_orientation_16x9			= 1.699999,2.999999,3.449998
+fire_point										   = 0.000000,0.005000,0.182399
+item_visual                                        = dynamics\weapons\wpn_winchester1300\wpn_winchester1300_trapper_hud
+hands_position_16x9								   = 0.063125,0.050025,-0.153674
+hands_orientation_16x9							   = 0.000000,0.000000,0.000000
+hands_position									   = 0.063125,0.050025,-0.153674
+hands_orientation								   = 0.000000,0.000000,0.000000
+upgr_icon_height                                   = 150
+upgr_icon_width                                    = 400
+upgr_icon_x                                        = 0
+upgr_icon_y                                        = 850
+; IX-Ray HUD aliases
+anm_idle_sprint = m870_sprint
+anm_idle_sprint_end = m870_sprint_end
+anm_idle_sprint_start = m870_sprint_start
+anm_shots_aim = m870_shoot_aim
 
-item_position				= 0.003519,0.010573,-0.003368
-item_orientation			= 0.045015,1.047468,0.056850
+[wpn_wincheaster1300_trapper_ac10632]:wpn_wincheaster1300_trapper
+$spawn             			= "weapons\wpn_wincheaster1300_trapper_ac10632"
+visual					= dynamics\weapons\wpn_winchester1300\wpn_winchester1300_trapper_ac10632.ogf
+hud					= wpn_winchester1300_trapper_ac10632_hud
+scope_x                                      = 90
+scope_y                                      = -32
 
-aim_hud_offset_pos				= -0.110000,0.093500,0.000000
-aim_hud_offset_rot				= 0.042500,0.012500,-0.02500
+[wpn_winchester1300_trapper_ac10632_hud]:wpn_winchester1300_trapper_hud
+item_visual            	 		= dynamics\weapons\wpn_winchester1300\wpn_winchester1300_trapper_ac10632_hud.ogf
 
-aim_hud_offset_pos_16x9				= -0.100500,0.115500,0.000000
-aim_hud_offset_rot_16x9				= 0.067500,0.022500,-0.017500
-;aim_hud_offset_pos_16x9				= -0.044000,0.077000,0.000000
-;aim_hud_offset_rot_16x9				= 0.032500,0.002500,0.000000
+aim_hud_offset_pos_16x9				= -0.004000,-0.023000,-0.040000
+aim_hud_offset_rot_16x9				= -0.017500,0.002500,0.000000
 
-anm_show			= winchester1300_draw
-anm_hide			= winchester1300_holster
-anm_idle			= winchester1300_idle
-anm_idle_aim			= winchester1300_idle_aim
-anm_idle_moving			= winchester1300_idle_moving
-anm_idle_sprint			= winchester1300_idle_sprint
-anm_bore			= winchester1300_idle_bore
+[wpn_wincheaster1300_trapper_eot]:wpn_wincheaster1300_trapper
+$spawn             			= "weapons\wpn_wincheaster1300_trapper_eot"
+hud					= wpn_winchester1300_trapper_eot_hud
+visual					= dynamics\weapons\wpn_winchester1300\wpn_winchester1300_trapper_eot.ogf
+scope_x                                      = 93
+scope_y                                      = -33
 
-anm_shots			= winchester1300_shoot
+[wpn_winchester1300_trapper_eot_hud]:wpn_winchester1300_trapper_hud
+item_visual                		= dynamics\weapons\wpn_winchester1300\wpn_winchester1300_trapper_eot_hud.ogf
 
-anm_open			= winchester1300_reload_start
-anm_add_cartridge		= winchester1300_reload
-anm_close			= winchester1300_reload_end
+aim_hud_offset_pos_16x9				= -0.004000,-0.024000,-0.023000
+aim_hud_offset_rot_16x9				= -0.017500,0.002500,0.000000
 
-;-----------------------------------------------------------------------------
-; "Хищник" Зверобоя
-;-----------------------------------------------------------------------------
-[wpn_wincheaster1300_trapper]:wpn_wincheaster1300
-$spawn                   	= "weapons\wpn_wincheaster1300_trapper"					; option for Level Editor
-inv_name					= st_wpn_wincheaster1300_trapper
-description					= st_wpn_wincheaster1300_trapper_descr
+[wpn_wincheaster1300_trapper_microt1]:wpn_wincheaster1300_trapper
+$spawn             			= "weapons\wpn_wincheaster1300_trapper_microt1"
+hud					= wpn_winchester1300_trapper_microt1_hud
+visual					= dynamics\weapons\wpn_winchester1300\wpn_winchester1300_trapper_micro-t1.ogf
+scope_x                                      = 93
+scope_y                                      = -33
 
-cost					 	= 5000
+[wpn_winchester1300_trapper_microt1_hud]:wpn_winchester1300_trapper_hud
+item_visual                		= dynamics\weapons\wpn_winchester1300\wpn_winchester1300_trapper_micro-t1_hud.ogf
 
-rpm                      	= 105  ;60 = 1 секунда
-hit_power        			= 0.6, 0.6, 0.6, 0.6
-hit_impulse      			= 150
+aim_hud_offset_pos_16x9				= -0.003000,-0.022000,-0.036000
+aim_hud_offset_rot_16x9				= 0.000000,0.000000,0.000000
+aim_hud_offset_pos					= -0.003000,-0.022000,-0.036000
+aim_hud_offset_rot					= 0.000000,0.000000,0.000000
+
+;[wpn_yweapon]:wpn_wincheaster1300
+;hud                                                = wpn_yweapon_hud
+;parent_section  								   = wpn_yweapon
+
+;[wpn_yweapon_hud]:wpn_winchester1300_hud

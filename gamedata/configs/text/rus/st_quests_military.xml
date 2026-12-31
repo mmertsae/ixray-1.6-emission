@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<!-- ASSAULT DUTY OR MILITARY TERRITORY FOR FREEDOM LEADER TASK -->
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_1_name">
+		<text>Уничтожить лагерь для Лукаша</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_1_text">
+		<text>Необходимо устранить территориальную угрозу и доложить о выполнении Лукашу.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_1_about">
+		<text>%c[ui_8]«Должники» и другие «охранники Зоны» всё не угомонятся! Опять один из их отрядов был замечен там, где им быть не положено. Пора показать, кто здесь хозяин, и проучить этих засранцев, чтобы неповадно было сюда соваться!</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_1_finish">
+		<text>Ты лучший, чувак! Вот держи.</text>
+	</string>
+
+	<!-- ASSAULT MERC OR MONOLITH TERRITORY FOR FREEDOM LEADER TASK -->
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_2_name">
+		<text>Захватить территорию для Лукаша</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_2_text">
+		<text>Необходимо захватить интересующий «Свободу» лагерь и доложить о выполнении Лукашу.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_2_about">
+		<text>%c[ui_8]У нас тут нынче весело - наёмники эти хреновы объявились, да ещё и фанатики прут с севера! Разведчики видели, как один из вражеских отрядов занял интересующий нас лагерь. Этак они нам совсем на голову сядут. Надо бы выкурить их оттуда. Если возьмёшься, учти - будет непросто!</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_2_finish">
+		<text>Сделал? Ну молодец мужик.</text>
+	</string>
+
+	<!-- HEAD HUNTING FOR FREEDOM LEADER TASK -->
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_3_name">
+		<text>Кровная вражда</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_3_text">
+		<text>%s с убитых сталкеров группировки «Долг» для Лукаша.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_3_about">
+		<text>Расправится со сталкерами группировки «Долг» и принести нашивки в качестве доказательства.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_3_fetch_about">
+		<text>%c[ui_8]Плачу за головы наших старых врагов. %c[ui_orange]%s%c[ui_8] будет доказательством, что в Зоне стало свободнее.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_3_fetch_finish">
+		<text>Отлично, чувак! Вот твоё вознаграждение.</text>
+	</string>
+
+	<!-- GET ITEM FROM STASH FOR FREEDOM LEADER TASK -->
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_4_name">
+		<text>Забрать из тайника флешку с информацией и отнести Лукашу</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_4_text">
+		<text>Отправиться в указанное место, забрать флешку с информацией из тайника и принести Лукашу.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_4_about">
+		<text>%c[ui_8]Наш чувак внедрился к «должникам» и сливает полезную инфу. Чтобы не палиться, он вынужден действовать осторожно, не вступая в контакт с нашими бойцами и оставляя информацию в особых местах. У меня есть координаты схрона, откуда нужно забрать флешку с данными. Ну как, возьмёшься?</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_leader_stalker_task_4_finish">
+		<text>Отлично, хорошо сработал, чувак! Вот награда.</text>
+	</string>
+
+
+	<!-- FIND ARTEFACT FOR FREEDOM TRADER TASK -->
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_1_name">
+		<text>Найти артефакт %s для Скряги</text>
+	</string>
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_1_text">
+		<text>Скряга поручил принести артефакт %s.</text>
+	</string>
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_1_about">
+		<text>Есть заказ на артефакт. Возьмёшься за работу, сталкер?</text>
+	</string>
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_1_fetch_about">
+		<text>%c[ui_8]Есть заказ от наших спонсоров. Нужен артефакт %c[ui_orange]%s%c[ui_8], слышал о таком? Сможешь достать его для нас?</text>
+	</string>
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_1_fetch_finish">
+		<text>Отличная работа. Вот твоё вознаграждение.</text>
+	</string>
+
+	<!-- ASSASSINATE MONOLITH FOR FREEDOM TRADER TASK -->
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_2_name">
+		<text>Ликвидировать монолитовца для Скряги</text>
+	</string>
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_2_text">
+		<text>Скряга дал задание найти и устранить монолитовца.</text>
+	</string>
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_2_about">
+		<text>%c[ui_8]Есть одна работа... Опасная, да. Наших сколько не проси - ни в какую не соглашаются, может, хоть ты откликнешься. «Монолит» раз за разом продолжает прорываться за наш Барьер, мы уже едва сдерживаем эти бесконечные толпы фанатиков, прущие напролом. Но у меня есть идея, как прекратить это хотя бы на время. Нужен кто-то, кто сможет пробраться на их территорию и убрать одного члена группировки, который, по предварительным данным, является координатором атак. Что скажешь? Остались ещё в Зоне храбрецы?</text>
+	</string>
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_2_finish">
+		<text>Отлично! Вот - то, что я обещал.</text>
+	</string>
+
+	<!-- ASSASSINATE DUTY FOR FREEDOM TRADER TASK -->
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_3_name">
+		<text>Ликвидировать долговца для Скряги</text>
+	</string>
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_3_text">
+		<text>Скряга дал задание найти и устранить предателя.</text>
+	</string>
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_3_about">
+		<text>%c[ui_8]Один сталкер, бывший «свободовец», который знал много чего о важных объектах в Припяти, недавно переметнулся на сторону «Долга». Нужно прикончить его, пока он не наболтал лишнего. Возьмёшься?</text>
+	</string>
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_3_finish">
+		<text>Хорошо! Ты здорово помог нам. Вот - от души.</text>
+	</string>
+
+	<!-- HUNT MUTANTS FOR FREEDOM TRADER TASK -->
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_4_name">
+		<text>Уничтожить мутантов для Скряги</text>
+	</string>
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_4_text">
+		<text>Необходимо зачистить местность от мутантов и вернуться к Скряге за наградой.</text>
+	</string>
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_4_about">
+		<text>%c[ui_8]Ребята с одного из блокпостов сообщили о большом скоплении мутантов. Я ищу кого-нибудь на зачистку. Поможешь с этой проблемой, чувак?</text>
+	</string>
+	<string id="mil_smart_terrain_7_10_freedom_trader_stalker_task_4_finish">
+		<text>Отличная работа! Вот твоя награда.</text>
+	</string>
+
+
+	<!-- FIND LEVEL 1 TOOLKIT FOR FREEDOM MECHANIC TASK -->
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1_name">
+		<text>Найти Шурупу %s</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1_text">
+		<text>Необходимо принести Шурупу %s, чтобы он мог проводить модернизацию снаряжения 1-го уровня.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1_about">
+		<text>О, тебе работа нужна? Принеси мне кое-какие инструменты, а я тебя отблагодарю как положено. Сделаешь?</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1_fetch_about">
+		<text>%c[ui_8]О, тебе работа нужна? Принеси мне кое-какие инструменты, а я тебя отблагодарю как положено. Сделаешь? Хорошо, мне нужны %c[ui_orange]%s%c[ui_8]. Я даже денег тебе отвалю, если достать сможешь.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_1_fetch_finish">
+		<text>Спасибо, чувак! Я знал, что ты справишься! Сразу видно - надёжный человек.</text>
+	</string>
+
+	<!-- FIND LEVEL 2 TOOLKIT FOR FREEDOM MECHANIC TASK -->
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2_name">
+		<text>Найти Шурупу %s</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2_text">
+		<text>Необходимо принести Шурупу %s, чтобы он мог проводить модернизацию снаряжения 2-го уровня.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2_about">
+		<text>Да, работа найдётся. Я не очень-то люблю что-то выпрашивать, но мне нужны ещё инструменты. Не, чувак, ты не подумай, тот набор, что ты притащил, просто отпадный, но в нём нет кое-каких хреновин. Сможешь достать набор получше?</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2_fetch_about">
+		<text>%c[ui_8]Да, работа найдётся. Я не очень-то люблю что-то выпрашивать, но мне нужны ещё инструменты. Не, чувак, ты не подумай, тот набор, что ты притащил, просто отпадный, но в нём нет кое-каких хреновин. Сможешь достать набор получше? Я знаю, что ты не откажешь! Мне нужны %c[ui_orange]%s%c[ui_8]. С ним-то я смогу сделать, если не всё, то многое. Загляни, как найдёшь.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_2_fetch_finish">
+		<text>Вот спасибо, чувак! Я знал, что на тебя таки можно положиться!</text>
+	</string>
+
+	<!-- FIND LEVEL 3 TOOLKIT FOR FREEDOM MECHANIC TASK -->
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3_name">
+		<text>Найти Шурупу %s</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3_text">
+		<text>Необходимо принести Шурупу %s, чтобы он мог проводить модернизацию снаряжения 3-го уровня.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3_about">
+		<text>Хех, я не очень-то люблю что-то выпрашивать, но мне бы не помешали ещё инструменты. Не, чувак, ты не подумай, ты притащил просто офигительный набор, но в нём, как назло, кое-чего нет. Сможешь достать набор получше?</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3_fetch_about">
+		<text>%c[ui_8]Хех, я не очень-то люблю что-то выпрашивать, но мне бы не помешали ещё инструменты. Не, чувак, ты не подумай, ты притащил просто офигительный набор, но в нём, как назло, кое-чего нет. Сможешь достать набор получше? Я знаю, что ты не откажешь! Мне нужны %c[ui_orange]%s%c[ui_8]. С ним-то я смогу сделать всё, что угодно. Загляни, как найдёшь.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_3_fetch_finish">
+		<text>Спасибо. Ты реально свой чувак!</text>
+	</string>
+
+	<!-- FIND WEAPON FOR FREEDOM MECHANIC TASK -->
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4_name">
+		<text>Найти Шурупу %s</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4_text">
+		<text>Шуруп попросил достать ему определенное оружие. Оно должно быть в хорошем состоянии.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4_about">
+		<text>Мне необходимо кое-какое оружие для разборки на запчасти. Если интересует, могу рассказать подробности. Ну так что?</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4_fetch_about">
+		<text>%c[ui_8]Для нормального чувака работа всегда найдётся. Мне нужны разные стволы. Сейчас вот ищу %c[ui_orange]%s%c[ui_8] в хорошем состоянии. Если попадёт такой в руки - неси сюда. А если ствол совсем убитый, не беда, его можно привести в порядок, для этого используй %c[ui_orange]Ремнабор%c[ui_8]. А если его нет, я могу подсобить, но, чувак, это будет тебе стоить...</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_mechanic_stalker_task_4_fetch_finish">
+		<text>Отлично! Я найду этому применение. Держи, как обещал.</text>
+	</string>
+
+
+	<!-- FIND RARE ARTEFACT FOR FREEDOM MEDIC TASK -->
+	<string id="mil_smart_terrain_7_7_freedom_medic_stalker_task_1_name">
+		<text>Найти артефакт %s для Травника</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_medic_stalker_task_1_text">
+		<text>Травник поручил принести редкий артефакт %s.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_medic_stalker_task_1_about">
+		<text>Есть заказ на очень редкий артефакт. Возьмёшься за работу, сталкер?</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_medic_stalker_task_1_fetch_about">
+		<text>%c[ui_8]Слушай, чувак, есть задание, с которым справится только тот, кто в аномалиях с закрытыми глазами лазит. Нужен артефакт - не простой, а исцеляющий и без негативных свойств. Называется %c[ui_orange]%s%c[ui_8]. Ты ведь точно слышал о таком? Принеси - а я тебе хорошо заплачу.</text>
+	</string>
+	<string id="mil_smart_terrain_7_7_freedom_medic_stalker_task_1_fetch_finish">
+		<text>Отличная работа, чувак! Вот твоя награда.</text>
+	</string>
+
+</string_table>

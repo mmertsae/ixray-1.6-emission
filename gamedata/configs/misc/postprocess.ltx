@@ -130,6 +130,11 @@ pp_eff_name 	= alcohol.ppe
 radius_min		= 0.3
 radius_max		= 1.0
 
+[postprocess_new]
+pp_eff_name		= radiation.ppe
+radius_min		= 0.5
+radius_max		= 1.1
+
 ;-------------------------------------------------------------------------------
 [effector_alcohol]
 pp_eff_name	 = alcohol.ppe
@@ -308,3 +313,39 @@ pp_eff_overlap 	= false
 pp_eff_name 	= fade_to_black_9_sec.ppe
 pp_eff_cyclic 	= 0
 pp_eff_overlap 	= false
+
+[agr_u_fade]
+pp_eff_name 	= agr_u_fade.ppe
+pp_eff_cyclic 	= 0
+pp_eff_overlap 	= false
+
+;-------------------------------------------------------------------------------
+;	Brain Scorcher
+;-------------------------------------------------------------------------------
+[effector_radar_stop]
+;pp_eff_name		= radar_stop.ppe
+;pp_eff_cyclic	= 0
+
+cam_eff_name	= camera_effects\radar_stop.anm
+cam_eff_cyclic	= 0
+
+[postprocess_campfire]
+pp_eff_name	= campfire.ppe
+radius_min		= 0.2
+radius_max		= 3.0
+
+[effector_explode_hit_1]:effector_explode_hit
+cam_eff_name	= camera_effects\shell_shock.anm
+
+[effector_explode_hit_2]:effector_explode_hit
+cam_eff_name	= camera_effects\shell_shock1.anm
+
+[effector_explode_hit_3]:effector_explode_hit
+cam_eff_name	= camera_effects\shell_shock2.anm
+
+[effector_explode_hit_4]:effector_explode_hit
+cam_eff_name	= camera_effects\shell_shock3.anm
+
+[effector_explode_hit_5]:effector_explode_hit
+cam_eff_name	= camera_effects\shell_shock4.anm
+

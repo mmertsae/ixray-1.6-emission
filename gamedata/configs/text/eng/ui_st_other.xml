@@ -7,49 +7,19 @@
 		<text>No</text>
 	</string>
 	<string id="Btn_OK">
-		<text>OK</text>
+		<text>Okay</text>
 	</string>
 	<string id="Btn_Yes">
 		<text>Yes</text>
 	</string>
-	<string id="bad">
-		<text>Bad</text>
-	</string>
-	<string id="enemy">
-		<text>Enemy</text>
-	</string>
-	<string id="excellent">
-		<text>Excellent</text>
-	</string>
-	<string id="experienced">
-		<text>Experienced</text>
-	</string>
-	<string id="friendly">
-		<text>Friend</text>
-	</string>
 	<string id="global_map">
 		<text>Map of the Zone</text>
-	</string>
-	<string id="good">
-		<text>Good</text>
-	</string>
-	<string id="indifferent">
-		<text>Indifferent</text>
-	</string>
-	<string id="master">
-		<text>Master</text>
 	</string>
 	<string id="mm_mp_pda_hunt">
 		<text>PDA bonus</text>
 	</string>
 	<string id="mp_only_one_voting">
 		<text>Only one active vote permitted.</text>
-	</string>
-	<string id="neutral">
-		<text>Neutral</text>
-	</string>
-	<string id="novice">
-		<text>Rookie</text>
 	</string>
 	<string id="st_game">
 		<text>Game</text>
@@ -64,7 +34,7 @@
 		<text>Loading AI objects</text>
 	</string>
 	<string id="st_loading_alife_simulator">
-		<text>Server: Loading alife simulator</text>
+		<text>Server: Loading A-Life simulator</text>
 	</string>
 	<string id="st_loading_cform">
 		<text>Loading CFORM</text>
@@ -79,7 +49,7 @@
 		<text>Loading saved game</text>
 	</string>
 	<string id="st_loading_sectors_portals">
-		<text>Loading sectors & portals</text>
+		<text>Loading sectors and portals</text>
 	</string>
 	<string id="st_loading_shaders">
 		<text>Loading shaders</text>
@@ -123,17 +93,11 @@
 	<string id="st_video">
 		<text>Video</text>
 	</string>
-	<string id="terrible">
-		<text>Terrible</text>
-	</string>
 	<string id="ui_inv_repair">
-		<text>Repair</text>
+		<text>repair</text>
 	</string>
 	<string id="ui_st_cant_run_r2">
 		<text>You can't run Render 2 on your PC</text>
-	</string>
-	<string id="ui_st_community">
-		<text>Faction</text>
 	</string>
 	<string id="ui_st_conn_cdkey_disabled">
 		<text>Connection error: Your CD-Key is disabled. Contact customer service.</text>
@@ -219,23 +183,17 @@
 	<string id="ui_st_price">
 		<text>Price</text>
 	</string>
-	<string id="ui_st_rank">
-		<text>Rank</text>
-	</string>
-	<string id="ui_st_relation">
-		<text>Attitude</text>
-	</string>
-	<string id="ui_st_reputation">
-		<text>Reputation</text>
-	</string>
 	<string id="ui_st_secs">
-		<text>sec</text>
+		<text>seconds</text>
+	</string>
+	<string id="mp_si_sec">
+		<text>seconds</text>
 	</string>
 	<string id="ui_st_select_one_map">
 		<text>Please select at least one map</text>
 	</string>
 	<string id="ui_st_take_all">
-		<text>Take all</text>
+		<text>Take all ($$ACTION_SPRINT_TOGGLE$$)</text>
 	</string>
 	<string id="ui_st_time_remains">
 		<text>Remaining</text>
@@ -249,15 +207,6 @@
 	<string id="ui_total_price">
 		<text>Total</text>
 	</string>
-	<string id="very_bad">
-		<text>very bad</text>
-	</string>
-	<string id="very_good">
-		<text>very good</text>
-	</string>
-	<string id="veteran">
-		<text>Veteran</text>
-	</string>
 	<string id="ui_st_inv_repair">
 		<text>Repair</text>
 	</string>
@@ -269,6 +218,21 @@
 	</string>
 	<string id="st_save_uni_travel_generic">
 		<text>moving within an area</text>
+	</string>
+	<string id="st_travel_lost">
+		<text>You can't go there. \nThe path is blocked by powerful psy-radiation.</text>
+	</string>
+    <string id="st_gate_closed">
+		<text>You can't go there. \nThe gate is locked.</text>
+  	</string>
+	<string id="st_travel_closed">
+		<text>I don't know the way yet.</text>
+	</string>	
+	<string id="st_level_changer_descr">
+		<text>Move to the next level?</text>
+	</string>
+	<string id="st_future_maps_descr">
+		<text>You can't go there.</text>
 	</string>
 	<string id="st_save_uni_travel_zat_to_jup">
 		<text>moving from Zaton to Yanov</text>
@@ -289,10 +253,10 @@
 		<text>moving from Pripyat to Yanov</text>
 	</string>
 	<string id="st_save_uni_pri_to_labx8">
-		<text>moving from Pripyat to X8</text>
+		<text>moving from Pripyat to Lab X-8</text>
 	</string>
 	<string id="st_save_uni_labx8_to_pri">
-		<text>moving from X8 to Pripyat</text>
+		<text>moving from Lab X-8 to Pripyat</text>
 	</string>
 	<string id="st_save_uni_surge_start">
 		<text>emission</text>
@@ -331,7 +295,7 @@
 		<text>Zulu joins the squad</text>
 	</string>
 	<string id="st_save_jup_a10_gonna_return_debt">
-		<text>Vano’s debt repaid</text>
+		<text>Vano's debt repaid</text>
 	</string>
 	<string id="st_save_jup_b218_vano_in_squad">
 		<text>Vano joins the squad</text>
@@ -367,7 +331,7 @@
 		<text>reinforcements arrived</text>
 	</string>
 	<string id="st_save_pri_a18_searched_antenna">
-		<text>“antenna” examined</text>
+		<text>"antenna" examined</text>
 	</string>
 	<string id="st_save_pri_a21_approached_mad_sentry">
 		<text>missing sentry found</text>
@@ -466,7 +430,7 @@
 		<text>dangerous cave</text>
 	</string>
 	<string id="ui_st_upgrade">
-		<text>Repair/modifications</text>
+		<text>Repair/Modify  ($$ACTION_SPRINT_TOGGLE$$)</text>
 	</string>
 	<string id="ui_st_buy">
 		<text>Buy</text>
@@ -475,7 +439,7 @@
 		<text>Sell</text>
 	</string>
 	<string id="ui_st_trade">
-		<text>Trade</text>
+		<text>Trade  ($$ACTION_SPRINT_TOGGLE$$)</text>
 	</string>
 	<string id="ui_st_exit_hint">
 		<text>Close window ($$ACTION_USE$$)</text>
@@ -497,5 +461,158 @@
 	</string>
 	<string id="st_save_pri_a28_evacuation_heli">
 		<text>evacuation helicopter take-off</text>
+	</string>
+	
+	<string id="st_set_companion_to_attack_state">
+		<text>Aggressive mode</text>
+	</string>
+	<string id="st_set_companion_to_ignore_combat_state">
+		<text>Passive mode</text>
+	</string>
+	<string id="st_set_companion_to_attack_only_actor_combat_enemy_state">
+		<text>Security mode</text>
+	</string>
+	<string id="st_set_companion_to_wait_state">
+		<text>Wait mode</text>
+	</string>
+	<string id="st_set_companion_to_follow_state">
+		<text>Follow mode</text>
+	</string>
+	<string id="st_set_companion_to_patrol_state">
+		<text>Patrol mode</text>
+	</string>	
+	<string id="st_move_to_point">
+		<text>Move to point</text>
+	</string>
+	<string id="st_hold_then_release">
+		<text>Hold then release</text>
+	</string>
+	<string id="st_enable_looting">
+		<text>Allowed to take loot from bodies</text>	
+	</string>
+	<string id="st_disable_looting">
+		<text>Looting is prohibited</text>
+	</string>	
+	<string id="st_set_companion_to_loot_corpse_state">
+		<text>Searching the dead</text>	
+	</string>
+	<string id="st_set_companion_to_loot_items_state">
+		<text>Can pickup items</text>
+	</string>
+	<string id="st_companion_state_stealth_enabled">
+		<text>Open movement</text>	
+	</string>
+	<string id="st_companion_state_stealth_disabled">
+		<text>Stealth movement</text>	
+	</string>
+	<string id="st_set_companion_to_stealth_state">
+		<text>Stealth</text>	
+	</string>
+	<!-- Sleep deprivation -->
+	<string id="st_sleep_awake">
+		<text>You cannot sleep. You are not tired yet.</text>
+	</string>
+	<string id="st_sleep_awake_wired">
+		<text>You cannot sleep in this game mode.</text>
+	</string>
+	<string id="st_sleep_power">
+		<text>You cannot sleep while the energy drink is in effect.</text>
+	</string>
+	<string id="st_sleep_health">
+		<text>You cannot sleep! You are in critical condition.</text>
+	</string>
+	<string id="st_sleep_bleeding">
+		<text>You are bleeding; seek medical attention.</text>
+	</string>
+	<string id="st_sleep_bleeding_irradiated">
+		<text>You are bleeding and irradiated; seek medical attention.</text>
+	</string>
+	<string id="st_sleep_bleeding_irradiated_health">
+		<text>You cannot sleep! You are irradiated, in critical condition, and bleeding.</text>
+	</string>
+	<string id="st_sleep_deprived">
+		<text>You were killed whilst unconscious.</text>
+	</string>
+	<string id="st_sleep_event">
+		<text>It's impossible during a cataclysm!</text>
+	</string>
+	<string id="st_sleep_exhausted">
+		<text>You are exhausted and need to rest.</text>
+	</string>
+	<string id="st_sleep_exhausted_final">
+        <text>You are extremely exhausted - rest immediately!</text>
+    </string>
+	<string id="st_sleep_irradiated">
+		<text>You are irradiated; seek medical attention.</text>
+	</string>
+	<string id="st_sleep_satiety">
+		<text>You can't sleep when you're hungry.</text>
+	</string>	
+	
+	<!-- Stash placement -->
+	<string id="st_stash_created">
+		<text>Stash created</text>
+	</string>
+	<string id="st_stash_removed">
+		<text>Stash removed</text>
+	</string>
+	<string id="st_stash_placed">
+		<text>Backpack dropped</text>
+	</string>
+	<string id="st_stash_unsafe">
+		<text>Stash cannot be placed here</text>
+	</string>
+	
+	<!-- Miscellaneous -->
+	<string id="st_body_decayed">
+		<text>Body is badly decayed</text>
+	</string>
+	<string id="st_body_looted">
+		<text>Nothing useful</text>
+	</string>	
+	<string id="st_invalid_position">
+		<text>Position not on AI Map</text>
+	</string>
+	<string id="st_lamp_disconnected">
+		<text>Head lamp disconnected from UPD</text>
+	</string>
+	<string id="st_lamp_equipped">
+		<text>Head lamp equipped</text>
+	</string>	
+	<string id="st_travel_event">
+		<text>It would be unsafe to travel with enemies nearby</text>
+	</string>
+	<string id="st_sleep_combat">
+		<text>It would be unsafe to sleep with enemies nearby</text>
+	</string>	
+	<string id="st_travel_emission">
+		<text>You can't travel during a cataclysmic event</text>
+	</string>	
+	<string id="st_travel_overloaded">
+		<text>You are carrying too much weight</text>
+	</string>
+	<string id="st_travel_already_here">
+		<text>You are already at your destination</text>
+	</string>
+	<string id="st_wish_granted">
+		<text>WISH GRANTED!</text>
+	</string>
+	<string id="st_curious_stash">
+		<text>%c[ui_orange]Unique stash</text>
+	</string>
+	<string id="st_reward_stash">
+		<text>Stash for the task</text>
+	</string>
+	<string id="st_task_stash">
+		<text>%c[ui_orange]Stash on task</text>
+	</string>
+	<string id="st_pda_stash">
+		<text>%c[ui_orange]Stash for the found PDA</text>
+	</string>
+	<string id="st_surrender_stash">
+		<text>The stash of a surrendered stalker.</text>
+	</string>
+	<string id="tutorial_campfire_blocked">
+		<text>To interact with the campfire, free your hands</text>
 	</string>
 </string_table>

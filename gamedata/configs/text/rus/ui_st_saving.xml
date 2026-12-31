@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+
+	<string id="st_ui_save">
+		<text>сохранить игру</text>
+	</string>
+	
+	<string id="st_ui_no_save_timer">
+		<text>Чтобы %s, надо подождать ещё какое-то время.</text>
+	</string>
+	
+	<string id="st_ui_no_save_campfire">
+		<text>Вы можете %s только у зажжённого костра.</text>
+	</string>
+	
+	<string id="st_ui_no_save_combat">
+		<text>Нельзя %s во время боя.</text>
+	</string>
+	
+	<string id="st_ui_no_save_surge">
+		<text>Нельзя %s во время катаклизма.</text>
+	</string>
+	
+	<string id="st_ui_no_save_bleed">
+		<text>Нельзя %s - Вы истекаете кровью.</text>
+	</string>
+	
+	<string id="st_ui_no_save_radiation">
+		<text>Нельзя %s - Вы облучены.</text>
+	</string>
+	
+	<string id="st_ui_no_save_bleed_radiation">
+		<text>Нельзя %s - Вы облучены и истекаете кровью.</text>
+	</string>
+	
+	<string id="st_ui_no_save_injury_1">
+		<text>Здоровье ослаблено. Нельзя %s.</text>
+	</string>
+	
+	<string id="st_ui_no_save_injury_2">
+		<text>Здоровье серьёзно ослаблено. Нельзя %s.</text>
+	</string>
+	
+	<string id="st_ui_no_save_injury_3">
+		<text>Низкий уровень здоровья. Нельзя %s.</text>
+	</string>
+	
+	<string id="st_ui_no_save_injury_4">
+		<text>Критический уровень здоровья. Нельзя %s.</text>
+	</string>
+	
+	<string id="st_you_cant_save">
+		<text>Вы можете сохранить игру только у зажжённого костра.</text>
+	</string>
+
+    <string id="quicksave">
+        <text>быстрое сохранение</text>
+    </string>
+    <string id="autosave">
+        <text>автосохранение</text>
+    </string>
+    <string id="campfire_autosave">
+        <text>сохранение у костра</text>
+    </string>
+	
+</string_table>

@@ -1,0 +1,215 @@
+function give_player_bad_psi_helmet(a,b)
+	if not safe_take_money(a, b, 20000) then
+		return
+	end
+	
+	alife():create("bad_psy_helmet",vector():set(0,0,0),0,0,0)
+	news_manager.relocate_item(db.actor, "in", "bad_psy_helmet")
+end
+
+function upgrade_player_bad_psi_helmet(a,b)
+	local cost
+
+	if not db.actor:has_info("yan_stalker_sakharov_offer_free_upgrade") then
+		cost = 16000
+	else
+		cost = 10000
+	end
+
+	if not safe_take_money(a, b, cost) then
+		return
+	end
+
+	local o = db.actor:object("bad_psy_helmet")
+	if o then
+		news_manager.relocate_item(db.actor, "out", "bad_psy_helmet")
+		local se_itm = alife_object(o:id())
+		if se_itm then
+			alife():release(se_itm, true)
+		end
+	end
+
+	task_manager.get_task_manager():give_task("yan_stalker_sakharov_psi_helmet_upgrade")
+	utils.save_ctime(db.actor, "yan_stalker_sakharov_psi_helmet_upgrade", game.get_game_time())
+	give_info("yan_stalker_sakharov_offer_free_upgrade")
+end
+
+function take_money_good_psi_helmet(a,b)
+	local cost
+	
+	if not db.actor:has_info("yan_stalker_sakharov_offer_free_upgrade") then
+		cost = 35000
+	else
+		cost = 20000
+	end	
+
+	if not safe_take_money(a, b, cost) then
+		return
+	end
+
+	task_manager.get_task_manager():give_task("yan_stalker_sakharov_psi_helmet_upgrade")
+	utils.save_ctime(db.actor, "yan_stalker_sakharov_psi_helmet_upgrade", game.get_game_time())
+	give_info("yan_stalker_sakharov_offer_free_upgrade")
+end
+
+function give_player_good_psi_helmet(a,b)
+	alife():create("good_psy_helmet",vector():set(0,0,0),0,0,0)
+	news_manager.relocate_item(db.actor, "in", "good_psy_helmet")
+	local tm = task_manager.get_task_manager()
+	local task_info = tm.task_info
+	if (task_info and task_info["yan_stalker_sakharov_psi_helmet_upgrade"]) then 
+		task_manager.get_task_manager():set_task_completed("yan_stalker_sakharov_psi_helmet_upgrade")
+	end
+end
+
+function actor_has_psi_helmet(a,b)
+	if (db.actor:object("bad_psy_helmet") ~= nil or db.actor:object("good_psy_helmet") ~= nil) then 
+		return true 
+	end 
+	return false
+end
+
+function actor_dont_has_psi_helmet(a,b)
+	return not actor_has_psi_helmet(a,b)
+end
+
+function actor_has_bad_psi_helmet(a,b)
+	return db.actor:object("bad_psy_helmet") ~= nil
+end
+
+function actor_can_afford_bad_psi_helmet(a,b)
+	return db.actor:money() >= 20000
+end
+
+function actor_can_afford_good_psi_helmet(a,b)
+	return db.actor:money() >= 35000
+end
+
+function actor_can_afford_bad_to_good_psi_helmet(a,b)
+	return db.actor:has_info("yan_stalker_sakharov_offer_free_upgrade") and db.actor:money() >= 10000 or db.actor:money() >= 16000
+end
+
+function actor_has_good_psi_helmet_task_completed(a,b)
+	local tsk = task_manager.get_task_manager().task_info["yan_stalker_sakharov_psi_helmet_upgrade"]
+	return tsk and tsk.stage >= 2
+end
+
+function actor_dont_has_good_psi_helmet_task_completed(a,b)
+	return not actor_has_good_psi_helmet_task_completed(a,b)
+end
+
+--Спавним пропавшую группу ученых(бомжей)
+function kill_lost_group(a,b)
+    local pos = vector()
+    pos:set(251.30955505371,-0.14929616451263,-32.897163391113)
+
+    local se_obj = alife():create("red_ecolog_scanner_dead1",pos,151513,2774)
+	if (se_obj) then
+        se_obj:kill()
+    end
+
+    pos:set(174.8659362793,-4.3210759162903,-133.8935546875)
+
+	se_obj = alife():create("red_ecolog_scanner_dead2",pos,115807,2828)
+	if (se_obj) then
+        se_obj:kill()
+    end
+
+    pos:set(236.85791015625,-7.1528306007385,-119.65992736816)
+
+	se_obj = alife():create("red_ecolog_scanner_dead3",pos,145465,2773)
+	if (se_obj) then
+        se_obj:kill()
+    end
+
+    pos:set(174.91596984863,-0.50427490472794,-50.150951385498)
+
+	se_obj = alife():create("red_ecolog_scanner_dead4",pos,116254,2834)
+	if (se_obj) then
+        se_obj:kill()
+    end
+
+	pos:set(238.26431274414,-7.409761428833,65.619445800781)
+
+	se_obj = alife():create("red_ecolog_document_dead",pos,146137,2842)
+	if (se_obj) then
+        se_obj:kill()
+    end
+end
+
+--Проверка на имущество сканеров в количестве 5 штук
+function actor_has_scanner_lg(a,b)
+    local cnt = 0
+	local needed = 5
+    
+    local function itr(npc, item)
+        if (item:section() == "jup_b32_scanner_device_prectine") then
+            cnt = cnt + 1
+        end
+    end
+    
+    db.actor:iterate_inventory(itr, db.actor)
+    
+    return cnt >= needed
+end
+
+--Получаем награду за сканнеры (c угрозами)
+function give_player_outfits(a,b)
+    game_relations.change_factions_community_num("ecolog",db.actor:id(), -175)
+	db.actor:change_character_reputation(-300)
+	dialogs.relocate_item_section_to_actor(a,b, "drug_coagulant", 3)
+end
+
+--Получаем награду за сканнеры (без угроз)
+function give_money_for_scanners(a,b)
+	dialogs.relocate_money_to_actor(a,b,10000)
+end
+
+--Отдаём сканнеры с занятой памятью
+function give_scanner_full_memory(a,b)
+	dialogs.relocate_item_section_from_actor(a,b, "jup_b32_scanner_device_prectine", 5)
+end
+
+--Проверка на прохождение времени "очистки" памяти сканнера
+function yan_check_timer_scanners(a, b)
+   local gt = utils.load_ctime(db.actor, "yan_check_timer_scanners")
+    if not gt then
+        return false
+    end
+
+    local TWO_DAYS = 2 * 24 * 60 * 60 -- 172800 сек
+
+    return game.get_game_time():diffSec(gt) >= TWO_DAYS
+end
+
+--Выдача таймера
+function yan_give_timer_scanners(a,b)
+	utils.save_ctime(db.actor,"yan_check_timer_scanners",game.get_game_time())
+end
+
+--Проверка на прохождение времени "обиды" Сахарова
+function yan_give_timer_break_dialog(a,b)
+	utils.save_ctime(db.actor,"yan_check_timer_break_dialog",game.get_game_time())
+	news_manager.send_tip(db.actor, "yan_ecolog_break_dialog", nil, "saharov", 10000, nil)
+end
+
+--Получаем сканнеры с "чистой" памятью
+function give_scanner_clear_memory(a,b)
+	dialogs.relocate_item_section_to_actor(a,b, "jup_b32_scanner_device_prectine", 5)
+end
+
+--Проверка на имущество документов
+function actor_has_document_lg(a,b)
+	if db.actor:object("documents_for_sakharov") ~= nil then 
+		return true 
+	end 
+	return false
+end
+
+--Получаем награду за документы и отдаём их
+function give_money_for_document_lg(a,b)
+	dialogs.relocate_money_to_actor(a,b,5000)
+	dialogs.relocate_item_section_from_actor(a,b, "documents_for_sakharov", 5)
+	alife():create("af_fireball",vector():set(0,0,0),0,0,0)
+	news_manager.relocate_item(db.actor, "in", "af_fireball")
+end

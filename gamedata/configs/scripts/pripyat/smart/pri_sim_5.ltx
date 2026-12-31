@@ -1,3 +1,12 @@
 [smart_terrain]
 squad_id = 6
 max_population = 1
+respawn_params = respawn@pri_sim_5
+respawn_idle = 45000
+
+[respawn@pri_sim_5]
+spawn_controller
+
+[spawn_controller]
+spawn_squads = simulation_controller
+spawn_num = 1

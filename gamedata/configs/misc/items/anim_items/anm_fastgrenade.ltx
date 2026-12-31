@@ -1,0 +1,33 @@
+[fastgrenade]
+modify_sect_lua_callback				= animator_callbacks.modify_fastgrenade_sect
+
+[fastgrenade_base]:animator_base
+item_attached							= true
+
+sound_1   								= weapons\grenade\grenade_throw_quick
+sound_11   								= weapons\grenade\grenade_throw_quick1
+sound_12   								= weapons\grenade\grenade_throw_quick2
+sound_13   								= weapons\grenade\grenade_throw_quick3
+
+hands_orientation                       = 0,0,0
+hands_orientation_16x9                  = 0,0,0
+hands_position                          = 0.004700,-0.087650,-0.022750
+hands_position_16x9                     = 0.004700,-0.087650,-0.022750
+
+disable_ui_input						= true
+
+[fastgrenade_grenade_f1]:fastgrenade_base
+item_visual                             = dynamics\weapons\wpn_grenades\wpn_f1_hud.ogf
+anm_show						 		= f1_throw_fast, throw_fast
+
+[fastgrenade_grenade_rgd5]:fastgrenade_base
+item_visual                             = dynamics\weapons\wpn_grenades\wpn_rgd5_hud.ogf
+anm_show						 		= rgd5_throw_fast, throw_fast
+
+[fastgrenade_grenade_rgn]:fastgrenade_base
+item_visual                             = dynamics\weapons\wpn_grenades\wpn_rgn_hud.ogf
+anm_show						 		= rgn_throw_fast
+
+[fastgrenade_grenade_rgo]:fastgrenade_base
+item_visual                             = dynamics\weapons\wpn_grenades\wpn_rgo_hud.ogf
+anm_show						 		= rgn_throw_fast

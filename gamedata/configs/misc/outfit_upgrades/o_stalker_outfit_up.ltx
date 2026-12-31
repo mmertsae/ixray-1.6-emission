@@ -1,92 +1,199 @@
+;----------------------------------------
 [up_sect_firsta_stalker_outfit]
-cost 		= 350
-value		= +10
+cost                                     = 800
+value                                    = +10
 
-fire_wound_protection  			= 0.05
-bones_koeff_protection_add 		= actor_armor_light_add_1
+fire_wound_protection                    = 0.05 ; +6%
+bones_koeff_protection_add               = actor_armor_medium_add_1
+hit_fraction_actor                       = -0.05
 
+;----------------------------------------
 [up_sect_firstc_stalker_outfit]
-cost 		= 700
-value		= -20
+cost                                     = 1600
+value                                    = -20
 
-strike_protection 				= 0.05 ;0.20
-explosion_protection 			= 0.05 ;0.20
-wound_protection				= 0.05 ;0.20
-hit_fraction_actor				= -0.15 ;0.50
+strike_protection                        = 0.05 ; +10%
+explosion_protection                     = 0.05 ; +10%
+wound_protection                         = 0.05 ; +10%
 
+;----------------------------------------
 [up_sect_firstd_stalker_outfit]
-cost 		= 700
-value		= +15
+cost                                     = 1600
+value                                    = +15
 
-immunities_sect_add				= sect_stalker_outfit_immunities_add
+immunities_sect_add                      = sect_stalker_outfit_immunities_add
 
+;----------------------------------------
 [up_sect_firste_stalker_outfit]
-cost 		= 1050
-value		= +30
+cost                                     = 2400
+value                                    = +30
 
-fire_wound_protection  			= 0.1
-bones_koeff_protection_add  	= actor_armor_light_add_3
+fire_wound_protection                    = 0.1 ; +12%
+bones_koeff_protection_add               = actor_armor_medium_add_2
+hit_fraction_actor                       = -0.1
 
+;----------------------------------------
 [up_sect_secona_stalker_outfit]
-cost 		= 350
-value		= -3.5
+cost                                     = 800
+value                                    = -2.5
 
-inv_weight 						 = -3.5
-power_loss	                     = -0.05
+inv_weight                               = -2.5
+power_loss                               = -0.05
 
+;----------------------------------------
 [up_sect_seconc_stalker_outfit]
-cost 		= 700
-value		= +20
+cost                                     = 1600
+value                                    = +20
 
-burn_protection    				 = 0.01   ;0.0650
+burn_protection                          = 0.0100 ; +5%
 
+;----------------------------------------
 [up_sect_second_stalker_outfit]
-cost 		= 700
-value       = +20
+cost                                     = 1600
+value                                    = +20
 
-chemical_burn_protection  		 = 0.0015 ;0.0325
-shock_protection          		 = 0.100  ;0.400
+chemical_burn_protection                 = 0.0100 ; +5%
 
+;----------------------------------------
 [up_sect_secone_stalker_outfit]
-cost 		= 1050
-value		= +30
+cost                                     = 2400
+value                                    = +30
 
-chemical_burn_protection 		= 0.0025 ;0.0325
+chemical_burn_protection                 = 0.0100 ; +5%
+burn_protection                          = 0.0100 ; +5%
 
+;----------------------------------------
 [up_sect_seconf_stalker_outfit]
-cost 		= 1050
-value		= +30
+cost                                     = 2400
+value                                    = +30
 
-radiation_protection 			= 0.0007 ;0.0030
+radiation_protection                     = 0.0015 ; +5%
+shock_protection                         = 0.0400 ; +5%
 
+;----------------------------------------
 [up_sect_thirda_stalker_outfit]
-cost 		= 350
-value		= +10
+cost                                     = 800
+value                                    = +5
 
-radiation_protection 			= 0.0003 ;0.00300
-chemical_burn_protection 		= 0.0010 ;0.0325
+additional_inventory_weight              = 5
+additional_inventory_weight2             = 5
+power_loss                               = -0.05
 
+;----------------------------------------
 [up_sect_thirdc_stalker_outfit]
-cost 		= 3000
-value       = +2
+cost                                     = 1600
+value                                    = +2
 
-health_restore_speed			= 0.0003
+health_restore_speed                     = 0.0004 ; +2%
 
+;----------------------------------------
 [up_sect_thirdd_stalker_outfit]
-cost 		= 700
-value       = +10
+cost                                     = 1600
+value                                    = +1
 
-additional_inventory_weight 	= 10
-additional_inventory_weight2 	= 10
-power_loss	                 	= -0.1
+power_restore_speed                      = 0.0015 ; +9%
 
+;----------------------------------------
 [up_sect_thirde_stalker_outfit]
-cost 		= 2000
-value       = +2
+cost                                     = 4000
+value                                    = +2
 
-artefact_count					= 2
-     
-     
+artefact_count                           = 2
+
+
+;----------------------------------------
+; CLEAR SKY STALKER
+;----------------------------------------
+[up_sect_firsta_cs_stalker_outfit]:up_sect_firsta_stalker_outfit
+
+;----------------------------------------
+[up_sect_firstc_cs_stalker_outfit]:up_sect_firstc_stalker_outfit
+
+;----------------------------------------
+[up_sect_firstd_cs_stalker_outfit]:up_sect_firstd_stalker_outfit
+
+immunities_sect_add                      = sect_cs_stalker_outfit_immunities_add
+
+;----------------------------------------
+[up_sect_firste_cs_stalker_outfit]:up_sect_firste_stalker_outfit
+
+;----------------------------------------
+[up_sect_secona_cs_stalker_outfit]:up_sect_secona_stalker_outfit
+
+;----------------------------------------
+[up_sect_seconc_cs_stalker_outfit]:up_sect_seconc_stalker_outfit
+
+;----------------------------------------
+[up_sect_second_cs_stalker_outfit]:up_sect_second_stalker_outfit
+
+;----------------------------------------
+[up_sect_secone_cs_stalker_outfit]:up_sect_secone_stalker_outfit
+
+;----------------------------------------
+[up_sect_seconf_cs_stalker_outfit]:up_sect_seconf_stalker_outfit
+
+;----------------------------------------
+[up_sect_thirda_cs_stalker_outfit]:up_sect_thirda_stalker_outfit
+
+;----------------------------------------
+[up_sect_thirdc_cs_stalker_outfit]:up_sect_thirdc_stalker_outfit
+
+;----------------------------------------
+[up_sect_thirdd_cs_stalker_outfit]:up_sect_thirdd_stalker_outfit
+
+;----------------------------------------
+[up_sect_thirde_cs_stalker_outfit]:up_sect_thirde_stalker_outfit
+
+
+;----------------------------------------
+; STALKER PRIZRAK
+;----------------------------------------
+[up_sect_firsta_stalker_outfit_prizrak]:up_sect_firsta_stalker_outfit
+
+;----------------------------------------
+[up_sect_firstc_stalker_outfit_prizrak]:up_sect_firstc_stalker_outfit
+
+;----------------------------------------
+[up_sect_firstd_stalker_outfit_prizrak]:up_sect_firstd_stalker_outfit
+
+immunities_sect_add                      = sect_stalker_outfit_prizrak_immunities_add
+
+;----------------------------------------
+[up_sect_firste_stalker_outfit_prizrak]:up_sect_firste_stalker_outfit
+
+;----------------------------------------
+[up_sect_secona_stalker_outfit_prizrak]:up_sect_secona_stalker_outfit
+
+;----------------------------------------
+[up_sect_seconc_stalker_outfit_prizrak]:up_sect_seconc_stalker_outfit
+
+;----------------------------------------
+[up_sect_second_stalker_outfit_prizrak]:up_sect_second_stalker_outfit
+
+;----------------------------------------
+[up_sect_secone_stalker_outfit_prizrak]:up_sect_secone_stalker_outfit
+
+;----------------------------------------
+[up_sect_seconf_stalker_outfit_prizrak]:up_sect_seconf_stalker_outfit
+
+;----------------------------------------
+[up_sect_thirda_stalker_outfit_prizrak]:up_sect_thirda_stalker_outfit
+
+;----------------------------------------
+[up_sect_thirdc_stalker_outfit_prizrak]:up_sect_thirdc_stalker_outfit
+value                                    = +3
+health_restore_speed                     = 0.0
+bleeding_restore_speed                   = 0.0030 ; +3%
+
+;----------------------------------------
+[up_sect_thirdd_stalker_outfit_prizrak]:up_sect_thirdd_stalker_outfit
+
+;----------------------------------------
+[up_sect_thirde_stalker_outfit_prizrak]:up_sect_thirde_stalker_outfit
+
+;========================================
+
+
 [up_firsta_stalker_outfit]
 scheme_index            = 0, 0
 known                   = 1
@@ -107,12 +214,13 @@ name                    = st_up_arm_a7_name
 description             = st_up_arm_a7_descr
 icon                    = ui_inGame2_upgrade_stalker_outfit_1
 
+;----------------------------------------
 [up_firstc_stalker_outfit]
 scheme_index            = 1, 0
 known                   = 1
 effects                 = up_gr_firstef_stalker_outfit
 section                 = up_sect_firstc_stalker_outfit
-property                = prop_damage
+property                = prop_wound, prop_strike, prop_explo
 
 precondition_functor    = inventory_upgrades.precondition_functor_a
 precondition_parameter  = a & b
@@ -127,6 +235,7 @@ name                    = st_up_arm_b9_name
 description             = st_up_arm_b9_descr
 icon                    = ui_inGame2_upgrade_stalker_outfit_2
 
+;----------------------------------------
 [up_firstd_stalker_outfit]
 scheme_index            = 1, 1
 known                   = 1
@@ -147,6 +256,7 @@ name                    = st_up_arm_b2_name
 description             = st_up_arm_b2_descr
 icon                    = ui_inGame2_upgrade_stalker_outfit_4
 
+;----------------------------------------
 [up_firste_stalker_outfit]
 scheme_index            = 2, 0
 known                   = 1
@@ -167,6 +277,7 @@ name                    = st_up_arm_c2_name
 description             = st_up_arm_c2_descr
 icon                    = ui_inGame2_upgrade_stalker_outfit_3
 
+;----------------------------------------
 [up_secona_stalker_outfit]
 scheme_index            = 0, 1
 known                   = 1
@@ -187,6 +298,7 @@ name                    = st_up_kom_a3_name
 description             = st_up_kom_a3_descr
 icon                    = ui_inGame2_upgrade_stalker_outfit_5
 
+;----------------------------------------
 [up_seconc_stalker_outfit]
 scheme_index            = 1, 2
 known                   = 1
@@ -207,12 +319,13 @@ name                    = st_up_kom_b3_name
 description             = st_up_kom_b3_descr
 icon                    = ui_inGame2_upgrade_stalker_outfit_6
 
+;----------------------------------------
 [up_second_stalker_outfit]
 scheme_index            = 1, 3
 known                   = 1
 effects                 = up_gr_seconef_stalker_outfit
 section                 = up_sect_second_stalker_outfit
-property                = prop_electro, prop_chem
+property                = prop_chem
 
 precondition_functor    = inventory_upgrades.precondition_functor_a
 precondition_parameter  = a & b
@@ -227,12 +340,13 @@ name                    = st_up_kom_b4_name
 description             = st_up_kom_b4_descr
 icon                    = ui_inGame2_upgrade_stalker_outfit_8
 
+;----------------------------------------
 [up_secone_stalker_outfit]
 scheme_index            = 2, 1
 known                   = 1
 effects                 =
 section                 = up_sect_secone_stalker_outfit
-property                = prop_chem
+property                = prop_chem, prop_thermo
 
 precondition_functor    = inventory_upgrades.precondition_functor_a
 precondition_parameter  = a & b
@@ -247,12 +361,13 @@ name                    = st_up_kom_c1_name
 description             = st_up_kom_c1_descr
 icon                    = ui_inGame2_upgrade_stalker_outfit_7
 
+;----------------------------------------
 [up_seconf_stalker_outfit]
 scheme_index            = 2, 2
 known                   = 1
 effects                 =
 section                 = up_sect_seconf_stalker_outfit
-property                = prop_radio
+property                = prop_radio, prop_electro
 
 precondition_functor    = inventory_upgrades.precondition_functor_a
 precondition_parameter  = a & b
@@ -267,12 +382,13 @@ name                    = st_up_kom_c2_name
 description             = st_up_kom_c2_descr
 icon                    = ui_inGame2_upgrade_stalker_outfit_9
 
+;----------------------------------------
 [up_thirda_stalker_outfit]
 scheme_index            = 0, 2
 known                   = 1
 effects                 = up_gr_thirdcd_stalker_outfit
 section                 = up_sect_thirda_stalker_outfit
-property                = prop_radio, prop_chem
+property                = prop_tonnage
 
 precondition_functor    = inventory_upgrades.precondition_functor_a
 precondition_parameter  = a & b
@@ -283,10 +399,11 @@ effect_parameter        = something_here
 prereq_functor          = inventory_upgrades.prereq_functor_a
 prereq_tooltip_functor  = inventory_upgrades.prereq_tooltip_functor_a
 prereq_params           =
-name                    = st_up_uti_a5_name
-description             = st_up_uti_a5_descr
-icon                    = ui_inGame2_upgrade_stalker_outfit_10
+name                    = st_up_uti_a4_name
+description             = st_up_uti_a4_descr
+icon                    = ui_inGame2_upgrade_stalker_outfit_13
 
+;----------------------------------------
 [up_thirdc_stalker_outfit]
 scheme_index            = 1, 4
 known                   = 1
@@ -307,12 +424,13 @@ name                    = st_up_uti_b4_name
 description             = st_up_uti_b4_descr
 icon                    = ui_inGame2_upgrade_stalker_outfit_11
 
+;----------------------------------------
 [up_thirdd_stalker_outfit]
 scheme_index            = 1, 5
 known                   = 1
 effects                 = up_gr_thirdef_stalker_outfit
 section                 = up_sect_thirdd_stalker_outfit
-property                = prop_tonnage
+property                = prop_power
 
 precondition_functor    = inventory_upgrades.precondition_functor_a
 precondition_parameter  = a & b
@@ -323,10 +441,11 @@ effect_parameter        = something_here
 prereq_functor          = inventory_upgrades.prereq_functor_a
 prereq_tooltip_functor  = inventory_upgrades.prereq_tooltip_functor_a
 prereq_params           =
-name                    = st_up_uti_b2_name
-description             = st_up_uti_b2_descr
-icon                    = ui_inGame2_upgrade_stalker_outfit_13
+name                    = st_up_uti_b7_name
+description             = st_up_uti_b7_descr
+icon                    = ui_inGame2_upgrade_stalker_outfit_10
 
+;----------------------------------------
 [up_thirde_stalker_outfit]
 scheme_index            = 2, 3
 known                   = 1
@@ -346,6 +465,142 @@ prereq_params           =
 name                    = st_up_uti_c1_name
 description             = st_up_uti_c1_descr
 icon                    = ui_inGame2_upgrade_stalker_outfit_12
+
+
+;----------------------------------------
+; CLEAR SKY STALKER
+;----------------------------------------
+[up_firsta_cs_stalker_outfit]:up_firsta_stalker_outfit
+effects                 = up_gr_firstcd_cs_stalker_outfit
+section                 = up_sect_firsta_cs_stalker_outfit
+
+;----------------------------------------
+[up_firstc_cs_stalker_outfit]:up_firstc_stalker_outfit
+effects                 = up_gr_firstef_cs_stalker_outfit
+section                 = up_sect_firstc_cs_stalker_outfit
+
+;----------------------------------------
+[up_firstd_cs_stalker_outfit]:up_firstd_stalker_outfit
+effects                 = up_gr_firstef_cs_stalker_outfit
+section                 = up_sect_firstd_cs_stalker_outfit
+
+;----------------------------------------
+[up_firste_cs_stalker_outfit]:up_firste_stalker_outfit
+section                 = up_sect_firste_cs_stalker_outfit
+
+;----------------------------------------
+[up_secona_cs_stalker_outfit]:up_secona_stalker_outfit
+effects                 = up_gr_seconcd_cs_stalker_outfit
+section                 = up_sect_secona_cs_stalker_outfit
+
+;----------------------------------------
+[up_seconc_cs_stalker_outfit]:up_seconc_stalker_outfit
+effects                 = up_gr_seconef_cs_stalker_outfit
+section                 = up_sect_seconc_cs_stalker_outfit
+
+;----------------------------------------
+[up_second_cs_stalker_outfit]:up_second_stalker_outfit
+effects                 = up_gr_seconef_cs_stalker_outfit
+section                 = up_sect_second_cs_stalker_outfit
+
+;----------------------------------------
+[up_secone_cs_stalker_outfit]:up_secone_stalker_outfit
+section                 = up_sect_secone_cs_stalker_outfit
+
+;----------------------------------------
+[up_seconf_cs_stalker_outfit]:up_seconf_stalker_outfit
+section                 = up_sect_seconf_cs_stalker_outfit
+
+;----------------------------------------
+[up_thirda_cs_stalker_outfit]:up_thirda_stalker_outfit
+effects                 = up_gr_thirdcd_cs_stalker_outfit
+section                 = up_sect_thirda_cs_stalker_outfit
+
+;----------------------------------------
+[up_thirdc_cs_stalker_outfit]:up_thirdc_stalker_outfit
+effects                 = up_gr_thirdef_cs_stalker_outfit
+section                 = up_sect_thirdc_cs_stalker_outfit
+
+;----------------------------------------
+[up_thirdd_cs_stalker_outfit]:up_thirdd_stalker_outfit
+effects                 = up_gr_thirdef_cs_stalker_outfit
+section                 = up_sect_thirdd_cs_stalker_outfit
+
+;----------------------------------------
+[up_thirde_cs_stalker_outfit]:up_thirde_stalker_outfit
+section                 = up_sect_thirde_cs_stalker_outfit
+
+
+;----------------------------------------
+; STALKER PRIZRAK
+;----------------------------------------
+[up_firsta_stalker_outfit_prizrak]:up_firsta_stalker_outfit
+effects                 = up_gr_firstcd_stalker_outfit_prizrak
+section                 = up_sect_firsta_stalker_outfit_prizrak
+
+;----------------------------------------
+[up_firstc_stalker_outfit_prizrak]:up_firstc_stalker_outfit
+effects                 = up_gr_firstef_stalker_outfit_prizrak
+section                 = up_sect_firstc_stalker_outfit_prizrak
+
+;----------------------------------------
+[up_firstd_stalker_outfit_prizrak]:up_firstd_stalker_outfit
+effects                 = up_gr_firstef_stalker_outfit_prizrak
+section                 = up_sect_firstd_stalker_outfit_prizrak
+
+;----------------------------------------
+[up_firste_stalker_outfit_prizrak]:up_firste_stalker_outfit
+section                 = up_sect_firste_stalker_outfit_prizrak
+
+;----------------------------------------
+[up_secona_stalker_outfit_prizrak]:up_secona_stalker_outfit
+effects                 = up_gr_seconcd_stalker_outfit_prizrak
+section                 = up_sect_secona_stalker_outfit_prizrak
+
+;----------------------------------------
+[up_seconc_stalker_outfit_prizrak]:up_seconc_stalker_outfit
+effects                 = up_gr_seconef_stalker_outfit_prizrak
+section                 = up_sect_seconc_stalker_outfit_prizrak
+
+;----------------------------------------
+[up_second_stalker_outfit_prizrak]:up_second_stalker_outfit
+effects                 = up_gr_seconef_stalker_outfit_prizrak
+section                 = up_sect_second_stalker_outfit_prizrak
+
+;----------------------------------------
+[up_secone_stalker_outfit_prizrak]:up_secone_stalker_outfit
+section                 = up_sect_secone_stalker_outfit_prizrak
+
+;----------------------------------------
+[up_seconf_stalker_outfit_prizrak]:up_seconf_stalker_outfit
+section                 = up_sect_seconf_stalker_outfit_prizrak
+
+;----------------------------------------
+[up_thirda_stalker_outfit_prizrak]:up_thirda_stalker_outfit
+effects                 = up_gr_thirdcd_stalker_outfit_prizrak
+section                 = up_sect_thirda_stalker_outfit_prizrak
+
+;----------------------------------------
+[up_thirdc_stalker_outfit_prizrak]:up_thirdc_stalker_outfit
+effects                 = up_gr_thirdef_stalker_outfit_prizrak
+section                 = up_sect_thirdc_stalker_outfit_prizrak
+property                = prop_restore_bleeding
+
+name                    = st_up_uti_a2_name
+description             = st_up_uti_a2_descr
+icon                    = ui_inGame2_upgrade_nbc_outfit_1
+
+;----------------------------------------
+[up_thirdd_stalker_outfit_prizrak]:up_thirdd_stalker_outfit
+effects                 = up_gr_thirdef_stalker_outfit_prizrak
+section                 = up_sect_thirdd_stalker_outfit_prizrak
+
+;----------------------------------------
+[up_thirde_stalker_outfit_prizrak]:up_thirde_stalker_outfit
+section                 = up_sect_thirde_stalker_outfit_prizrak
+
+;========================================
+
 
 [up_gr_firstab_stalker_outfit]
 elements                = up_firsta_stalker_outfit
@@ -373,3 +628,65 @@ elements                = up_thirdc_stalker_outfit, up_thirdd_stalker_outfit
 
 [up_gr_thirdef_stalker_outfit]
 elements                = up_thirde_stalker_outfit
+
+
+;----------------------------------------
+; CLEAR SKY STALKER
+;----------------------------------------
+[up_gr_firstab_cs_stalker_outfit]
+elements                = up_firsta_cs_stalker_outfit
+
+[up_gr_firstcd_cs_stalker_outfit]
+elements                = up_firstc_cs_stalker_outfit, up_firstd_cs_stalker_outfit
+
+[up_gr_firstef_cs_stalker_outfit]
+elements                = up_firste_cs_stalker_outfit
+
+[up_gr_seconab_cs_stalker_outfit]
+elements                = up_secona_cs_stalker_outfit
+
+[up_gr_seconcd_cs_stalker_outfit]
+elements                = up_seconc_cs_stalker_outfit, up_second_cs_stalker_outfit
+
+[up_gr_seconef_cs_stalker_outfit]
+elements                = up_secone_cs_stalker_outfit, up_seconf_cs_stalker_outfit
+
+[up_gr_thirdab_cs_stalker_outfit]
+elements                = up_thirda_cs_stalker_outfit
+
+[up_gr_thirdcd_cs_stalker_outfit]
+elements                = up_thirdc_cs_stalker_outfit, up_thirdd_cs_stalker_outfit
+
+[up_gr_thirdef_cs_stalker_outfit]
+elements                = up_thirde_cs_stalker_outfit
+
+
+;----------------------------------------
+; STALKER PRIZRAK
+;----------------------------------------
+[up_gr_firstab_stalker_outfit_prizrak]
+elements                = up_firsta_stalker_outfit_prizrak
+
+[up_gr_firstcd_stalker_outfit_prizrak]
+elements                = up_firstc_stalker_outfit_prizrak, up_firstd_stalker_outfit_prizrak
+
+[up_gr_firstef_stalker_outfit_prizrak]
+elements                = up_firste_stalker_outfit_prizrak
+
+[up_gr_seconab_stalker_outfit_prizrak]
+elements                = up_secona_stalker_outfit_prizrak
+
+[up_gr_seconcd_stalker_outfit_prizrak]
+elements                = up_seconc_stalker_outfit_prizrak, up_second_stalker_outfit_prizrak
+
+[up_gr_seconef_stalker_outfit_prizrak]
+elements                = up_secone_stalker_outfit_prizrak, up_seconf_stalker_outfit_prizrak
+
+[up_gr_thirdab_stalker_outfit_prizrak]
+elements                = up_thirda_stalker_outfit_prizrak
+
+[up_gr_thirdcd_stalker_outfit_prizrak]
+elements                = up_thirdc_stalker_outfit_prizrak, up_thirdd_stalker_outfit_prizrak
+
+[up_gr_thirdef_stalker_outfit_prizrak]
+elements                = up_thirde_stalker_outfit_prizrak

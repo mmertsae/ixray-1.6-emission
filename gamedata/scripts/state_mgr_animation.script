@@ -5,30 +5,18 @@ local MARKER_IN = 1
 local MARKER_OUT = 2
 local MARKER_IDLE = 3
 
--- A new sitting transition starts at the cover transform. Gestures keep the seated transform.
-local seated_states = {
-	animpoint_sit_low = true, animpoint_sit_normal = true, animpoint_sit_high = true,
-	animpoint_sit_low_weapon = true, animpoint_sit_normal_weapon = true, animpoint_sit_high_weapon = true
-}
-
-local required_props = {
-	bread = true, kolbasa = true, vodka = true, energy_drink = true,
-	guitar_a = true, harmonica_a = true
-}
-
---' РђРЅРёРјР°С†РёРё РїРµСЂСЃРѕРЅР°Р¶Р°
---' РјС‹ СѓР¶Рµ РЅР°С…РѕРґРёРјСЃСЏ РІ РЅРµРѕР±С…РѕРґРёРјРѕРј СЃРѕСЃС‚РѕСЏРЅРёРё?
+--' Анимации персонажа
+--' мы уже находимся в необходимом состоянии?
 class "eva_state_mgr_animation" (property_evaluator)
 function eva_state_mgr_animation:__init(name, st) super (nil, name)
 	self.st = st
 end
 function eva_state_mgr_animation:evaluate()
-	--printf("%s [%s] == [%s]", self.object:name(), tostring(state_lib.states[self.st.target_state].animation), tostring(self.st.animation.states.current_state))
 	return state_lib.states[self.st.target_state].animation == self.st.animation.states.current_state
 end
 
 
---' РћС‚С‹РіСЂС‹РІР°РµРј Р»Рё РјС‹ СЃРµР№С‡Р°СЃ РёР·РІСЂР°С‰РµРЅРЅСѓСЋ Р°РЅРёРјР°С†РёСЋ
+--' Отыгрываем ли мы сейчас извращенную анимацию
 class "eva_state_mgr_animation_play_now" (property_evaluator)
 function eva_state_mgr_animation_play_now:__init(name, st) super (nil, name)
 	self.st = st
@@ -38,7 +26,7 @@ function eva_state_mgr_animation_play_now:evaluate()
 end
 
 
---' РјС‹ СѓР¶Рµ РЅРµ РѕС‚С‹РіСЂС‹РІР°РµРј РЅРёРєР°РєСѓСЋ РёР·РІСЂР°С‰РµРЅРЅСѓСЋ Р°РЅРёРјР°С†РёСЋ
+--' мы уже не отыгрываем никакую извращенную анимацию
 class "eva_state_mgr_animation_none_now" (property_evaluator)
 function eva_state_mgr_animation_none_now:__init(name, st) super (nil, name)
 	self.st = st
@@ -47,31 +35,28 @@ function eva_state_mgr_animation_none_now:evaluate()
 	return self.st.animation.states.current_state == nil
 end
 
---' РњС‹ РЅР°С‡Р°Р»Рё РѕС‚С‹РіСЂС‹РІР°С‚СЊ Р°РЅРёРјР°С†РёСЋ Рё Р¶РґРµРј РєРѕР»Р»Р±РµРєР° РѕС‚ РЅРµРµ
+--' Мы начали отыгрывать анимацию и ждем коллбека от нее
 class "eva_state_mgr_animation_locked" (property_evaluator)
 function eva_state_mgr_animation_locked:__init(name, st) super (nil, name)
 	self.st = st
 end
 function eva_state_mgr_animation_locked:evaluate()
-	--printf("anim_locked [%s] fast_set[%s] anim_marker[%s] sid[%s]", self.object:name(), tostring(self.st.fast_set), tostring(self.st.animation.states.anim_marker), tostring(self.st.animation.sid))
-
 --	if self.st.fast_set == true then
 --		return false
 --	end
-
 	return self.st.animation.states.anim_marker ~= nil
 end
 
 
 
---' РРіСЂР°РµРј РІС…РѕРґРЅСѓСЋ Р°РЅРёРјР°С†РёСЋ
+--' Играем входную анимацию
 class "act_state_mgr_animation_start" (action_base)
 function act_state_mgr_animation_start:__init(name, st) super (nil, name)
 	self.st = st
 end
 function act_state_mgr_animation_start:initialize()
 	action_base.initialize(self)
-
+	--alun_utils.debug_write(strformat("act_state_mgr_animation_start:initialize %s anm=%s",self.object:name(),state_lib.states[self.st.target_state].animation))
 	self.st.animation:set_state(state_lib.states[self.st.target_state].animation)
 	self.st.animation:set_control()
 end
@@ -83,14 +68,14 @@ function act_state_mgr_animation_start:finalize()
 end
 
 
---' РРіСЂР°РµРј РІС‹С…РѕРґРЅСѓСЋ Р°РЅРёРјР°С†РёСЋ
+--' Играем выходную анимацию
 class "act_state_mgr_animation_stop" (action_base)
 function act_state_mgr_animation_stop:__init(name, st) super (nil, name)
 	self.st = st
 end
 function act_state_mgr_animation_stop:initialize()
 	action_base.initialize(self)
-
+	--alun_utils.debug_write(strformat("act_state_mgr_animation_stop:initialize %s fast_set=%s",self.object:name(),self.st.fast_set or state_lib.states[self.st.target_state].fast_set))
 	self.st.animation:set_state(nil, self.st.fast_set or state_lib.states[self.st.target_state].fast_set)
 	self.st.animation:set_control()
 end
@@ -131,10 +116,10 @@ function animation:__init(npc, mgr, anim_path)
 		seq_id = 1 }
 
 end
--- РџРµСЂРµРґР°С‡Р° СѓРїСЂР°РІР»РµРЅРёСЏ РґР°РЅРЅРѕРјСѓ СЌРєР·РµРјРїР»СЏСЂСѓ РєР»Р°СЃСЃР°.
+-- Передача управления данному экземпляру класса.
 function animation:set_control()
 	--printf("[%s] [%s] set control current_state[%s] marker[%s] sid[%s]", self.npc:name(), self.name, tostring(self.states.current_state), tostring(self.states.anim_marker), self.sid)
-	-- РЈСЃС‚Р°РЅР°РІР»РёРІР°РµРј РєРѕР»Р»Р±РµРє
+	-- Устанавливаем коллбек
 	self.npc:set_callback(callback.script_animation, animation.animation_callback, self)
 	if self.name == "state_mgr_animation_list" then
 		self.mgr.animstate.states.anim_marker = nil
@@ -143,58 +128,39 @@ function animation:set_control()
 		self:update_anim()
 	end
 end
-
-function animation:get_prop()
-	local item = self.prop_id and level.object_by_id(self.prop_id)
-	local owner = item and item:parent()
-	if owner and owner:id() == self.npc:id() and item:section() == self.prop_section then
-		return item
-	end
-end
-
+-- Инициализируем выбор анимации
 function animation:update_anim()
-	local anim, state = self:select_anim()
+	local anm, state = self:select_anim()
 
-	if anim ~= nil then
-		local item = self.prop_section and self:get_prop()
-		if self.prop_section and not (item and item:attachable_item_enabled()) then
-			-- Skip gestures but keep sequence callbacks, including quest events.
-			if self.states.anim_marker ~= MARKER_IDLE then
-				self:animation_callback()
-				return
-			end
-
-			-- Keep the underlying pose until the requested action changes.
-			self.states.anim_marker = nil
-			self.mgr.animstate:set_control()
-			return
-		end
-		self:add_anim(anim, state)
+	if anm ~= nil then
+		self:add_anim(anm, state)
 	end
 end
--- РЈСЃС‚Р°РЅРѕРІРєР° С†РµР»Рё, РєР°РєСѓСЋ Р°РЅРёРјР°С†РёСЋ РЅСѓР¶РЅРѕ РѕС‚С‹РіСЂС‹РІР°С‚СЊ.
+-- Установка цели, какую анимацию нужно отыгрывать.
 function animation:set_state(new_state, fast_set)
 	--printf("[%s] [%s] set new animation [%s], current_state [%s]", self.npc:name(), self.name, tostring(new_state), tostring(self.states.current_state))
 --	print_table(self.states)
 
-	-- Р‘С‹СЃС‚СЂС‹Р№ РІС‹С…РѕРґ, РµСЃР»Рё РїРѕРЅР°РґРѕР±РёС‚СЃСЏ.
-	if fast_set == true then
+	--alun_utils.debug_write(strformat("animation:set_state %s state=%s fast_set=%s",self.npc:name(),new_state,fast_set))
+
+	-- Быстрый выход, если понадобится.
+	if (fast_set == true) then
 		--printf(" FAST SET %s  sid(%s)", self.npc:name(), self.sid)
 
 		-- clear_animations
 		self.npc:clear_animations()
 
-		-- Р”РµС‚Р°С‡РЅСѓС‚СЊ Р°С‚Р°С‡РЅСѓС‚С‹Рµ РїСЂРµРґРјРµС‚С‹
+		-- Детачнуть атачнутые предметы
 		local state
 
-		if self.states.anim_marker == MARKER_IN then	
-			-- Р•СЃР»Рё РІ РјРѕРјРµРЅС‚ СЂРµСЃРµС‚Р° РјС‹ РёРіСЂР°РµРј РІС…РѕРґРЅСѓСЋ Р°РЅРёРјР°С†РёСЋ
+		if self.states.anim_marker == MARKER_IN then
+			-- Если в момент ресета мы играем входную анимацию
 			state = self.anim_path.animations[self.states.target_state]
 		else
-			-- Р•СЃР»Рё РІ РјРѕРјРµРЅС‚ СЂРµСЃРµС‚Р° РјС‹ РёРіСЂР°РµРј РІС‹С…РѕРґРЅСѓСЋ Р°РЅРёРјР°С†РёСЋ РёР»Рё Р°Р№РґР»
+			-- Если в момент ресета мы играем выходную анимацию или айдл
 			state = self.anim_path.animations[self.states.current_state]
 		end
-		
+
 		if state ~= nil and state.out ~= nil then
 			local wpn_slot = self:weapon_slot()
 			local anim_for_slot = self:anim_for_slot(wpn_slot, state.out)
@@ -208,14 +174,10 @@ function animation:set_state(new_state, fast_set)
 			end
 		end
 
-
-
-		-- РїРµСЂРµРІРµСЃС‚Рё current_state РІ nil
+		-- перевести current_state в nil
 		--printf("NULIFY ANIM MARKER %s", tostring(self.states.anim_marker))
 		self.states.anim_marker = nil
 
-		self.prop_section = nil
-		self.prop_id = nil
 		self.states.current_state 	= new_state
 		self.states.target_state	= new_state
 		self.states.seq_id			= 1
@@ -223,13 +185,18 @@ function animation:set_state(new_state, fast_set)
 		self.states.next_rnd = time_global()
 		return
 	end
-
-
+	
+	--[[
+	if (self.npc:animation_count() == 0) then 
+		self.states.anim_marker = nil
+	end
+	--]]
+	
 	self.states.target_state = new_state
 	self.states.next_rnd = time_global()
 end
 
--- Р’С‹Р±РѕСЂ Р°РЅРёРјР°С†РёРё.
+-- Выбор анимации.
 function animation:select_anim()
 	local states = self.states
 	--printf("[%s] [%s] select anim [%s], current_state [%s]", self.npc:name(), self.name, tostring(states.target_state), tostring(states.current_state))
@@ -239,14 +206,15 @@ function animation:select_anim()
 
 
 	if states.target_state ~= states.current_state then
-	-- РћРґРёРЅ РёР· РІРѕР·РјРѕР¶РЅС‹С… РІР°СЂРёР°РЅС‚РѕРІ РІС‹Р±РѕСЂР° Р°РЅРёРјР°С€РєРё:
-	-- 1. РќСѓР¶РЅРѕ РѕС‚С‹РіСЂР°С‚СЊ РІС‹С…РѕРґ РёР· Р°РЅРёРјР°С†РёРё.
+	-- Один из возможных вариантов выбора анимашки:
+	-- 1. Нужно отыграть выход из анимации.
 		if states.target_state == nil then
-			--printf("		select out")
-
 			local state = self.anim_path.animations[states.current_state]
+			if not (state) then
+				return
+			end
 
-			-- Р•СЃР»Рё РЅРµС‚ OUT Р°РЅРёРјР°С†РёРё
+			-- Если нет OUT анимации
 			if state.out == nil then
 				states.anim_marker = MARKER_OUT
 				self:animation_callback(true)
@@ -263,7 +231,8 @@ function animation:select_anim()
 			end
 
 			local next_anim = anim_for_slot[states.seq_id]
-			-- Р•СЃР»Рё СЃР»РµРґСѓСЋС‰Р°СЏ Р°РЅРёРјР°С†РёСЏ - СЃРїРµС† РґРµР№СЃС‚РІРёРµ
+
+			-- Если следующая анимация - спец действие
 			if type(next_anim) == "table" then
 				self:process_special_action(next_anim)
 				self:animation_callback()
@@ -272,13 +241,18 @@ function animation:select_anim()
 			return next_anim, state
 		end
 
-		-- 2. РќСѓР¶РЅРѕ РѕС‚С‹РіСЂР°С‚СЊ РІС…РѕРґ РІ Р°РЅРёРјР°С†РёСЋ
+		-- 2. Нужно отыграть вход в анимацию
 		if states.current_state == nil then
 			--printf("		select into, seq_id [%s], target [%s]", tostring(states.seq_id), tostring(states.target_state))
 
 			local state = self.anim_path.animations[states.target_state]
 
-			-- Р•СЃР»Рё РЅРµС‚ INTO Р°РЅРёРјР°С†РёРё
+			if not (state) then
+				printf("state_mgr_animation: Critical Error: No animation state for %s",states.target_state)
+				return
+			end
+
+			-- Если нет INTO анимации
 			if state.into == nil then
 				states.anim_marker = MARKER_IN
 				self:animation_callback(true)
@@ -294,19 +268,8 @@ function animation:select_anim()
 				self:animation_callback(true)
 				return nil
 			end
-			if states.seq_id == 1 then
-				-- Explicit actions and cached camp roles can outlive inventory items.
-				for _, step in ipairs(anim_for_slot) do
-					if type(step) == "table" and required_props[step.a] then
-						if not xr_animpoint_predicates.get_prop(self.npc, step.a) then
-							self.prop_section = step.a
-						end
-						break
-					end
-				end
-			end
 			local next_anim = anim_for_slot[states.seq_id]
-			-- Р•СЃР»Рё СЃР»РµРґСѓСЋС‰Р°СЏ Р°РЅРёРјР°С†РёСЏ - СЃРїРµС† РґРµР№СЃС‚РІРёРµ
+			-- Если следующая анимация - спец действие
 			if type(next_anim) == "table" then
 				self:process_special_action(next_anim)
 				self:animation_callback()
@@ -316,27 +279,27 @@ function animation:select_anim()
 		end
 	end
 
-	-- 3. РќСѓР¶РЅРѕ РѕС‚С‹РіСЂР°С‚СЊ Р°Р№РґР» Р°РЅРёРјР°С†РёРё РёР»Рё СЂР°РЅРґРѕРј
+	-- 3. Нужно отыграть айдл анимации или рандом
 	if states.target_state == states.current_state and states.current_state ~= nil then
 		--printf("		select rnd")
 		local wpn_slot = self:weapon_slot()
 		local state = self.anim_path.animations[self.states.current_state]
-		local anim
+		local anm
 		if state.rnd ~= nil then
-			anim = self:select_rnd(state, wpn_slot, time_global() >= states.next_rnd)
+			anm = self:select_rnd(state, wpn_slot, time_global() >= states.next_rnd)
 		end
 
-		-- Р•СЃР»Рё РЅРµ РІС‹Р±СЂР°Р»Рё СЂР°РЅРґРѕРјРЅСѓСЋ, С‚Рѕ РёРіСЂР°РµРј Р°Р№РґР»
-		if anim == nil and state.idle ~= nil then
-			anim = self:anim_for_slot(wpn_slot, state.idle)
+		-- Если не выбрали рандомную, то играем айдл
+		if anm == nil and state.idle ~= nil then
+			anm = self:anim_for_slot(wpn_slot, state.idle)
 		end
-		if anim ~= nil then
+		if anm ~= nil then
 			states.anim_marker = MARKER_IDLE
 		end
-		return anim, state
+		return anm, state
 	end
 end
---' Р’РѕР·РІСЂР°С‰Р°РµС‚ С‚РµРєСѓС‰РёР№ РѕСЂСѓР¶РµР№РЅС‹Р№ СЃР»РѕС‚
+--' Возвращает текущий оружейный слот
 function animation:weapon_slot()
 	local weapon = self.npc:active_item()
 	if weapon == nil or self.npc:weapon_strapped() == true then
@@ -344,7 +307,7 @@ function animation:weapon_slot()
 	end
 	return weapon:animation_slot()
 end
---' Р’РѕР·РІСЂР°С‰Р°РµС‚ Р°РЅРёРјР°С†РёСЋ РїРѕРґ РїРµСЂРµРґР°РЅРЅС‹Р№ РѕСЂСѓР¶РµР№РЅС‹Р№ СЃР»РѕС‚
+--' Возвращает анимацию под переданный оружейный слот
 function animation:anim_for_slot(slot, t)
 --	printf("ANIM [%s] for slot [%s]", self.name, tostring(slot))
 --	print_table(t)
@@ -356,11 +319,11 @@ function animation:anim_for_slot(slot, t)
 
 	if t[0] == nil then
 --		print_table(t)
---		abort("cant find animation for slot %s", tonumber(slot))
+--		printf("cant find animation for slot %s", tonumber(slot))
 	end
 	return t[slot]
 end
--- Р’С‹Р±РѕСЂРєР° СЂР°РЅРґРѕРјРЅРѕР№ Р°РЅРёРјР°С†РёРё
+-- Выборка рандомной анимации
 function animation:select_rnd(anim_state, wpn_slot, must_play)
 	if not must_play and math.random(100) > self.anim_path.animations[self.states.current_state].prop.rnd then
 		return nil
@@ -390,61 +353,63 @@ function animation:select_rnd(anim_state, wpn_slot, must_play)
 end
 
 
--- Р”РѕР±Р°РІР»РµРЅРёРµ Р°РЅРёРјР°С†РёРё, СѓСЃС‚Р°РЅРѕРІРєР° РєРѕР»Р»Р±РµРєР°
-function animation:add_anim(anim, state)
+-- Добавление анимации, установка коллбека
+function animation:add_anim(anm, state)
+	local npc = self.npc
+	if (self.mgr.animation_position and self.mgr.animation_direction and not self.mgr.animation_direction_applied) then
+		self.mgr.animation_direction_applied = true
+		local dir = self.mgr.animation_direction
+		local rot_y = -math.deg(math.atan2(dir.x, dir.z))
+		npc:add_animation(anm, true, self.mgr.animation_position, vector():set(0,rot_y,0), true)
+	elseif (state.prop == nil or state.prop.moving ~= true) then
+		npc:add_animation(anm, true, false)
+	else
+		npc:add_animation(anm, true, true)
+	end
+--[[	
 	local npc = self.npc
 	local animation_props = state.prop
-	--printf("[%s][%s] add_anim[%s] time[%s] no_rootmove[%s] %s", self.npc:name(), self.name, tostring(anim), time_global(), tostring(animation_props == nil or animation_props.moving ~= true), device():time_global())
-
-	if not (npc:weapon_unstrapped() or npc:weapon_strapped()) then
-		printf("Illegal call of add animation. Weapon is strapping now!!! %s", npc:name())
-	end
-	
+	--printf("[%s][%s] add_anim[%s] time[%s] no_rootmove[%s] %s", self.npc:name(), self.name, tostring(anm), time_global(), tostring(animation_props == nil or animation_props.moving ~= true), device():time_global())
 
 	if animation_props == nil or animation_props.moving ~= true then
-		npc:add_animation(anim, true, false)
+		npc:add_animation(anm, true, false)
 		return
 	end
 
-	-- Р•СЃР»Рё РїРѕР·РёС†РёР№/РЅР°РїСЂР°РІР»РµРЅРёРµ Р°РЅРёРјР°С†РёРё РЅРµ Р·Р°РґР°РЅС‹ РёР»Рё РѕРЅРё СѓР¶Рµ РїСЂРёРјРµРЅРёР»РёСЃСЊ
-	local entering_seat = self.name == "state_mgr_animstate_list" and self.states.anim_marker == MARKER_IN
-		and self.states.seq_id == 1 and seated_states[self.states.target_state]
-	if self.mgr.animation_position == nil or (self.mgr.pos_direction_applied and not entering_seat) then
-		-- РђРЅРёРјР°С†РёСЏ СЃ РїРµСЂРµРґРІРёР¶РµРЅРёРµРј.
+	-- Anee iiceoee/iai?aaeaiea aieiaoee ia caaaiu eee iie o?a i?eiaieeenu
+	if self.mgr.animation_position == nil or self.mgr.pos_direction_applied == true then
+		-- Aieiaoey n ia?aaae?aieai.
 		--npc:set_sight(CSightParams.eSightTypeAnimationDirection, false,false)
 --		printf("%s no pos", npc:name())
-		npc:add_animation(anim, true, true)
+		npc:add_animation(anm, true, true)
 	else
-		if self.mgr.animation_direction == nil then
-			abort("Animation direction missing")
-		end
-
-		-- РЎСЋРґР° РїРµСЂРµРґР°РµС‚СЃСЏ РґРёСЂРµРєС€РЅ (РµРґРёРЅРёС‡РЅС‹Р№ РІРµРєС‚РѕСЂ. РЅСѓР¶РЅРѕ РµРіРѕ РїРµСЂРµРІРµСЃС‚Рё РІ РІРµРєС‚РѕСЂ СЂРѕС‚РµР№С€РЅРѕРІ РїРѕ РєРѕСЃС‚СЏРј)
+		-- N?aa ia?aaaaony ae?aeoi (aaeie?iue aaeoi?. io?ii aai ia?aaanoe a aaeoi? ?ioaeoiia ii einoyi)
 		local rot_y = -math.deg(math.atan2(self.mgr.animation_direction.x, self.mgr.animation_direction.z))
-		
+
 		--local rot_y2 = math.deg(math.acos( (v1.x*v2.x + v1.y*v2.y)/math.sqrt((v1.x*v1.x + v1.y*v1.y)*(v2.x*v2.x + v2.y*v2.y))  ))
-		
+
 		--printf("%s UGOL %s", npc:name(), rot_y)
-		-- РќРёР¶РµСЃР»РµРґСѓСЋС‰Р°СЏ СЃС‚СЂРѕРєР° - СЌС‚Рѕ РєРѕРіРґР° РЅСѓР¶РЅРѕ РѕС‚С‹РіСЂР°С‚СЊ Р°РЅРёРјР°С†РёСЋ РІ РіР»РѕР±Р°Р»СЊРЅС‹С… РєРѕРѕСЂРґРёРЅР°С‚Р°С….
-		npc:add_animation			(anim, true, self.mgr.animation_position, vector():set(0, rot_y, 0), false)
+		-- Ie?aneaao?uay no?iea - yoi eiaaa io?ii ioua?aou aieiaoe? a aeiaaeuiuo eii?aeiaoao.
+		npc:add_animation			(anm, true, self.mgr.animation_position, vector():set(0, rot_y, 0), false)
 
 		self.mgr.pos_direction_applied = true
-		self.mgr.body_placed_position = vector():set(self.mgr.animation_position)
 	end
+--]]
 end
 
--- Р’С‹Р·РѕРІ РєРѕР»Р»Р±РµРєР°, РѕР±С‹С‡РЅРѕ РІ СЌС‚РѕС‚ РјРѕРјРµРЅС‚ РЅСѓР¶РµРЅ РІС‹Р±РѕСЂ РЅРѕРІРѕР№ Р°РЅРёРјР°С†РёРё.
+-- Вызов коллбека, обычно в этот момент нужен выбор новой анимации.
 function animation:animation_callback(skip_multianim_check)
 	--printf("[%s][%s] ANIM CALLBACK time[%s] count[%s]", self.npc:name(), self.name, time_global(), self.npc:animation_count())
-	if(self.npc:animation_count()~=0) then
+	if(self.npc:animation_count() > 0) then
 		return
 	end
+
 	local states = self.states
 
-	-- 1. РћС‚С‹РіСЂР°Р»Рё INTO Р°РЅРёРјР°С†РёСЋ
+	-- 1. Отыграли INTO анимацию
 	if states.anim_marker == MARKER_IN then
 		states.anim_marker = nil
-		-- Р•СЃР»Рё INTO Р°РЅРёРјР°С†РёР№ РЅРµСЃРєРѕР»СЊРєРѕ
+		-- Если INTO анимаций несколько
 		if skip_multianim_check ~= true then
 			local into_table = {}
 			local target_anims = self.anim_path.animations[states.target_state]
@@ -466,7 +431,7 @@ function animation:animation_callback(skip_multianim_check)
 	end
 
 
-	-- 2. РћС‚С‹РіСЂР°Р»Рё RND РёР»Рё IDLE
+	-- 2. Отыграли RND или IDLE
 	if states.anim_marker == MARKER_IDLE then
 		states.anim_marker = nil
 		local props = self.anim_path.animations[states.current_state].prop
@@ -481,12 +446,11 @@ function animation:animation_callback(skip_multianim_check)
 		return
 	end
 
-
-	-- 3. РћС‚С‹РіСЂР°Р»Рё OUT Р°РЅРёРјР°С†РёСЋ
+	-- 3. Отыграли OUT анимацию
 	if states.anim_marker == MARKER_OUT then
 		states.anim_marker = nil
 		if skip_multianim_check ~= true then
-			-- Р•СЃР»Рё OUT Р°РЅРёРјР°С†РёР№ РЅРµСЃРєРѕР»СЊРєРѕ
+			-- Если OUT анимаций несколько
 						local out_table = {}
 			if(self.anim_path.animations[states.current_state].out) then
 				out_table = self:anim_for_slot(self:weapon_slot(), self.anim_path.animations[states.current_state].out)
@@ -500,11 +464,9 @@ function animation:animation_callback(skip_multianim_check)
 		end
 
 		states.seq_id = 1
-		self.prop_section = nil
-		self.prop_id = nil
 		states.current_state = nil
 
-		-- РџРµСЂРµРґР°С‚СЊ СѓРїСЂР°РІР»РµРЅРёРµ Р°РЅРёРјСЃС‚РµР№С‚Сѓ.
+		-- Передать управление анимстейту.
 		if self.name == "state_mgr_animation_list" then
 			if self.mgr.animstate ~= nil and self.mgr.animstate.set_control ~= nil then
 				self.mgr.animstate:set_control()
@@ -513,50 +475,68 @@ function animation:animation_callback(skip_multianim_check)
 		end
 	end
 end
--- РћР±СЂР°Р±РѕС‚РєР° СЃРїРµС†РґРµР№СЃС‚РІРёР№
+
+--[[
+local removable = {
+	["guitar_a"] = true,
+	["harmonica_a"] = true,
+	["wpn_binoc"] = true,
+	["medkit_script"] = true,
+	["hand_radio"] = true,
+	["anim_knife"] = true,
+	["anim_binoc"] = true,
+	["hand_radio_r"] = true
+}
+--]]
+
+-- Auto-attach newly created item for special animation
+-- requires axr_main function CreateTimeEvent
+local function delayed_attach(id)
+	local itm = id and level.object_by_id(id)
+	if (itm) then
+		itm:enable_attachable_item(true)
+		return true
+	end
+	return false
+end
+
+-- Обработка спецдействий
 function animation:process_special_action(action_table)
 	--printf("[%s] process_special_action", self.npc:name())
-	-- РџСЂРѕРёР·РІРѕРґРёРј РґРµР№СЃС‚РІРёСЏ РЅР°С…РѕРґСЏС‰РёРµСЃСЏ РЅР° 1 РїРѕР·РёС†РёРё
-	-- РђС‚С‚Р°С‡ РїСЂРµРґРјРµС‚Р°
+	-- Производим действия находящиеся на 1 позиции
+	-- Аттач предмета
 	if action_table.a ~= nil then
-		printf("item [%s] attach", utils.to_str(action_table.a))
-		local obj
-		if required_props[action_table.a] then
-			obj = xr_animpoint_predicates.get_prop(self.npc, action_table.a)
-			self.prop_section = action_table.a
-			self.prop_id = obj and obj:id()
+		local itm = self.npc:object(action_table.a)
+		if (itm) then
+			itm:enable_attachable_item(true)
 		else
-			obj = self.npc:object(action_table.a)
-		end
-		if obj then
-			obj:enable_attachable_item(true)
-		end
-	end
-	-- Р”РµС‚Р°С‡ РїСЂРµРґРјРµС‚Р°
-	if action_table.d ~= nil then
-		printf("item [%s] detach", utils.to_str(action_table.d))
-		local obj
-		if required_props[action_table.d] then
-			obj = self:get_prop()
-			-- Skip the rest of the gesture if there was nothing to put away.
-			if obj and obj:attachable_item_enabled() then
-				self.prop_section = nil
+			local se_itm = alife():create(action_table.a,vector(),0,0,self.npc:id())
+			if (se_itm) then
+				CreateTimeEvent(se_itm.id,"delayed_attach",0,delayed_attach,se_itm.id)
 			end
-			self.prop_id = nil
-		else
-			obj = self.npc:object(action_table.d)
-		end
-		if obj then
-			obj:enable_attachable_item(false)
 		end
 	end
-	-- РћС‚С‹РіСЂР°С‚СЊ Р·РІСѓРє
+	-- Детач предмета
+	if action_table.d ~= nil then
+		local itm = self.npc:object(action_table.d)
+		if itm then
+			itm:enable_attachable_item(false)
+			--if (removable[action_table.d]) then
+				local sim = alife()
+				local se_itm = sim:object(itm:id())
+				if (se_itm) then
+					sim:release(se_itm,true)
+				end
+			--end
+		end
+	end
+	-- Отыграть звук
 	if action_table.s ~= nil then
 		xr_sound.set_sound_play(self.npc:id(), action_table.s)
 	end
-	-- РќР°РЅРµСЃС‚Рё С…РёС‚ СЃРµР±Рµ
+	-- Нанести хит себе
 	if action_table.sh ~= nil then
-		-- РЅР°РЅРѕСЃРёРј С…РёС‚ СЃРµР±Рµ.
+		-- наносим хит себе.
 		local h = hit()
 		h.power = action_table.sh
 		h.direction = vector_rotate_y(self.npc:direction(), 90)
@@ -565,9 +545,8 @@ function animation:process_special_action(action_table)
 		h.type = hit.wound
 		self.npc:hit(h)
 	end
-	-- Р—Р°РїСѓСЃРє Р»СЋР±РѕР№ С„СѓРЅРєС†РёРё
+	-- Запуск любой функции
 	if action_table.f ~= nil then
-		--printf("called function [%s]", tostring(action_table.f))
 		action_table.f(self.npc)
 	end
 end

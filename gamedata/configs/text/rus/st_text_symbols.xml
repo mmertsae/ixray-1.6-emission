@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+
+        <string id="st_input_symbols">
+<text>qwertyuiop[]asdfghjkl;'zxcvbnm,.QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM &lt; >/=+\йцукенгшщзфывапролдячсмитьЙЦУКЕНГШЩЗФЫВАПРОЛДЯЧСМИТЬ_-1234567890</text>
+	</string>
+
+        <string id="st_output_symbols">
+<!-- valid symbols only -->
+<text>йцукенгшщзхъфывапролджэячсмитьбюЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬ Б Ю«ёЁ»qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM_-1234567890.</text>
+	</string>
+
+</string_table>

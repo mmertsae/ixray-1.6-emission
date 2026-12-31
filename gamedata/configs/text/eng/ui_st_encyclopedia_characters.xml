@@ -1,0 +1,724 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	
+	<string id="encyclopedia_characters">
+        <text>Biographies</text>
+    </string>
+
+    <string id="encyclopedia_characters_ashot">
+        <text>Ashot</text>
+    </string>
+    <string id="encyclopedia_characters_ashot_text">
+        <text>
+            %c[0,153,255,255]Ashot%c[0,140,140,140] - a cheerful and optimistic Freedom trader at Yanov station.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nYou can always buy, as he claims, "fresh" ammo from him. True, it costs a little more than from other traders.\n
+            \nTogether with his buddy Yar, they often play pranks on unsuspecting stalkers.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Freedom\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Excellent
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_axel">
+        <text>Axel</text>
+    </string>
+    <string id="encyclopedia_characters_axel_text">
+        <text>
+            %c[0,153,255,255]Axel%c[0,140,140,140] - the medic on the Skadovsk (Zaton).\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nAxel isn't the most talkative stalker. Rumor has it he came to the Zone to hide from the law.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Experienced\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Neutral
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_barkeep">
+        <text>Barkeep</text>
+    </string>
+    <string id="encyclopedia_characters_barkeep_text">
+        <text>
+            %c[0,153,255,255]Barkeep%c[0,140,140,140] - the owner of the 100 Rads Bar at the Rostok factory.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nDue to Rostok's location in the center of the busiest parts of the Zone, he is a very important trader. He is literally a lifeline for stalkers returning from raids or just preparing for a trek.\n
+            \nBesides managing the bar, he rents out rooms, supplies stalkers with equipment and work, and pays out rewards.\n
+            \nHe is respected by many stalkers because he was one of the initiators of opening the path to the center of the Zone.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Legend\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Excellent\n
+            \n%c[0,0,255,30]Additional Information:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]There is information that he used to be a stalker, but after a severe injury, he retrained as a trader.
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_beard">
+        <text>Beard</text>
+    </string>
+    <string id="encyclopedia_characters_beard_text">
+        <text>
+            %c[0,153,255,255]Beard%c[0,140,140,140] - an artifact buyer and barkeep on the Skadovsk.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nHe is likely the leader of the local free stalkers in Zaton. He is one of the main figures near the center of the Zone.\n
+            \nHe offers various jobs to stalkers, although he is mainly interested in artifacts. He is always ready to lend a helping hand.\n
+            \nHis bar is one of the busiest places in the Zone and has almost equaled the 100 Rads Bar in popularity.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Great
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_arni">
+        <text>Arnie</text>
+    </string>
+    <string id="encyclopedia_characters_arni_text">
+        <text>
+            %c[0,153,255,255]Arnie%c[0,140,140,140] - a stalker in charge of the Arena, an entertainment venue in the Bar.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nHe has a good relationship with Barkeep, running a profitable business by organizing fights and taking bets.\n
+            \nHis main audience and assistants in recruiting participants are the Duty faction.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Professional\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Neutral
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_cardan">
+        <text>Cardan</text>
+    </string>
+    <string id="encyclopedia_characters_cardan_text">
+        <text>
+            %c[0,153,255,255]Cardan%c[0,140,140,140] - an experienced technician and a lover of a good drink.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nHe came to the Zone with two friends, Joker and Barge, who left him after a quarrel during a drinking bout.\n
+            \nCardan then founded his own weapon and equipment repair workshop on the ship.\n
+            \nIn his time, Cardan worked at the Jupiter plant, developing the so-called "Item 62". However, due to a lack of funding, the project was closed in 2004.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Excellent
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_forester">
+        <text>Forester</text>
+    </string>
+    <string id="encyclopedia_characters_forester_text">
+        <text>
+            %c[0,153,255,255]Forester%c[0,140,140,140] - an old woodsman. He is the only surviving local resident who refused to evacuate during the first CNPP accident in 1986.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nHe has the ability to sense anomalies without electronic devices. He lives in an abandoned mine building on the outskirts of the Red Forest.\n
+            \nForester grew up in one of the villages around Limansk. Sometimes he saw the residents of this city. He became a forester of the "Limansk Reserve", protecting the forest from poachers. After the Chernobyl disaster, they wanted to evacuate Forester, but he refused out of attachment to his native places. After the second explosion at the plant, he discovered his ability to sense and bypass anomalies. On his own, with the help of the "Compass" artifact he found, he managed to get out of a spatial bubble.\n
+            \nHe is also a technician who repairs and upgrades equipment.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Legend\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Excellent
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_cold">
+        <text>Cold</text>
+    </string>
+    <string id="encyclopedia_characters_cold_text">
+        <text>
+            %c[0,153,255,255]Cold%c[0,140,140,140] rebuilt and led the Clear Sky faction after it was nearly destroyed.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nA former barkeep, Cold took over the Clear Sky faction after most of the clan's key figures either died or went missing.\n
+            \nHe is known among his comrades as a cheerful and good-natured man, as well as a lover of vulgar jokes. He came to the Zone because he couldn't find his place in the outside world.\n
+            \nThere is no doubt that he made the right decision in rebuilding his faction, which now holds an important place in the Zone.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Clear Sky\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Master\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Excellent
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_noi">
+        <text>Noah</text>
+    </string>
+    <string id="encyclopedia_characters_noi_text">
+        <text>
+            %c[0,153,255,255]Noah%c[0,140,140,140] - a hermit from an old barge.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nA free stalker living in Zaton on an old barge he calls "The Ark". Noah hates mutants and from time to time clears out the caves on the southern plateau.\n
+            \nNoah greets uninvited guests with fire from his shotgun, as he always mistakes them for mutants. In addition, he suffers from partial memory loss.\n
+            \nNoah believes that in the near future, a massive wave of mutants will sweep in, driving all stalkers out of the Zone, followed by a powerful emission that can only be survived in "The Ark".\n
+            \nNoah has a tamed pseudodog named Lassie.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Professional\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Neutral
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_dushman">
+        <text>Dushman</text>
+    </string>
+    <string id="encyclopedia_characters_dushman_text">
+        <text>
+            %c[0,153,255,255]Dushman%c[0,140,140,140] - the leader of the Mercenary faction in the Dead City.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nWell-armed and very dangerous. He wears a unique custom-made bodysuit. Judging by his appearance, he has a great deal of experience.\n
+            \nIf rumors are to be believed, Dushman has a nasty, vile temper and keeps his subordinates on a tight leash. He simultaneously acts as the faction's trader.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Mercenaries\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Bad
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_hog">
+        <text>Hog</text>
+    </string>
+    <string id="encyclopedia_characters_hog_text">
+        <text>
+            %c[0,153,255,255]Hog%c[0,140,140,140] - an experienced technician for the Mercenary group in the Dead City.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nFormer commander of the Mercenary squad at the Army Warehouses. Like most mercenaries, he has extensive combat experience.\n
+            \nHe retrained as a technician for unknown reasons, but he handles this craft very well.\n
+            \nHe previously completed various contracts. Once, he even took a contract against Monolith fighters.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Mercenaries\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Veteran\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Neutral
+        </text>
+    </string>
+	
+	<string id="encyclopedia_characters_doctor">
+        <text>Doctor</text>
+    </string>
+    <string id="encyclopedia_characters_doctor_text">
+        <text>
+            %c[0,153,255,255]Doctor%c[0,140,140,140] is one of the few surviving members of Strelok's group.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nAccording to a popular legend, Doctor was one of the first stalkers to reach the Wish Granter, and wished to heal any living creature in the Zone.\n
+            \nHis wish was granted, and he received the gift of healing, but lost the ability to see the difference between humans and mutants.\n
+            \nDoctor himself denies this legend, saying that no one who has reached the Wish Granter has ever returned alive.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Legend\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Excellent\n
+            \n%c[0,0,255,30]Additional Information:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Lives far away from people in the Swamps. Therefore, he is often called the Swamp Doctor.
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_fanatic">
+        <text>Fanatic</text>
+    </string>
+    <string id="encyclopedia_characters_fanatic_text">
+        <text>
+            %c[0,153,255,255]Fanatic%c[0,140,140,140] got his nickname for his devotion to the unspoken stalker code of honor and his uncompromising fight against bandits.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nDuring Wolf's journey to the Army Warehouses, he took responsibility for training and protecting the rookies at the Cordon.\n
+            \nHe resolutely and mercilessly eliminates any threats that arise for the rookie village - be it bandits or mutants. He commands well-deserved authority.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Brilliant
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_gonta">
+        <text>Gonta</text>
+    </string>
+    <string id="encyclopedia_characters_gonta_text">
+        <text>
+            %c[0,153,255,255]Gonta%c[0,140,140,140] - a professional hunter.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nGonta's squad, which included Garmata, Crab, and Danila, arrived at Zaton on Trapper's orders to kill a dangerous chimera.\n
+            \nBut Danila did not return from a raid into a bloodsucker lair.\n
+            \nThen the group hired the stalker Magpie. Magpie promised to help Gonta with the hunt. But the hunt failed: Magpie betrayed the hunters and fled, while Crab was injured.\n
+            \nWith the help of a mysterious stalker, they killed the chimera, uncovered Danila's fate, and exacted justice on the traitor Magpie.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Veteran\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Good
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_hawaiian">
+        <text>Hawaiian</text>
+    </string>
+    <string id="encyclopedia_characters_hawaiian_text">
+        <text>
+            %c[0,153,255,255]Hawaiian%c[0,140,140,140] - a trader and barkeep at Yanov station.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nHawaiian is a cheerful, positive person who shows loyalty to Freedom.\n
+            \nUpon seeing a stalker, he usually yells: "Aloha!" ("Hello!" in Hawaiian), which is apparently how he got his nickname.\n
+            \nInterestingly, he is both a barkeep and a trader at the same time.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Great
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_kostoprav">
+        <text>Bonesetter</text>
+    </string>
+    <string id="encyclopedia_characters_kostoprav_text">
+        <text>
+            %c[0,153,255,255]Bonesetter%c[0,140,140,140] - the medic at Yanov station.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nAn experienced medic providing his services to stalkers in the Yanov station building.\n
+            \nA cheerful person with an easy-going nature.\n
+            \nHis room is located in Freedom territory, but, unlike Nitro, Bonesetter gives no hints regarding his personal sympathies.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Experienced\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Good
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_zveroboi">
+        <text>Trapper</text>
+    </string>
+    <string id="encyclopedia_characters_zveroboi_text">
+        <text>
+            %c[0,153,255,255]Trapper%c[0,140,140,140] - a mutant hunter.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nA professional hunter from Yanov station.\n
+            \nHe came to the Zone with the stalker Fox. Fox was killed by a chimera, after which Trapper stopped going out on hunts. Trapper knows Gonta, for whom he is the highest authority.\n
+            \nHe lives in the basement of the Yanov railway station.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Great
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_azot">
+        <text>Nitro</text>
+    </string>
+    <string id="encyclopedia_characters_azot_text">
+        <text>
+            %c[0,153,255,255]Nitro%c[0,140,140,140] - works as a technician at Yanov station.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nA talented loner technician from Yanov station, one of the founders of the technical services workshop and one of the best technicians in the Zone. He supports the Duty faction.\n
+            \nNitro has an acquaintance named Senka, whom the technician sends on minor errands.\n
+            \nHe is passionate about radio engineering.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Great
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_ozerskiy">
+        <text>Professor Ozersky</text>
+    </string>
+    <string id="encyclopedia_characters_ozerskiy_text">
+        <text>
+            %c[0,153,255,255]Professor Ozersky%c[0,140,140,140] - a scientist from the mobile laboratory in the vicinity of the Jupiter plant.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nTogether with Professor Hermann, he studies the flora and fauna of the Zone.\n
+            \nUnlike his colleague Hermann, he is much friendlier to some stalkers.\n
+            \nHe is optimistic and believes in the triumph of science.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Ecologists\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Experienced\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Good
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_german">
+        <text>Professor Hermann</text>
+    </string>
+    <string id="encyclopedia_characters_german_text">
+        <text>
+            %c[0,153,255,255]Professor Hermann%c[0,140,140,140] - a scientist from the mobile laboratory in the vicinity of the Jupiter plant.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nHe is the direct supervisor of Ozersky and all the inhabitants of the scientists' bunker.\n
+            \nHe initially worked in Sakharov's laboratory. Later, Hermann and Professor Ozersky were sent to the Jupiter area during an expedition to study the local flora and fauna of the Zone.\n
+            \nHe is in charge of the technical and scientific inventory of the expedition.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Ecologists\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Experienced\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Good
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_garin">
+        <text>Tukarev</text>
+    </string>
+    <string id="encyclopedia_characters_garin_text">
+        <text>
+            %c[0,153,255,255]Tukarev%c[0,140,140,140] - a technician from the mobile laboratory in the vicinity of the Jupiter plant.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nA scientist-technician who arrived in the Zone to replace Novikov, a technician who worked on contract in this bunker for a short time.\n
+            \nAppears to be an experienced technician specializing exclusively in upgrading suits and helmets.\n
+            \nNot particularly talkative, but knows his trade.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Ecologists\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Experienced\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Good
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_ivan_trodnik">
+        <text>Ivan Trodnik</text>
+    </string>
+    <string id="encyclopedia_characters_ivan_trodnik_text">
+        <text>
+            %c[0,153,255,255]Ivan Trodnik%c[0,140,140,140] - a former guide, now a Clear Sky medic.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nPreviously leading the guides of his faction on raids through the unexplored Swamps, Ivan now spends his days patching up the wounded.\n
+            \nHe was forced to take up this work out of necessity, as he turned out to be the most experienced Clear Sky medic left after the catastrophe that befell the clan.\n
+            \nHe now indulges in memories of the old days, of the only joy in his life - exploration, and blames the mercenary Scar for all his troubles.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Clear Sky\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Veteran\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Great
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_librarian">
+        <text>Librarian</text>
+    </string>
+    <string id="encyclopedia_characters_librarian_text">
+        <text>
+            %c[0,153,255,255]Librarian%c[0,140,140,140], despite what his name implies - is the Clear Sky faction's barkeep.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nAfter an emission cut off the Swamps from the rest of the Zone, Librarian found himself trapped with no way out.\n
+            \nFacing possible death at the hands of bandits or something worse, he headed south and joined Clear Sky, where he later replaced Cold as the barkeep.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Clear Sky\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Veteran\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Great
+        </text>
+    </string>
+	
+	<string id="encyclopedia_characters_lieutenant_kirilov">
+        <text>Lieutenant Kirilov</text>
+    </string>
+    <string id="encyclopedia_characters_lieutenant_kirilov_text">
+        <text>
+            %c[0,153,255,255]Lieutenant Kirilov%c[0,140,140,140] - mechanic, radio operator, and armorer at the military base.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nYou can repair any weapons or equipment with him.\n
+            \nOne of the military survivors after the failure of Operation Fairway.\n
+            \nHe was recommended for the position of military base technician at the Agroprom Research Institute by his former commander, Colonel Kovalsky.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Military\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Veteran\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Good
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_limpid">
+        <text>Limpid</text>
+    </string>
+    <string id="encyclopedia_characters_limpid_text">
+        <text>
+            %c[0,153,255,255]Limpid%c[0,140,140,140] - a broad-profile specialist.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nBefore coming to the Zone, he worked at a factory. Judging by how well he understands technology, it is highly likely that Limpid was a mechanical engineer in the past.\n
+            \nHowever, after he was fired from his job due to a drunken brawl, he started drinking and soon lost both his wife and his home.\n
+            \nHe was homeless for a long time, and with the appearance of the Zone, he came to its territory in search of a better life. There, he soon joined the bandits at the Garbage and became the mechanic at their base.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Bandits\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Professional\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Good
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_loki">
+        <text>Loki</text>
+    </string>
+    <string id="encyclopedia_characters_loki_text">
+        <text>
+            %c[0,153,255,255]Loki%c[0,140,140,140] - commander of the Freedom squad at Yanov station.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nTogether with his squad, he managed to break through the Brain Scorcher to the center of the Zone.\n
+            \nUnlike other leaders of the faction, he takes a less zealous approach to ideology, once even agreeing to a ceasefire with Duty.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Freedom\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Master\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Brilliant
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_major_kuznetsov">
+        <text>Major Kuznetsov</text>
+    </string>
+    <string id="encyclopedia_characters_major_kuznetsov_text">
+        <text>
+            %c[0,153,255,255]Major Kuznetsov%c[0,140,140,140] - a cruel officer and a bribe-taker.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nAfter arriving in the Zone, where he was assigned for misconduct, Kuznetsov rose from a humble checkpoint commander at the Cordon to the commander of a large military base.\n
+            \nDespite his relatively low rank, he has many very influential friends among the high military command.\n
+            \nGiven his connections and influence, he effectively heads the military contingent inside the Perimeter.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Military\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Master\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Neutral
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_nimble">
+        <text>Nimble</text>
+    </string>
+    <string id="encyclopedia_characters_nimble_text">
+        <text>
+            %c[0,153,255,255]Nimble%c[0,140,140,140] - an enterprising dealer selling rare weapons and equipment.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nStarting his stalker career as a member of Clear Sky, and then as a courier for Sidorovich, he acquired important contacts that allowed him to build his own business.\n
+            \nUnlike other traders, he specializes in selling rare equipment that is very difficult to obtain, and does not know in advance what kind of goods will fall into his hands next.\n
+            \nHe originally traded on the Skadovsk, but after the revival of the Monolith faction, he moved to the Bar, in a back room.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Legend\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Excellent\n
+            \n%c[0,0,255,30]Additional Information:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]The supplier of his goods is still unknown.
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_novikov">
+        <text>Novikov</text>
+    </string>
+    <string id="encyclopedia_characters_novikov_text">
+        <text>
+            %c[0,153,255,255]Novikov%c[0,140,140,140] - a mechanic. Also known as Grey - one of the Clear Sky veterans.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nA member of the faction since its earliest days, Novikov is described by his comrades as a true master of his craft. Cold claims that he can make weapons and ammunition out of thin air.\n
+            \nAfter the collapse of the faction, he worked on a contract basis in the mobile scientific laboratory in Jupiter for a short time. Later, after receiving news of the revival of Clear Sky, he headed back to the Swamps.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Clear Sky\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Veteran\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Brilliant
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_olivius">
+        <text>Olivius</text>
+    </string>
+    <string id="encyclopedia_characters_olivius_text">
+        <text>
+            %c[0,153,255,255]Olivius%c[0,140,140,140] - a fence and information broker in the Dark Valley.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nEven before coming to the Zone, he was engaged in buying and selling stolen goods, for which he received a prison sentence after getting caught on a major deal. Upon his release and making new connections in the criminal world, Olivius started making money selling weapons, and when the Zone formed, he immediately went there. The experienced trader settled in with the bandits. Taking advantage of the chaos after the murder of Borov, the former bandit leader, he quickly consolidated his influence in the Dark Valley.\n
+            \nAnd although the bandits do not currently have a single leader, it is Olivius who steers many of the "boys'" affairs. There are few shady deals and schemes that Olivius hasn't gotten his hands into.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Bandits\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Veteran\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Great
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_owl">
+        <text>Owl</text>
+    </string>
+    <string id="encyclopedia_characters_owl_text">
+        <text>
+            %c[0,153,255,255]Owl%c[0,140,140,140] - a trader on the Skadovsk.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nAn unwelcoming and rude man. Among all the inhabitants of the ship, he stands out for his nasty character and grumpy disposition.\n
+            \nHe has a rich assortment of weapons and ammunition, and also highly values information.\n
+            \nHe has a good relationship with Sultan and a strained one with Beard. It's possible he used to be a bandit himself (as his trench coat suggests).\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Bad
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_professor_kruglov">
+        <text>Professor Kruglov</text>
+    </string>
+    <string id="encyclopedia_characters_professor_kruglov_text">
+        <text>
+            %c[0,153,255,255]Kruglov%c[0,140,140,140] - a Doctor of Biological Sciences, professor.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nHe was studying pathogenic mutations in animals, so an expedition to the Zone was only a matter of time.\n
+            \nAfter arriving at the bunker in Yantar, he worked with Sakharov for several years and made several major scientific discoveries.\n
+            \nRecently, he set up his own research laboratory in the scientific camp at Yantar.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Ecologists\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Experienced\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Bad\n
+            \n%c[0,0,255,30]Additional Information:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]One of the oldest researchers in the CEZ.
+            \n%c[0,200,0,255]• %c[0,140,140,140]He possesses a firm character and often personally leads expeditions into particularly dangerous areas.
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_professor_sakharov">
+        <text>Professor Sakharov</text>
+    </string>
+    <string id="encyclopedia_characters_professor_sakharov_text">
+        <text>
+            %c[0,153,255,255]Professor Sakharov%c[0,140,140,140] - one of the leading researchers of the Zone.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nAs the head of the mobile scientific laboratory at Lake Yantar, he has contributed to most of the major scientific discoveries made in the Zone.\n
+            \nIn general, Professor Sakharov is mercenary and, by and large, he is only interested in scientific discoveries, for the sake of which he won't hesitate to send men to certain death. More than one person has died while carrying out his tasks.\n
+            \nDue to the nature of his work, he has an almost limitless supply of contracts for finding artifacts and mutant parts, which makes him a very popular employer among reckless stalkers.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Ecologists\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Master\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Brilliant
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_sergeant_spooner">
+        <text>Sergeant Spooner</text>
+    </string>
+    <string id="encyclopedia_characters_sergeant_spooner_text">
+        <text>
+            %c[0,153,255,255]Sergeant Spooner%c[0,140,140,140] - an experienced soldier and a cunning trader.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nIn the past - Major Khaletskiy's driver. Even during his conscript service, he understood the value and power of information.\n
+            \nNaturally, upon transferring to contract service, he successfully applied his previously acquired skills to organize his own business.\n
+            \nThere is very little information about him, and least of all about his past.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Military\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Great
+        </text>
+    </string>
+	
+	<string id="encyclopedia_characters_sidorovich">
+        <text>Sidorovich</text>
+    </string>
+    <string id="encyclopedia_characters_sidorovich_text">
+        <text>
+            %c[0,153,255,255]Sidorovich%c[0,140,140,140] trades in his old bunker near the rookie village.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nHe has a reputation as a fairly honest businessman who gives newcomers a chance to survive. His extensive connections allow him to bring even luxury items into the Zone.\n
+            \nHowever, many consider him greedy and stingy. Those who try to compete with him on his own territory or simply have the misfortune of angering him often become targets for hitmen.\n
+            \nGood or bad, he continues to play an important role in both the Zone's economy and his faction's life, as he is an excellent source of work for those looking to get rich quick.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Legend\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Excellent
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_spore">
+        <text>Spore</text>
+    </string>
+    <string id="encyclopedia_characters_spore_text">
+        <text>
+            %c[0,153,255,255]Spore%c[0,140,140,140] - the Clear Sky trader and a friend of Nimble's.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nLike many stalkers before him, Spore came to the Zone in search of wealth and established decent supply channels for goods and information.\n
+            \nSoon he met Nimble, and both immediately realized the benefits of combining their efforts.\n
+            \nUsing Nimble's old contacts, Spore became a Clear Sky trader, allowing them to secure smuggling routes through the Swamps and quickly become prosperous dealers.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Clear Sky\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Master\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Brilliant
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_sultan">
+        <text>Sultan</text>
+    </string>
+    <string id="encyclopedia_characters_sultan_text">
+        <text>
+            %c[0,153,255,255]Sultan%c[0,140,140,140] - the former bandit boss on Zaton.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nHearing the title of an eastern ruler as a nickname, many in the Zone consider Sultan an influential person.\n
+            \nAccording to Sultan, his life has been full of trouble. After his best friend, Tolyan, died from bad drugs, Sultan went to the dealer who sold the drugs and killed him. For this, he was put behind bars.\n
+            \nAfter being released, he tried to open a business, but soon ended up in prison again. After his second stint in the prison zone, he came to the Zone and joined the bandits, climbed the career ladder, and soon put together his own "brigade".\n
+            \nWhen the path to the center of the Zone opened, he followed the free stalkers and entrenched himself on Zaton with his boys. But all his efforts to establish himself as the faction leader ended in failure after Sultan and his gang left the Skadovsk as a result of the failure of all attempts to take the ship under their control.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Bandits\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Master\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Terrible\n
+            \n%c[0,0,255,30]Additional Information:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Despite his failures, he still hasn't given up his attempts to take the bandit freemen under his control.
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_wolf">
+        <text>Wolf</text>
+    </string>
+    <string id="encyclopedia_characters_wolf_text">
+        <text>
+            %c[0,153,255,255]Wolf%c[0,140,140,140] - the informal head of the rookie village.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nSeeing his task as protecting the village and the rookie stalkers who live there from external threats, Wolf constantly monitors the situation at the Cordon.\n
+            \nExchanging information with Sidorovich, he often hires squads to eliminate bandits, mutants, and other threats to the village's security.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Legend\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Excellent
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_xenotech">
+        <text>Xenotech</text>
+    </string>
+    <string id="encyclopedia_characters_xenotech_text">
+        <text>
+            %c[0,153,255,255]Xenotech%c[0,140,140,140] mainly repairs equipment and weapons for rookie stalkers.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nHe works in the rookie village, which is located at the very beginning of the Cordon, right after the military checkpoint. Xenotech is a skilled mechanic; his craftsmanship helps novice stalkers get comfortable in the Zone.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Loners\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Professional\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Good
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_yar">
+        <text>Uncle Yar</text>
+    </string>
+    <string id="encyclopedia_characters_yar_text">
+        <text>
+            %c[0,153,255,255]Uncle Yar%c[0,140,140,140] - a stalker of many talents.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nHe is the most experienced technician in the Freedom faction.\n
+            \nHe visited Pripyat at the loner base and even took on the duties of a technician and doctor there.\n
+            \nUpon returning to Yanov, he took up trading information.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Freedom\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Excellent
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_voronin">
+        <text>General Voronin</text>
+    </string>
+    <string id="encyclopedia_characters_voronin_text">
+        <text>
+            %c[0,153,255,255]General Voronin%c[0,140,140,140] - the leader of the Duty faction.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nThe leader of the Duty faction since 2012. He is the successor to General Krylov.\n
+            \nAfter General Krylov's departure in late 2011 - early 2012, he took the reins of power into his own hands.\n
+            \nVoronin pursues a policy of armed neutrality with the Freedom faction.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Duty\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Master\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Great
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_petrenko">
+        <text>Colonel Petrenko</text>
+    </string>
+    <string id="encyclopedia_characters_petrenko_text">
+        <text>
+            %c[0,153,255,255]Colonel Petrenko%c[0,140,140,140] - the trader of the Duty faction.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nOne of the founders of Duty and simultaneously its main ideologist.\n
+            \nIt was he who developed the code of rules and recruited practically all the key members of Duty.\n
+            \nThe quartermaster of the Duty faction, deputy to General Voronin.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Duty\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Neutral
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_gromov">
+        <text>Mangun</text>
+    </string>
+    <string id="encyclopedia_characters_gromov_text">
+        <text>
+            %c[0,153,255,255]Mangun%c[0,140,140,140] - an experienced mechanic of the Duty faction.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nA quiet and calm Duty technician.\n
+            \nHe likes to have a couple of shots, but doesn't lose his grip and even gives a small discount.\n
+            \nMangun is highly valued in Duty.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Duty\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Experienced\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Neutral
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_lukash">
+        <text>Lukash</text>
+    </string>
+    <string id="encyclopedia_characters_lukash_text">
+        <text>
+            %c[0,153,255,255]Lukash%c[0,140,140,140] - the leader of the Freedom faction at the Army Warehouses.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nLukash is the successor to Mikluha, the former leader of the Freedom clan, and accordingly took his place.\n
+            \nThis happened in 2012, when Mikluha secretly gathered a squad and set off for the Brain Scorcher. Since there was no sight nor sound of Mikluha, Lukash decided to take control of the faction into his own hands.\n
+            \nUnder Lukash, the faction became even stronger.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Freedom\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Master\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Excellent
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_skryuga">
+        <text>Skinflint</text>
+    </string>
+    <string id="encyclopedia_characters_skryuga_text">
+        <text>
+            %c[0,153,255,255]Skinflint%c[0,140,140,140] - the trader of the Freedom faction at the Army Warehouses.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nA member of the Freedom faction. Deputy to Lukash (the faction leader), warehouse manager, and trader at the Freedom base in the Army Warehouses.\n
+            \nHe is known for his stingy nature.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Freedom\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Brilliant
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_shurup">
+        <text>Screw</text>
+    </string>
+    <string id="encyclopedia_characters_shurup_text">
+        <text>
+            %c[0,153,255,255]Screw%c[0,140,140,140] - the technician of the Freedom faction at the Army Warehouses.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nA well-known mechanic in the Zone. He can assemble a tank from a tractor.\n
+            \nHe tries to repair the vehicles located at the base.\n
+            \nHe also repairs the gear of his "brothers", be it weapons or armor.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Freedom\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Veteran\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Great
+        </text>
+    </string>
+	
+	<string id="encyclopedia_characters_propovednik">
+        <text>Rabbit</text>
+    </string>
+    <string id="encyclopedia_characters_propovednik_text">
+        <text>
+            %c[0,153,255,255]Rabbit%c[0,140,140,140] - the leader of the Monolith faction in Central Pripyat.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nAside from the fact that he is the leader and part-time trader of the faction, nothing else is known about this person.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Monolith\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Master\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Neutral
+        </text>
+    </string>
+    
+    <string id="encyclopedia_characters_diodor">
+        <text>Cleric</text>
+    </string>
+    <string id="encyclopedia_characters_diodor_text">
+        <text>
+            %c[0,153,255,255]Cleric%c[0,140,140,140] - a Monolith mechanic in Central Pripyat.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nHe looks more like a highly experienced fighter than a mechanic, but he certainly knows his craft. He is also the owner of an ultra-rare version of the Gauss rifle.\n
+            \n%c[0,0,255,30]Data:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Faction: Monolith\n%c[0,200,0,255]• %c[0,140,140,140]Rank: Expert\n%c[0,200,0,255]• %c[0,140,140,140]Reputation: Bad
+        </text>
+    </string>
+	
+</string_table>

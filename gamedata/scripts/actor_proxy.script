@@ -1,16 +1,16 @@
 --[[------------------------------------------------------------------------------------------------------------------
-РљР»Р°СЃСЃ "actor_proxy". РћР±РµСЃРїРµС‡РёРІР°РµС‚ РїРѕРґРґРµСЂР¶РєСѓ Р°РєС‚С‘СЂР°, РґР°Р¶Рµ РµСЃР»Рё РѕРЅ РІ РѕС„Р»Р°Р№РЅРµ.
-Р§СѓРіР°Р№ РђР»РµРєСЃР°РґСЂ
+Класс "actor_proxy". Обеспечивает поддержку актёра, даже если он в офлайне.
+Чугай Алексадр
 --------------------------------------------------------------------------------------------------------------------]]
 class "actor_proxy"
 
--- РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ
+-- конструктор
 function actor_proxy:__init()
 	self.initialized = false
 end
 
--- РёРЅРёС†РёР°Р»РёР·Р°С†РёСЏ.
--- РїСЂРѕРёСЃС…РѕРґРёС‚ С‚РѕР»СЊРєРѕ РІ РјРѕРјРµРЅС‚ РїРµСЂРІРѕРіРѕ РїРѕСЃР»Рµ СЃС‚Р°СЂС‚Р° СЃРёРјСѓР»СЏС‚РѕСЂР° РѕР±СЂР°С‰РµРЅРёСЏ.
+-- инициализация.
+-- происходит только в момент первого после старта симулятора обращения.
 function actor_proxy:init()
 	if not self.initialized then
 --		printf( "actor_proxy: init" )
@@ -24,9 +24,9 @@ function actor_proxy:init()
 	end
 end
 
--- РґРµРёРЅРёС†РёР°Р»РёР·Р°С†РёСЏ.
--- РїСЂРѕРёСЃС…РѕРґРёС‚ РІ РјРѕРјРµРЅС‚ РґРµСЂРµРіРёСЃС‚СЂР°С†РёРё СЃРµСЂРІРµСЂРЅС‹С… РѕР±СЉРµРєС‚РѕРІ.
--- РІС‹Р·С‹РІР°РµС‚СЃСЏ РёР· se_smart_terrain:on_unregister() TODO remove this hack
+-- деинициализация.
+-- происходит в момент дерегистрации серверных объектов.
+-- вызывается из se_smart_terrain:on_unregister() TODO remove this hack
 function actor_proxy:deinit()
 	if self.initialized then
 --		printf( "actor_proxy: deinit" )
@@ -36,7 +36,7 @@ function actor_proxy:deinit()
 	end
 end
 
--- РџРѕР»СѓС‡РµРЅРёРµ ID РёРіСЂРѕРєР°
+-- Получение ID игрока
 function actor_proxy:id()
 	self:init()
 	return self.actor_id
@@ -58,14 +58,14 @@ function actor_proxy:dont_has_info( name )
 	end
 end
 
--- СЂРѕР¶РґРµРЅРёРµ Р°РєС‚С‘СЂР° РІ РѕРЅР»Р°Р№РЅ
+-- рождение актёра в онлайн
 function actor_proxy:net_spawn( obj )
 	self:init()
 	self.online = true
 	self.actor  = obj
 end
 
--- СѓС…РѕРґ Р°РєС‚С‘СЂР° РёР· РѕРЅР»Р°Р№РЅР°
+-- уход актёра из онлайна
 function actor_proxy:net_destroy()
 	self:init()
 	self.online = false

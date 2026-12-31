@@ -1,0 +1,9 @@
+<w>
+	<text_product_sans_16_left x="0" y="0" width="1" height="1" stretch="1">
+		<text align="c" complex_mode="1" font="graffiti22"></text>
+		<text_color>
+			<e r="190" g="190" b="190" a="255"/>
+			<h r="190" g="0" b="0" a="255"/>
+		</text_color>
+	</text_product_sans_16_left>
+</w>

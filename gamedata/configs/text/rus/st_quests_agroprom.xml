@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<!-- ASSAULT CLEAR SKY OR STALKER TERRITORY FOR MILITARY LEADER TASK -->
+	<string id="agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_name">
+		<text>Уничтожить лагерь для Кузнецова</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_text">
+		<text>Вам поручено возглавить операцию по зачистке местности.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_about">
+		<text>%c[ui_8]Патрульные сообщают о скопления нарушителей периметра Зоны. Наша задача - пресекать подобные проникновения. Требуются добровольцы для зачистки территории от посторонних лиц. Готов к бою?</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_finish">
+		<text>Задача выполнена? Отличная работа!</text>
+	</string>
+
+	<!-- ASSAULT FREEDOM OR MERC TERRITORY FOR MILITARY LEADER TASK -->
+	<string id="agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_name">
+		<text>Захватить территорию для Кузнецова</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_text">
+		<text>Необходимо взять под контроль военных занятую территорию.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_about">
+		<text>%c[ui_8]Разведка докладывает о скоплении сил неприятеля на территории, представляющей интерес для нас. Нужен доброволец для зачистки местности от всех враждебных элементов. Готов к выполнению задания?</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_finish">
+		<text>Отличная работа. Молодец!</text>
+	</string>
+
+	<!-- GET ITEM FROM STASH FOR MILITARY LEADER TASK -->
+	<string id="agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_3_name">
+		<text>Забрать из тайника КПК и отнести Кузнецову</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_3_text">
+		<text>Отправиться в указанное место, забрать КПК с разведданными из тайника и принести Кузнецову.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_3_about">
+		<text>%c[ui_8]Одна из наших групп возвращалась с важными для командования разведданными и попала в засаду. До того как мы потеряли с ними связь, ребята сообщили координаты, где спрятали КПК с информацией. Мне нужен доброволец, который отправится на место и заберёт устройство.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_3_finish">
+		<text>Поставленная задача выполнена? Молодец!</text>
+	</string>
+
+
+	<!-- ASSASSINATION FOR MILITARY TRADER TASK -->
+	<string id="agr_smart_terrain_1_6_army_trader_stalker_task_1_name">
+		<text>Уничтожить скрывающегося от закона для Овечко</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_trader_stalker_task_1_text">
+		<text>Поставлена задача уничтожить беглого преступника.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_trader_stalker_task_1_about">
+		<text>%c[ui_8]От штабного руководства нашему командиру поступил список разыскиваемых лиц, решивших скрыться от правосудия здесь, в Зоне. Если доберёшься до любого из них - получишь награду. Готов?</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_trader_stalker_task_1_finish">
+		<text>Выдающаяся работа! Командир будет доволен.</text>
+	</string>
+
+	<!-- HUNT MUTANTS FOR MILITARY TRADER TASK -->
+	<string id="agr_smart_terrain_1_6_army_trader_stalker_task_2_name">
+		<text>Уничтожить стаю мутантов для Овечко</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_trader_stalker_task_2_text">
+		<text>Произвести зачистку указанной местности от мутантов и вернуться за наградой.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_trader_stalker_task_2_about">
+		<text>%c[ui_8]Зверья в округе развелось, воют весь день, а командира это жутко бесит! Говорит, мол, от этого ему водка в горло не лезет. Вот и ищу добровольцев для зачистки этого зверинца. Готов к заданию, солдат?</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_trader_stalker_task_2_finish">
+		<text>Отличная работа! Командир будет доволен.</text>
+	</string>
+
+	<!-- HEAD HUNTING FOR MILITARY TRADER TASK -->
+	<string id="agr_smart_terrain_1_6_army_trader_stalker_task_3_name">
+		<text>Отомстить за ребят!</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_trader_stalker_task_3_text">
+		<text>%s с убитых врагов для Овечко.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_trader_stalker_task_3_about">
+		<text>Произвести демонстрацию силы в отношении нарушителей периметра. Пленных не брать и принести нашивки в качестве доказательства.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_trader_stalker_task_3_fetch_about">
+		<text>%c[ui_8]Нарушители периметра обстреляли один из блокпостов и положили пару наших ребят. Организуй ответную вылазку в Зону. Пусть знают: такие действия без ответа мы не оставим. %c[ui_orange]%s%c[ui_8] с дюжины убитых будут доказательством успешной операции.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_trader_stalker_task_3_fetch_finish">
+		<text>Отличная работа. Я сообщу командиру.</text>
+	</string>
+
+
+	<!-- FIND LEVEL 1 TOOLKIT FOR MILITARY MECHANIC TASK -->
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_1_name">
+		<text>Найти Кириллову %s</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_1_text">
+		<text>Необходимо принести лейтенанту Кириллову %s, чтобы он мог проводить модернизацию снаряжения 1-го уровня.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_1_about">
+		<text>Слушай, боец, окажешь услугу? Почти каждый день ко мне приходят солдаты с разломанной в хлам снарягой, а инструментов у меня кот наплакал. Не изолентой же мне броники заматывать, правильно? Может, сможешь достать мне ремнабор какой-нибудь самый простенький, а я тебе деньжат отвалю, мм?</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_1_fetch_about">
+		<text>%c[ui_8]Слушай, боец, окажешь услугу? Почти каждый день ко мне приносят снарягу, разбитую в хлам, а инструментов у меня кот наплакал. Не изолентой же мне бронники ребятам заматывать, правда? Может, сможешь достать %c[ui_orange]%s%c[ui_8], а я тебе деньжат отвалю? В общем, найдёшь - приноси, с меня причитается.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_1_fetch_finish">
+		<text>Спасибо, солдат! Вот, держи, как обещал.</text>
+	</string>
+
+	<!-- FIND LEVEL 2 TOOLKIT FOR MILITARY MECHANIC TASK -->
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_2_name">
+		<text>Найти Кириллову %s</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_2_text">
+		<text>Необходимо принести лейтенанту Кириллову %s, чтобы он мог проводить модернизацию снаряжения 2-го уровня.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_2_about">
+		<text>Ладно, в общем, мне нужны ещё инструменты. Правда, хрен его знает, есть ли они вообще в этих краях. Что думаешь, сможешь найти?</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_2_fetch_about">
+		<text>%c[ui_8]Ладно, короче, мне нужны ещё инструменты. Правда, хрен знает, есть ли они вообще в этих краях. Как думаешь, сможешь найти %c[ui_orange]%s%c[ui_8] для меня? Там должно быть всё, что надо. Если достанешь - снарягу твою теперь буду чинить бесплатно... ну, почти бесплатно.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_2_fetch_finish">
+		<text>Отлично! Если тебе нужно что будет - обращайся, помогу чем смогу.</text>
+	</string>
+
+	<!-- FIND LEVEL 3 TOOLKIT FOR MILITARY MECHANIC TASK -->
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_3_name">
+		<text>Найти Кириллову %s</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_3_text">
+		<text>Необходимо принести лейтенанту Кириллову %s, чтобы он мог проводить модернизацию снаряжения 3-го уровня.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_3_about">
+		<text>Ладно, в общем, мне нужны ещё инструменты. Правда, хрен его знает, есть ли они вообще в этих краях. Что думаешь, сможешь найти?</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_3_fetch_about">
+		<text>%c[ui_8]Ладно, в общем, мне нужны ещё инструменты. Правда, хрен его знает, есть ли они вообще в этих краях. Как думаешь, сможешь найти нужный набор? Мне нужны %c[ui_orange]%s%c[ui_8]. Если принесёшь - скидка на ремонт тебе обеспечена.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_3_fetch_finish">
+		<text>Отлично! Ну теперь-то больше не придётся голову ломать, чем броню латать, да и бойцов терять меньше будем. Спасибо, в общем. Если тебе нужно что будет - обращайся, помогу чем смогу.</text>
+	</string>
+
+	<!-- FIND WEAPON FOR MILITARY MECHANIC TASK -->
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_4_name">
+		<text>Найти Кириллову %s</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_4_text">
+		<text>Лейтенант Кириллов попросил достать ему %s. Оружие должно быть в хорошем состоянии.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_4_about">
+		<text>Мне всегда требуются некоторые образцы оружия для работы. Если интересует, могу рассказать подробности. Ну так что?</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_4_fetch_about">
+		<text>%c[ui_8]Мне всегда требуются некоторые образцы оружия для работы. В данный момент я ищу %c[ui_orange]%s%c[ui_8] в хорошем состоянии. Для приведения оружия в порядок пользуй %c[ui_orange]Ремнабор%c[ui_8]. Или неси ко мне - но ремонт не будет бесплатным...</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_4_fetch_finish">
+		<text>Отлично! Я найду этому применение. Держи, как обещал.</text>
+	</string>
+
+	<!-- FIND GAUSS RIFLE FOR MILITARY MECHANIC TASK -->
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_5_name">
+		<text>Найти Кириллову %s</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_5_text">
+		<text>Лейтенант Кириллов попросил достать уникальное оружие, называемое %s.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_5_about">
+		<text>Командир поручил модифицировать наше снаряжение для противодействия оружию фанатиков, которое сталкеры называют «Гаусс-пушкой». А для этого мне нужно как следует изучить один такой образец. Принеси мне одну такую, а я уже найду, как тебя отблагодарить.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_5_fetch_about">
+		<text>%c[ui_8]Наши патрули в северных регионах несут регулярные потери, подвергаясь атакам фанатиков. Те стреляют из чего-то мощного - с большой дистанции и с высокой точностью. Командир поручил модифицировать наше снаряжение, чтобы не терять людей. А как это сделать, если я даже не знаю, из чего именно по нам палят? Никто из наших пока что не смог подобратся к стрелкам фанатиков и при этом остатся в живых. Местные сталкеры распространяют слухи, что это некая «Гаусс-пушка». Так это или нет, но ты калач тёртый, везде побывал и Зону как свои пять пальцев знаешь. Мне нужна одна такая %c[ui_orange]%s%c[ui_8]. Найди её, а я уже найду, как тебя отблагодарить.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_mechanic_stalker_task_5_fetch_finish">
+		<text>Ого! Вон, значит, какая она - эта «Гаусс-пушка». Ну, выручил ты меня, спасибо! А это держи от меня за труды.</text>
+	</string>
+
+	<!-- FIND ALCOHOL FOR MILITARY MEDIC TASK -->
+	<string id="agr_smart_terrain_1_6_army_medic_stalker_task_1_name">
+		<text>Найти алкоголь для Роговца</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_medic_stalker_task_1_text">
+		<text>%s найти и принести Лейтенанту Роговцу, чтобы он мог использовать его для дезинфекции.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_medic_stalker_task_1_about">
+		<text>Мне нужен алкоголь для дезинфекции ран и стерилизации инструментов. Я заплачу, если ты принесёшь мне его.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_medic_stalker_task_1_fetch_about">
+		<text>%c[ui_8]Командир изъял большую часть моего спиртового запаса для своих «профилактических нужд». А того, что осталось, может не хватить на обработку ран у бойцов и стерилизацию инструмента. Я заплачу, если принесёшь что-нибудь взамен. %c[ui_orange]%s%c[ui_8] подойдёт идеально.</text>
+	</string>
+	<string id="agr_smart_terrain_1_6_army_medic_stalker_task_1_fetch_finish">
+		<text>Это то что нужно. Огромное тебе спасибо!</text>
+	</string>
+	
+	<!-- UNIQUE TASKS FOR FORESTER -->
+	<string id="m_lesnik_task_radio_details_name">
+		<text>Радиопомехи: найти и принести радиотехнические материалы Леснику</text>
+	</string>
+	<string id="m_lesnik_task_radio_details_text">
+		<text>Поискать в Лиманске радиотехнические материалы для Лесника, чтобы он мог использовать их для починки своего любимого радио (транзисторы - две штуки, конденсаторы - четыре штуки, припой - две штуки).</text>
+	</string>
+	<string id="m_lesnik_task_radio_details_wait_name">
+		<text>Радиопомехи: дождаться окончания ремонта радио</text>
+	</string>
+	<string id="m_lesnik_task_radio_details_wait_text">
+		<text>Лесник сказал, что примерно через день радио будет исправлено, нужно не забыть его наведать.</text>
+	</string>	
+	<string id="m_lesnik_task_search_rew_lim_name">
+		<text>Радиопомехи: обыскать территорию Лиманска на наличие "глушилки"</text>
+	</string>
+	<string id="m_lesnik_task_search_rew_lim_text">
+		<text>Материалы для починки радио не помогли. А это значит, что нужно проверить теорию о глушилках фанатиков, от которых могут исходить подобные помехи.</text>
+	</string>
+	<string id="m_lesnik_task_search_rew_rad_name">
+		<text>Радиопомехи: обыскать территорию Радара на наличие "глушилки"</text>
+	</string>
+	<string id="m_lesnik_task_search_rew_rad_text">
+		<text>Материалы для починки радио не помогли. А это значит, что нужно проверить теорию о глушилках фанатиков, от которых могут исходить подобные помехи.</text>
+	</string>
+	<string id="m_lesnik_task_radio_rew_search_dealers_name">
+		<text>Радиопомехи: найти людей которых заинтересует устройство</text>
+	</string>
+	<string id="m_lesnik_task_radio_rew_search_dealers_text">
+		<text>Я решил оставить устройство себе. Возможно получится найти заинтересованых в ней людей. Лесник посоветовал обратиться к учёным на Юпитере или к военным на Агропроме.</text>
+	</string>
+	<string id="m_lesnik_task_radio_rew_wait_name">
+		<text>Радиопомехи: дождаться окончания исследования устройства</text>
+	</string>
+	<string id="m_lesnik_task_radio_rew_wait_text">
+		<text>Устройство отдано учёным для исследований. Необходимо дождаться завершения изучения. Герман сказал, что это займёт около суток, не более.</text>
+	</string>
+	<string id="st_redforest_repair_radio_quest">
+		<text>%c[ui_orange]Здравствуй сынок. Это я, Лесник. В общем радио я починил, но всё оказалось не так-то просто. Подходи как сможешь.</text>
+	</string>
+	<string id="st_jupit_rew_quest">
+		<text>%c[ui_orange]Здравствуйте молодой человек! Мы завершили исследование вашего устройства. Подходите как только сможете, не пожалеете.</text>
+	</string>	
+</string_table>

@@ -1,9 +1,9 @@
 --[[------------------------------------------------------------------------------------------------
-Р—РѕРЅС‹ РїСЃРё-РёР·Р»СѓС‡РµРЅРёСЏ. РћС‚С‹РіСЂС‹РІР°СЋС‚ РїРѕСЃС‚РїСЂРѕС†РµСЃСЃ Рё С„Р°РЅС‚РѕРјРѕРІ РїРѕ РЅР°СЃС‚СЂРѕР№РєР°Рј РёР· custom_data
+Зоны пси-излучения. Отыгрывают постпроцесс и фантомов по настройкам из custom_data
 --------------------------------------------------------------------------------------------------]]
 
 ----------------------------------------------------------------------------------------------------
--- РљР»Р°СЃСЃ, РѕС‚РІРµС‡Р°СЋС‰РёР№ Р·Р° РїРѕСЃС‚РїСЂРѕС†РµСЃСЃ Рё С„Р°РЅС‚РѕРјРѕРІ
+-- Класс, отвечающий за постпроцесс и фантомов
 ----------------------------------------------------------------------------------------------------
 -------------------
 class "PPEffector" (effector)
@@ -108,7 +108,7 @@ function action_postprocess:update_hit		(delta)
     if time_global () - self.hit_time < 1000 then
        return 
     end    
-    printf ("HIT POWER = %f", self.hit_power)
+    --printf ("HIT POWER = %f", self.hit_power)
     self.hit_time = time_global ();
     local h = hit ();
     h.power = self.hit_power
@@ -131,7 +131,7 @@ function add_to_binder(npc, ini, scheme, section, storage)
 
 	local new_action = action_postprocess (npc, storage)
 
-	-- Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ РІСЃРµ actions, РІ РєРѕС‚РѕСЂС‹С… РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РІС‹Р·РІР°РЅ РјРµС‚РѕРґ reset_scheme РїСЂРё РёР·РјРµРЅРµРЅРёРё РЅР°СЃС‚СЂРѕРµРє СЃС…РµРјС‹:
+	-- Зарегистрировать все actions, в которых должен быть вызван метод reset_scheme при изменении настроек схемы:
 	xr_logic.subscribe_action_for_events(npc, storage, new_action)
 end
 ---------------------------------------------------------------------------------------------------------------------
@@ -139,8 +139,8 @@ function set_scheme(npc, ini, scheme, section, gulag_name)
 	local st = xr_logic.assign_storage_and_bind(npc, ini, scheme, section)
 	st.logic = xr_logic.cfg_get_switch_conditions(ini, section, npc)
 
-	st.intensity = utils.cfg_get_number (ini, section, "intensity", npc, true) * 0.01
-	st.intensity_speed = utils.cfg_get_number (ini, section, "intensity_speed", npc, true) * 0.01
-    st.hit_intensity = utils.cfg_get_number (ini, section, "hit_intensity", npc, true)
+	st.intensity = (ini:r_float_ex(section,"intensity", npc, true) or 0) * 0.01
+	st.intensity_speed = (ini:r_float_ex(section,"intensity_speed") or 0) * 0.01
+    st.hit_intensity = ini:r_float_ex(section,"hit_intensity") or 0
 	
 end

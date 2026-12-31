@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+
+	<!-- PDA -->
+	<string id="pda_btn_encyclopedia">
+		<text>Справочник</text>
+	</string>
+	
+	<string id="pda_btn_encyclopedia_hint">
+		<text>Прочитать</text>
+	</string>
+	
+	<!-- Interface components -->
+	<string id="pda_encyclopedia_title">
+		<text>Справочник сталкера</text>
+	</string>
+	
+	<string id="pda_encyclopedia_image_checkbox">
+		<text>Изображение над текстом</text>
+	</string>
+	
+	<string id="pda_encyclopedia_message_checkbox">
+		<text>Сообщения</text>
+	</string>
+	
+	<!-- Messages -->
+	<string id="pda_encyclopedia_notify">
+		<text>Добавлена статья: %s, %s</text>
+	</string>
+	
+	<!-- Locked articles -->
+	<string id="pda_encyclopedia_locked">
+		<text>«Неизвестно»</text>
+	</string>
+	
+	<string id="pda_encyclopedia_locked_text">
+		<text>
+			Вы ещё не разблокировали эту статью.\n
+			\nСтатьи можно разблокировать:\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]посещая локации и аномалии;
+			\n%c[0,200,0,255]• %c[0,140,140,140]добывая охотничьи трофеи и артефакты;
+			\n%c[0,200,0,255]• %c[0,140,140,140]взаимодействуя со сталкерами, предметами и окружением.
+		</text>
+	</string>
+	
+</string_table>

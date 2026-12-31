@@ -1,20 +1,8 @@
 <w>
-	<!-- PDA UI sounds (optional): paths without sounds\ prefix and .ogg, files in gamedata/sounds/ -->
-	<!-- <snd_open>device\pda\pda_open</snd_open> -->
-	<!-- <snd_close>device\pda\pda_close</snd_close> -->
-	<!-- <snd_tab>device\pda\pda_tab_switch</snd_tab> -->
-	<!-- Legacy: snd_key_tab, snd_key_close -->
-	<!-- <snd_list_scroll>interface\list_scroll</snd_list_scroll> -->
-	<!-- <snd_list_select>interface\list_select</snd_list_select> -->
-	<!-- <snd_filter_toggle>interface\filter_toggle</snd_filter_toggle> -->
-	<!-- <snd_panel_open>interface\panel_open</snd_panel_open> -->
-	<!-- <snd_panel_close>interface\panel_close</snd_panel_close> -->
-	<!-- <snd_confirm>interface\confirm</snd_confirm> -->
-	<!-- <snd_cancel>interface\cancel</snd_cancel> -->
 	<main x="0" y="0" width="1024" height="768"/>
 	<background_static x="0" y="0" width="1024" height="768">
 		<texture>ui_inGame2_pda_texture</texture>
-        <auto_frameline x="42" y="57" width="425" height="27">
+        <auto_frameline x="42" y="57" width="268" height="27">
             <texture>ui_inGame2_pda_buttons_leftside</texture>
         </auto_frameline>
 	    <auto_frameline x="887" y="57" width="96" height="27">
@@ -49,9 +37,9 @@
 		</text>
 	</hint_wnd>
 
-	<tab x="443" y="57" width="468" height="27">
-	<button x="0" y="0" width="172" height="27" id="eptTasks" hint="pda_btn_quests_hint" frame_mode="0">
-		<text align="c" vert_align="c" x="0" y="0" width="157" height="27" font="letterica16">pda_btn_quests</text>
+	<tab x="298" y="57" width="600" height="27">
+	<button x="0" y="0" width="96" height="27" id="eptTasks" hint="pda_btn_quests_hint" frame_mode="0">
+		<text align="c" vert_align="c" x="0" y="0" width="96" height="27" font="letterica16">pda_btn_quests</text>
 		<texture>ui_inGame2_pda_button</texture>
 		<text_color>
 			<t r="255" g="255" b="255"/>
@@ -60,7 +48,8 @@
 			<h r="170" g="170" b="170"/>
 		</text_color>
 	</button>
-	<button x="148" y="0" width="172" height="27" id="eptRanking" hint="pda_btn_ranking_hint" frame_mode="0">
+
+	<button x="84" y="0" width="96" height="27" id="eptRanking" hint="pda_btn_ranking_hint" frame_mode="0">
 		<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_ranking</text>
 		<texture>ui_inGame2_pda_button</texture>
 		<text_color>
@@ -71,8 +60,52 @@
 		</text_color>
 	</button>
 
-	<button x="296" y="0" width="172" height="27" id="eptLogs" hint="pda_btn_logs_hint" frame_mode="0">
+	<button x="168" y="0" width="96" height="27" id="eptRankingGlobal" hint="pda_btn_ranking_global_hint" frame_mode="0">
+		<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_ranking_global</text>
+		<texture>ui_inGame2_pda_button</texture>
+		<text_color>
+			<t r="255" g="255" b="255"/>
+			<d r="255" g="255" b="255"/>
+			<e r="200" g="200" b="200"/>
+			<h r="170" g="170" b="170"/>
+		</text_color>
+	</button>
+
+	<button x="252" y="0" width="96" height="27" id="eptRelations" hint="pda_btn_relations_hint" frame_mode="0">
+		<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_relations</text>
+		<texture>ui_inGame2_pda_button</texture>
+		<text_color>
+			<t r="255" g="255" b="255"/>
+			<d r="255" g="255" b="255"/>
+			<e r="200" g="200" b="200"/>
+			<h r="170" g="170" b="170"/>
+		</text_color>
+	</button>
+
+	<button x="336" y="0" width="96" height="27" id="eptContacts" hint="pda_btn_contacts_hint" frame_mode="0">
+		<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_contacts</text>
+		<texture>ui_inGame2_pda_button</texture>
+		<text_color>
+			<t r="255" g="255" b="255"/>
+			<d r="255" g="255" b="255"/>
+			<e r="200" g="200" b="200"/>
+			<h r="170" g="170" b="170"/>
+		</text_color>
+	</button>
+
+	<button x="420" y="0" width="96" height="27" id="eptLogs" hint="pda_btn_logs_hint" frame_mode="0">
 		<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_logs</text>
+		<texture>ui_inGame2_pda_button</texture>
+		<text_color>
+			<t r="255" g="255" b="255"/>
+			<d r="255" g="255" b="255"/>
+			<e r="200" g="200" b="200"/>
+			<h r="170" g="170" b="170"/>
+		</text_color>
+	</button>
+
+	<button x="504" y="0" width="96" height="27" id="eptIWPGuide" hint="pda_btn_encyclopedia_hint" frame_mode="0">
+		<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_encyclopedia</text>
 		<texture>ui_inGame2_pda_button</texture>
 		<text_color>
 			<t r="255" g="255" b="255"/>

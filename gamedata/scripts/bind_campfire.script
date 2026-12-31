@@ -1,69 +1,164 @@
 --'******************************************************
---'*	Р‘РёРЅРґРµСЂ РѕР±СЉРµРєС‚Р° РєРѕСЃС‚СЂР° .
+--'*	Биндер объекта костра .
 --'******************************************************
-campfire_table_by_smart_names = {}
+-- name your campfires in SDK <smart_name>_campfire_<number> if you want them to be lit by NPCs
+
+campfires_all = {}
+
+-- For use with Marshal save state system
+local function save_state(m_data)
+	--alun_utils.debug_write("bind_campfire:save_state")
+	empty_table(m_data.campfire_states)
+	for smart,t in pairs(db.campfire_table_by_smart_names) do 
+		for id,binder in pairs(t) do 
+			if (binder and binder.campfire) then
+				if (binder.campfire:is_on()) then 
+					if not (m_data.campfire_states) then 
+						m_data.campfire_states = {}
+					end
+					m_data.campfire_states[id] = true
+				end
+			end
+		end
+	end
+end
+
+local target_id
+local next_check = 0
+local ignite = "tutorial_campfire_ignite"
+local extinguish = "tutorial_campfire_extinguish"
+
+local function nearby(actor)
+	local nearest, distance = nil, 2
+	local pos = actor:position()
+	for id, binder in pairs(campfires_all) do
+		if binder.campfire and binder.object then
+			local dist = pos:distance_to_sqr(binder.object:position())
+			if dist < distance or (dist == distance and (not nearest or id < nearest)) then
+				nearest, distance = id, dist
+			end
+		end
+	end
+	return nearest
+end
+
+function use_campfire()
+	local actor = db.actor
+	if not actor or not actor:alive() or not target_id or nearby(actor) ~= target_id then return end
+	local binder = campfires_all[target_id]
+	target_id = nil
+	if not binder or not binder.campfire then return end
+	if binder.campfire:is_on() then
+		binder.campfire:turn_off()
+		play_cache_sounds("ambient\\extinguish_campfire_", 1, 3, false, false)
+	else
+		binder.campfire:turn_on()
+		play_cache_sounds("ambient\\ignite_campfire", nil, nil, false, false)
+	end
+end
+
+function update_prompt()
+	local now = time_global()
+	if now < next_check and next_check - now <= 150 then return end
+	next_check = now + 150
+	local actor = db.actor
+	local id = actor and actor:alive() and nearby(actor) or nil
+	local b = id and campfires_all[id]
+	local wanted = b and (b.campfire:is_on() and extinguish or ignite)
+	local active = game.has_active_tutorial() and game.active_tutorial_name() or nil
+	if active and active ~= ignite and active ~= extinguish then
+		target_id = nil
+		return
+	end
+	if active and (id ~= target_id or wanted ~= active) then
+		game.stop_tutorial()
+	end
+	target_id = id
+	if wanted and not game.has_active_tutorial() then game.start_tutorial(wanted) end
+end
+
+function on_game_start()
+	next_check, target_id = 0, nil
+	RegisterScriptCallback("actor_on_update", update_prompt)
+end
+
 function bind(obj)
 	obj:bind_object(campfire_binder(obj))
 end
+-------------------------------------------------------------------
+-------------------------------------------------------------------
 
 class "campfire_binder" (object_binder)
 function campfire_binder:__init(obj) super(obj)
 	self.campfire = obj:get_campfire()
+	if (USE_MARSHAL) then 
+		RegisterScriptCallback("save_state",save_state)
+	end
 end
+
+function campfire_binder:reload(section)
+	object_binder.reload(self, section)
+end
+
+function campfire_binder:reinit()
+	object_binder.reinit(self)
+end
+
 function campfire_binder:net_spawn(server_object)
 	if not object_binder.net_spawn(self, server_object) then
 		return false
 	end
-	local smart_name = string.gsub(self.object:name(), "_campfire_%d*", "")
-	if sim_board.get_sim_board().smarts_by_names[smart_name] then
-		self.campfire:turn_off()
-		if campfire_table_by_smart_names[smart_name] == nil then
-			campfire_table_by_smart_names[smart_name] = {}
+	
+	self.iwp_name = self.object:name()
+	campfires_all[self.object:id()] = self
+
+	local id = self.object:id()
+	local m_data = alife_storage_manager.get_state()
+	if (m_data and m_data.campfire_states and m_data.campfire_states[id]) then 
+		-- do not turn off campfire on game load
+		m_data.campfire_states[id] = nil
+	else
+		if (self.campfire and self.campfire:is_on()) then
+			self.campfire:turn_off()
 		end
-		campfire_table_by_smart_names[smart_name][self.object:id()] = self.campfire
+	end
+	
+	local smart_name = string.gsub(self.object:name(), "_campfire_%d*", "")
+	if SIMBOARD.smarts_by_names[smart_name] then
+		if db.campfire_table_by_smart_names[smart_name] == nil then
+			db.campfire_table_by_smart_names[smart_name] = {}
+		end
+		db.campfire_table_by_smart_names[smart_name][id] = self
 	end
 	return true
 end
-function campfire_binder:update(delta)
-	object_binder.update(self, delta)
---[[	printf("campfire_update!!!")
-	local kamp = xr_kamp.kamps[string.gsub(self.object:name(), "_campfire", "")]
-	if kamp ~= nil and kamp.population > 0 then
-		if self.campfire:is_on() then
-			if (level.get_time_hours() >= 4 and level.get_time_hours() < 21) and level.get_time_minutes() >= campfire_timeout[self.object:name()]  then
-				printf("turning off campfire %s %s %s",tostring(level.get_time_hours() >= 6 and level.get_time_hours() < 21),tostring(self.population),tostring(campfire:is_on()))
-				self.campfire:turn_off()
-				printf("turning off campfire %s %s %s",tostring(level.get_time_hours() >= 6 and level.get_time_hours() < 21),tostring(self.population),tostring(campfire:is_on()))
 
-			end
-		else
-			if (level.get_time_hours() < 4 or level.get_time_hours() >= 21) and level.get_time_minutes() >= campfire_timeout[self.object:name()] then
-				printf("turning on campfire %s %s %s",tostring(level.get_time_hours() >= 6 and level.get_time_hours() < 21),tostring(self.population),tostring(campfire:is_on()))
-				self.campfire:turn_on()
-			end
-		end
-	else
-		self.campfire:turn_off()
-	end ]]--
-end
-
-function turn_on_campfires_by_smart_name(smart_name)
-	local smart_campfires = campfire_table_by_smart_names[smart_name]
-	if smart_campfires ~= nil and not empty(smart_campfires) then
-		for k,v in pairs (smart_campfires) do
-			if not v:is_on() then
-				v:turn_on()
-			end
+function campfire_binder:net_destroy(server_object)
+	local smart_name = string.gsub(self.object:name(), "_campfire_%d*", "")
+	if SIMBOARD.smarts_by_names[smart_name] then
+		if (db.campfire_table_by_smart_names[smart_name]) then 
+			db.campfire_table_by_smart_names[smart_name][self.object:id()] = nil
 		end
 	end
-end
 
-function turn_off_campfires_by_smart_name(smart_name)
-	local smart_campfires = campfire_table_by_smart_names[smart_name]
-	if smart_campfires ~= nil and not empty(smart_campfires) then
+	campfires_all[self.object:id()] = nil
+	object_binder.net_destroy(self)
+end 
+
+function turn_off_campfires_by_smart_name(smart_name,use_rand)
+	local smart_campfires = db.campfire_table_by_smart_names[smart_name]
+	if smart_campfires ~= nil and not is_empty(smart_campfires) then
 		for k,v in pairs (smart_campfires) do
-			if v:is_on() then
-				v:turn_off()
+			if (math.random(100) < 20) then
+				-- shouldn't be needed with Open Xray because of DX11 lighting fix
+				--if (v.object) then
+				--	if (render_get_dx_level() == 655361) then 
+				--		v.object:disable_anomaly()
+				--	end
+				--end
+				if (v.campfire and v.campfire:is_on()) then
+					v.campfire:turn_off()
+				end
 			end
 		end
 	end

@@ -10,7 +10,7 @@
 		<text>Шаг</text>
 	</string>
 	<string id="kb_artefact">
-		<text>Артефакт</text>
+		<text>Бинокль</text>
 	</string>
 	<string id="kb_backward">
 		<text>Назад</text>
@@ -66,6 +66,9 @@
 	<string id="kb_grp_common">
 		<text>Общее</text>
 	</string>
+	<string id="kb_grp_interface">
+		<text>Интерфейс</text>
+	</string>	
 	<string id="kb_grp_direction">
 		<text>Направление</text>
 	</string>
@@ -132,9 +135,9 @@
 	<string id="kb_right_strafe">
 		<text>Шаг вправо</text>
 	</string>
-	<string id="kb_scores">
-		<text>Очки</text>
-	</string>
+	<!-- <string id="kb_scores"> -->
+		<!-- <text>Очки</text> -->
+	<!-- </string> -->
 	<string id="kb_screenshot">
 		<text>Скриншот</text>
 	</string>
@@ -178,28 +181,43 @@
 		<text>Проголосовать «Да»</text>
 	</string>
 	<string id="kb_weapon1">
-		<text>Холодное оружие</text>
+		<text>Нож</text>
 	</string>
 	<string id="kb_weapon2">
-		<text>Дополнительное оружие</text>
+		<text>Основное оружие 1</text>
 	</string>
 	<string id="kb_weapon3">
-		<text>Основное оружие</text>
+		<text>Основное оружие 2</text>
 	</string>
 	<string id="kb_weapon4">
-		<text>Гранаты</text>
+		<text>Граната</text>
 	</string>
 	<string id="kb_weapon5">
 		<text>Бинокль</text>
 	</string>
 	<string id="kb_weapon6">
-		<text>Болты</text>
+		<text>Болт</text>
 	</string>
 	<string id="kb_wpn_next">
 		<text>Сменить тип патронов</text>
 	</string>
 	<string id="kb_wpn_prev">
 		<text>Предыдущее оружие этого типа</text>
+	</string>
+	<string id="kb_fastknife">
+		<text>Удар ножом</text>
+	</string>
+	<string id="kb_fastgrenade">
+		<text>Бросок гранаты</text>
+	</string>
+	<string id="kb_aim_mode">
+		<text>Альтернативное прицеливание</text>
+	</string>
+	<string id="kb_clear_gasmask">
+		<text>Протирание маски</text>
+	</string>
+	<string id="kb_breath_hold">
+		<text>Задержка дыхания</text>
 	</string>
 	<string id="kb_zoom">
 		<text>Приблизить</text>
@@ -222,19 +240,79 @@
 	<string id="kb_quick_use_4">
 		<text>Ячейка быстрого доступа 4</text>
 	</string>
-	<string id="kb_mouse_left">
-		<text>ЛКМ</text>
+	<string id="kb_cam_1">
+		<text>Вид от 1-го лица</text>
 	</string>
-	<string id="kb_mouse_right">
-		<text>ПКМ</text>
+	<string id="kb_cam_3">
+		<text>Вид от 3-го лица</text>
 	</string>
-	<string id="kb_mouse_middle">
-		<text>СКМ</text>
+	<string id="kb_cam_autoaim">
+		<text>Автоприцел от 3-го лица</text>
 	</string>
-	<string id="kb_mouse_4">
-		<text>Мышь 4</text>
+	<string id="kb_cam_zoom_in">
+		<text>Приблизить камеру</text>
 	</string>
-	<string id="kb_mouse_5">
-		<text>Мышь 5</text>
+	<string id="kb_cam_zoom_out">
+		<text>Отдалить камеру</text>
+	</string>
+	<string id="kb_custom1">
+		<text>Напарники: режим боя</text>
+	</string>
+	<string id="kb_custom2">
+		<text>Напарники: передвижение</text>
+	</string>
+	<string id="kb_custom3">
+		<text>Напарники: идти к точке</text>
+	</string>
+	<string id="kb_custom5">
+		<text>Напарники: сбор предметов</text>
+	</string>
+	<string id="kb_custom6">
+		<text>Карта</text>
+	</string>
+	<string id="kb_custom7">
+		<text>Отношения</text>
+	</string>
+	<string id="kb_custom8">
+		<text>Контакты</text>
+	</string>
+	<string id="kb_custom9">
+		<text>Статистика</text>
+	</string>
+	<string id="kb_custom10">
+		<text>Сброс рюкзака (РБС)</text>
+	</string>
+	<string id="kb_custom11">
+		<text>Меню напарников</text>
+	</string>
+	<string id="kb_custom12">
+		<text>Вкл/Выкл миникарту</text>
+	</string>
+	<string id="kb_custom13">
+		<text>Вкл/Выкл интерфейс</text>
+	</string>
+	<string id="kb_scope_night_vis">
+		<text>ПНВ в прицеле</text>
+	</string>
+	<string id="kb_scores">
+		<text>Текущее задание</text>
+	</string>
+	<string id="kb_fastbolt">
+		<text>Бросок болта</text>
+	</string>
+	<string id="kb_wheel_grenade">
+		<text>Меню выбора гранат</text>
+	</string>
+	<string id="kb_custom15">
+		<text>Журнал КПК</text>
+	</string>
+	<string id="kb_custom14">
+		<text>Разрядить всё оружие</text>
+	</string>
+	<string id="kb_det_zoom">
+		<text>Увеличение экрана на "Свароге"</text>
+	</string>
+	<string id="kb_custom4">
+		<text>Напарники: скрытность</text>
 	</string>
 </string_table>

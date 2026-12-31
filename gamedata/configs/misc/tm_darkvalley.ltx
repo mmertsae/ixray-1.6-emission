@@ -1,0 +1,230 @@
+;--------------------------------------------------------------------------------------------------
+; ASSASSINATE DUTY OR MILITARY FOR BANDIT LEADER TASK-
+
+[zat_b7_bandit_boss_sultan_task_1]
+icon = ui_inGame2_Odin_vistrel
+prior = 35
+storyline = false
+title = zat_b7_bandit_boss_sultan_task_1_name
+descr = zat_b7_bandit_boss_sultan_task_1_text
+job_descr = zat_b7_bandit_boss_sultan_task_1_about
+task_complete_descr = zat_b7_bandit_boss_sultan_task_1_finish
+target_functor = general_bounty_task
+status_functor = bounty_task
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=on_init_bounty_hunt(zat_b7_bandit_boss_sultan_task_1:army:dolg)%
+on_complete = %=complete_task_inc_goodwill(50:bandit) =reward_random_money(4500:5500) =reward_stash_outfits(true) =inc_task_stage(zat_b7_bandit_boss_sultan_task_1)%
+precondition = {=is_faction_enemy_to_actor(dolg) =on_init_bounty_hunt_precondition(zat_b7_bandit_boss_sultan_task_1:army:dolg)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; ASSASSINATE STALKER FOR BANDIT LEADER TASK-
+
+[zat_b7_bandit_boss_sultan_task_2]
+icon = ui_inGame2_Odin_vistrel
+prior = 35
+storyline = false
+title = zat_b7_bandit_boss_sultan_task_2_name
+descr = zat_b7_bandit_boss_sultan_task_2_text
+job_descr = zat_b7_bandit_boss_sultan_task_2_about
+task_complete_descr = zat_b7_bandit_boss_sultan_task_2_finish
+target_functor = general_bounty_task
+status_functor = bounty_task
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=on_init_bounty_hunt(zat_b7_bandit_boss_sultan_task_2:stalker)%
+on_complete = %=complete_task_inc_goodwill(50:bandit) =reward_random_money(2250:3500) =reward_stash_medic(true) =inc_task_stage(zat_b7_bandit_boss_sultan_task_2)%
+precondition = {=is_faction_enemy_to_actor(stalker) =on_init_bounty_hunt_precondition(zat_b7_bandit_boss_sultan_task_2:stalker)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; ASSAULT DUTY OR MILITARY CAMP FOR BANDIT TRADER TASK-
+
+[val_smart_terrain_7_4_bandit_trader_stalker_task_1]
+icon = ui_iconsTotal_new_capture_smart
+prior = 2
+storyline = false
+title = val_smart_terrain_7_4_bandit_trader_stalker_task_1_name
+descr = val_smart_terrain_7_4_bandit_trader_stalker_task_1_text
+job_descr = val_smart_terrain_7_4_bandit_trader_stalker_task_1_about
+task_complete_descr = val_smart_terrain_7_4_bandit_trader_stalker_task_1_finish
+
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = dolg, army
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=find_smart_under_faction_control_ex_new(val_smart_terrain_7_4_bandit_trader_stalker_task_1_id:dolg:army)%
+on_complete = %=complete_task_inc_goodwill(50:bandit) =reward_random_money(3750:4250) =reward_stash_items(true) =inc_task_stage(val_smart_terrain_7_4_bandit_trader_stalker_task_1) =pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_1_id) =pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_1_target_id)%
+on_fail = %=pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_1_id) =pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_1_target_id)%
+on_cancel = %=pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_1_id) =pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_1_target_id)%
+precondition = {=is_faction_enemy_to_actor(dolg) =all_avail_smart_stayed_squad_count_ge_by_faction_ex(1:nil:false:dolg:army)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; ASSAULT STALKER CAMP FOR BANDIT TRADER TASK-
+
+[val_smart_terrain_7_4_bandit_trader_stalker_task_2]
+icon = ui_iconsTotal_new_capture_smart
+prior = 2
+storyline = false
+title = val_smart_terrain_7_4_bandit_trader_stalker_task_2_name
+descr = val_smart_terrain_7_4_bandit_trader_stalker_task_2_text
+job_descr = val_smart_terrain_7_4_bandit_trader_stalker_task_2_about
+task_complete_descr = val_smart_terrain_7_4_bandit_trader_stalker_task_2_finish
+
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = stalker
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=find_smart_under_faction_control_ex_new(val_smart_terrain_7_4_bandit_trader_stalker_task_2_id:stalker)%
+on_complete = %=complete_task_inc_goodwill(50:bandit) =reward_random_money(2750:3250) =reward_stash_ammo(true) =inc_task_stage(val_smart_terrain_7_4_bandit_trader_stalker_task_2) =pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_2_id) =pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_2_target_id)%
+on_fail = %=pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_2_id) =pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_2_target_id)%
+on_cancel = %=pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_2_id) =pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_2_target_id)%
+precondition = {=is_faction_enemy_to_actor(ecolog) =all_avail_smart_stayed_squad_count_ge_by_faction_ex(1:nil:false:stalker)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; ESCORT RAIDERS FOR BANDIT TRADER TASK-
+
+;[val_smart_terrain_7_4_bandit_trader_stalker_task_3]
+;icon = ui_inGame2_Odin_vistrel
+;prior = 25
+;storyline = false
+;title = val_smart_terrain_7_4_bandit_trader_stalker_task_3_name
+;descr = val_smart_terrain_7_4_bandit_trader_stalker_task_3_text
+;job_descr = val_smart_terrain_7_4_bandit_trader_stalker_task_3_about
+;task_complete_descr = val_smart_terrain_7_4_bandit_trader_stalker_task_3_finish
+;target_functor = val_smart_terrain_7_4_bandit_trader_stalker_task_target
+;repeat_timeout = 86400
+;on_init = %=setup_companion_task(bandit_companion_task_1:val_smart_terrain_7_4) -bandit_companion_task_1_started -bandit_companion_task_1_force_started%
+;on_complete = %=complete_task_inc_goodwill(50:bandit) =reward_random_money(3250:3750) =reward_stash(true) =remove_special_task_squad(bandit_companion_task_1)%
+;on_fail = %=remove_special_task_squad(bandit_companion_task_1)%
+;on_cancel = %=remove_special_task_squad(bandit_companion_task_1)%
+;precondition = {!squad_exist(bandit_companion_task_1)} true, false
+;condlist_0 = {!squad_exist(bandit_companion_task_1)} fail
+
+;--------------------------------------------------------------------------------------------------
+; HUNT MUTANTS FOR BANDIT TRADER TASK-
+
+[val_smart_terrain_7_4_bandit_trader_stalker_task_3]
+icon = ui_iconsTotal_new_gar_kill_boars
+prior = 10
+storyline = false
+title = val_smart_terrain_7_4_bandit_trader_stalker_task_3_name
+descr = val_smart_terrain_7_4_bandit_trader_stalker_task_3_text
+job_descr = val_smart_terrain_7_4_bandit_trader_stalker_task_3_about
+task_complete_descr = val_smart_terrain_7_4_bandit_trader_stalker_task_3_finish
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = monster
+stage_complete = 1
+repeat_timeout = 86400
+on_init = %=find_smart_under_faction_control_new(val_smart_terrain_7_4_bandit_trader_stalker_task_3_id:monster)%
+on_complete = %=complete_task_inc_goodwill(50:bandit) =reward_random_money(2250:2750) =reward_stash_ammo(true) =inc_task_stage(val_smart_terrain_7_4_bandit_trader_stalker_task_3) =pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_3_id) =pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_3_target_id) =reward_random_item(ammo_12x70_buck:ammo_12x76_zhekan) =reward_random_item(bandage:medkit)%
+on_fail = %=pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_3_id) =pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_3_target_id)%
+on_cancel = %=pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_3_id) =pstor_reset(val_smart_terrain_7_4_bandit_trader_stalker_task_3_target_id)%
+precondition = {=all_avail_smart_stayed_squad_count_ge_by_faction(1:nil:false:monster)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 1 TOOLKIT FOR BANDIT MECHANIC TASK-
+
+[val_smart_terrain_7_3_bandit_mechanic_stalker_task_1]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = val_smart_terrain_7_3_bandit_mechanic_stalker_task_1_name
+title_functor = general_fetch_task
+descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_1_text
+descr_functor = general_fetch_task
+job_descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_1_about
+fetch_descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_1_fetch_about
+fetch_func = %=setup_generic_fetch_task(val_smart_terrain_7_3_bandit_mechanic_stalker_task_1_fetch:1:itm_repairkit_tier_1)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_1_fetch_finish
+on_complete = %+val_smart_terrain_7_3_bandit_mechanic_stalker_upgrade_tier_1 =complete_task_inc_goodwill(25:bandit) =reward_item_cost_mult_and_remove(val_smart_terrain_7_3_bandit_mechanic_stalker_task_1_fetch:0.7) =inc_task_stage(val_smart_terrain_7_3_bandit_mechanic_stalker_task_1)%
+precondition = {-val_smart_terrain_7_3_bandit_mechanic_stalker_upgrade_tier_1} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 2 TOOLKIT FOR BANDIT MECHANIC TASK-
+
+[val_smart_terrain_7_3_bandit_mechanic_stalker_task_2]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = val_smart_terrain_7_3_bandit_mechanic_stalker_task_2_name
+title_functor = general_fetch_task
+descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_2_text
+descr_functor = general_fetch_task
+job_descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_2_about
+fetch_descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_2_fetch_about
+fetch_func = %=setup_generic_fetch_task(val_smart_terrain_7_3_bandit_mechanic_stalker_task_2_fetch:1:itm_repairkit_tier_2)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_2_fetch_finish
+on_complete = %+val_smart_terrain_7_3_bandit_mechanic_stalker_upgrade_tier_2 =complete_task_inc_goodwill(50:bandit) =reward_item_cost_mult_and_remove(val_smart_terrain_7_3_bandit_mechanic_stalker_task_2_fetch:0.7) =inc_task_stage(val_smart_terrain_7_3_bandit_mechanic_stalker_task_2)%
+precondition = {+val_smart_terrain_7_3_bandit_mechanic_stalker_upgrade_tier_1 -val_smart_terrain_7_3_bandit_mechanic_stalker_upgrade_tier_2} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 3 TOOLKIT FOR BANDIT MECHANIC TASK-
+
+[val_smart_terrain_7_3_bandit_mechanic_stalker_task_3]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = val_smart_terrain_7_3_bandit_mechanic_stalker_task_3_name
+title_functor = general_fetch_task
+descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_3_text
+descr_functor = general_fetch_task
+job_descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_3_about
+fetch_descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_3_fetch_about
+fetch_func = %=setup_generic_fetch_task(val_smart_terrain_7_3_bandit_mechanic_stalker_task_3_fetch:1:itm_repairkit_tier_3)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_3_fetch_finish
+on_complete = %+val_smart_terrain_7_3_bandit_mechanic_stalker_upgrade_tier_3 =complete_task_inc_goodwill(75:bandit) =reward_item_cost_mult_and_remove(val_smart_terrain_7_3_bandit_mechanic_stalker_task_3_fetch:0.7) =inc_task_stage(val_smart_terrain_7_3_bandit_mechanic_stalker_task_3)%
+precondition = {+val_smart_terrain_7_3_bandit_mechanic_stalker_upgrade_tier_2 -val_smart_terrain_7_3_bandit_mechanic_stalker_upgrade_tier_3} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND WEAPON FOR BANDIT MECHANIC TASK-
+
+[val_smart_terrain_7_3_bandit_mechanic_stalker_task_4]
+icon = ui_iconsTotal_new_weapons
+prior = 35
+storyline = false
+title = val_smart_terrain_7_3_bandit_mechanic_stalker_task_4_name
+title_functor = general_fetch_task
+descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_4_text
+descr_functor = general_fetch_task
+job_descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_4_about
+fetch_descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_4_fetch_about
+fetch_func = %=setup_weapon1_fetch_task(val_smart_terrain_7_3_bandit_mechanic_stalker_task_4_fetch)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = val_smart_terrain_7_3_bandit_mechanic_stalker_task_4_fetch_finish
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:bandit) =reward_stash_addons(true) =reward_weapon_cost_mult_and_remove(val_smart_terrain_7_3_bandit_mechanic_stalker_task_4_fetch:0.9) =inc_task_stage(val_smart_terrain_7_3_bandit_mechanic_stalker_task_4)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND ALCOHOL FOR BANDIT MEDIC TASK-
+
+[val_smart_terrain_7_4_bandit_medic_stalker_task_1]
+icon = ui_inGame2_Find_alcogol
+prior = 90
+storyline = false
+title = val_smart_terrain_7_4_bandit_medic_stalker_task_1_name
+title_functor = general_fetch_task
+descr = val_smart_terrain_7_4_bandit_medic_stalker_task_1_text
+descr_functor = general_fetch_task
+job_descr = val_smart_terrain_7_4_bandit_medic_stalker_task_1_about
+task_complete_descr = val_smart_terrain_7_4_bandit_medic_stalker_task_1_fetch_finish
+fetch_descr = val_smart_terrain_7_4_bandit_medic_stalker_task_1_fetch_about
+fetch_func = %=setup_generic_fetch_task_random(val_smart_terrain_7_4_bandit_medic_stalker_task_1_fetch:5:6:vodka:flyaga1)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:bandit) =reward_stash_items(true) =reward_and_remove(val_smart_terrain_7_4_bandit_medic_stalker_task_1_fetch:1.5) =inc_task_stage(val_smart_terrain_7_4_bandit_medic_stalker_task_1) =reward_random_item(antirad:bandage:medkit) =reward_random_item(antirad:bandage:medkit)%

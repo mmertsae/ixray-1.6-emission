@@ -1,377 +1,618 @@
-[wpn_groza]:identity_immunities,weapon_probability,default_weapon_params
-GroupControlSection     = spawn_group
-$spawn					= "weapons\groza"                ; option for Level Editor
-$npc                    = on                                ; option for Level Editor
-$prefetch               = 8
-scheduled               = off                                ; option for ALife Simulator
-cform                   = skeleton
-class                   = WP_AK74
-description             = st_wpn_groza_descr
+[wpn_groza]:weapon_probability,default_weapon_params,wpn_groza_sounds
+$npc                                               = on
+$prefetch                                          = 8
+$spawn                                             = "weapons\groza"
+ammo_class                                         = ammo_9x39_pab9, ammo_9x39_ap
+ammo_current                                       = 120
+ammo_elapsed                                       = 20
+ammo_limit                                         = 140
+ammo_mag_size                                      = 20
+ammo_mag_size_ui                                   = 20
+animation_slot                                     = 8
+bullet_speed                                       = 300
+block_bore										   = true
+cam_return              						   = 0
+cam_relax_speed         						   = 5        ;СЃРєРѕСЂРѕСЃС‚СЊ РІРѕР·РІСЂР°С‚Р° РІ РёСЃС…РѕРґРЅРѕРµ РїРѕР»РѕР¶РµРЅРёРµ
+cam_relax_speed_ai      						   = 360     ;СЃРєРѕСЂРѕСЃС‚СЊ РІРѕР·РІСЂР°С‚Р° РІ РёСЃС…РѕРґРЅРѕРµ РїРѕР»РѕР¶РµРЅРёРµ
+cam_dispersion          						   = 0.6        ;СѓРІРµР»РёС‡РµРЅРёСЏ СѓРіР»Р° (РІ РіСЂР°РґСѓСЃР°С…) СЃ РєР°Р¶РґС‹Рј РІС‹СЃС‚СЂРµР»РѕРј
+cam_dispersion_inc      						   = 0.4       ;СѓРІРµР»РёС‡РµРЅРёe cam_dispersion СЃ РєР°Р¶РґС‹Рј РІС‹СЃС‚СЂРµР»РѕРј
+cam_dispersion_frac     						   = 0.8       ;СЃС‚РІРѕР» Р±СѓРґРµС‚ РїРѕРґС‹РјР°С‚СЊСЃСЏ РЅР° cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
+cam_max_angle           						   = 50.0        ;РјР°РєСЃРёРјР°Р»СЊРЅС‹Р№ СѓРіРѕР» РѕС‚РґР°С‡Рё
+cam_max_angle_horz      						   = 50.0        ;(degree) maximum shot horizontal degree
+cam_step_angle_horz     						   = 1.6        ;(degree) size of step camera moved in horizontal position while shooting
+cform                                              = skeleton
+class                                              = WP_AK74
+condition_queue_shot_dec                           = 0.001
+condition_shot_dec                                 = 0.001
+control_inertion_factor                            = 1.2f
+cost                                               = 29500
+crosshair_inertion                                 = 6.80
+description                                        = st_wpn_groza_descr
+ef_main_weapon_type                                = 2
+ef_weapon_type                                     = 6
+fire_dispersion_base                               = 0.27
+fire_dispersion_condition_factor                   = 10
+fire_distance                                      = 610
+fire_modes                                         = 1, -1
+fire_point                                         = 0.000000,0.194,0.274
+fire_point2                                        = 0.0, 0.156, 0.285
+flame_particles                                    = weapons\new_effects\aksu
+grenade_class                                      = ammo_vog-25, ammo_vog-25p
+grenade_flame_particles                            = weapons\generic_weapon_svu
+grenade_launcher_name                              = wpn_addon_grenade_launcher_groza
+grenade_launcher_status                            = 2
+grenade_launcher_x                                 = 70
+grenade_launcher_y                                 = 24
+grenade_vel                                        = 76
+grenade_rpm                                        = 30
+GroupControlSection                                = spawn_group
+hand_dependence                                    = 1
+hit_type                                           = fire_wound
+hit_power                                          = 0.95, 0.95, 0.95, 0.95
+;silencer_hit_power                                 = 0.98, 0.98, 0.98, 0.98
+holder_fov_modifier                                = 1.00
+holder_range_modifier                              = 1.00
+hud                                                = wpn_groza_hud
+hud_silencer                                       = wpn_groza_hud_sil
+installed_upgrades                                 = 
+inv_grid_height                                    = 2
+inv_grid_width                                     = 4
+inv_grid_x                                         = 36
+inv_grid_y                                         = 6
+inv_name                                           = st_wpn_groza
+inv_name_short                                     = st_wpn_groza
+inv_weight                                         = 2.7
+kill_msg_height                                    = 30
+kill_msg_width                                     = 64
+kill_msg_x                                         = 67
+kill_msg_y                                         = 123
+launch_speed                                       = 76
+light_color                                        = 0.6,0.5,0.3
+light_disabled                                     = false
+light_range                                        = 7.0
+light_time                                         = 0.07
+light_var_color                                    = 0.1
+light_var_range                                    = 0.7
+max_radius                                         = 150
+min_radius                                         = 0
+misfire_end_condition                              = 0.1
+misfire_end_prob                                   = 0.06
+misfire_probability                                = 0.005
+misfire_start_condition                            = 0.6
+misfire_start_prob                                 = 0.005
+orientation                                        = 0, 0, 0
+PDM_disp_base 									   = 1.2
+PDM_disp_vel_factor 							   = 1.9
+PDM_disp_accel_factor 							   = 1.9
+PDM_disp_crouch	 								   = 1.0
+PDM_disp_crouch_no_acc 							   = 1.0
+ph_mass                                            = 4
+position                                           = -0.026, -0.144, 0.0
+reload_dof                                         = 0.0, 0.5, 5, 3.0
+reload_empty_dof                                   = 0.0, 0.5, 5, 3.7
+reload_gl_dof                                      = 0.0, 0.5, 5, 2.3
+rpm                                                = 700
+rpm_empty_click                                    = 200
+scheduled                                          = off
+scope_status                                       = 2
+scopes											   = po4x34
+parent_section  								   = wpn_groza
+;scope_zoom_factor                                  = 100
+;ironsight_zoom_factor							   = 100
+shell_dir                                          = 0.0, 0.0, 0.4
+shell_particles                                    = weapons\9x39
+shell_point                                        = 0.0, 0.194, 0.04
+;silencer_bullet_speed                              = 307
+;silencer_fire_distance                             = 620
+silencer_light_color                               = 0.6,0.5,0.3
+silencer_light_range                               = 0.01
+silencer_light_time                                = 0.2
+silencer_light_var_color                           = 0.05
+silencer_light_var_range                           = 0.5
+silencer_name                                      = sil_groza
+silencer_smoke_particles                           = weapons\generic_weapon_svu
+silencer_status                                    = 2
+silencer_x                                         = 134
+silencer_y                                         = 18
+single_handed                                      = 0
+slot                                               = 2
+smoke_particles                                    = weapons\generic_weapon_svu
+startup_ammo                                       = 90
+strap_bone0                                        = bip01_spine2
+strap_bone1                                        = bip01_spine1
+strap_orientation                                  = -10,-5,10
+strap_position                                     = -0.15,-0.38,0.35
+time_to_aim                                        = 3.0
+upgr_icon_height                                   = 150
+upgr_icon_width                                    = 250
+upgr_icon_x                                        = 300
+upgr_icon_y                                        = 550
+upgrade_scheme                                     = upgrade_scheme_groza
+upgrades                                           = up_gr_firstab_groza, up_gr_seconab_groza, up_gr_thirdab_groza, up_gr_fourtab_groza, up_gr_fifthab_groza
+use_aim_bullet                                     = false
+visual                                             = dynamics\weapons\wpn_groza\wpn_groza.ogf
+weapon_class                                       = assault_rifle
+zoom_cam_relax_speed         					   = 5	    ; scope & ironsight
+zoom_cam_relax_speed_ai      					   = 360
+zoom_cam_dispersion          					   = 0.5
+zoom_cam_dispersion_inc      					   = 0.3
+zoom_cam_dispersion_frac     					   = 0.7
+zoom_cam_max_angle           					   = 50.0
+zoom_cam_max_angle_horz      					   = 50.0
+zoom_cam_step_angle_horz     					   = 1.3
+zoom_dof                                           = 0.5, 1.0, 180
+zoom_enabled                                       = true
+zoom_rotate_time                                   = 0.153846
 
-ef_main_weapon_type     = 2
-ef_weapon_type          = 6
+use_mag_scheme 									   = true
+mag_bone_type_0 								   = grenade1
+mag_bone_type_1 								   = grenade2
+ammochange_time									   = 0.1
 
-default_to_ruck         = false
-sprint_allowed       	= true
+block_sil_if_gl									   = true
 
-;-------------------------------------------------------------------------------
-cost                    = 10000
-weapon_class            = assault_rifle        ; Type of the weapon
-inv_weight              = 3.2
+shell_section_0                                    = shell_9x39
+shell_section_1                                    = shell_9x39
 
-upgrades                = up_gr_firstab_groza, up_gr_seconab_groza, up_gr_thirdab_groza, up_gr_fourtab_groza, up_gr_fifthab_groza
-installed_upgrades      =
-upgrade_scheme          = upgrade_scheme_groza
+reload_time 									   = 2.2
+reload_empty_time 								   = 3.0
+reload_g_time 									   = 1.5
+end_reload_time 						 		   = 0.7
 
-;--TTX----------------------------------------------------------------------------
-hit_power				= 0.4, 0.4, 0.4, 0.4
-hit_impulse				= 100
-hit_type				= fire_wound
-fire_distance           = 100
-bullet_speed            = 300
-rpm                     = 585
-rpm_empty_click         = 200
-
-use_aim_bullet          = false                ;Поддерживается ли первая суппер пуля
-time_to_aim             = 3.0
-
-hud                     = wpn_groza_hud
-
-misfire_probability        = 0.005 ;вероятность осечки при максимальном износе  !!!old - now not working
-;изношенность, при которой появляется шанс осечки
-misfire_start_condition		= 0.6
-;изношеность при которой шанс осечки становится константным
-misfire_end_condition		= 0.1
-;шанс осечки при изношености больше чем misfireStartCondition
-misfire_start_prob	     	= 0.005
-;шанс осечки при изношености больше чем misfireEndCondition
-misfire_end_prob	     	= 0.06
-;увеличение изношености при одиночном выстреле
-condition_shot_dec      	= 0.0012
-;увеличение изношености при выстреле очередью
-condition_queue_shot_dec	= 0.0014
-
-
-ammo_elapsed            = 20
-ammo_mag_size           = 20
-ammo_class              = ammo_9x39_pab9, ammo_9x39_ap
-grenade_class           = ammo_vog-25
-
-fire_modes              = 1, -1
-grenade_vel 			= 32 ;76
-launch_speed            = 32
-
-hand_dependence         = 1
-single_handed           = 0
-
-;---DOF-------------------------------------------------------------------------
-zoom_dof				= 0.5, 1.0, 180
-reload_dof				= 0.0, 0.5, 5, 2
-
-;-дисперсия-----------------------------------------------------------------------------
-;базовая дисперсия
-fire_dispersion_base    = 0.27        ;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
-control_inertion_factor = 1.2f
-crosshair_inertion		= 6.80
-
-;отдача
-cam_return              = 0
-cam_relax_speed         = 5        ;скорость возврата в исходное положение
-cam_relax_speed_ai      = 360     ;скорость возврата в исходное положение
-cam_dispersion          = 0.35        ;увеличения угла (в градусах) с каждым выстрелом
-cam_dispersion_inc      = 0.2       ;увеличениe cam_dispersion с каждым выстрелом
-cam_dispersion_frac     = 0.7       ;ствол будет подыматься на cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
-cam_max_angle           = 50.0        ;максимальный угол отдачи
-cam_max_angle_horz      = 50.0        ;(degree) maximum shot horizontal degree
-cam_step_angle_horz     = 1.35        ;(degree) size of step camera moved in horizontal position while shooting
-
-PDM_disp_base 				= 0.5
-PDM_disp_vel_factor 		= 1.5
-PDM_disp_accel_factor 		= 1.5
-PDM_disp_crouch	 			= 1.0
-PDM_disp_crouch_no_acc 		= 1.0
-
-zoom_cam_relax_speed         = 5	    ; scope & ironsight
-zoom_cam_relax_speed_ai      = 360
-zoom_cam_dispersion          = 0.35
-zoom_cam_dispersion_inc      = 0.2
-zoom_cam_dispersion_frac     = 1.0
-zoom_cam_max_angle           = 50.0
-zoom_cam_max_angle_horz      = 50.0
-zoom_cam_step_angle_horz     = 1.25
-
-fire_dispersion_condition_factor = 11        ;увеличение дисперсии в процентах при максимальном износе
-
-;-------------------------------------------------------------------------------
-holder_range_modifier   = 1.0                       ; во сколько раз увеличивается eye_range
-holder_fov_modifier     = 1.0              ; во сколько раз увеличивается eye_fov
-
-min_radius              = 30
-max_radius              = 100
-
-hit_probability_gd_novice  = 0.80
-hit_probability_gd_stalker = 0.80
-hit_probability_gd_veteran = 0.80
-hit_probability_gd_master  = 0.80
-
-;-------------------------------------------------------------------------------
-slot                    = 2                ; // secondary
-animation_slot          = 8                ; type of the animation that will be used
-
-inv_name                = st_wpn_groza
-inv_name_short          = st_wpn_groza
-
-
-inv_grid_width          = 4
-inv_grid_height         = 2
-inv_grid_x              = 0
-inv_grid_y              = 14
-
-upgr_icon_x			= 8
-upgr_icon_y			= 128
-upgr_icon_width		= 291
-upgr_icon_height   	= 107
-
-kill_msg_x              = 67
-kill_msg_y              = 123
-kill_msg_width          = 64
-kill_msg_height         = 30
-
-;-------------------------------------------------------------------------------
-position                = -0.026, -0.144, 0.0
-orientation             = 0, 0, 0
-
-fire_point              = 0.000000,0.194,0.274
-fire_point2             = 0.0, 0.156, 0.285
-
-flame_particles         = weapons\generic_weapon05
-smoke_particles         = weapons\generic_shoot_00
-grenade_flame_particles = weapons\generic_weapon01
-
-shell_point             = 0.0, 0.194, 0.04
-shell_dir               = 0.0, 0.0, 0.4
-shell_particles         = weapons\generic_shells
-
-;--STRAP PARAMETERS-----------------------------------------------------------------
-;под мишкой
-strap_position          = -0.15,-0.38,0.35			; position (offset) and orientation of the weapon when it is strapped
-strap_orientation       = -10,-5,10					; (3rd person view in degrees)
-strap_bone0             = bip01_spine2
-strap_bone1             = bip01_spine1
-
-startup_ammo            = 90
-visual                  = dynamics\weapons\wpn_groza\wpn_groza.ogf
-
-light_disabled				= false
-light_color             = 0.6,0.5,0.3
-light_range             = 5
-light_var_color         = 0.05
-light_var_range         = 0.5
-light_time              = 0.2
-
-ph_mass                 = 5
-;cost                   = 2100
-
-;addons
-scope_status            = 0
-silencer_status         = 2
-grenade_launcher_status = 1
-
-zoom_enabled            = true                                                ; (on,off)zoom mode (right mouse button)
-zoom_rotate_time		= 0.25
-scope_zoom_factor       = 50                                                ; fov for zoom mode
-
-silencer_name           = wpn_addon_silencer
-silencer_x              = 180
-silencer_y              = 16
-grenade_launcher_name   = wpn_addon_grenade_launcher
-grenade_launcher_x      = 109
-grenade_launcher_y      = 30
-scopes_sect				= scope_groza, scope_x2.7_groza, scope_live_detector_groza, scope_night_groza
-
-;звуки
-snd_draw                = weapons\generic_draw
-snd_holster             = weapons\generic_holster
-snd_shoot					= weapons\n_groza_shot
-;snd_shoot1					= weapons\n_groza_shot
-;snd_shoot2					= weapons\n_groza_shot
-;snd_shoot3					= weapons\n_groza_shot
-
-
-snd_empty               = weapons\gen_empty, 0.5
-snd_reload              = weapons\groza_reload, 0.7
-snd_shoot_grenade       = weapons\gen_grenshoot
-snd_reload_grenade      = weapons\gen_grenload, 1.0, 1.2
-snd_switch              = weapons\groza_switch, 1.0, 0.5
-snd_bore		= weapons\groza_bore
-
-;настройки для глушителя
-
-;silencer_flame_particles  = weapons\generic_weapon01
-silencer_smoke_particles   = weapons\generic_shoot_00
-
-snd_silncer_shot        = weapons\w_ak74_shot1
-
-silencer_light_color    = 0.6,0.5,0.3
-silencer_light_range    = 0.01
-silencer_light_var_color= 0.05
-silencer_light_var_range= 0.5
-silencer_light_time     = 0.2
-
+use_device_anims 								   = true
 
 [wpn_groza_hud]:hud_base
-zoom_hide_crosshair	= true
-attach_place_idx	= 0
-item_visual					= dynamics\weapons\wpn_groza\wpn_groza_hud.ogf
+aim_hud_offset_pos_16x9							   = 0,0,0
+aim_hud_offset_rot_16x9							   = 0,0,0
+aim_hud_offset_pos								   = 0,0,0
+aim_hud_offset_rot								   = 0,0,0
+anm_bore                                           = groza_idle_aim
+anm_bore_g                                         = groza_gl_idle_aim, gl_idle
+anm_bore_w_gl                                      = groza_idle_aim_w_gl
+anm_hide                                           = groza_holster
+anm_hide_g                                         = groza_gl_holster, gl_idle
+anm_hide_w_gl                                      = groza_holster_w_gl
+anm_idle                                           = groza_idle
+anm_idle_aim                                       = groza_idle_aim
+anm_idle_g                                         = groza_gl_idle, gl_idle
+anm_idle_g_aim                                     = groza_gl_idle_aim, gl_idle
+anm_idle_moving_slow                               = groza_moving_slow
+anm_idle_moving                                    = groza_moving
+anm_idle_moving_crouch                             = groza_crouch
+anm_idle_aim_moving             				   = groza_moving_aim
+anm_idle_moving_crouch_g                           = groza_gl_crouch, gl_idle
+anm_idle_moving_crouch_w_gl                        = groza_crouch_w_gl
+anm_idle_moving_slow_g                             = groza_gl_moving_slow, gl_idle
+anm_idle_moving_slow_w_gl                          = groza_moving_slow_w_gl
+anm_idle_moving_g                                  = groza_gl_moving, gl_idle
+anm_idle_g_aim_moving							   = groza_gl_moving_aim, gl_idle
+anm_idle_moving_w_gl                               = groza_moving_w_gl
+anm_idle_w_gl_aim_moving						   = groza_moving_aim_w_gl
+anm_idle_w_gl                                      = groza_idle_w_gl
+anm_idle_w_gl_aim                                  = groza_idle_aim_w_gl
+anm_firemode                    				   = groza_firemode
+anm_firemode_w_gl                    			   = groza_firemode_w_gl
+anm_reload                                         = groza_reload, reload
+anm_reload_empty                                   = groza_reload_empty, reload_empty
+anm_reload_misfire								   = groza_misfire, misfire
+anm_reload_w_gl_misfire							   = groza_misfire_w_gl, misfire
+anm_reload_empty_w_gl                              = groza_reload_empty_w_gl, reload_empty
+anm_reload_g                                       = groza_gl_reload, gl_reload
+anm_reload_w_gl                                    = groza_reload_w_gl, reload
+anm_shots                                          = groza_shoot, shoot
+anm_shots_when_aim              				   = groza_shoot_aim, shoot
+anm_shots_g                                        = groza_gl_shoot, gl_shoot
+anm_shots_w_gl                                     = groza_w_gl_shoot, shoot
+anm_shots_w_gl_when_aim							   = groza_w_gl_shoot_aim, shoot
+anm_show                                           = groza_draw
+anm_show_g                                         = groza_gl_draw, gl_idle
+anm_show_w_gl                                      = groza_draw_w_gl
+anm_switch                                         = groza_gl_off, gl_off
+anm_switch_g                                       = groza_gl_on, gl_on
 
-hands_position				= -0.057500,-0.182500,0.254500
-hands_orientation			= -0.650000,0.599990,1.749998
+anm_sprint_start         					       = groza_sprint_start
+anm_sprint_idle         					       = groza_sprint
+anm_sprint_end         					           = groza_sprint_end
 
+anm_sprint_start_w_gl         					   = groza_sprint_w_gl_start
+anm_sprint_idle_w_gl         					   = groza_sprint_w_gl
+anm_sprint_end_w_gl         					   = groza_sprint_w_gl_end
 
-hands_position_16x9				= -0.033000,-0.188499,0.209999
-hands_orientation_16x9			= 0.400000,3.199998,0.299999
+anm_sprint_start_g         						   = groza_sprint_g_start, gl_idle
+anm_sprint_idle_g         						   = groza_sprint_g, gl_idle
+anm_sprint_end_g         						   = groza_sprint_g_end, gl_idle
 
-;item_position				= -0.004407,0.006848,-0.002564
-;item_orientation			= -15.517174,-2.455023,362.066071
+anm_switch_device                                  = groza_flash
+anm_gasmask                                        = groza_clear
 
-item_position				= -0.006247,0.007542,-0.008760
-item_orientation			= -15.517174,-2.455023,362.066071
+anm_switch_device_w_gl                             = groza_flash_w_gl
+anm_gasmask_w_gl                                   = groza_clear_w_gl
 
+anm_switch_device_g                                = groza_flash_g, gl_idle
+anm_gasmask_g                                      = groza_clear_g, gl_idle
 
-shell_point					= 0.025,0.063,-0.109
-shell_dir               = 0.0, 1.0, 0.0
-shell_bone					= wpn_body
+attach_place_idx                                   = 0
+fire_bone                                          = wpn_body
+fire_bone2                                         = wpn_body
+fire_point                                         = 0.000000,0.004900,0.213800
+fire_point2                                        = 0,-0.054,0.358
+gl_hud_offset_pos_16x9							   = 0.001000,0.000000,0.000000
+gl_hud_offset_rot_16x9							   = 0,0,0
+gl_hud_offset_pos								   = 0.001000,0.000000,0.000000
+gl_hud_offset_rot								   = 0,0,0
+hands_position				        			   = 0.011675,-0.012100,0.051200
+hands_position_16x9								   = 0.011675,-0.012100,0.051200
+hands_orientation			        			   = 0,0,0
+hands_orientation_16x9							   = 0,0,0
+item_orientation                                   = 0,0,0
+item_position                                      = 0,0,0
+item_visual                                        = dynamics\weapons\wpn_groza\wpn_groza_hud.ogf
+lean_hud_offset_pos                                = 0,0,0
+lean_hud_offset_rot                                = 0,0,0
+shell_bone                                         = wpn_body
+shell_dir                                          = 0.0, 1.0, 0.0
+; shell_point                                        = 0.0,0.0,-0.11
+shell_point                                        = 0.07,0.02,-0.11
+zoom_hide_crosshair                                = true
 
+anim_aim_start 									   = aim_start_groza, 1, 1, 0.14, 0.15
+anim_aim_idle  									   = aim_idle_groza, 1, 1, 0.2, 0.2
+anim_aim_end   									   = aim_end_groza, 1, 1, 0.14, 0.15
 
-fire_point		= 0,0.047,0.349
-fire_bone      	      = wpn_body
-fire_point2					= 0.0,0.003,0.321
-fire_bone2					= wpn_body
+anim_aim_start_g 								   = aim_start_groza_gl, 1, 1, 0.14, 0.15
+anim_aim_idle_g  								   = aim_idle_groza_gl, 1, 1, 0.2, 0.2
+anim_aim_end_g   								   = aim_end_groza_gl, 1, 1, 0.14, 0.15
+; IX-Ray HUD aliases
+anm_idle_aim_g = groza_gl_idle_aim, gl_idle
+anm_idle_aim_moving_g = groza_gl_moving_aim, gl_idle
+anm_idle_aim_moving_w_gl = groza_moving_aim_w_gl
+anm_idle_aim_w_gl = groza_idle_aim_w_gl
+anm_idle_sprint = groza_sprint
+anm_idle_sprint_end = groza_sprint_end
+anm_idle_sprint_end_g = groza_sprint_g_end, gl_idle
+anm_idle_sprint_end_w_gl = groza_sprint_w_gl_end
+anm_idle_sprint_g = groza_sprint_g, gl_idle
+anm_idle_sprint_start = groza_sprint_start
+anm_idle_sprint_start_g = groza_sprint_g_start, gl_idle
+anm_idle_sprint_start_w_gl = groza_sprint_w_gl_start
+anm_idle_sprint_w_gl = groza_sprint_w_gl
+anm_reload_misfire_w_gl = groza_misfire_w_gl, misfire
+anm_shots_aim = groza_shoot_aim, shoot
+anm_shots_aim_w_gl = groza_w_gl_shoot_aim, shoot
 
-anm_show             	= groza_draw
-anm_hide             	= groza_holster
-anm_idle             	= groza_idle
-anm_idle_sprint         = groza_idle_sprint
-anm_idle_moving 			= groza_idle_moving
-anm_shots               = groza_shoot
-anm_reload              = groza_reload
-anm_idle_aim           	= groza_idle_aim
+[wpn_groza_hud_sil]:wpn_groza_hud
+anm_bore                                           = groza_idle_aim_sil
+anm_hide                                           = groza_holster_sil
+anm_idle                                           = groza_idle_sil
+anm_idle_aim                                       = groza_idle_aim_sil
+anm_idle_moving_slow                               = groza_moving_slow_sil
+anm_idle_moving                                    = groza_moving_sil
+anm_idle_moving_crouch                             = groza_crouch_sil
+anm_idle_aim_moving             				   = groza_moving_aim_sil
+anm_firemode                    				   = groza_firemode_sil
+anm_reload                                         = groza_reload_sil, reload
+anm_reload_empty                                   = groza_reload_empty_sil, reload_empty
+anm_reload_misfire								   = groza_misfire_sil, misfire
+anm_shots                                          = groza_shoot_sil, shoot
+anm_shots_when_aim              				   = groza_shoot_aim_sil, shoot
+anm_show                                           = groza_draw_sil
 
-anm_switch              = groza_switch_off
-anm_switch_g            = groza_switch_on
-anm_bore						= groza_idle_bore
+anm_sprint_start         					       = groza_sprint_start_sil
+anm_sprint_idle         					       = groza_sprint_sil
+anm_sprint_end         					           = groza_sprint_end_sil
 
-anm_show_w_gl           = groza_draw
-anm_hide_w_gl           = groza_holster
-anm_idle_w_gl           = groza_idle
-anm_shots_w_gl          = groza_shoot
-anm_reload_w_gl         = groza_reload
-anm_idle_w_gl_aim       = groza_idle_aim
-anm_idle_sprint_w_gl		= groza_idle_sprint
-anm_idle_moving_w_gl		= groza_idle_moving
-anm_bore_w_gl				= groza_idle_bore
+anm_switch_device                                  = groza_flash_sil
+anm_gasmask                                        = groza_clear_sil
+; IX-Ray HUD aliases
+anm_idle_sprint = groza_sprint_sil
+anm_idle_sprint_end = groza_sprint_end_sil
+anm_idle_sprint_start = groza_sprint_start_sil
+anm_shots_aim = groza_shoot_aim_sil, shoot
 
-anm_show_g         		= groza_draw_grenade
-anm_hide_g         		= groza_holster_grenade
-anm_idle_g          		= groza_idle_grenade
-anm_reload_g       		= groza_reload_grenade
-anm_idle_g_aim      		= groza_idle_aim_grenade
-anm_shots_g         		= groza_shoot_grenade
-anm_idle_sprint_g			= groza_idle_sprint_grenade
-anm_idle_moving_g			= groza_idle_moving_grenade
-anm_bore_g				= groza_idle_grenade
+[wpn_groza_po4x34]:wpn_groza
+$spawn             							 	   = "weapons\wpn_groza_po4x34"
+hud											 	   = wpn_groza_po4x34_hud
+visual										 	   = dynamics\weapons\wpn_groza\wpn_groza.ogf
+scope_x                                      	   = 82
+scope_y                                      	   = -17
+hud_silencer                                  	   = wpn_groza_po4x34_hud_sil
 
+max_radius                                         = 200
+min_radius                                         = 5
 
-aim_hud_offset_pos				= -0.095000,-0.028500,-0.014000
-aim_hud_offset_rot				= -0.020000,0.002500,0.007500
-aim_hud_offset_pos_16x9				= -0.118500,-0.008000,0.126500
-aim_hud_offset_rot_16x9				= 0.032500,0.020000,-0.022500
+snd_switch_scope                                   = weapons\groza\groza_gl_deactivate_scope
+snd_switch_scope_g                                 = weapons\groza\groza_gl_activate_scope
 
-gl_hud_offset_pos				= -0.029500,-0.048500,0.000000
-gl_hud_offset_rot				= -0.065000,-0.077500,0.007500
+[wpn_groza_po4x34_hud]:wpn_groza_hud
+item_visual                						   = dynamics\weapons\wpn_groza\wpn_groza_hud.ogf
 
-gl_hud_offset_pos_16x9				= -0.054500,-0.034500,0.000000
-gl_hud_offset_rot_16x9				= -0.022500,-0.065000,-0.020000
+anm_shots_when_aim 								   = groza_shoot_scope, shoot
+anm_shots_w_gl_when_aim 						   = groza_shoot_scope_w_gl, shoot
 
-lean_hud_offset_pos	= 0,0,0
-lean_hud_offset_rot	= 0,0,0
+anm_bore_g                                         = groza_gl_idle_aim, gl_idle_scope
+anm_hide_g                                         = groza_gl_holster, gl_idle_scope
+anm_idle_g                                         = groza_gl_idle, gl_idle_scope
+anm_idle_g_aim                                     = groza_gl_idle_aim, gl_idle_scope
+anm_idle_moving_crouch_g                           = groza_gl_crouch, gl_idle_scope
+anm_idle_moving_slow_g                             = groza_gl_moving_slow, gl_idle_scope
+anm_idle_moving_g                                  = groza_gl_moving, gl_idle_scope
+anm_idle_g_aim_moving							   = groza_gl_moving_aim, gl_idle_scope
+anm_reload_g                                       = groza_gl_reload, gl_reload_scope
+anm_shots_g                                        = groza_gl_shoot, gl_idle_scope
+anm_show_g                                         = groza_gl_draw, gl_idle_scope
+anm_switch                                         = groza_gl_off_scope, gl_off_scope
+anm_switch_g                                       = groza_gl_on_scope, gl_on_scope
 
-[scope_groza]
-scope_name 					= wpn_addon_scope
-scope_x		= 63
-scope_y		= -1
+anm_sprint_start_g         						   = groza_sprint_g_start, gl_idle_scope
+anm_sprint_idle_g         						   = groza_sprint_g, gl_idle_scope
+anm_sprint_end_g         						   = groza_sprint_g_end, gl_idle_scope
 
-[scope_x2.7_groza]
-scope_name 					= wpn_addon_scope_x2.7
-scope_x		= 63
-scope_y		= -1
+aim_hud_offset_pos_16x9							   = 0.000100,-0.020200,-0.079700
+aim_hud_offset_pos								   = 0.000100,-0.020200,-0.079700
+aim_hud_offset_rot_16x9							   = 0,0,0
+aim_hud_offset_rot								   = 0,0,0
+; IX-Ray HUD aliases
+anm_idle_aim_g = groza_gl_idle_aim, gl_idle_scope
+anm_idle_aim_moving_g = groza_gl_moving_aim, gl_idle_scope
+anm_idle_sprint_end_g = groza_sprint_g_end, gl_idle_scope
+anm_idle_sprint_g = groza_sprint_g, gl_idle_scope
+anm_idle_sprint_start_g = groza_sprint_g_start, gl_idle_scope
+anm_shots_aim = groza_shoot_scope, shoot
+anm_shots_aim_w_gl = groza_shoot_scope_w_gl, shoot
 
-[scope_live_detector_groza]
-scope_name 					= wpn_addon_scope_detector
-scope_x		= 63
-scope_y		= -1
+[wpn_groza_po4x34_hud_sil]:wpn_groza_po4x34_hud
+anm_bore                                           = groza_idle_aim_sil
+anm_hide                                           = groza_holster_sil
+anm_idle                                           = groza_idle_sil
+anm_idle_aim                                       = groza_idle_aim_sil
+anm_idle_moving_slow                               = groza_moving_slow_sil
+anm_idle_moving                                    = groza_moving_sil
+anm_idle_moving_crouch                             = groza_crouch_sil
+anm_idle_aim_moving             				   = groza_moving_aim_sil
+anm_firemode                    				   = groza_firemode_sil
+anm_reload                                         = groza_reload_sil, reload
+anm_reload_empty                                   = groza_reload_empty_sil, reload_empty
+anm_reload_misfire								   = groza_misfire_sil, misfire
+anm_shots                                          = groza_shoot_sil, shoot
+anm_shots_when_aim              				   = groza_shoot_scope_sil, shoot
+anm_show                                           = groza_draw_sil
 
-[scope_night_groza]
-scope_name 					= wpn_addon_scope_night
-scope_x		= 63
-scope_y		= -1
+anm_sprint_start         					       = groza_sprint_start_sil
+anm_sprint_idle         					       = groza_sprint_sil
+anm_sprint_end         					           = groza_sprint_end_sil
 
+anm_switch_device                                  = groza_flash_sil
+anm_gasmask                                        = groza_clear_sil
+; IX-Ray HUD aliases
+anm_idle_sprint = groza_sprint_sil
+anm_idle_sprint_end = groza_sprint_end_sil
+anm_idle_sprint_start = groza_sprint_start_sil
+anm_shots_aim = groza_shoot_scope_sil, shoot
 
-;-----------------------------------------------------------------------------
-; Уникальные
-;-----------------------------------------------------------------------------
-[wpn_groza_nimble]:wpn_groza
+[wpn_groza_nimble]:wpn_groza, wpn_groza_nimble_sounds
+$spawn                                             = "weapons\unique\wpn_groza_nimble"
+ammo_class                                         = ammo_7.62x39_fmj, ammo_7.62x39_ap
+ammo_mag_size                                      = 30
+ammo_mag_size_ui                                   = 30
+bullet_speed                                       = 700
+fire_distance                                      = 610
+fire_dispersion_base                               = 0.23
+rpm                                                = 725
+control_inertion_factor                            = 1.2f
+cam_return              						   = 0
+cam_relax_speed         						   = 5        ;СЃРєРѕСЂРѕСЃС‚СЊ РІРѕР·РІСЂР°С‚Р° РІ РёСЃС…РѕРґРЅРѕРµ РїРѕР»РѕР¶РµРЅРёРµ
+cam_relax_speed_ai      						   = 360     ;СЃРєРѕСЂРѕСЃС‚СЊ РІРѕР·РІСЂР°С‚Р° РІ РёСЃС…РѕРґРЅРѕРµ РїРѕР»РѕР¶РµРЅРёРµ
+cam_dispersion          						   = 0.5        ;СѓРІРµР»РёС‡РµРЅРёСЏ СѓРіР»Р° (РІ РіСЂР°РґСѓСЃР°С…) СЃ РєР°Р¶РґС‹Рј РІС‹СЃС‚СЂРµР»РѕРј
+cam_dispersion_inc      						   = 0.3       ;СѓРІРµР»РёС‡РµРЅРёe cam_dispersion СЃ РєР°Р¶РґС‹Рј РІС‹СЃС‚СЂРµР»РѕРј
+cam_dispersion_frac     						   = 0.7       ;СЃС‚РІРѕР» Р±СѓРґРµС‚ РїРѕРґС‹РјР°С‚СЊСЃСЏ РЅР° cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
+cam_max_angle           						   = 50.0        ;РјР°РєСЃРёРјР°Р»СЊРЅС‹Р№ СѓРіРѕР» РѕС‚РґР°С‡Рё
+cam_max_angle_horz      						   = 50.0        ;(degree) maximum shot horizontal degree
+cam_step_angle_horz     						   = 1.5        ;(degree) size of step camera moved in horizontal position while shooting
+cost                                               = 70000
+crosshair_inertion                                 = 6
+description                                        = st_wpn_groza_nimble_descr
+grenade_launcher_x                                 = 70
+grenade_launcher_y                                 = 18
+hud                                                = wpn_groza_nimble_hud
+inv_name                                           = st_wpn_groza_nimble
+inv_grid_height                                    = 2
+inv_grid_width                                     = 4
+inv_grid_x                                         = 36
+inv_grid_y                                         = 8
+inv_weight                                         = 3.2
+parent_section  								   = wpn_groza_nimble
+scopes 											   = po4x34, ac10632, acog, eot, microt1, specter
+silencer_status                                    = 0
+bone_to_gl_hide									   = wpn_silencer
+visual                                             = dynamics\weapons\wpn_groza\wpn_groza_nimble.ogf
+zoom_rotate_time                                   = 0.166667
+upgr_icon_height                                   = 150
+upgr_icon_width                                    = 250
+upgr_icon_x                                        = 550
+upgr_icon_y                                        = 550
+PDM_disp_base 									   = 1.0
+PDM_disp_vel_factor 							   = 1.7
+PDM_disp_accel_factor 							   = 1.7
+PDM_disp_crouch	 								   = 1.0
+PDM_disp_crouch_no_acc 							   = 1.0
+zoom_cam_relax_speed         					   = 5	    ; scope & ironsight
+zoom_cam_relax_speed_ai      					   = 360
+zoom_cam_dispersion          					   = 0.4
+zoom_cam_dispersion_inc      					   = 0.25
+zoom_cam_dispersion_frac     					   = 0.6
+zoom_cam_max_angle           					   = 50.0
+zoom_cam_max_angle_horz      					   = 50.0
+zoom_cam_step_angle_horz     					   = 1.2
 
-$spawn               = "weapons\unique\wpn_groza_nimble"   ; name and section in level editor
-inv_name				= st_wpn_groza_nimble
-description					= st_wpn_groza_nimble_descr
+shell_section_0                                    = shell_7.62x39
+shell_section_1                                    = shell_7.62x39
 
-cost                    = 15000
+[wpn_groza_nimble_hud]:wpn_groza_hud
+anm_bore                                           = groza_unik_idle_aim
+anm_hide                                           = groza_unik_holster
+anm_idle                                           = groza_unik_idle
+anm_idle_aim                                       = groza_unik_idle_aim
+anm_idle_moving_slow                               = groza_unik_moving_slow
+anm_idle_moving                                    = groza_unik_moving
+anm_idle_moving_crouch                             = groza_unik_crouch
+anm_idle_aim_moving             				   = groza_unik_moving_aim
+anm_firemode                    				   = groza_unik_firemode
+anm_reload                                         = groza_unik_reload, reload_unik
+anm_reload_empty                                   = groza_unik_reload_empty, reload_empty_unik
+anm_reload_misfire								   = groza_unik_misfire, misfire
+anm_reload_empty_w_gl                              = groza_unik_reload_empty_w_gl, reload_empty_unik
+anm_reload_w_gl                                    = groza_unik_reload_w_gl, reload_unik
+anm_shots                                          = groza_unik_shoot, shoot
+anm_shots_when_aim              				   = groza_unik_shoot_aim, shoot
+anm_show                                           = groza_unik_draw
 
-rpm 			= 655
+anm_sprint_start         					       = groza_unik_sprint_start
+anm_sprint_idle         					       = groza_unik_sprint
+anm_sprint_end         					           = groza_unik_sprint_end
 
-ammo_mag_size 	= 30
-ammo_class 		= ammo_5.45x39_fmj, ammo_5.45x39_ap
-fire_modes 		= 1, 3, -1
+anm_switch_device                                  = groza_unik_flash
+anm_gasmask                                        = groza_unik_clear
 
-hit_power				= 0.32, 0.32, 0.32, 0.32
+item_visual                                        = dynamics\weapons\wpn_groza\wpn_groza_nimble_hud.ogf
+; IX-Ray HUD aliases
+anm_idle_sprint = groza_unik_sprint
+anm_idle_sprint_end = groza_unik_sprint_end
+anm_idle_sprint_start = groza_unik_sprint_start
+anm_shots_aim = groza_unik_shoot_aim, shoot
 
-;-дисперсия-----------------------------------------------------------------------------
-;базовая дисперсия
-fire_dispersion_base    = 0.2 ;0.15        ;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
-control_inertion_factor = 1.2f
-crosshair_inertion		= 6
+[wpn_groza_nimble_po4x34]:wpn_groza_nimble
+$spawn             								   = "weapons\wpn_groza_nimble_po4x34"
+hud												   = wpn_groza_nimble_po4x34_hud
+visual											   = dynamics\weapons\wpn_groza\wpn_groza_nimble.ogf
+scope_x                                      	   = 82
+scope_y                                      	   = -23
+max_radius                                         = 200
+min_radius                                         = 5
+snd_switch_scope                                   = weapons\groza\groza_gl_deactivate_scope
+snd_switch_scope_g                                 = weapons\groza\groza_gl_activate_scope
 
-;отдача
-cam_return				= 0
-cam_relax_speed         = 5        ;скорость возврата в исходное положение
-cam_relax_speed_ai      = 360     ;скорость возврата в исходное положение
-cam_dispersion          = 0.3        ;увеличения угла (в градусах) с каждым выстрелом
-cam_dispersion_inc      = 0.18       ;увеличениe cam_dispersion с каждым выстрелом
-cam_dispersion_frac     = 1.0       ;ствол будет подыматься на cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
-cam_max_angle           = 50.0        ;максимальный угол отдачи
-cam_max_angle_horz      = 50.0        ;(degree) maximum shot horizontal degree
-cam_step_angle_horz     = 1        ;(degree) size of step camera moved in horizontal position while shooting
+[wpn_groza_nimble_po4x34_hud]:wpn_groza_nimble_hud
+item_visual                						   = dynamics\weapons\wpn_groza\wpn_groza_nimble_hud.ogf
 
-PDM_disp_base           = 0.6
-PDM_disp_vel_factor     = 2.4
-PDM_disp_accel_factor   = 2.4
-PDM_disp_crouch         = 1.0
-PDM_disp_crouch_no_acc  = 1.0
+anm_shots_when_aim 								   = groza_unik_shoot_scope, shoot
+anm_shots_w_gl_when_aim 						   = groza_shoot_scope_w_gl, shoot
 
-zoom_cam_relax_speed         = 5	    ; scope & ironsight
-zoom_cam_relax_speed_ai      = 360
-zoom_cam_dispersion          = 0.3
-zoom_cam_dispersion_inc      = 0.18
-zoom_cam_dispersion_frac     = 1.0
-zoom_cam_max_angle           = 50.0
-zoom_cam_max_angle_horz      = 50.0
-zoom_cam_step_angle_horz     = 1
-fire_dispersion_condition_factor = 10        ;увеличение дисперсии в процентах при максимальном износе
+anm_bore_g                                         = groza_gl_idle_aim, gl_idle_scope
+anm_hide_g                                         = groza_gl_holster, gl_idle_scope
+anm_idle_g                                         = groza_gl_idle, gl_idle_scope
+anm_idle_g_aim                                     = groza_gl_idle_aim, gl_idle_scope
+anm_idle_moving_crouch_g                           = groza_gl_crouch, gl_idle_scope
+anm_idle_moving_slow_g                             = groza_gl_moving_slow, gl_idle_scope
+anm_idle_moving_g                                  = groza_gl_moving, gl_idle_scope
+anm_idle_g_aim_moving							   = groza_gl_moving_aim, gl_idle_scope
+anm_reload_g                                       = groza_gl_reload, gl_reload_scope
+anm_shots_g                                        = groza_gl_shoot, gl_idle_scope
+anm_show_g                                         = groza_gl_draw, gl_idle_scope
+anm_switch                                         = groza_gl_off_scope, gl_off_scope
+anm_switch_g                                       = groza_gl_on_scope, gl_on_scope
 
-scope_status            = 2
-silencer_status			= 2
+anm_sprint_start_g         						   = groza_sprint_g_start, gl_idle_scope
+anm_sprint_idle_g         						   = groza_sprint_g, gl_idle_scope
+anm_sprint_end_g         						   = groza_sprint_g_end, gl_idle_scope
+
+aim_hud_offset_pos_16x9							   = 0.000100,-0.020200,-0.079700
+aim_hud_offset_pos								   = 0.000100,-0.020200,-0.079700
+aim_hud_offset_rot_16x9							   = 0,0,0
+aim_hud_offset_rot								   = 0,0,0
+; IX-Ray HUD aliases
+anm_idle_aim_g = groza_gl_idle_aim, gl_idle_scope
+anm_idle_aim_moving_g = groza_gl_moving_aim, gl_idle_scope
+anm_idle_sprint_end_g = groza_sprint_g_end, gl_idle_scope
+anm_idle_sprint_g = groza_sprint_g, gl_idle_scope
+anm_idle_sprint_start_g = groza_sprint_g_start, gl_idle_scope
+anm_shots_aim = groza_unik_shoot_scope, shoot
+anm_shots_aim_w_gl = groza_shoot_scope_w_gl, shoot
+
+[wpn_groza_nimble_ac10632]:wpn_groza_nimble
+$spawn             							 	   = "weapons\wpn_groza_nimble_ac10632"
+hud											 	   = wpn_groza_nimble_ac10632_hud
+visual										 	   = dynamics\weapons\wpn_groza\wpn_groza_nimble_ac10632.ogf
+scope_x                                      	   = 90
+scope_y                                      	   = -12
+
+[wpn_groza_nimble_ac10632_hud]:wpn_groza_nimble_hud
+item_visual                						   = dynamics\weapons\wpn_groza\wpn_groza_nimble_ac10632_hud.ogf
+
+aim_hud_offset_pos_16x9							   = -0.000300,0.004800,-0.041800
+aim_hud_offset_pos								   = -0.000300,0.004800,-0.041800
+
+[wpn_groza_nimble_eot]:wpn_groza_nimble
+$spawn                  					 	   = "weapons\wpn_groza_nimble_eot"
+hud											 	   = wpn_groza_nimble_eot_hud
+visual										 	   = dynamics\weapons\wpn_groza\wpn_groza_nimble_eot.ogf
+scope_x                                      	   = 91
+scope_y                                      	   = -12
+
+[wpn_groza_nimble_eot_hud]:wpn_groza_nimble_hud
+item_visual                						   = dynamics\weapons\wpn_groza\wpn_groza_nimble_eot_hud.ogf
+
+aim_hud_offset_pos_16x9							   = 0.000000,0.002200,-0.067801
+aim_hud_offset_pos								   = 0.000000,0.002200,-0.067801
+
+[wpn_groza_nimble_acog]:wpn_groza_nimble
+$spawn             							 	   = "weapons\wpn_groza_nimble_acog"
+hud											 	   = wpn_groza_nimble_acog_hud
+visual										 	   = dynamics\weapons\wpn_groza\wpn_groza_nimble_acog.ogf
+scope_x                                      	   = 83
+scope_y                                      	   = -13
+
+max_radius                                         = 200
+min_radius                                         = 5
+
+[wpn_groza_nimble_acog_hud]:wpn_groza_nimble_hud
+item_visual                						   = dynamics\weapons\wpn_groza\wpn_groza_nimble_acog_hud.ogf
+anm_shots_when_aim 								   = groza_unik_shoot_scope, shoot
+anm_shots_w_gl_when_aim 						   = groza_shoot_scope_w_gl, shoot
+aim_hud_offset_pos_16x9							   = -0.000300,0.002900,-0.093701
+aim_hud_offset_pos								   = -0.000300,0.002900,-0.093701
+; IX-Ray HUD aliases
+anm_shots_aim = groza_unik_shoot_scope, shoot
+anm_shots_aim_w_gl = groza_shoot_scope_w_gl, shoot
+
+[wpn_groza_nimble_microt1]:wpn_groza_nimble
+$spawn             							 	   = "weapons\wpn_groza_nimble_microt1"
+hud											 	   = wpn_groza_nimble_microt1_hud
+visual										 	   = dynamics\weapons\wpn_groza\wpn_groza_nimble_micro-t1.ogf
+scope_x                                      	   = 95
+scope_y                                      	   = -13
+
+[wpn_groza_nimble_microt1_hud]:wpn_groza_nimble_hud
+item_visual                						   = dynamics\weapons\wpn_groza\wpn_groza_nimble_micro-t1_hud.ogf
+
+aim_hud_offset_pos_16x9							   = 0.000000,0.001000,-0.048600
+aim_hud_offset_pos								   = 0.000000,0.001000,-0.048600
+
+[wpn_groza_nimble_specter]:wpn_groza_nimble
+$spawn             							 	   = "weapons\wpn_groza_nimble_specter"
+hud											 	   = wpn_groza_nimble_specter_hud
+visual										 	   = dynamics\weapons\wpn_groza\wpn_groza_nimble_specter.ogf
+scope_x                                      	   = 83
+scope_y                                      	   = -13
+second_scope_zoom_factor                		   = 100
+second_aim_enabled                        		   = true
+second_aim_transition_time                		   = 6
+
+max_radius                                         = 200
+min_radius                                         = 5
+
+[wpn_groza_nimble_specter_hud]:wpn_groza_nimble_hud
+item_visual                				  		   = dynamics\weapons\wpn_groza\wpn_groza_nimble_specter_hud.ogf
+anm_shots_when_aim 						  		   = groza_unik_shoot_scope, shoot
+anm_shots_w_gl_when_aim 				  		   = groza_shoot_scope_w_gl, shoot
+aim_hud_offset_pos_16x9					  		   = -0.000100,-0.000100,-0.073101
+aim_hud_offset_pos						  		   = -0.000100,-0.000100,-0.073101
+second_aim_hud_offset_pos                 		   = -0.000100,-0.023300,-0.062700
+second_aim_hud_offset_pos_16x9            		   = -0.000100,-0.023300,-0.062700
+second_aim_hud_offset_rot                 		   = 0,0,0
+second_aim_hud_offset_rot_16x9            		   = 0,0,0
+; IX-Ray HUD aliases
+anm_shots_aim = groza_unik_shoot_scope, shoot
+anm_shots_aim_w_gl = groza_shoot_scope_w_gl, shoot
 
 [wpn_groza_specops]:wpn_groza_nimble
-
-$spawn               = "weapons\unique\wpn_groza_specops"
+$spawn                                             = "weapons\unique\wpn_groza_specops"

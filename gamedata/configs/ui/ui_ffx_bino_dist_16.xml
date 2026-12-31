@@ -1,0 +1,12 @@
+<w>
+    <background x="513" y="430" width="45" height="27" stretch="1" alignment="c">
+		<texture a="190">ui_inGame2_pda_favorite_weapon_background</texture>
+    </background>
+	<text_dist x="0" y="0" width="1" height="1" stretch="1">
+		<text align="c" complex_mode="0" font="graffiti22"></text>
+		<text_color>
+			<e r="190" g="190" b="190" a="255"/>
+			<h r="190" g="0" b="0" a="255"/>
+		</text_color>
+	</text_dist>
+</w>

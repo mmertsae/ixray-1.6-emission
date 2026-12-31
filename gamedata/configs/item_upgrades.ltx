@@ -1,9 +1,12 @@
 #include "weapons\delayed_action_fuse.ltx"
 #include "weapons\upgrades_properties.ltx"
 
+; WEAPON UPGRADES
 #include "weapons\upgrades\w_abakan_up.ltx"
 #include "weapons\upgrades\w_ak74_up.ltx"
 #include "weapons\upgrades\w_ak74u_up.ltx"
+#include "weapons\upgrades\w_ash12_up.ltx"
+#include "weapons\upgrades\w_binoc_up.ltx"
 #include "weapons\upgrades\w_beretta_up.ltx"
 #include "weapons\upgrades\w_bm16_up.ltx"
 #include "weapons\upgrades\w_colt1911_up.ltx"
@@ -23,6 +26,7 @@
 #include "weapons\upgrades\w_sig550_up.ltx"
 #include "weapons\upgrades\w_spas12_up.ltx"
 #include "weapons\upgrades\w_svd_up.ltx"
+#include "weapons\upgrades\w_sv98_up.ltx"
 #include "weapons\upgrades\w_svu_up.ltx"
 #include "weapons\upgrades\w_toz34_up.ltx"
 #include "weapons\upgrades\w_usp45_up.ltx"
@@ -32,20 +36,78 @@
 #include "weapons\upgrades\w_wincheaster1300_up.ltx"
 #include "weapons\upgrades\w_protecta_up.ltx"
 
+; NOVICE OUTFIT UPGRADES
+#include "misc\outfit_upgrades\o_bandit_novice_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_cs_light_outfit_up.ltx"
 #include "misc\outfit_upgrades\o_novice_outfit_up.ltx"
-#include "misc\outfit_upgrades\o_stalker_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_soldier_outfit_up.ltx"
 #include "misc\outfit_upgrades\o_svoboda_light_outfit_up.ltx"
-#include "misc\outfit_upgrades\o_scientific_outfit_up.ltx"
-#include "misc\outfit_upgrades\o_cs_heavy_outfit_up.ltx"
-#include "misc\outfit_upgrades\o_dolg_outfit_up.ltx"
-#include "misc\outfit_upgrades\o_svoboda_heavy_outfit_up.ltx"
-#include "misc\outfit_upgrades\o_specops_outfit_up.ltx"
-#include "misc\outfit_upgrades\o_exo_outfit_up.ltx"
-#include "misc\outfit_upgrades\o_dolg_heavy_outfit_up.ltx"
-#include "misc\outfit_upgrades\o_military_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_trenchcoat_outfit_up.ltx"
 
+; OUTFIT UPGRADES
+#include "misc\outfit_upgrades\o_bandit_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_cs_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_dolg_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_ecolog_guard_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_isg_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_merc_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_monolith_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_specops_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_stalker_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_svoboda_outfit_up.ltx"
+
+; HEAVY OUTFIT UPGRADES
+#include "misc\outfit_upgrades\o_bandit_heavy_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_cs_heavy_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_dolg_heavy_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_heavy_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_merc_heavy_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_military_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_monolith_heavy_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_svoboda_heavy_outfit_up.ltx"
+
+; EXOPROTO UPGRADES
+#include "misc\outfit_upgrades\o_exo_proto_outfit_up.ltx"
+
+; HEAVY ARMORED OUTFIT UPGRADES
+#include "misc\outfit_upgrades\o_cs_rad_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_dolg_rad_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_merc_rad_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_monolith_rad_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_rad_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_svoboda_rad_outfit_up.ltx"
+
+; NBC OUTFIT UPGRADES
+#include "misc\outfit_upgrades\o_ecolog_guard_nbc_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_monolith_nbc_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_nbc_outfit_up.ltx"
+
+; SCIENTIFIC OUTFIT UPGRADES
+#include "misc\outfit_upgrades\o_cs_scientific_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_dolg_scientific_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_ecolog_heavy_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_ecolog_light_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_isg_scientific_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_merc_scientific_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_monolith_scientific_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_scientific_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_svoboda_scientific_outfit_up.ltx"
+
+; EXOSKELETON UPGRADES
+#include "misc\outfit_upgrades\o_bandit_exo_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_cs_exo_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_dolg_exo_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_exo_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_merc_exo_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_military_exo_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_monolith_exo_outfit_up.ltx"
+#include "misc\outfit_upgrades\o_svoboda_exo_outfit_up.ltx"
+
+; HELMET UPGRADES
+#include "misc\outfit_upgrades\helm_battle_dolg_up.ltx"
 #include "misc\outfit_upgrades\helm_battle_up.ltx"
 #include "misc\outfit_upgrades\helm_hardhat_up.ltx"
 #include "misc\outfit_upgrades\helm_protective_up.ltx"
+#include "misc\outfit_upgrades\helm_respirator_s10_up.ltx"
 #include "misc\outfit_upgrades\helm_respirator_up.ltx"
 #include "misc\outfit_upgrades\helm_tactic_up.ltx"

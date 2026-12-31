@@ -1,0 +1,460 @@
+; This plugin determines the categories and their articles for the encyclopedia.
+; Categories are listed in "encyclopedia" and their articles in sections of the same names.
+
+; Flags can be used to alter the behaviour of specific articles.
+
+; Tier flags ensure that random unlocks via memory sticks will primarily work through articles based on their relevance.
+; By using this you can ensure that the player has access to early-game content long before that of the very late-game.
+; However, tiers will do nothing to hinder progress at the occasional possibility of discovering late-game content early on.
+; Whilst regular articles are always randomly unlockable, there is a 50% chance of selecting exclusively from tiered articles.
+
+; Mode flags make available/unavailable an article based on whether a certain mode is in use.
+; A value of "0" requires the mode not be used for the article to be available, and vice versa for a value of "1".
+; For an article to be available regardless of the current mode, the absence of this flag altogether will suffice.
+; The available mode flags are as follows: "azazal", "debug", "dev_debug", "ironman", "story" and "survival".
+
+; Unlock flags remove the requirement of having to discover an article or randomly unlock it.
+; This is extremely useful for tutorial-esque articles, such as those about achievements or features.
+; Valuing the unlock flag at "0" has the same effect as if the flag didn't exist whatsoever.
+
+; For any article which you add it is HIGHLY recommended to add texture description for it for reasons too long to list, even if it lacks an image.
+; You can create this by looking in the /configs/ui/textures_descr/ui_pda_encyclopedia.xml file and following the existing examples.
+
+[encyclopedia]
+encyclopedia_anomalies
+encyclopedia_anomalies_other
+encyclopedia_artefacts
+encyclopedia_documents
+encyclopedia_detectors
+encyclopedia_mutants_historic
+encyclopedia_characters
+encyclopedia_factions
+encyclopedia_achievements
+encyclopedia_locations
+encyclopedia_mutants
+encyclopedia_options_ui_hud
+encyclopedia_weapons
+encyclopedia_factions_other
+encyclopedia_features
+encyclopedia_factions_historic
+encyclopedia_options_gameplay
+encyclopedia_options_other
+
+[encyclopedia_detectors]
+encyclopedia_detectors_anomaly				= unlocked=1
+encyclopedia_detectors_geiger				= unlocked=1
+encyclopedia_detectors_simple
+encyclopedia_detectors_advanced
+encyclopedia_detectors_elite
+encyclopedia_detectors_scientific
+
+[encyclopedia_documents]
+encyclopedia_documents_agro
+encyclopedia_documents_x18
+encyclopedia_documents_x16
+encyclopedia_documents_x10
+encyclopedia_documents_x8
+encyclopedia_documents_jup
+encyclopedia_documents_mon
+ 
+[encyclopedia_anomalies]
+encyclopedia_anomalies_burner                    		 
+encyclopedia_anomalies_comet                = unlocked=1                     		 
+encyclopedia_anomalies_vortex                    		 
+encyclopedia_anomalies_springboard               		 
+encyclopedia_anomalies_whirligig                 		 
+encyclopedia_anomalies_fruit                     		 
+encyclopedia_anomalies_fuzz = unlocked=1
+encyclopedia_anomalies_gas                       		 
+encyclopedia_anomalies_gascloud                = unlocked=1                  		 
+encyclopedia_anomalies_electro                   		 
+encyclopedia_anomalies_tesla                = unlocked=1                     		 
+encyclopedia_anomalies_space                = unlocked=1                     		 
+encyclopedia_anomalies_teleport                = unlocked=1    
+encyclopedia_anomalies_psi              		 
+ 
+[encyclopedia_anomalies_other]                           
+encyclopedia_anomalies_other_emission                    
+encyclopedia_anomalies_other_phantom                      = unlocked=1                     
+encyclopedia_anomalies_other_psistorm     
+encyclopedia_anomalies_brain_scorcher                     = unlocked=1               
+
+[encyclopedia_artefacts]
+artefacts = unlocked=1
+encyclopedia_artefacts_baloon                    		 
+encyclopedia_artefacts_blood                     		 
+encyclopedia_artefacts_cristall_flower           		 
+encyclopedia_artefacts_cristall                  		 
+encyclopedia_artefacts_dummy_battery             		 
+encyclopedia_artefacts_dummy_dummy               		 
+encyclopedia_artefacts_dummy_glassbeads          		 
+encyclopedia_artefacts_electra_flash             		 
+encyclopedia_artefacts_electra_moonlight         		 
+encyclopedia_artefacts_electra_sparkler          		 
+encyclopedia_artefacts_eye                       		 
+encyclopedia_artefacts_fire                      		 
+encyclopedia_artefacts_fireball                  		 
+encyclopedia_artefacts_fuzz_kolobok              		 
+encyclopedia_artefacts_gold_fish                 		 
+encyclopedia_artefacts_gravi                     		 
+encyclopedia_artefacts_ice                       		 
+encyclopedia_artefacts_medusa                    		 
+encyclopedia_artefacts_mincer_meat               		 
+encyclopedia_artefacts_night_star                		 
+encyclopedia_artefacts_soul                      		 
+encyclopedia_artefacts_vyvert                    		 
+encyclopedia_artefacts_compass                     = unlocked=1
+encyclopedia_artefacts_oasis_heart                		 
+encyclopedia_artefacts_glass
+
+encyclopedia_artefacts_zelonka
+encyclopedia_artefacts_kislushka
+encyclopedia_artefacts_grapes
+encyclopedia_artefacts_skull_miser
+encyclopedia_artefacts_star_phantom
+encyclopedia_artefacts_medallion
+encyclopedia_artefacts_peas
+encyclopedia_artefacts_ameba_slime
+encyclopedia_artefacts_ameba_slug
+encyclopedia_artefacts_ameba_mica
+encyclopedia_artefacts_amk_grib_sapfir
+encyclopedia_artefacts_generator
+encyclopedia_artefacts_ball
+encyclopedia_artefacts_fonar
+encyclopedia_artefacts_moh
+encyclopedia_artefacts_serofim
+encyclopedia_artefacts_elektron
+encyclopedia_artefacts_kogot
+encyclopedia_artefacts_geliy
+encyclopedia_artefacts_vaselisk
+encyclopedia_artefacts_gauss
+encyclopedia_artefacts_wish
+encyclopedia_artefacts_cristal_drops
+encyclopedia_artefacts_amk_snezhok
+encyclopedia_artefacts_amk_bud_bright
+encyclopedia_artefacts_fire_loop
+encyclopedia_artefacts_zhelch
+encyclopedia_artefacts_sandstone
+encyclopedia_artefacts_dragon_eye
+encyclopedia_artefacts_drops
+encyclopedia_artefacts_amk_ice_s
+encyclopedia_artefacts_plenka
+encyclopedia_artefacts_dummy_pellicle
+encyclopedia_artefacts_cocoon
+encyclopedia_artefacts_cell
+encyclopedia_artefacts_fountain
+encyclopedia_artefacts_spaika
+encyclopedia_artefacts_signet
+encyclopedia_artefacts_repei
+encyclopedia_artefacts_bat
+encyclopedia_artefacts_sun
+encyclopedia_artefacts_ear
+encyclopedia_artefacts_chelust
+encyclopedia_artefacts_atom
+encyclopedia_artefacts_lighthouse
+encyclopedia_artefacts_amk_yoyo
+encyclopedia_artefacts_kashtan
+encyclopedia_artefacts_izumrud
+encyclopedia_artefacts_mincer_izumrud
+encyclopedia_artefacts_gimlet                    = unlocked=1
+encyclopedia_artefacts_monolith
+encyclopedia_artefacts_setka
+encyclopedia_artefacts_black
+encyclopedia_artefacts_dummy_spring
+encyclopedia_artefacts_rusty_thorn
+encyclopedia_artefacts_rusty_kristall
+encyclopedia_artefacts_rusty_sea_urchin
+encyclopedia_artefacts_black_angel
+encyclopedia_artefacts_tapeworm
+
+[encyclopedia_mutants_historic]
+encyclopedia_mutants_historic_rat_wolf                    = unlocked=1
+encyclopedia_mutants_historic_tark                        = unlocked=1
+
+[encyclopedia_characters]
+encyclopedia_characters_ashot                            
+encyclopedia_characters_axel                             
+encyclopedia_characters_barkeep                          
+encyclopedia_characters_beard                            
+encyclopedia_characters_cardan                           
+encyclopedia_characters_cold                             
+encyclopedia_characters_doctor       
+encyclopedia_characters_dushman
+encyclopedia_characters_hog
+encyclopedia_characters_fanatic                          
+encyclopedia_characters_gonta                            
+encyclopedia_characters_hawaiian                         
+encyclopedia_characters_ivan_trodnik                     
+encyclopedia_characters_librarian                        
+encyclopedia_characters_lieutenant_kirilov               
+encyclopedia_characters_limpid                           
+encyclopedia_characters_loki       
+encyclopedia_characters_voronin           
+encyclopedia_characters_major_kuznetsov                  
+encyclopedia_characters_nimble                           
+encyclopedia_characters_novikov                          
+encyclopedia_characters_olivius                          
+encyclopedia_characters_owl
+encyclopedia_characters_petrenko
+encyclopedia_characters_gromov
+encyclopedia_characters_professor_kruglov                
+encyclopedia_characters_professor_sakharov               
+encyclopedia_characters_sergeant_spooner                 
+encyclopedia_characters_sidorovich          
+encyclopedia_characters_lukash
+encyclopedia_characters_skryuga
+encyclopedia_characters_shurup
+encyclopedia_characters_spore                            
+encyclopedia_characters_sultan                           
+encyclopedia_characters_wolf                             
+encyclopedia_characters_xenotech                         
+encyclopedia_characters_yar         
+encyclopedia_characters_kostoprav
+encyclopedia_characters_zveroboi
+encyclopedia_characters_azot
+encyclopedia_characters_ozerskiy
+encyclopedia_characters_german
+encyclopedia_characters_garin
+encyclopedia_characters_arni
+encyclopedia_characters_forester
+encyclopedia_characters_noi
+encyclopedia_characters_propovednik
+encyclopedia_characters_diodor
+
+[encyclopedia_factions]
+encyclopedia_factions_bandit                             
+encyclopedia_factions_clear_sky                          
+encyclopedia_factions_duty                               
+encyclopedia_factions_ecologist                          
+encyclopedia_factions_freedom                            
+encyclopedia_factions_loner                             
+encyclopedia_factions_mercenary                          
+encyclopedia_factions_military                           
+encyclopedia_factions_monolith           
+
+[encyclopedia_achievements]
+encyclopedia_achievements_completionist                   = unlocked=1
+encyclopedia_achievements_down_to_earth                   = unlocked=1
+encyclopedia_achievements_duga_free                       = unlocked=1
+encyclopedia_achievements_geologist                       = unlocked=1
+encyclopedia_achievements_heavy_pockets                   = unlocked=1
+encyclopedia_achievements_infopreneur                     = unlocked=1
+encyclopedia_achievements_mechanized_warfare              = unlocked=1
+encyclopedia_achievements_patriarch                       = unlocked=1
+encyclopedia_achievements_radiotherapy                    = unlocked=1
+encyclopedia_achievements_rag_and_bone                    = unlocked=1
+encyclopedia_achievements_silver_or_lead                  = unlocked=1
+encyclopedia_achievements_tourist                         = unlocked=1
+encyclopedia_achievements_well_dressed                    = unlocked=1
+encyclopedia_achievements_wishful_thinking                = unlocked=1   
+
+[encyclopedia_locations]
+encyclopedia_locations_agroprom                
+encyclopedia_locations_agroprom_underground    
+encyclopedia_locations_army_warehouses         
+encyclopedia_locations_chernobyl_npp           
+encyclopedia_locations_cordon                  
+encyclopedia_locations_dark_valley             
+encyclopedia_locations_darkscape               
+encyclopedia_locations_dead_city               
+encyclopedia_locations_deserted_hospital       
+encyclopedia_locations_garbage                 
+encyclopedia_locations_generators             
+encyclopedia_locations_great_swamp             
+encyclopedia_locations_jupiter                 
+encyclopedia_locations_jupiter_underground     
+encyclopedia_locations_lab_x16                 
+encyclopedia_locations_lab_x18                 
+encyclopedia_locations_lab_x19                 
+encyclopedia_locations_lab_x8                  
+encyclopedia_locations_limansk                 
+;encyclopedia_locations_monolith_control_center
+;encyclopedia_locations_monolith_war_lab       
+encyclopedia_locations_outskirts               
+encyclopedia_locations_pripyat                 
+encyclopedia_locations_radar                   
+encyclopedia_locations_red_forest              
+encyclopedia_locations_rostok                  
+encyclopedia_locations_sarcophagus             
+encyclopedia_locations_truck_cemetery          
+encyclopedia_locations_wild_territory          
+encyclopedia_locations_yantar                  
+encyclopedia_locations_zaton    
+
+[encyclopedia_mutants]
+encyclopedia_mutants_blind_dog
+encyclopedia_mutants_bloodsucker
+encyclopedia_mutants_boar       
+encyclopedia_mutants_burer      
+encyclopedia_mutants_cat        
+encyclopedia_mutants_chimera    
+encyclopedia_mutants_controller 
+;encyclopedia_mutants_crow       
+encyclopedia_mutants_flesh      
+encyclopedia_mutants_fracture   
+; encyclopedia_mutants_karlik     
+encyclopedia_mutants_poltergeist
+encyclopedia_mutants_pseudodog  
+encyclopedia_mutants_pseudogeist
+encyclopedia_mutants_pseudogiant
+encyclopedia_mutants_psydog     
+encyclopedia_mutants_pyrogeist  
+encyclopedia_mutants_rat        
+encyclopedia_mutants_snork      
+encyclopedia_mutants_tushkano   
+;encyclopedia_mutants_zombie
+
+[encyclopedia_options_ui_hud]
+encyclopedia_options_ui_hud_dynamic_news                  = unlocked=1
+encyclopedia_options_ui_hud_extended_hud                  = unlocked=1
+encyclopedia_options_ui_hud_portrait_by_outfit            = unlocked=1   
+encyclopedia_options_gameplay_localisation                = unlocked=1
+
+[encyclopedia_factions_other]
+encyclopedia_factions_other_zombified  
+
+[encyclopedia_features]
+encyclopedia_features_guide		                          	   = unlocked=1
+encyclopedia_features_companions                          	   = unlocked=1
+encyclopedia_features_map_spots                           	   = unlocked=1
+encyclopedia_features_rank                                	   = unlocked=1
+encyclopedia_features_reputation                          	   = unlocked=1
+encyclopedia_features_stashes                             	   = unlocked=1  
+encyclopedia_features_controls                           	   = unlocked=1
+encyclopedia_features_travels                           	   = unlocked=1
+encyclopedia_features_repair	                           	   = unlocked=1
+encyclopedia_features_trade		                           	   = unlocked=1
+encyclopedia_features_quests		                           = unlocked=1
+
+[encyclopedia_factions_historic]
+encyclopedia_factions_historic_final_day = unlocked=1                
+encyclopedia_factions_historic_isg = unlocked=1                      
+encyclopedia_factions_historic_renegade = unlocked=1                                                   
+
+[encyclopedia_options_gameplay]
+encyclopedia_options_gameplay_aoe_pickup_mode             = unlocked=1
+encyclopedia_options_gameplay_artefact_degradation        = unlocked=1
+encyclopedia_options_gameplay_delayed_repairs             = unlocked=1
+encyclopedia_options_gameplay_difficulty                  = unlocked=1
+encyclopedia_options_gameplay_helicopter_patrols          = unlocked=1
+encyclopedia_options_gameplay_online_exclusion            = unlocked=1
+encyclopedia_options_gameplay_population_factors          = unlocked=1
+encyclopedia_options_gameplay_quicksave_count             = unlocked=1
+encyclopedia_options_gameplay_radio_music                 = unlocked=1
+
+[encyclopedia_options_other]
+encyclopedia_options_other_azazel_mode                    = unlocked=1
+encyclopedia_options_other_ironman_mode                   = unlocked=1
+encyclopedia_options_other_story_mode                     = unlocked=1
+encyclopedia_options_other_survival_mode                  = unlocked=1
+encyclopedia_options_other_campfire_mode                  = unlocked=1
+
+[encyclopedia_weapons]
+encyclopedia_weapons_abakan
+encyclopedia_weapons_ak103
+encyclopedia_weapons_ak12
+encyclopedia_weapons_ak74
+encyclopedia_weapons_ak74u
+encyclopedia_weapons_ak74u_snag
+encyclopedia_weapons_ash12
+encyclopedia_weapons_aug
+encyclopedia_weapons_aug_a3
+encyclopedia_weapons_awm
+encyclopedia_weapons_b725
+encyclopedia_weapons_beretta
+encyclopedia_weapons_bizon
+encyclopedia_weapons_bm16
+encyclopedia_weapons_colt1911
+encyclopedia_weapons_coltm45a1
+encyclopedia_weapons_deagle
+;encyclopedia_weapons_deagle_nimble
+encyclopedia_weapons_dvl_10
+encyclopedia_weapons_grenade_f1
+encyclopedia_weapons_fiveseven
+encyclopedia_weapons_fn2000
+encyclopedia_weapons_fort
+encyclopedia_weapons_fort_snag
+encyclopedia_weapons_g28
+encyclopedia_weapons_g36
+encyclopedia_weapons_g36_nimble
+encyclopedia_weapons_galil
+encyclopedia_weapons_gauss
+encyclopedia_weapons_glock
+encyclopedia_weapons_glock18
+encyclopedia_weapons_groza
+;encyclopedia_weapons_groza_nimble
+encyclopedia_weapons_hpsa
+encyclopedia_weapons_knife
+encyclopedia_weapons_knife_m9
+encyclopedia_weapons_knife_ots04
+encyclopedia_weapons_knife_extreme
+encyclopedia_weapons_knife_km2000
+encyclopedia_weapons_l85
+encyclopedia_weapons_lr300
+encyclopedia_weapons_m249
+encyclopedia_weapons_m320
+encyclopedia_weapons_m700
+encyclopedia_weapons_mdr
+encyclopedia_weapons_mosin
+encyclopedia_weapons_mp133
+encyclopedia_weapons_mp153
+encyclopedia_weapons_mp43
+encyclopedia_weapons_mts255
+encyclopedia_weapons_mp5
+encyclopedia_weapons_mp5_nimble
+encyclopedia_weapons_mp9
+encyclopedia_weapons_p90
+encyclopedia_weapons_pb
+encyclopedia_weapons_pkm
+;encyclopedia_weapons_pkm_zulus
+encyclopedia_weapons_pm
+encyclopedia_weapons_pm_actor
+encyclopedia_weapons_protecta
+encyclopedia_weapons_protecta_nimble
+encyclopedia_weapons_rg6
+encyclopedia_weapons_rgd5
+encyclopedia_weapons_rgn
+encyclopedia_weapons_rgo
+encyclopedia_weapons_rgm40
+encyclopedia_weapons_rpg7
+encyclopedia_weapons_rpk74
+;encyclopedia_weapons_rpk74m
+encyclopedia_weapons_rpk16
+encyclopedia_weapons_rsh12
+encyclopedia_weapons_sa58
+encyclopedia_weapons_saiga12
+;encyclopedia_weapons_saiga12m
+encyclopedia_weapons_scarh
+encyclopedia_weapons_sig220
+;encyclopedia_weapons_sig220_nimble
+encyclopedia_weapons_sig550
+encyclopedia_weapons_sig550_nimble
+encyclopedia_weapons_sks
+encyclopedia_weapons_spas12
+encyclopedia_weapons_spas12_nimble
+encyclopedia_weapons_sr1m
+encyclopedia_weapons_sr2m
+encyclopedia_weapons_sv98
+;encyclopedia_weapons_sv98m
+encyclopedia_weapons_svd
+;encyclopedia_weapons_svd_nimble
+encyclopedia_weapons_svu
+;encyclopedia_weapons_svu_nimble
+encyclopedia_weapons_taurus
+encyclopedia_weapons_toz34
+;encyclopedia_weapons_toz34_hunter
+encyclopedia_weapons_tt33
+encyclopedia_weapons_usas12
+encyclopedia_weapons_usp45
+encyclopedia_weapons_usp45_nimble
+encyclopedia_weapons_val
+encyclopedia_weapons_val_nimble
+encyclopedia_weapons_vector
+encyclopedia_weapons_vss
+encyclopedia_weapons_vss_nimble
+encyclopedia_weapons_vityaz
+encyclopedia_weapons_vpo101
+encyclopedia_weapons_wa2000
+encyclopedia_weapons_walther
+encyclopedia_weapons_wincheaster1300
+encyclopedia_weapons_wincheaster1300_trapper

@@ -6,7 +6,7 @@ $npc			     = on						; option for Level Editor
 ;$prefetch 			 = 16
 Scheduled		     = on						; option for ALife Simulator
 Human		     	 = off						; option for ALife Simulator
-Health			     = 250						; option for ALife Simulator
+Health			     = 4500						; option for ALife Simulator
 MinSpeed		     = 1.0						; option for ALife Simulator
 MaxSpeed		     = 1.5						; option for ALife Simulator
 going_speed          = 3.0                      ; option for ALife Simulator
@@ -15,12 +15,15 @@ search_speed         = .5                       ; option for ALife Simulator
 visual				 = monsters\pseudodog\pseudodog
 corpse_visual		 = monsters\pseudodog\pseudodog_dead
 icon				 = ui_npc_monster_pseudodog
-MaxHealthValue		     = 1.0			; range [0..200]
-DynamicObjectsCount	 = 32
+MaxHealthValue					= 1.0			; range [0..200]
+
+spawn_phantom 		= m_phantom_pseudodog
+can_spawn_phantom 	= false
+
 smart_terrain_choose_interval	= 00:15:00
 
-Spawn_Inventory_Item_Section = mutant_pseudodog_tail
-Spawn_Inventory_Item_Probability = 0.0
+;Spawn_Inventory_Item_Section = mutant_pseudodog_tail
+;Spawn_Inventory_Item_Probability = 0.0
 
 ef_creature_type	 = 21							; option for evaluation functions
 ef_weapon_type		 = 2
@@ -91,7 +94,7 @@ ph_skel_shot_up_factor        = 0.25
 ;----------------------------------------------------------------------------
 ; speed factors			linear | angular_real | angular_path | min |  max
 Velocity_Stand			= 0,		1.4,			1.4,		1,		1
-Velocity_RunFwdNormal	= 6.5,		2.0,			2.0,		0.05,	1.0
+Velocity_RunFwdNormal	= 8.2,		3.25,			3.15,		0.05,	1.0
 Velocity_RunFwdDamaged	= 4.3,  	2.0,			2.0,		0.5,	1.0
 Velocity_WalkFwdNormal	= 5.0,		2.0,			2.0,		0.1,	1.0
 Velocity_WalkFwdDamaged	= 2.2,		3.0,			3.0,		0.1,	2.2
@@ -107,17 +110,17 @@ Accel_Aggressive		= 14.5
 ; Attack parameters
 ;--------------------------------------------------------------------------
 MinAttackDist		= 1.6
-MaxAttackDist		= 2.0
+MaxAttackDist		= 3
 
 as_min_dist				= 1.0
 as_step					= 0.2
 
-DayTime_Begin		= 0	;6			; эрўрvр фэ  фv  ьіэїЄЁр
-DayTime_End			= 21		; ъіэхЎ фэ  фv  ьіэїЄЁр
-Min_Satiety			= 0.95	;0.3	;0.6		; ьшэ. эіЁьр їvЄіїЄш (ьхэі-х - іцх уіvіфэv	)
-Max_Satiety			= 1.0		; ьръї. эіЁьр їvЄіїЄш (сіvі-х - іўхэі їvЄv	)
+DayTime_Begin		= 3	;6			; эрўрvр фэ  фv  ьіэїЄЁр
+DayTime_End			= 22		; ъіэхЎ фэ  фv  ьіэїЄЁр
+Min_Satiety			= 0.00055	;0.3	;0.6		; ьшэ. эіЁьр їvЄіїЄш (ьхэі-х - іцх уіvіфэv	)
+Max_Satiety			= 0.9		; ьръї. эіЁьр їvЄіїЄш (сіvі-х - іўхэі їvЄv	)
 
-distance_to_corpse	= 1.8		; фшїЄ. фі ЄЁіяр, яЁш ъіЄіЁі	 іэ яхЁхїіфшЄ т їіїЄі эшх хфv
+distance_to_corpse	= 0.9		; фшїЄ. фі ЄЁіяр, яЁш ъіЄіЁі	 іэ яхЁхїіфшЄ т їіїЄі эшх хфv
 
 ;terrain				 = 255,255,255,255,30,40
 terrain				 = pseudodogs_terrain
@@ -182,17 +185,21 @@ sound_die_in_anomaly	= monsters\pseudodog\pdog_death_
 killer_clsids			= Z_MINCER,Z_GALANT,ZS_BFUZZ,ZS_MBALD,ZS_GALAN,ZS_MINCE
 
 
-idle_sound_delay		= 92000
-eat_sound_delay			= 3000
-attack_sound_delay		= 28500
+; idle_sound_delay		= 92000
+; eat_sound_delay			= 3000
+; attack_sound_delay		= 28500
 
-sound_distant_idle			= monsters\pseudodog\pdog_idle_
-distant_idle_sound_delay	= 80000
-distant_idle_sound_range	= 100.0
+sound_distant_idle			= monsters\pseudodog\pdog_distant_
 
+idle_sound_delay		= 55000 ;50000	;20000	;15000
+eat_sound_delay			= 2000	;3000
+attack_sound_delay		= 4000	;2000; 5000	;2000
 
-SoundThreshold		 = 0.05						; range [0..1]
-max_hear_dist		 = 60
+distant_idle_sound_delay = 180000
+distant_idle_sound_range = 50.0
+
+SoundThreshold		 = 0.06             ; range [0..1]
+max_hear_dist		 = 300
 
 ;-------------------------------------------------------------------------
 ; Morale
@@ -212,16 +219,16 @@ jump_factor					= 2.5
 jump_ground_trace_range		= 1.0
 jump_hit_trace_range		= 2.0
 jump_build_line_distance	= 1.0
-jump_min_distance			= 3.0
-jump_max_distance			= 8.0
+jump_min_distance			= 4.0
+jump_max_distance			= 10.0
 jump_max_angle				= 0.5
 jump_max_height				= 3.5
-jump_auto_aim_factor		= 0.2
+jump_auto_aim_factor		= 0.14
 
 ;-------------------------------------------------------------------------
 ; Other Stuff (refactoring needed)
 ;-------------------------------------------------------------------------
-DamagedThreshold		= 0.2
+DamagedThreshold		= 0.4
 critical_wound_threshold		= -1
 critical_wound_decrease_quant	= 0.
 
@@ -262,33 +269,35 @@ vision_danger_section		= pseudodog_vision_danger
 ; иначе возникают артефакты с потерей видимости при переходе от денжера во фри.
 
 [pseudodog_vision_free]
-min_view_distance   		= 0.4				; коэффициент, которvй множится на eye_range, в зависимости от угла
-max_view_distance	 		= 1.0				; коэффициент, которvй множится на eye_range, в зависимости от угла
-visibility_threshold	 	= 100.0				; значение, при достижении суммой которого объект считается видимvм
-always_visible_distance 	= 0.2
-time_quant					= 0.001
-decrease_value				= 0.01				; значение, на которое уменьшается вес, если объект попал в фрустум, но отсїкся по каким-то причинам
-velocity_factor		     	= 0.5
-luminocity_factor			= 0.5 				; фактор освещения (только для Актера)
-transparency_threshold		= 0.25
+min_view_distance   		= 0.4				; min range of cone based on eye_range
+max_view_distance	 		= 0.7				; max range of cone based on eye_range
+visibility_threshold	 	= 20				;Threshold in which object becomes visible based on factors
+always_visible_distance 	= 0					;Distance object is always considered visible (float)
+time_quant					= 0.005				;step increment to for sight calculations
+decrease_value				= 0.1 				;Decrease over time to overall threshold
+velocity_factor		     	= 0.6				;Higher value = greater bonus to detection speed when target is moving (depended on movement speed)
+luminocity_factor			= 0.8				;Low value = easier to see at night
+transparency_threshold	 	= 0.3 			    ;Low value = easier to see through objects
+still_visible_time          = 0 				;The time (milliseconds) that the object is still considered visible , even if it is not in the frustum (u32)
 
 [pseudodog_vision_danger]
-min_view_distance   		= 0.4				; коэффициент, которvй множится на eye_range, в зависимости от угла
-max_view_distance	 		= 1.0				; коэффициент, которvй множится на eye_range, в зависимости от угла
-visibility_threshold	 	= 100.0				; значение, при достижении суммой которого объект считается видимvм
-always_visible_distance 	= 0.2
-time_quant					= 0.001
-decrease_value				= 0.01				; значение, на которое уменьшается вес, если объект попал в фрустум, но отсїкся по каким-то причинам
-velocity_factor		     	= 0.5
-luminocity_factor			= 0.5 				; фактор освещения (только для Актера)
-transparency_threshold		= 0.25
+min_view_distance   		= 0.4				; min range of cone based on eye_range
+max_view_distance	 		= 1.0				; max range of cone based on eye_range
+visibility_threshold	 	= 20				;Threshold in which object becomes visible based on factors
+always_visible_distance 	= 0					;Distance object is always considered visible (float)
+time_quant					= 0.0055			;step increment to for sight calculations
+decrease_value				= 0.1				;Decrease over time to overall threshold
+velocity_factor		     	= 1.0				;Higher value = greater bonus to detection speed when target is moving (depended on movement speed)
+luminocity_factor			= 0.8				;Low value = easier to see at night
+transparency_threshold	 	= 0.3				;Low value = easier to see through objects (if greater then 1 then enemies are blind)
+still_visible_time          = 0					;The time (milliseconds) that the object is still considered visible , even if it is not in the frustum (u32)
 
 [m_pseudodog_attack_params]
 ;---------------------------------------------------------------------------------------------------------------------------------------------
 ;	anim			| time[0..1] | hit_power | impulse | impulse_dir (x,y,z)  |	Field of hit_test  (left,right, top, bottom) |	Test Dist
 ;---------------------------------------------------------------------------------------------------------------------------------------------
 ;Bite
-stand_attack_0	=	  	0.35,		0.6,		    100,        0.0, 1.0, 1.0,		 -1.0, 1.0, -1.0, 1.0,								  2.5
+stand_attack_0	=	  	0.35,		1.2,		    100,        0.0, 1.0, 1.0,		 -1.0, 1.0, -1.0, 1.0,								  2.5
 ;Jump attack
 run_jamp_1		=		0.55,		0.6,		    120,        0.0, 1.0, 4.0,		 -1.8, 1.8, -1.8, 1.8,								  1.0
 
@@ -324,19 +333,39 @@ ce_power			= 1.0 ;0.7 ; power
 ;------------------------------------------------------------------------------------------------------------------
 ;	anim					cycles |	time1 | power1 |	time2 | power2 | time3 | power3 | time4     | power4 |
 ;-----------------------------------------------------------------------------------------------------------------
-stand_walk_fwd_0		=   	1,		0.1,      1,	  	0.34,    1,		 0.6,	 1,			0.84,		1
-stand_walk_dmg_0		=   	1,		0.2,      1,	  	0.25,    1,		 0.5,	 1,			0.7,		1
-stand_run_0				=		1,		0.1,      1,	  	0.3,     1,		 0.5,	 1,			0.55,		1
-stand_run_dmg_0			=		1,		0.2,      1,	  	0.25,    1,		 0.7,	 1,			0.75,		1
-stand_drag_0			=		1,		0.2,      1,	  	0.25,    1,		 0.7,	 1,			0.75,		1
-
-
+stand_walk_fwd_0 		= 1,    0.65,    0.2,    0.55,    0.2,    0.45,    0.25,   0.30,    0.2
+stand_walk_dmg_0 		= 5,    0.55,    0.2,    0.95,    0.0,    0.45,    0.25,   0.01,    0.3
+stand_run_0 			= 1,    0.30,    0.5,    0.25,    0.45,   0.65,    0.5,    0.65,    0.5
+stand_run_dmg_0 		= 5,    0.37,    0.5,    0.19,    0.0,    0.62,    0.45,   0.56,    0.55
+stand_drag_0 			= 5,    0.45,    0.2,    0.95,    0.2,    0.27,    0.2,    0.77,    0.2
+stand_run_turn_left_0 	= 1,    0.01,    0.2,    0.97,    0.2,    0.50,    0.25,   0.55,    0.2
+stand_run_turn_right_0 	= 1,    0.01,    0.25,   0.97,    0.25,   0.50,    0.3,    0.55,    0.35
+stand_jump_left_0 		= 1,    0.65,    0.3,    0.65,    0.3,    0.95,    0.35,   0.95,    0.35
+stand_jump_right_0 		= 1,    0.65,    0.3,    0.65,    0.25,   0.95,    0.35,   0.95,    0.35
+stand_steal_0 			= 1,    0.26,    0.08,   0.76,    0.08,   0.52,    0.08,   0.01,    0.08
+stand_turn_ls_0 		= 1,    0.43,    0.1,    0.73,    0.1,    0.53,    0.1,    0.93,    0.1
+stand_turn_rs_0 		= 1,    0.73,    0.1,    0.43,    0.1,    0.93,    0.1,    0.53,    0.15
+lie_to_sleep_0 			= 1,    0.52,    0.1,    0.00,    0.0,    0.00,    0.0,    0.00,    0.0
+lie_to_stand_up_0 		= 1,    0.32,    0.1,    0.52,    0.1,    0.72,    0.15,   0.82,    0.15
+run_jamp_0 				= 1,    0.30,    0.35,   0.20,    0.25,   0.65,    0.35,   0.65,    0.3
+run_jamp_1 				= 1,    0.30,    0.35,   0.20,    0.35,   0.65,    0.25,   0.65,    0.25
+run_jamp_2 				= 1,    0.01,    0.25,   0.17,    0.25,   0.50,    0.25,   0.61,    0.25
+sit_idle_1 				= 1,    0.76,    0.1,    0.00,    0.0,    0.80,    0.1,    0.00,    0.0
+sit_lie_down_0 			= 1,    0.88,    0.1,    0.46,    0.1,    0.00,    0.0,    0.00,    0.0
+sit_stand_up_0 			= 1,    0.00,    0.0,    0.00,    0.0,    0.32,    0.1,    0.52,    0.1
+stand_check_corpse_0 	= 1,    0.97,    0.1,    0.00,    0.0,    0.84,    0.15,   0.00,    0.0
+stand_attack 			= 1,    0.97,    0.25,   0.00,    0.0,    0.00,    0.0,    0.00,    0.0
+stand_idle_1 			= 1,    0.97,    0.1,    0.00,    0.0,    0.00,    0.0,    0.00,    0.0
+stand_idle_scared_0 	= 1,    0.27,    0.25,   0.40,    0.25,   0.71,    0.15,   0.95,    0.15
+stand_idle_threaten_0 	= 2,    0.24,    0.25,   0.42,    0.15,   0.77,    0.15,   0.90,    0.25
+stand_sit_down_0 		= 1,    0.35,    0.15,   0.35,    0.15,   0.28,    0.1,    0.52,    0.1
+stand_sniff_0 			= 1,    0.19,    0.15,   0.92,    0.15,   0.00,    0.0,    0.00,    0.0
 
 ;*********************************************************************************
 ; PROTECTIONS
 ;*********************************************************************************
 [pseudodog_protections]
-skin_armor				= 0.2
+
 hit_fraction_monster	= 0.4
 
 
@@ -347,12 +376,12 @@ hit_fraction_monster	= 0.4
 burn_immunity 		= 1.0				;коэффициентv иммунитета
 strike_immunity 	= 0.5
 shock_immunity 		= 0.5
-wound_immunity 		= 0.5	;0.75	;1.0
+wound_immunity 		= 0.3
 radiation_immunity 	= 0.0000001	;1.0
 telepatic_immunity 	= 1.0
 chemical_burn_immunity 	= 0.8
-explosion_immunity 	= 0.4
-fire_wound_immunity  	= 1.0
+explosion_immunity 	= 0.3
+fire_wound_immunity  	= 0.6
 
 ;=================================================================================
 ; PSEUDO-DOG Damage
@@ -362,20 +391,23 @@ fire_wound_immunity  	= 1.0
 ;<hit_scale>	- коэфф. изменения хита (уменьшения здоровья)
 ;<wound_scale>	- коэфф. изменения величинv открvтой ранv
 
-default				= 0.3, -1, 0.1
+default				= 1.0, -1, 0.9
 
-bip01_pelvis 		= 1.0, -1, 0.1
-bip01_spine 		= 1.0, -1, 0.1
-bip01_spine1 		= 1.0, -1, 0.1
+bip01_pelvis 		= 1.0, -1, 0.9
+bip01_spine 		= 1.0, -1, 0.9
+bip01_spine1 		= 1.0, -1, 0.8
 bip01_neck 			= 1.0, -1, 1.5
-bip01_head 			= 2.0, -1, 0.3, 10
+bip01_head 			= 2.0, -1, 2.3, 10
 
 ;=================================================================================
 ; PSEUDO-DOG Terrain
 ;=================================================================================
 [pseudodogs_terrain]
 	255,000,255,255
-
+	
+[doctor_dog_terrain]
+255,255,255,027 ;mar_smart_terrain_base
+255,000,255,255
 
 ;*********************************************************************************
 ; NORMAL PROFILE
@@ -392,17 +424,19 @@ attack_params		= pseudodog_attack_params_normal
 spec_rank			= normal
 community			= pseudodog
 
+skin_armor				= 0.2
+
 
 [pseudodog_immunities_normal]
 burn_immunity			= 1.0
 strike_immunity			= 1.0
 shock_immunity			= 1.0
-wound_immunity			= 0.9
+wound_immunity			= 0.5
 radiation_immunity		= 0.0
 telepatic_immunity		= 1.0
 chemical_burn_immunity	= 1.0
-explosion_immunity		= 0.8
-fire_wound_immunity		= 1.2
+explosion_immunity		= 0.5
+fire_wound_immunity		= 0.6
 
 [pseudodog_attack_params_normal]
 ;---------------------------------------------------------------------------------------------------------------------------------------------
@@ -431,15 +465,16 @@ color_add		= 0.00,0.00,0.015
 
 
 [psy_dog]:pseudodog_normal
-$spawn				= "monsters\psy_dog\psy_dog"
-visual				= monsters\pseudodog\pseudodog_grey
-corpse_visual		 = monsters\pseudodog\pseudodog_grey_dead
-icon				= ui_npc_monster_pseudodog_grey
-class               = SM_DOG_P
+$spawn					= "monsters\psy_dog\psy_dog"
+visual					= monsters\pseudodog\pseudodog_grey
+corpse_visual		 	= monsters\pseudodog\pseudodog_grey_dead
+icon					= ui_npc_monster_pseudodog_grey
+class              	 	= SM_DOG_P
 
-aura_effector		= psy_dog_aura_effector
-Phantoms_Count	= 3
-Time_Phantom_Respawn = 1000
+aura_effector			= psy_dog_aura_effector
+Phantoms_Count			= 5
+Time_Phantom_Respawn 	= 5000
+phantom_section			= psy_dog_phantom
 
 ;---------------------------------------------------------------------------------
 ;-- PSY DOG PHANTOM
@@ -479,12 +514,11 @@ icon				= ui_npc_monster_pseudodog_grey
 class               = SM_DOG_F
 rank				= 1
 
-;jump_delay					= 3000 ;3000
-;jump_factor					= 3
-;jump_min_distance			= 4.0
-;jump_max_distance			= 10.0
-;jump_max_angle				= 0.2
-
+jump_delay					= 3000 ;3000
+jump_factor					= 4
+jump_min_distance			= 4.0
+jump_max_distance			= 20.0
+jump_max_angle				= 0.4
 
 appear_effector		= psy_dog_phantom_appear_effector
 particles_appear	= monsters\pseudo_phantom_birth_00
@@ -506,9 +540,26 @@ run_jamp_1		=		0.55,		0.55,			10,        0.0, 1.0, 4.0,		 -1.8, 1.8, -1.8, 1.8,	
 [zat_b18_dog]:pseudodog_normal
 $spawn				= "monsters\psy_dog\zat_b18_dog"
 community				= pseudodog
-
 radiation_max_distance		=	0
+;terrain = doctor_dog_terrain
+immunities_sect				= pseudodog_noah_immunities
 
+[pseudodog_noah_immunities]
+burn_immunity 		= 0.0				;коэффициентv иммунитета
+strike_immunity 	= 0.0
+shock_immunity 		= 0.0
+wound_immunity 		= 0.0
+radiation_immunity 	= 0.0
+telepatic_immunity 	= 0.0
+chemical_burn_immunity 	= 0.0
+explosion_immunity 	= 0.0
+fire_wound_immunity  	= 0.0
+
+[marsh_doc_dog]:pseudodog_normal
+$spawn				= "monsters\psy_dog\marsh_doc_dog"
+community				= pseudodog
+radiation_max_distance		=	0
+terrain = doctor_dog_terrain
 
 ;----------------------------------------------------------------------------
 ; Movement::Velocities & Acceleration
@@ -532,6 +583,9 @@ corpse_visual		 = monsters\pseudodog\pseudodog_grey_dead
 icon				= ui_npc_monster_pseudodog_grey
 class               = SM_DOG_P
 rank				= 13
+MaxHealthValue		     = 1.0			; range [0..200]
+
+skin_armor				= 0.2
 
 aura_effector		= psy_dog_aura_effector
 Phantoms_Count	= 2
@@ -539,3 +593,169 @@ Time_Phantom_Respawn = 5000
 Max_Phantoms_Count	= 3
 Min_Phantoms_Count	= 2
 Time_Phantom_Appear = 3000
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;Pseudodog population - Borovos 2013;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;include new meshes, new parameters for each population
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;------------- Weak -------------
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[pseudodog_weak_base]:pseudodog_normal
+$spawn				= "monsters\pseudodog\pseudodog_weak_base"
+visual				= monsters\pseudodog\pseudodog_small
+corpse_visual		 = monsters\pseudodog\pseudodog_small_dead
+Health			     = 2000						; option for ALife Simulator
+panic_threshold		= 0.05
+spec_rank				= weak
+rank = 5
+
+skin_armor				= 0.15
+
+immunities_sect		= pseudodog_immunities_weak
+attack_params		= pseudodog_attack_params_weak
+
+[pseudodog_immunities_weak]
+burn_immunity			= 1.1
+strike_immunity			= 1.1
+shock_immunity			= 1.1
+wound_immunity			= 0.7
+radiation_immunity		= 0.0
+telepatic_immunity		= 1.1
+chemical_burn_immunity	= 1.1
+explosion_immunity		= 0.6
+fire_wound_immunity		= 0.75
+
+[pseudodog_attack_params_weak]
+;---------------------------------------------------------------------------------------------------------------------------------------------
+;	anim			| time[0..1] | hit_power | impulse | impulse_dir (x,y,z)  |	Field of hit_test  (left,right, top, bottom) |	Test Dist
+;---------------------------------------------------------------------------------------------------------------------------------------------
+;Bite
+stand_attack_0	=	  	0.45,		0.4,		    40,        0.0, 1.0, 1.0,		 -1.0, 1.0, -1.0, 1.0,								  1.6
+;Jump attack
+run_jamp_1		=		0.55,		0.45,		    200,        0.0, 1.0, 4.0,		 -1.8, 1.8, -1.8, 1.8,								  1.0
+
+[pseudodog_weak]:pseudodog_weak_base
+$spawn				= "monsters\pseudodog\pseudodog_weak"
+visual				= monsters\pseudodog\pseudodog_small
+corpse_visual		 = monsters\pseudodog\pseudodog_small_dead
+MaxHealthValue		     = 0.75			; range [0..200]
+
+[pseudodog_grey_weak]:pseudodog_weak_base
+$spawn				= "monsters\pseudodog\pseudodog_grey_weak"
+visual				= monsters\pseudodog\pseudodog_grey_small
+corpse_visual		 = monsters\pseudodog\pseudodog_grey_small_dead
+MaxHealthValue		     = 0.75			; range [0..200]
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;------------- strong -------------
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[pseudodog_strong_base]:pseudodog_normal
+$spawn				= "monsters\pseudodog\pseudodog_strong_base"
+visual				= monsters\pseudodog\pseudodog_big
+corpse_visual		 = monsters\pseudodog\pseudodog_big_dead
+Health			     = 3000						; option for ALife Simulator
+panic_threshold		= 0.00
+spec_rank				= strong
+rank = 10
+
+skin_armor				= 0.25
+
+immunities_sect		= pseudodog_immunities_strong
+attack_params		= pseudodog_attack_params_strong
+
+sound_idle				= monsters\pseudodog\strong\pdog_idle_
+sound_aggressive		= monsters\pseudodog\strong\pdog_aggression_
+sound_attack_hit		= monsters\pseudodog\strong\pdog_attack_
+sound_take_damage		= monsters\pseudodog\strong\pdog_hurt_
+sound_die				= monsters\pseudodog\strong\pdog_death_
+sound_threaten			= monsters\pseudodog\strong\pdog_threaten_
+sound_die_in_anomaly	= monsters\pseudodog\strong\pdog_death_
+
+[pseudodog_immunities_strong]
+burn_immunity			= 0.9
+strike_immunity			= 0.9
+shock_immunity			= 0.9
+wound_immunity			= 0.45
+radiation_immunity		= 0.0
+telepatic_immunity		= 0.9
+chemical_burn_immunity	= 0.9
+explosion_immunity		= 0.45
+fire_wound_immunity		= 0.45
+
+
+[pseudodog_attack_params_strong]
+;---------------------------------------------------------------------------------------------------------------------------------------------
+;	anim			| time[0..1] | hit_power | impulse | impulse_dir (x,y,z)  |	Field of hit_test  (left,right, top, bottom) |	Test Dist
+;---------------------------------------------------------------------------------------------------------------------------------------------
+;Bite
+stand_attack_0	=	  	0.45,		0.6,		    65,        0.0, 1.0, 1.0,		 -1.0, 1.0, -1.0, 1.0,								  1.6
+;Jump attack
+run_jamp_1		=		0.55,		0.7,		    300,        0.0, 1.0, 4.0,		 -1.8, 1.8, -1.8, 1.8,								  1.0
+
+[pseudodog_strong]:pseudodog_strong_base
+$spawn				= "monsters\pseudodog\pseudodog_strong"
+visual				= monsters\pseudodog\pseudodog_big
+corpse_visual		 = monsters\pseudodog\pseudodog_big_dead
+MaxHealthValue		     = 1.33			; range [0..200]
+
+sound_idle				= monsters\pseudodog\strong\pdog_idle_
+sound_aggressive		= monsters\pseudodog\strong\pdog_aggression_
+sound_attack_hit		= monsters\pseudodog\strong\pdog_attack_
+sound_take_damage		= monsters\pseudodog\strong\pdog_hurt_
+sound_die				= monsters\pseudodog\strong\pdog_death_
+sound_threaten			= monsters\pseudodog\strong\pdog_threaten_
+sound_die_in_anomaly	= monsters\pseudodog\strong\pdog_death_
+
+[pseudodog_grey_strong]:pseudodog_strong_base
+$spawn				= "monsters\pseudodog\pseudodog_grey_strong"
+visual				= monsters\pseudodog\pseudodog_grey_big
+corpse_visual		 = monsters\pseudodog\pseudodog_grey_big_dead
+MaxHealthValue		     = 1.33			; range [0..200]
+
+sound_idle				= monsters\pseudodog\strong\pdog_idle_
+sound_aggressive		= monsters\pseudodog\strong\pdog_aggression_
+sound_attack_hit		= monsters\pseudodog\strong\pdog_attack_
+sound_take_damage		= monsters\pseudodog\strong\pdog_hurt_
+sound_die				= monsters\pseudodog\strong\pdog_death_
+sound_threaten			= monsters\pseudodog\strong\pdog_threaten_
+sound_die_in_anomaly	= monsters\pseudodog\strong\pdog_death_
+
+[pseudodog_arena]:pseudodog_strong
+$spawn				= "monsters\arena\pseudodog_arena"
+visual				= monsters\pseudodog\pseudodog_grey
+panic_threshold		= 0.05
+species				= arena_monstr
+immunities_sect		= pseudodog_arena_immunities
+
+MaxHealthValue		    = 1.5
+
+sound_idle				= monsters\pseudodog\pdog_idle_
+sound_eat				= monsters\pseudodog\pdog_chew_
+sound_aggressive		= monsters\pseudodog\pdog_aggression_
+sound_attack_hit		= monsters\pseudodog\pdog_attack_
+sound_take_damage		= monsters\pseudodog\pdog_hurt_
+sound_die				= monsters\pseudodog\pdog_death_
+sound_bkgnd				= monsters\biting\def_
+sound_threaten			= monsters\pseudodog\pdog_threaten_
+sound_landing			= monsters\biting\def_
+sound_steal				= monsters\biting\def_
+sound_panic				= monsters\biting\def_
+sound_growling			= monsters\biting\def_
+sound_psy_attack		= monsters\pseudodog\psy_attack_
+sound_die_in_anomaly	= monsters\pseudodog\pdog_death_
+
+skin_armor				= 2.35
+
+[pseudodog_arena_immunities]
+burn_immunity			= 0.4
+strike_immunity			= 0.4
+shock_immunity			= 0.4
+wound_immunity			= 0.1
+radiation_immunity		= 0.0
+telepatic_immunity		= 0.4
+chemical_burn_immunity	= 0.4
+explosion_immunity		= 0.1
+fire_wound_immunity		= 0.1

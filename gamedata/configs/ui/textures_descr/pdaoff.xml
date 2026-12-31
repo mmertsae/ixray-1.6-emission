@@ -1,0 +1,9 @@
+<w>
+   <file name="ui\ui_actor_pda_pizdec">
+		<texture id="pdaconnection" x="0" y="256" width="1024" height="768" />
+   </file>
+   
+   <file name="item\fake_texture">
+		<texture id="faketexture" x="0" y="0" width="4" height="4" />
+   </file>
+</w>   

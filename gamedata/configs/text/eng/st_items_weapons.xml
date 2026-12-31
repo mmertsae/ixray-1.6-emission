@@ -1,567 +1,1403 @@
 <?xml version="1.0" encoding="windows-1251" ?>
 <string_table>
-	<string id="ammo-11.43x23-fmj">
-		<text>.45 ACP rounds</text>
+		<string id="st_ammo_11.43x23_fmj">
+        <text>11.43x23mm FMJ ("Winchester") rounds</text>
+    </string>
+    <string id="st_ammo_11.43x23_fmj_s">
+        <text>.45 ACP</text>
+    </string>
+    <string id="st_ammo_11.43x23_fmj_descr">
+        <text>The 11.43x23mm or .45 ACP cartridge with a full metal jacket bullet has remained popular for over a hundred years. The heavy bullet with a relatively weak powder charge does not fly at a very high speed, but it has significant stopping power. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~255 m/s</text>
+    </string>
+    <string id="st_ammo_11.43x23_hydro">
+        <text>11.43x23mm Hydra-Shok rounds</text>
+    </string>
+    <string id="st_ammo_11.43x23_hydro_s">
+        <text>.45 ACP HS</text>
+    </string>
+    <string id="st_ammo_11.43x23_hydro_descr">
+        <text>The 11.43x23mm or .45 ACP (Automatic Colt Pistol) cartridge with the Hydra-Shok bullet from Federal is known for its high stopping power, having been the standard ammunition in this caliber for many years. The Hydra-Shok remains a good choice today. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~274 m/s</text>
+    </string>
+    <string id="st_ammo_44mag">
+        <text>.44 Remington Magnum rounds</text>
+    </string>
+    <string id="st_ammo_44mag_s">
+        <text>.44 MAG</text>
+    </string>
+    <string id="st_ammo_44mag_descr">
+        <text>The .44 Remington Magnum or simply .44 Magnum is a high-power revolver cartridge developed based on the lengthened .44 SW Special cartridge; in addition to revolvers, it is used in some carbines and rifles. Due to its significant lethal effect, it can be used as a hunting cartridge and is quite suitable for medium-sized game. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~391 m/s</text>
+    </string>
+    <string id="st_ammo_44mag_boom">
+        <text>.44 Panthera Magnum Boom rounds</text>
+    </string>
+    <string id="st_ammo_44mag_boom_s">
+        <text>.44 PMB</text>
+    </string>
+    <string id="st_ammo_44mag_boom_descr">
+        <text>The .44 Panthera Magnum Boom is a special and very rare high-power revolver cartridge with an explosive effect, developed on the basis of the .44 Remington Magnum cartridge. Due to its excessive lethal effect, it cannot be used for the civilian market. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~391 m/s</text>
+    </string>
+    <string id="st_ammo_50_ae">
+        <text>.50 Action Express rounds</text>
+    </string>
+    <string id="st_ammo_50_ae_s">
+        <text>.50 AE</text>
+    </string>
+    <string id="st_ammo_50_ae_descr">
+        <text>The .50 Action Express (also .50 AE, 12.7x33mm, 12.7x32.6mm) is a cartridge developed in 1988 for the Israeli Desert Eagle pistol. It is one of the most powerful unitary pistol cartridges in the world. It has a blunt-nosed bullet, which is responsible for the tremendous stopping power of this cartridge. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~440 m/s</text>
+    </string>
+    <string id="st_ammo_12x70_buck">
+        <text>12x70mm "Record" buckshot rounds</text>
+    </string>
+    <string id="st_ammo_12x70_buck_s">
+        <text>12x70 buck</text>
+    </string>
+    <string id="st_ammo_12x70_buck_descr">
+        <text>A standard 12-gauge cartridge loaded with 6mm diameter buckshot. At close ranges, it has massive lethal and stopping power. Intended for use in smoothbore weapons only. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~410 m/s</text>
+    </string>
+    <string id="st_ammo_12x76_zhekan">
+        <text>12x76 "Arrow" slugs</text>
+    </string>
+    <string id="st_ammo_12x76_zhekan_s">
+        <text>12x76 slug</text>
+    </string>
+    <string id="st_ammo_12x76_zhekan_descr">
+        <text>A 12-gauge cartridge with a jacketless slug. It is usually used for hunting large animals, but is suitable for other purposes as well: its heavy slug does not penetrate, but essentially crushes through body armor. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~370 m/s</text>
+    </string>
+    <string id="st_ammo_5.45x39_ap">
+        <text>5.45x39mm BP gs (7N22) rounds</text>
+    </string>
+    <string id="st_ammo_5.45x39_ap_s">
+        <text>5.45x39 BP</text>
+    </string>
+    <string id="st_ammo_5.45x39_ap_descr">
+        <text>The military 5.45x39mm 7N22 cartridge with an armor-piercing bullet is used in the automatic rifles of many Warsaw Pact member countries. Inside the bullet is an armor-piercing core made of a hard alloy. Effective against body armor. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~910 m/s</text>
+    </string>
+    <string id="st_ammo_5.45x39_fmj">
+        <text>5.45x39mm PS gs (7N6) rounds</text>
+    </string>
+    <string id="st_ammo_5.45x39_fmj_s">
+        <text>5.45x39 PS</text>
+    </string>
+    <string id="st_ammo_5.45x39_fmj_descr">
+        <text>The 5.45x39mm PS gs cartridge (GRAU index - 7N6) with a 3.4-gram bullet featuring a steel core, a tombac-plated jacket, and a bimetal sleeve, in a steel case. The PS (Bullet with Steel core) cartridge was adopted in 1974 along with Soviet 5.45x39mm weaponry to improve armor penetration against basic-level body armor. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~880 m/s</text>
+    </string>
+    <string id="st_ammo_5.56x45_ss190">
+        <text>5.56x45mm M855 rounds</text>
+    </string>
+    <string id="st_ammo_5.56x45_ss190_s">
+        <text>5.56x45 M855</text>
+    </string>
+    <string id="st_ammo_5.56x45_ss190_descr">
+        <text>The 5.56x45mm NATO M855 cartridge with a 4-gram bullet featuring a steel penetrator tip over a lead core, with a copper jacket, in a brass case. The cartridge was developed in the 1980s as the equivalent of the FN SS109 cartridge for 5.56x45mm weaponry used by the US Army. Thanks to its design, the bullet in this cartridge has good penetration and stopping power against basic-level body armor. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~922 m/s</text>
+    </string>
+    <string id="st_ammo_5.56x45_ap">
+        <text>5.56x45mm M856A1 rounds</text>
+    </string>
+    <string id="st_ammo_5.56x45_ap_s">
+        <text>5.56x45 M856A1</text>
+    </string>
+    <string id="st_ammo_5.56x45_ap_descr">
+        <text>The 5.56x45mm NATO M856A1 cartridge with a 3.6-gram tracer bullet featuring a copper alloy core, with a copper sleeve, in a brass case. Designed for target designation and fire adjustment in combat (tracer color: Red). The cartridge was developed to provide fire adjustment capabilities when used in conjunction with the 5.56x45mm NATO M855A1 cartridge and has similar ballistic characteristics with excellent penetration against basic and medium-level body armor. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~940 m/s</text>
+    </string>
+    <string id="st_ammo_300_win">
+        <text>.300 Winchester Magnum rounds</text>
+    </string>
+    <string id="st_ammo_300_win_descr">
+        <text>This cartridge was created on the basis of the "belted" case of another powerful Winchester cartridge - the .338 Win Mag, the length of which was slightly increased, and the neck was necked down to a smaller caliber. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~1021 m/s</text>
+    </string>
+    <string id="st_ammo_7.62x39_fmj">
+        <text>7.62x39mm PS (M43) rounds</text>
+    </string>
+    <string id="st_ammo_7.62x39_fmj_s">
+        <text>7.62x39 PS</text>
+    </string>
+    <string id="st_ammo_7.62x39_fmj_descr">
+        <text>The 7.62x39mm PS gs cartridge (GAU index - 57-N-231) with a 7.9-gram bullet featuring a heat-strengthened steel core, a tombac-plated jacket, in a bimetal case. The PS (Bullet with Steel core) cartridge was adopted in 1949 for Soviet 7.62x39mm weapons, and over the years has undergone numerous changes in manufacturing materials. In some cases, the 7.62x39mm cartridge is referred to as the 7.62x39mm M43. Thanks to the hardened steel core, the bullet has good penetration against basic and medium-level body armor, as well as strong stopping power. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~710 m/s</text>
+    </string>  
+    <string id="st_ammo_7.62x39_ap">
+        <text>7.62x39mm BP (7N23) rounds</text>
+    </string>
+    <string id="st_ammo_7.62x39_ap_s">
+        <text>7.62x39 7N23</text>
+    </string>
+    <string id="st_ammo_7.62x39_ap_descr">
+        <text>The 7.62x39mm BP gs cartridge (GRAU index - 7N23) with a 7.9-gram armor-piercing bullet featuring a hardened carbon steel core, with a tombac-plated bimetallic jacket, in a bimetallic case. The BP bullet was developed in the 1990s based on the 7.62x39mm PS gs to improve its design and penetration power. A longer and narrower reinforced steel core was chosen, allowing it to penetrate basic and medium-level body armor while providing significant stopping power. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~740 m/s</text>
+    </string>
+    <string id="st_ammo_7.62x51_fmj">
+        <text>.308 Winchester rounds</text>
+    </string>
+    <string id="st_ammo_7.62x51_fmj_s">
+        <text>.308 Win</text>
+    </string>
+    <string id="st_ammo_7.62x51_fmj_descr">
+        <text>The .308 Winchester is a smokeless, rimless bottlenecked rifle cartridge widely used for hunting, target shooting, police, military, and self-defense worldwide. It is similar but not identical to the 7.62x51mm NATO cartridge; although the 1952 commercial .308 Winchester and the 1954 military 7.62x51mm NATO evolved from an identical prior series of experimental cartridges, they evolved independently and are not identical. The .308 Winchester and military 7.62x51mm NATO cartridges are similar enough that they can be loaded into rifles chambered for the other round, but .308 Winchester cartridges are typically loaded to higher pressures than 7.62x51mm NATO service rounds. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~833 m/s</text>
+    </string>
+    <string id="st_ammo_7.62x51_ap">
+        <text>7.62x51mm M62 rounds</text>
+    </string>
+    <string id="st_ammo_7.62x51_ap_s">
+        <text>7.62x51 M62</text>
+    </string>
+    <string id="st_ammo_7.62x51_ap_descr">
+        <text>The 7.62x51mm NATO M62 cartridge with a 9.2-gram tracer bullet featuring a lead-antimony alloy core in a bimetallic jacket, in a brass case. Designed for target designation and fire adjustment in combat (tracer color: Green). The cartridge was developed to provide tracing capabilities for automatic 7.62x51mm weapons used by the United States Armed Forces, as well as substantial penetration against basic, medium, and high-level body armor. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~822 m/s</text>
+    </string>
+    <string id="st_ammo_7.62x54_7h1">
+        <text>7.62x54mm T-46M gs (7T2M) rounds</text>
+    </string>
+    <string id="st_ammo_7.62x54_7h1_s">
+        <text>7.62x54 T-46M gs</text>
+    </string>
+    <string id="st_ammo_7.62x54_7h1_descr">
+        <text>The 7.62x54mmR T-46M gs (GRAU Index - 7T2M) with a 9.6-gram tracer bullet featuring a lead core, in a bimetal jacket, in a bimetal case. Designed for target designation and fire adjustment in combat (tracer color: Green). It is a modernization of the T-46 cartridge (GRAU Index - 7T2) and provides tracking capability at longer distances. In terms of ballistic efficiency, it is similar to the LPS gs cartridge (GRAU Index - 57-N-323S). Despite its relatively simple design, the bullet has good penetration against basic and medium-level body armor and significant stopping power. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~820 m/s</text>
+    </string>
+    <string id="st_ammo_7.62x54_7h13">
+        <text>7.62x54mm BT gs (7BT1) rounds</text>
+    </string>
+    <string id="st_ammo_7.62x54_7h13_s">
+        <text>7.62x54 BT gs</text>
+    </string>
+    <string id="st_ammo_7.62x54_7h13_descr">
+        <text>The 7.62x54mmR BT gs cartridge (GRAU index - 7BT1) with a 9.2-gram armor-piercing tracer bullet featuring a pointed heat-strengthened steel core, in a bimetallic jacket, in a bimetallic case. Designed for target designation and fire adjustment in combat (tracer color: Green). The BT (Armor-Piercing Tracer) bullet is a modernization of the T-46M bullet used in the 7.62x54mmR cartridge. The lead core was replaced with a heat-strengthened steel core, providing significant stopping power and improved penetration against basic and medium-level body armor. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~820 m/s</text>
+    </string>
+    <string id="st_ammo_7.62x54_pkm">
+        <text>Box of 7.62x54mm BT gs (7BT1) rounds</text>
+    </string>
+    <string id="st_ammo_7.62x54_pkm_s">
+        <text>7.62x54 PKM</text>
+    </string>
+    <string id="st_ammo_7.62x54_pkm_descr">
+        <text>The bullet used in machine gun cartridges is called the BT (GRAU index - 7BT1). The 7.62x54 cartridges themselves are externally identical to each other. The difference lies in the bullets used. These cartridges are completely interchangeable, the difference is in the price and scope of application. For a machine gun, dispersion is important, so a sniper cartridge is not suitable for use in the PKM. At the same time, accuracy is important for a sniper rifle, so using a standard cartridge with a BT bullet will be ineffective in an SVD. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~835 m/s</text>
+    </string>
+    <string id="st_ammo_7.62x25">
+        <text>7.62x25mm PST gl rounds</text>
+    </string>
+    <string id="st_ammo_7.62x25_s">
+        <text>7.62x25 TT</text>
+    </string>
+    <string id="st_ammo_7.62x25_descr">
+        <text>A Soviet unitary pistol cartridge (GAU index 57-N-132s), which proved itself excellently during the Second World War and did not lose its popularity during the gang wars in the 90s. Due to the large number of cartridges of this type remaining in military warehouses and their relative cheapness, they became very widespread in the Zone. It has decent armor-piercing qualities, but its stopping power leaves much to be desired compared to more modern counterparts. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~430 m/s</text>
+    </string>
+    <string id="st_ammo_9x18_fmj">
+        <text>9x18mm PSO gs rounds</text>
+    </string>
+    <string id="st_ammo_9x18_fmj_s">
+        <text>9x18</text>
+    </string>
+    <string id="st_ammo_9x18_fmj_descr">
+        <text>The 9x18mm PM PSO gs cartridge with a 6.1-gram bullet featuring a lead core in a bimetallic case. Intended for sport shooting and small game hunting. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~290 m/s</text>
+    </string>
+    <string id="st_ammo_9x18_pmm">
+        <text>9x18mm PMM gs (7N16) rounds</text>
+    </string>
+    <string id="st_ammo_9x18_pmm_s">
+        <text>9x18 PMM</text>
+    </string>
+    <string id="st_ammo_9x18_pmm_descr">
+        <text>The 9x18mm PMM PstM gs cartridge (GAU Index - 57-N-181SM, GRAU Index - 7N16) with a 5.6-gram bullet featuring a steel core with a bimetallic truncated cone jacket, in a bimetallic case. The 9x18mm PMM cartridge is a modernization of the 9x18mm PM cartridge, designed to increase armor penetration. It is a high-impulse cartridge, making it dangerous to fire from incompatible weapons. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~435 m/s</text>
+    </string>
+    <string id="st_ammo_9x19_fmj">
+        <text>9x19mm PSO gs rounds</text>
+    </string>
+    <string id="st_ammo_9x19_fmj_s">
+        <text>9x19 PSO</text>
+    </string>
+    <string id="st_ammo_9x19_fmj_descr">
+        <text>The 9x19mm Parabellum PSO gs cartridge (Sport and Hunting Cartridge) with a 7.5-gram bullet in a bimetallic case. Intended for sport shooting and hunting. Despite the low initial bullet velocity, it has significant stopping power due to expansion upon hitting the target. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~340 m/s</text>
+    </string>
+    <string id="st_ammo_9x19_pbp">
+        <text>9x19mm PP gs (7N30) rounds</text>
+    </string>
+    <string id="st_ammo_9x19_pbp_s">
+        <text>9x19 PP</text>
+    </string>
+    <string id="st_ammo_9x19_pbp_descr">
+        <text>The 9x19 PP gs (GRAU Index - 7N30) is a cartridge with a high-penetration bullet. Developed in the late 2000s by KBAL named after L.N. Koshkin together with the Tula Cartridge Plant. Aimed at neutralizing enemies equipped with basic and medium-level body armor, and capable of penetrating light cover and vehicles. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~420 m/s</text>
+    </string>
+    <string id="st_ammo_9x39_pab9">
+        <text>9x39mm SP-5 gs rounds</text>
+    </string>
+    <string id="st_ammo_9x39_pab9_s">
+        <text>9x39mm SP-5</text>
+    </string>
+    <string id="st_ammo_9x39_pab9_descr">
+        <text>A sniper cartridge for the VSS rifle - manufactured with high precision, it has a 16-gram bullet with a steel core. When fired from the VSK-94 rifle, it has a muzzle velocity of 279 m/s. Ensures the defeat of targets protected by level 1-2 body armor. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~290 m/s</text>
+    </string>
+    <string id="st_ammo_9x39_ap">
+        <text>9x39mm SP-6 gs rounds</text>
+    </string>
+    <string id="st_ammo_9x39_ap_s">
+        <text>9x39 SP-6</text>
+    </string>
+    <string id="st_ammo_9x39_ap_descr">
+        <text>An armor-piercing modification of the cartridge. It is a cartridge with a semi-jacketed bullet featuring a core made of high-carbon U12A steel. The bullet mass is 16.2 grams. The trajectory of the bullet is slightly flatter than that of the SP-5 - firing at maximum distances requires sight adjustment. It allows for confidently engaging targets protected by body armor up to class 2-3 inclusive at distances of up to 300-400 meters, penetrating 7-8 mm of soft structural steel grade St3 at a distance of 100 meters. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~295 m/s</text>
+    </string>
+    <string id="st_ammo_12.7x55_fmj">
+        <text>STs-130 PT (7N34) rounds</text>
+    </string>
+    <string id="st_ammo_12.7x55_fmj_s">
+        <text>STs-130 PT (7N34)</text>
+    </string>
+    <string id="st_ammo_12.7x55_fmj_descr">
+        <text>A special high-precision STs-130 PT (12.7x55mm) cartridge with a full metal jacket bullet from the 7N34 cartridge. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~295 m/s</text>
+    </string>
+    <string id="st_ammo_12.7x55_ap">
+        <text>STs-130 VPS rounds</text>
+    </string>
+    <string id="st_ammo_12.7x55_ap_s">
+        <text>STs-130 VPS</text>
+    </string>
+    <string id="st_ammo_12.7x55_ap_descr">
+        <text>A special STs-130 VPS (12.7x55mm) high-penetration cartridge with an armor-piercing double-core bullet. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~295 m/s</text>
+    </string>
+    <string id="st_ammo_338_lm">
+        <text>.338 Lapua Magnum rounds</text>
+    </string>
+    <string id="st_ammo_338_lm_descr">
+        <text>A special sniper cartridge for long-range shooting, currently widely used by hunters and sport shooters as well. The goal of developing the cartridge was to create ammunition and a rifle for it with the ability to predictably shoot at a "man-sized target" up to 1800 m, that is, a rifle capable of shooting further than the .300 Win.Mag and at the same time lighter than rifles chambered in .50 BMG. The best predictable firing range with the .338 Lapua Magnum cartridge is up to 1500 m. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~1005 m/s</text>
+    </string>
+    <string id="st_ammo_gauss">
+        <text>IEMW Cartridge</text>
+    </string>
+    <string id="st_ammo_gauss_s">
+        <text>IEMW</text>
+    </string>
+    <string id="st_ammo_m209">
+        <text>M433 HEDP Grenade</text>
+    </string>
+    <string id="st_ammo_m209_s">
+        <text>M433 HEDP</text>
+    </string>
+	<string id="st_ammo_m209_descr">
+		<text>A 40mm round for underbarrel grenade launchers. Compatible with most NATO-standard weapons. The effective fragmentation radius is approximately 5 m.</text>
 	</string>
-	<string id="ammo-11.43x23-fmj_descr">
-		<text>The .45 caliber full metal jacket round has enjoyed popularity for more than a hundred years thanks to its heavy bullet and a relatively small propelling charge. As a result, the bullet in this round is relatively slow but highly accurate and provides considerable stopping power.</text>
+	<string id="st_ammo_m397a1">
+		<text>M397A1 Grenade</text>
 	</string>
-	<string id="ammo-11.43x23-fmj_s">
-		<text>.45 ACP</text>
+	<string id="st_ammo_m397a1_s">
+		<text>M397A1</text>
 	</string>
-	<string id="ammo-11.43x23-hydro">
-		<text>.45 ACP Hydrashock rounds</text>
+	<string id="st_ammo_m397a1_descr">
+		<text>An improved type of 40mm grenade launcher round in service with NATO. Designed to engage targets in cover.</text>
 	</string>
-	<string id="ammo-11.43x23-hydro_descr">
-		<text>This unusual .45 ACP caliber round is comprised of a jacketed soft point bullet with an expanding hollow and a steel core.  It is a combination of jacketed expanding soft point and armor piercing bullets, benefiting, from the advantages of both and, suffering from their downsides.</text>
+	<string id="st_ammo_og_7b">
+		<text>OG-7V Grenade</text>
 	</string>
-	<string id="ammo-11.43x23-hydro_s">
-		<text>.45 Hydro</text>
+	<string id="st_ammo_og_7b_descr">
+		<text>A fragmentation-explosive anti-personnel grenade. When used with the RPG-7 launcher, it allows engaging concealed enemies at distances beyond the throwing range of a hand grenade.</text>
 	</string>
-	<string id="ammo-12x70-buck">
-		<text>12x70 shot rounds</text>
-	</string>
-	<string id="ammo-12x70-buck_descr">
-		<text>Standard 12-caliber round filled with 6 mm shot. Highly lethal at close range. Only suitable for use with smoothbore weapons.</text>
-	</string>
-	<string id="ammo-12x70-buck_s">
-		<text>12x70 shot </text>
-	</string>
-	<string id="ammo-12x76-zhekan">
-		<text>12x76 slug rounds</text>
-	</string>
-	<string id="ammo-12x76-zhekan_descr">
-		<text>This heavy 12 caliber slug round is normally used for hunting big game, but is also good for other purposes. Instead of piercing, this hefty slug simply crushes through armor. </text>
-	</string>
-	<string id="ammo-12x76-zhekan_s">
-		<text>12x76 slug</text>
-	</string>
-	<string id="ammo-5.45x39-ap">
-		<text>5.45x39 mm AP rounds</text>
-	</string>
-	<string id="ammo-5.45x39-ap_descr">
-		<text>Military 5.45x39 7H22 caliber armor-piercing round for automatic rifles of Warsaw Pact countries. The bullet contains a hard-alloy armor piercing penetrator. Effective against body armor.</text>
-	</string>
-	<string id="ammo-5.45x39-ap_s">
-		<text>5.45x39 AP</text>
-	</string>
-	<string id="ammo-5.45x39-fmj">
-		<text>5.45x39 mm rounds</text>
-	</string>
-	<string id="ammo-5.45x39-fmj_descr">
-		<text>Military 5.45x39 7H10 caliber improved piercing round for automatic rifles of Warsaw Pact countries. Provides better accuracy than the 7.62 caliber round thanks to reduced recoil and a 100 meter increase in range.</text>
-	</string>
-	<string id="ammo-5.45x39-fmj_s">
-		<text>5.45x39</text>
-	</string>
-	<string id="ammo-5.56x45-ap">
-		<text>5.56x45 mm AP rounds</text>
-	</string>
-	<string id="ammo-5.56x45-ap_descr">
-		<text>A common NATO military 5.56x45 caliber armor piercing round, known under its SS190/M855 index, widely used by Western security agencies and special services. Effective against body armor.</text>
-	</string>
-	<string id="ammo-5.56x45-ap_s">
-		<text>5.56x45 mm AP</text>
-	</string>
-	<string id="ammo-5.56x45-ss190">
-		<text>5.56x45 mm rounds</text>
-	</string>
-	<string id="ammo-5.56x45-ss190_descr">
-		<text>A standard issue NATO 5.56x45 caliber round specially designed for accurate automatic fire. Provides good ballistic characteristics, having been designed on the basis of a hunting round. Widely known under its SS109 index.</text>
-	</string>
-	<string id="ammo-5.56x45-ss190_s">
-		<text>5.56x45</text>
-	</string>
-	<string id="ammo-7.62x54-7h14">
-		<text>7.62x54 mm 7H1 rounds</text>
-	</string>
-	<string id="ammo-7.62x54-7h14_descr">
-		<text>A 7.62 caliber sniper round with a steel penetrator specially designed for the SVD. Unlike the machine gun round, the 7H1 provides tight groupings and excellent penetration characteristics.</text>
-	</string>
-	<string id="ammo-7.62x54-7h14_s">
-		<text>7.62x54 7H1</text>
-	</string>
-	<string id="ammo-7.62x54-ap">
-		<text>7.62x54 mm PP rounds</text>
-	</string>
-	<string id="ammo-7.62x54-ap_descr">
-		<text>Cheap 7.62 caliber machine gun round. Its design makes it unsuitable for sniper rifles, so it is used only with the RP-74 machine gun.</text>
-	</string>
-	<string id="ammo-7.62x54-ap_s">
-		<text>7.62x54 PP</text>
-	</string>
-	<string id="ammo-9x18-fmj">
-		<text>9x18 mm rounds</text>
-	</string>
-	<string id="ammo-9x18-fmj_descr">
-		<text>A full metal jacket round with a steel penetrator and a lead core under a metal jacket. Provides good stopping power but is ineffective against body armor.</text>
-	</string>
-	<string id="ammo-9x18-fmj_s">
-		<text>9x18</text>
-	</string>
-	<string id="ammo-9x18-pmm">
-		<text>9x18 mm +P+ rounds</text>
-	</string>
-	<string id="ammo-9x18-pmm_descr">
-		<text>This round contains a bullet with enhanced stopping power, while its European +P+ designation indicates "overpressure ammunition" with a 30% increase in muzzle velocity. Ineffective against body armor.</text>
-	</string>
-	<string id="ammo-9x18-pmm_s">
-		<text>9x18 +P+ </text>
-	</string>
-	<string id="ammo-9x19-fmj">
-		<text>9x19 mm FMJ rounds</text>
-	</string>
-	<string id="ammo-9x19-fmj_descr">
-		<text>This basic 9x19 caliber round with a jacketed bullet has good characteristics while being simple to produce. The round is popular due to the fact that international conventions prohibit the use of expanding ammunition in combat. Ineffective against body armor.</text>
-	</string>
-	<string id="ammo-9x19-fmj_s">
-		<text>9x19 FMJ</text>
-	</string>
-	<string id="ammo-9x19-pbp">
-		<text>9x19 mm JHP rounds</text>
-	</string>
-	<string id="ammo-9x19-pbp_descr">
-		<text>This 9x19 caliber jacketed hollow point bullet with an expanding hollow provides high stopping power and low ricochet propensity. Used by police and for self-defense. Ineffective against body armor due to its low penetration potential.</text>
-	</string>
-	<string id="ammo-9x19-pbp_s">
-		<text>9x19 JHP</text>
-	</string>
-	<string id="ammo-9x39-ap">
-		<text>9x39 mm SP-6 rounds</text>
-	</string>
-	<string id="ammo-9x39-ap_descr">
-		<text>The SP-6 is a subsonic assault rifle round with a jacketed soft point bullet with a hard steel core that protrudes from the casing. Requires a silencer for stealth firing. Used by special services of Warsaw Pact countries. Effective against body armor.</text>
-	</string>
-	<string id="ammo-9x39-ap_s">
-		<text>9x39 SP-6</text>
-	</string>
-	<string id="ammo-9x39-pab9">
-		<text>9x39 mm SP-5 rounds</text>
-	</string>
-	<string id="ammo-9x39-pab9_descr">
-		<text>The SP-5 is a subsonic sniper round with a bimetallic casing. The round contains a steel core with a gap behind it that is filled with lead. Requires a silencer for stealth firing. Used by special services of Warsaw Pact countries.</text>
-	</string>
-	<string id="ammo-9x39-pab9_s">
-		<text>9x39 mm SP-5</text>
-	</string>
-	<string id="ammo-gauss">
-		<text>Batteries</text>
-	</string>
-	<string id="ammo-m209">
-		<text>M203 grenade</text>
-	</string>
-	<string id="ammo-m209_descr">
-		<text>40 mm grenade for the M203 underbarrel grenade launcher. This round has a 5 meter kill zone. Also suitable for use in the FT-200M integrated grenade launcher.</text>
-	</string>
-	<string id="ammo-m209_s">
-		<text>M203</text>
-	</string>
-	<string id="ammo-og-7b">
-		<text>OG-7V warhead</text>
-	</string>
-	<string id="ammo-og-7b_descr">
-		<text>Fragmentation warhead for anti-personnel warfare used with the RPG-7u grenade launcher. The main purpose of the warhead is to kill enemies in cover outside the range of hand grenades using the RPG-7u launcher.</text>
-	</string>
-	<string id="ammo-og-7b_s">
+	<string id="st_ammo_og_7b_s">
 		<text>OG-7V</text>
 	</string>
-	<string id="ammo-vog-25">
-		<text>VOG-25 grenade</text>
+	<string id="st_ammo_vog_25">
+		<text>VOG-25 Grenade</text>
 	</string>
-	<string id="ammo-vog-25_descr">
-		<text>Regular fragmentation grenade for the GP-25 Koster underbarrel grenade launcher. This round has a 5 meter kill zone. The VOG-25 grenade is also used in the Tunder S14 complex and Bulldog 6 revolver-type grenade launcher.</text>
+	<string id="st_ammo_vog_25_descr">
+		<text>A fragmentation grenade for the GP-25 Kostyor underbarrel grenade launcher; also used with the OTs-14 Groza system and the RG-6 grenade launcher. The effective fragmentation radius is approximately 5 m.</text>
 	</string>
-	<string id="ammo-vog-25_s">
+	<string id="st_ammo_vog_25_s">
 		<text>VOG-25</text>
 	</string>
 	<string id="st_addon_scope">
-		<text>PSO-1m scope</text>
+		<text>PSO-1M2 Scope</text>
 	</string>
 	<string id="st_addon_scope_descr">
-		<text>A common Soviet-made 5.0x fixed zoom optical scope with a range scale. Attached to weapons by means of a dovetail mount, which is standard in Warsaw Pact countries.</text>
+		<text>A widely distributed Soviet-made fixed-magnification optical scope (5 power). Equipped with a range-finding scale. Uses the standard Warsaw Pact dovetail mount for weapon attachment.</text>
 	</string>
 	<string id="st_addon_scope_detector">
-		<text>PSS-2x scope</text>
+		<text>PSS-2x Scope</text>
 	</string>
 	<string id="st_addon_scope_detector_descr">
-		<text>A 5.0x fixed zoom optical scope with a built-in heat visor used to identify heat sources typical of the human body. Designed for use by special forces. Attached to weapons by means of a dovetail mount.</text>
+		<text>A fixed-magnification (5 power) optical scope with an integrated thermal imaging target acquisition system. Intended for use by special operations units. Uses the standard Warsaw Pact dovetail mount for weapon attachment.</text>
 	</string>
 	<string id="st_addon_scope_night_vision">
-		<text>NSPU-3 scope</text>
+		<text>NSPU-3 Scope</text>
 	</string>
 	<string id="st_addon_scope_night_vision_descr">
-		<text>An image intensifier night vision 5.0x fixed zoom scope for combat in darkness. Attached to weapons by means of a dovetail mount.</text>
+		<text>A passive night vision scope of fixed magnification (5 power). Designed for combat in the absence of light sources. Uses the standard Warsaw Pact dovetail mount for weapon attachment.</text>
 	</string>
 	<string id="st_addon_scope_susat">
-		<text>SUSAT 4x scope</text>
+		<text>SUSAT Scope</text>
 	</string>
 	<string id="st_addon_scope_susat_custom_descr">
-		<text>An adjustable long-range 1.6-4x zoom scope that can use automatic adjustment to provide greater fire effectiveness. Attached to weapons by means of the NATO-standard Picatinny rail.</text>
+		<text>An adjustable range-finding scope with variable magnification (1.6 to 4 power) with the ability for individual adjustment to improve firing accuracy. Mounts on a Picatinny rail.</text>
 	</string>
 	<string id="st_addon_scope_susat_descr">
-		<text>A 4x fixed zoom scope produced primarily in Western countries. Attached to weapons by means of the NATO-standard Picatinny rail. Often used for accurate fire from small arms at medium to long range.</text>
+		<text>A four-power optical scope. Full designation: SUSAT L9A1. First fitted to the British SA-80 assault rifle. This scope was designed for widespread use on various weapons by all infantry soldiers, not just snipers.</text>
 	</string>
 	<string id="st_addon_scope_susat_dusk">
-		<text>SUSAT Twilight x1.6 scope</text>
+		<text>ACOG x1.6 Twilight Scope</text>
 	</string>
 	<string id="st_addon_scope_susat_dusk_descr">
-		<text>An optical SUSAT 1.6x higher contrast scope for combat in reduced lighting conditions. Attached to weapons by means of the NATO-standard Picatinny rail.</text>
+		<text>A fixed-magnification (1.6 power) ACOG optical scope with enhanced contrast. Designed for close-quarters combat in low-light conditions. Mounts on a Picatinny rail.</text>
 	</string>
 	<string id="st_addon_scope_susat_night_vision">
-		<text>SUSAT Night x4 scope</text>
+		<text>ACOG x4 Night Scope</text>
 	</string>
 	<string id="st_addon_scope_susat_night_vision_descr">
-		<text>A 4.0x fixed zoom scope with a night vision device for long range combat in darkness. Attached to weapons by means of the NATO-standard Picatinny rail.</text>
+		<text>A fixed-magnification (4 power) optical scope with an integrated night vision device. Designed for long-range combat in the absence of light sources. Mounts on a Picatinny rail.</text>
 	</string>
 	<string id="st_addon_scope_susat_x1.6">
-		<text>SUSAT 1.6x scope</text>
+		<text>ACOG 1.6x Scope</text>
 	</string>
 	<string id="st_addon_scope_susat_x1.6_descr">
-		<text>An optical SUSAT 1.6x scope for combat at short to medium range. Attached to weapons by means of the NATO-standard Picatinny rail.</text>
+		<text>A fixed-magnification (1.6 power) optical scope. Designed for close to medium range combat. Mounts on a Picatinny rail.</text>
 	</string>
 	<string id="st_addon_scope_x2.7">
-		<text>PSU-1 scope</text>
+		<text>PSU-1 Scope</text>
 	</string>
 	<string id="st_addon_scope_x2.7_descr">
-		<text>A 2.7x optical scope for urban combat at medium range. Attached to weapons by means of a dovetail mount.</text>
+		<text>A fixed-magnification (2.7 power) optical scope. Optimized for medium-range combat and urban environments. Uses the standard Warsaw Pact dovetail mount for weapon attachment.</text>
 	</string>
 	<string id="st_addon_silencer">
-		<text>Silencer</text>
+		<text>PBS Pistol Suppressor 9x18mm</text>
 	</string>
 	<string id="st_addon_silencer_descr">
-		<text>An effective silencer which can be modified on the go as required. The body of the silencer around the barrel contains a roll of fine brass mesh, while the front comprises a set of metal diaphragms with holes for the bullet to pass through. The set includes adaptors and sealants for most weapons. Normally used to thin out enemy ranks without drawing attention.</text>
+		<text>An effective suppressor for the 9x18 caliber. The weapon barrel inside the suppressor body is surrounded by a roll of fine brass mesh; the front portion contains a set of metal baffles with apertures for bullet passage.</text>
 	</string>
 	<string id="st_grenade_f1">
-		<text>F1 grenade</text>
+		<text>F-1 Grenade</text>
 	</string>
 	<string id="st_grenade_f1_descr">
-		<text>A defensive hand grenade, with fragments capable of piercing medium level body armor. The grenade has a 7 meter kill radius. Stalkers get F1 grenades from trading with the military, who write them off as having been used for fighting mutants.</text>
+		<text>A defensive hand grenade; its fragments are capable of penetrating medium-protection body armor, and the blast wave affects targets within a radius of up to 7 m. Stalkers usually obtain it through barter with military personnel.</text>
 	</string>
 	<string id="st_grenade_launcher">
-		<text>GP-25 Koster</text>
+		<text>GP-25 Kostyor</text>
 	</string>
 	<string id="st_grenade_launcher_descr">
-		<text>A single shot, front loaded, rifled underbarrel grenade launcher for assault rifles made in Warsaw Pact countries. The firing mechanism is self-cocking, with a manual safety catch and automatic shot prevention if incorrectly installed onto a rifle. Uses VOG-25 grenades.</text>
+		<text>A single-shot, muzzle-loading underbarrel grenade launcher for Warsaw Pact automatic rifles. The trigger mechanism is double-action, with a manual safety and an automatic firing block if incorrectly installed.\n \n%c[0,1,255,255]•%c[default] Ammunition: VOG-25, VOG-25P.</text>
 	</string>
 	<string id="st_grenade_launcher_m203">
 		<text>M203</text>
 	</string>
 	<string id="st_grenade_launcher_m203_descr">
-		<text>A modified M203 grenade launcher that has been shortened by three inches, attached to weapons by means of a Picatinny Rail. Thanks to a changed mount, this grenade launcher is widely used around the world.</text>
+		<text>A modification of the single-shot M203 grenade launcher with a barrel shortened by three inches and a mount for attachment to a Picatinny rail. Thanks to the change in mounting, this model has found very widespread use worldwide.\n \n%c[0,1,255,255]•%c[default] Ammunition: M433, M397A1.</text>
+	</string>
+	<string id="st_grenade_launcher_l123a2">
+		<text>L123A2 UGL</text>
+	</string>
+	<string id="st_grenade_launcher_l123a2_descr">
+		<text>An underbarrel grenade launcher developed specifically for use with the L85A2 rifle. Designed to fire various types of 40mm underbarrel grenades in service with NATO.\n \n%c[0,1,255,255]•%c[default] Ammunition: M433, M397A1.</text>
+	</string>
+	<string id="st_grenade_launcher_ag36">
+		<text>AG36</text>
+	</string>
+	<string id="st_grenade_launcher_ag36_descr">
+		<text>An underbarrel grenade launcher developed specifically for use with the HK G36 rifle. Designed to fire various types of 40mm underbarrel grenades in service with NATO.\n \n%c[0,1,255,255]•%c[default] Ammunition: M433, M397A1.</text>
+	</string>
+	<string id="st_grenade_launcher_gl1">
+		<text>FN GL1</text>
+	</string>
+	<string id="st_grenade_launcher_gl1_descr">
+		<text>An underbarrel grenade launcher developed specifically for use with the FN F2000 rifle. Designed to fire various types of 40mm underbarrel grenades in service with NATO.\n \n%c[0,1,255,255]•%c[default] Ammunition: M433, M397A1.</text>
 	</string>
 	<string id="st_grenade_rgd5">
-		<text>RGD-5 grenade</text>
+		<text>RGD-5 Grenade</text>
 	</string>
 	<string id="st_grenade_rgd5_descr">
-		<text>An offensive hand grenade with a small kill zone of 5 meters. Often used by stalkers to "smoke out" mutants due to its relatively low cost.</text>
+		<text>An offensive hand grenade with a small fragmentation radius. The blast radius is approximately 5 m. Often used by stalkers to smoke out mutants from their dens.</text>
 	</string>
 	<string id="st_grenade_smoke">
-		<text>Smoke grenade</text>
+		<text>Smoke Grenade</text>
 	</string>
 	<string id="st_grenade_smoke_descr">
-		<text>A hand smoke grenade. Used to put up smoke screens. Once the grenade is thrown it takes 10 seconds for the smoke screen to expand.</text>
-	</string>
-	<string id="st_knife">
-		<text>Knife</text>
+		<text>A hand smoke grenade. Designed to create a smoke screen. Screen formation time - 10 seconds.</text>
 	</string>
 	<string id="st_wpn_abakan">
-		<text>AC-96/2</text>
+		<text>AN-94</text>
+	</string>
+	<string id="st_wpn_ak12">
+		<text>AK-12</text>
 	</string>
 	<string id="st_wpn_ak74">
-		<text>AKM-74/2</text>
+		<text>AKS-74N</text>
+	</string>
+	<string id="st_wpn_ak103">
+		<text>AK-103</text>
 	</string>
 	<string id="st_wpn_ak74u">
-		<text>AKM-74/2U</text>
+		<text>AKS-74UN</text>
+	</string>
+	<string id="st_wpn_ak74u_snag">
+		<text>AK-105 Tactical</text>
 	</string>
 	<string id="st_wpn_beretta">
-		<text>Martha</text>
+		<text>Beretta M9A1</text>
 	</string>
 	<string id="st_wpn_bm16">
-		<text>Sawed-off Shotgun</text>
+		<text>TOZ-66 Sawn-Off</text>
 	</string>
 	<string id="st_wpn_bm16_descr">
-		<text>A sawed-off hunting shotgun with two side-by-side barrels, making it lighter and more compact than a full shotgun. One of the most popular weapons among bandits due to its combination of ease of concealment and extreme effectiveness in close combat.</text>
+		<text>A sawn-off version of a standard hunting double-barreled shotgun with side-by-side barrels, significantly more compact and lightweight than a full-length double-barrel. One of the most common weapons among bandits, as it is convenient to conceal and very effective in close combat %c[0,153,255,255](to switch to double-shot mode, use the fire mode toggle key)%c[default].</text>
+	</string>
+	<string id="st_wpn_bm16_full">
+		<text>TOZ-66</text>
+	</string>
+	<string id="st_wpn_bm16_full_descr">
+		<text>The double-barreled TOZ-66 12-gauge shotgun was produced from 1968 to 1974. Features a reinforced receiver and chrome-lined barrels 700-720 mm in length with standard chokes. Pistol-grip birch stock. Pattern density for the right barrel is 50%, for the left - 60%, reaching up to 65% %c[0,153,255,255](to switch to double-shot mode, use the fire mode toggle key)%c[default].</text>
 	</string>
 	<string id="st_wpn_colt1911">
-		<text>Kora-919</text>
+		<text>Colt M1911A1</text>
 	</string>
 	<string id="st_wpn_desert_eagle_nimble">
-		<text>Steppe Eagle</text>
+		<text>Silver Hawk</text>
 	</string>
 	<string id="st_wpn_desert_eagle_nimble_descr">
-		<text>A hand-made pistol based on the Black Kite design. The components are finely tuned to achieve incredible accuracy for a handgun of this type.</text>
+		<text>A custom piece based on the Desert Eagle design. Parts have been fitted with exceptional precision, achieving unprecedented accuracy and a slight increase in magazine capacity.</text>
 	</string>
 	<string id="st_wpn_eagle">
-		<text>Black Kite</text>
+		<text>IMI Desert Eagle</text>
+	</string>
+	<string id="st_wpn_taurus">
+		<text>Taurus Raging Bull</text>
+	</string>
+	<string id="st_wpn_taurus_descr">
+		<text>The Raging Bull is a revolver manufactured by the Brazilian firearms company Taurus International. The weapon is marketed as a hunting firearm owing to its caliber. It sits comfortably in the hand and features a red rubber grip insert that reduces recoil, allowing the shooter to feel more at ease.</text>
+	</string>
+	<string id="st_wpn_rsh12">
+		<text>RSh-12</text>
+	</string>
+	<string id="st_wpn_rsh12_descr">
+		<text>The RSh-12 is a 12.7mm assault revolver. Considered and recognized as the largest-caliber personal close-combat weapon. Designed and developed in 2000 in Tula, at the TsKIB SOO.</text>
 	</string>
 	<string id="st_wpn_fn2000">
-		<text>FT-200M</text>
+		<text>FN F2000</text>
+	</string>
+	<string id="st_wpn_fn2000_nimble">
+		<text>FN F2000 Tactical (FDE)</text>
+	</string>
+	<string id="st_wpn_aug">
+		<text>Steyr AUG A1</text>
+	</string>
+	<string id="st_wpn_aug_a3">
+		<text>Steyr AUG A3</text>
 	</string>
 	<string id="st_wpn_fort">
-		<text>Fora-12</text>
+		<text>Fort-12</text>
+	</string>
+	<string id="st_wpn_fort_snag">
+		<text>OTs-33 Pernach</text>
 	</string>
 	<string id="st_wpn_g36">
-		<text>GP37</text>
+		<text>HK G36E</text>
+	</string>
+	<string id="st_wpn_g36_nimble">
+		<text>HK MG36</text>
 	</string>
 	<string id="st_wpn_gauss">
-		<text>Gauss rifle</text>
+		<text>Gauss Rifle</text>
 	</string>
 	<string id="st_wpn_groza">
-		<text>Tunder S14</text>
+		<text>OTs-14-4A Groza</text>
 	</string>
 	<string id="st_wpn_groza_descr">
-		<text>This assault rifle combined with a grenade launcher, which is similar to the AKM series, was specially developed for rapid response units. The main differences are its 9x39 caliber ammunition, bullpup layout and extensive configuration options. This weapon is highly valued by military stalkers due to its ability to kill enemies wearing body armor behind improvised cover at a distance during urban combat, as well as its excellent stopping power.</text>
+		<text>An assault rifle/grenade launcher system that is 70% interchangeable with AKS-74U type rifles (main differences being the 9x39mm caliber, bullpup layout, and greater upgrade potential). Developed to arm rapid reaction units. Highly valued by military personnel and stalkers for its reliable ability to engage enemies protected by body armor or positioned in cover.</text>
 	</string>
 	<string id="st_wpn_groza_nimble">
-		<text>Storm</text>
+		<text>OTs-14-1A Storm M1</text>
 	</string>
 	<string id="st_wpn_groza_nimble_descr">
-		<text>An experimental version of an assault rifle and grenade launcher system, a Russian modification of the standard Tunder S14, this weapon was specially designed for units operating in the Zone. Notable for its increased magazine capacity.</text>
-	</string>
+		<text>A modification of the standard OTs-14-1A chambered for 7.62x39mm, created for assault special operations units active in the Zone. Distinguished by the addition of Picatinny rails, tritium inserts, an ergonomic pistol grip, and a dedicated vertical foregrip. Its main drawback is the inability to mount a suppressor.</text>
+	</string>		
 	<string id="st_wpn_hpsa">
-		<text>HPSS-1m</text>
+		<text>CZ 75B</text>
 	</string>
 	<string id="st_wpn_hpsa_descr">
-		<text>A modified model of a pistol from the first half of the 20th century, which is as reliable, powerful and accurate as the original. Pistols of this series deserve their reputation as one of the best handguns of the 20th century and are in great demand in the Zone.</text>
-	</string>
+        <text>A semi-automatic pistol developed in Czechoslovakia in 1975. It has become widely popular around the world. In the Czech Republic itself, it remains mainly in service with the police (the army uses the CZ 82).</text>
+    </string>
 	<string id="st_wpn_l85">
-		<text>IL 86</text>
+		<text>Enfield L85A2</text>
 	</string>
 	<string id="st_wpn_lr300">
-		<text>TRs 301</text>
+		<text>M4A1</text>
 	</string>
 	<string id="st_wpn_mp5">
-		<text>Viper 5</text>
+		<text>HK MP5</text>
 	</string>
 	<string id="st_wpn_mp5_descr">
-		<text>This submachine gun has gained popularity around the world thanks to its reliability, ease of use and accuracy. Over the last few decades the Viper 5 was in service with special armed forces and police units worldwide. Not surprisingly, having flooded the global black markets, it eventually made its way to the Zone.</text>
+		<text>This submachine gun has rightfully earned enormous popularity thanks to its reliability, ease of handling, and high accuracy. Adopted by military and police units in many countries, it has also appeared on the black market and eventually made its way to the Zone.</text>
 	</string>
 	<string id="st_wpn_mp5_nimble">
-		<text>Frasier</text>
+		<text>HK UMP-45</text>
 	</string>
 	<string id="st_wpn_mp5_nimble_descr">
-		<text>A submachine gun prototype based on the excellent Viper 5 model. Designed as a next generation close quarter combat weapon, it benefits from a higher caliber, rate of fire and accuracy.</text>
+		<text>The Heckler and Koch UMP is a .45 caliber submachine gun developed as a complement to the 9mm HK MP5 family. Its lower rate of fire is a result of the weapon originally being designed around the larger .45 ACP cartridge. Available only with a 25-round magazine.</text>
+	</string>
+	<string id="st_wpn_mp9">
+		<text>BT MP9</text>
+	</string>
+	<string id="st_wpn_mp9_descr">
+		<text>The MP9 is a submachine gun manufactured by Brugger Thomet AG, developed on the basis of the TMP. Key differences include a right-folding stock and a Picatinny rail for mounting additional sighting devices. In service with special operations units, and widely used by security services and companies responsible for the protection of heads of state and high-profile individuals.</text>
 	</string>
 	<string id="st_wpn_pb">
-		<text>PB-1s</text>
+		<text>PB</text>
 	</string>
 	<string id="st_wpn_pkm_zulus">
-		<text>Zulu's RP-74</text>
+		<text>PKM Vist</text>
 	</string>
 	<string id="st_wpn_pkm_zulus_descr">
-		<text>This weapon was previously owned by Zulu. Its special features include an enlarged ammo box and a particularly reliable retracting mechanism design. The modifications meant an increase in the weapon's weight, but that wasn't a problem for the last owner.</text>
+		<text>A PKM upgraded on the order of the legendary military machine gunner known by the nickname Vova Vist, who diligently guarded the crossing between the Cordon and the Swamps before disappearing under unknown circumstances, leaving only this machine gun behind. The upgrade involved replacing the stock, grip, and flash hider, as well as adding a fabric magazine pouch and a Picatinny rail for mounting optics.</text>
 	</string>
 	<string id="st_wpn_pm">
-		<text>PMm</text>
+		<text>PM</text>
 	</string>
 	<string id="st_wpn_pm_actor">
-		<text>Honorary PMm</text>
+		<text>APB</text>
 	</string>
 	<string id="st_wpn_pm_actor_descr">
-		<text>An ancient PMm received by Degtyarev as a reward for "Successful execution of highly dangerous state orders, as well as valor and courage shown in the line of duty."</text>
+		<text>A suppressed variant of the famous Stechkin pistol, reworked on the order of special operations forces. Adopted into service in 1972, fourteen years after its predecessor was discontinued. Remarkably, the APB is almost identical to the original - the only significant change being a threaded barrel for suppressor attachment.</text>
 	</string>
 	<string id="st_wpn_protecta">
-		<text>Eliminator</text>
+		<text>Armsel Protecta</text>
+	</string>
+	<string id="st_wpn_protecta_nimble">
+		<text>AA-12</text>
+	</string>
+	<string id="st_wpn_protecta_nimble_descr">
+		<text>The AA-12 (Auto Assault-12) is an automatic shotgun designed by Maxwell Atchisson, based on his earlier Atchisson Assault Shotgun. Its most notable features are low recoil and a fully automatic-only fire mode. Fed either from an 8-round box magazine or a 20 or 32-round drum magazine.</text>
 	</string>
 	<string id="st_wpn_rg6">
-		<text>Bulldog-6</text>
+		<text>RG-6 Gnome</text>
 	</string>
 	<string id="st_wpn_rg6_descr">
-		<text>This revolver-type grenade launcher uses six rifled front-loading barrels, identical to underbarrel launcher attachments. The drum is also front-loading. Widely used for rapid suppression of enemy firing positions and, when in the open, attacking defended fixed targets or fighting particularly tough monsters.</text>
+		<text>A revolver-type grenade launcher in which the cylinder chambers are formed by six rifled barrels. Designed for engaging enemies in cover and for area suppression fire. Also useful when assaulting heavily guarded positions or fighting particularly resilient creatures.</text>
 	</string>
 	<string id="st_wpn_rp">
-		<text>RP-74</text>
+		<text>PKM</text>
 	</string>
 	<string id="st_wpn_rp_descr">
-		<text>This belt-fed machine gun is a portable modification with a complex two-stage feeding system. Despite its weight and low precision, this LMG has found admirers in the Zone. Used primarily to fight off outnumbering enemy forces during faction conflicts and clear out mutant lairs.</text>
+		<text>A hand-carried modification of the belt-fed army machine gun. Despite its considerable weight and unsatisfactory accuracy, it has found fairly wide use in the Zone. Primarily employed for suppressing numerically superior enemies and clearing mutant lairs.</text>
 	</string>
 	<string id="st_wpn_rpg7">
-		<text>RPG-7u</text>
+		<text>RPG-7</text>
 	</string>
 	<string id="st_wpn_sig220">
-		<text>SIP-t M200</text>
+		<text>SIG-Sauer P220</text>
 	</string>
 	<string id="st_wpn_sig220_nimble">
-		<text>Alpine</text>
+		<text>SIG-Sauer P220R</text>
 	</string>
 	<string id="st_wpn_sig220_nimble_descr">
-		<text>A unique model of the SIP-t M200 handgun. Part of a small limited edition made for an unidentified special forces unit. The model benefits from an increased magazine capacity, a high durability steel barrel and an ultradurable polymer receiver.</text>
+		<text>A tactical modification of a pistol well known to many stalkers. Equipped with a rail mount for additional accessories such as a flashlight or laser sight, and a 10-round magazine. Rarely encountered in the Zone.</text>
 	</string>
 	<string id="st_wpn_sig550">
-		<text>SGI-5k</text>
+		<text>SIG SG 552 Commando</text>
 	</string>
 	<string id="st_wpn_sig550_descr">
-		<text>A relatively new assault rifle that has quickly found admirers around the world, despite lacking a "trendy" design. Weapons of this series are one of the best in their class, renowned for their reliability, accuracy and ease of use.  Despite being relatively difficult to obtain in the Zone, this assault rifle is often ordered by experienced stalkers at considerable expense.</text>
+		<text>The SIG SG 552 is a compact assault rifle designed for special police units. Unlike the SG 550, the recoil spring sits behind the bolt carrier and acts on it directly rather than on the gas piston rod. The rifle features a redesigned flash hider and can be fitted with Picatinny rails for mounting additional accessories.</text>
+	</string>
+			<string id="st_wpn_ash12">
+		<text>ASh-12</text>
+	</string>
+	<string id="st_wpn_ash12_descr">
+		<text>The ASh-12 ("Assault Rifle, Model 2012", also known as the ShAK-12) is a Russian assault rifle developed in 2012. Its creation was driven by the need to upgrade standard armaments for Russian armed forces.</text>
 	</string>
 	<string id="st_wpn_sig550_strelok">
-		<text>Strelok's SGI-5k</text>
+		<text>HK416 A5</text>
 	</string>
 	<string id="st_wpn_sig550_strelok_descr">
-		<text>A Swiss-made SGI-5k assault rifle. Although it is hardly new, it is clear that the previous owner took good care of it: the weapon has been taken apart and put back together, with every component fine-tuned for optimum performance, increasing stopping power. The letter "S" has been carved into the stock, along with 16 small notches.</text>
+		<text>The HK416 A5 is a further development of the HK416 in 5.56x45mm NATO. The main changes compared to previous generations include an improved gas regulator that no longer requires additional tools, an updated receiver with ambidextrous controls, improved compatibility with magazines from different manufacturers, and numerous other changes aimed at improving ergonomics and reliability. This particular variant is fitted with a 60-round Magpul drum magazine.</text>
 	</string>
+	<string id="st_wpn_sig550_sniper">
+		<text>SIG SG 550 Sniper</text>
+	</string>
+	<string id="st_wpn_sig550_sniper_descr">
+		<text>The sniper variant of the rifle, produced since 1999. Most parts of the sniper variant are interchangeable with the standard SG 550. However, there are several significant differences. The SG 550 Sniper is fitted with a heavy 650mm barrel. The stock features an adjustable cheek rest and an adjustable rubber buttpad. The pistol grip is modeled after that of the HK PSG-1 sniper rifle and is adjustable for height and angle. Single-fire mode only.</text>
+	</string>	
 	<string id="st_wpn_spas12">
-		<text>SPSA-14 </text>
-	</string>
-	<string id="st_wpn_spas12_m2">
-		<text>SPSA-AUT</text>
-	</string>
-	<string id="st_wpn_spas12_m2_descr">
-		<text>The SPSA-AUT self-cocking shotgun is made only in Duty workshops. This weapon is intended for fighting large groups of mutants. Its improved feeding mechanism ensures a high rate of fire and the magazine capacity has been increased to 10 rounds. Uses 12x70 caliber rounds.</text>
+		<text>Franchi SPAS-12</text>
 	</string>
 	<string id="st_wpn_spas12_nimble">
-		<text>Carabineer</text>
+		<text>Benelli M4 Super 90 (M1014)</text>
 	</string>
 	<string id="st_wpn_spas12_nimble_descr">
-		<text>An army shotgun designed specifically for assault units on the basis of the SPSA-14. Capable of automatic fire like its predecessor, but provides better recoil compensation thanks to a balanced shock free system.</text>
+		<text>The Benelli M4 Super 90 is a smooth-bore semi-automatic magazine-fed shotgun developed in Italy by Benelli Armi S.p.A. A universal Picatinny rail is mounted on top of the receiver, allowing for the attachment of red dot or night vision scopes. The weapon features a pistol grip and a removable telescoping stock with a rubber buttpad and cheek rest, along with a polymer forend. The Benelli M4 shotgun is in service in Australia, the United States, Slovenia, and the United Kingdom (as the L128A1), and has seen combat in Iraq and Afghanistan.</text>
 	</string>
 	<string id="st_wpn_svd">
-		<text>SVDm-2</text>
+		<text>SVD</text>
 	</string>
 	<string id="st_wpn_svd_descr">
-		<text>An army sniper rifle that has been on the market for more than fifty years and has earned its reputation for exceptional reliability and ease of use. The SVDm-2 is normally used by the army to improve the effective range of its units, but stalkers respect this weapon for its armor-piercing properties, which allow it to penetrate mutant hide and army body armor.</text>
+		<text>This type of sniper rifle has been on the arms market for a good half century and in that time has proven itself to be an exceptionally reliable and easy-to-handle weapon. In military service it is used primarily to engage distant targets that cannot be reached with an assault rifle, but stalkers value the SVD in large part because its bullet can penetrate even the thickest mutant hide or a quality piece of body armor.</text>
 	</string>
 	<string id="st_wpn_svd_nimble">
-		<text>Lynx</text>
+		<text>SVD-S</text>
 	</string>
 	<string id="st_wpn_svd_nimble_descr">
-		<text>A hand-assembled version of the SVDm-2 sniper rifle. No different in appearance, it nonetheless provides an ideal combination of accuracy and stopping power.</text>
+		<text>The Dragunov SVDS self-loading sniper rifle was developed on the basis of the time-tested SVD for arming snipers in airborne and special units requiring a more compact sniper weapon. This variant features a 20-round magazine, an ergonomic pistol grip, and a Picatinny rail.</text>
+	</string>
+	<string id="st_wpn_sks">
+		<text>Molot OP-SKS</text>
+	</string>
+	<string id="st_wpn_sks_descr">
+		<text>The Molot OP-SKS is a self-loading hunting carbine chambered in 7.62x39mm, based on the well-known Simonov self-loading carbine (SKS) and identical to it in appearance, weight, and overall dimensions. The OP-SKS is intended for commercial and recreational hunting of medium and large game.</text>
 	</string>
 	<string id="st_wpn_svu">
-		<text>SVUmk-2</text>
+		<text>SVU</text>
 	</string>
 	<string id="st_wpn_svu_nimble">
-		<text>SVU2-A</text>
+		<text>SVU-A</text>
 	</string>
 	<string id="st_wpn_svu_nimble_descr">
-		<text>This shortened sniper rifle with an increase rate of fire is the next step in the evolution of the SVUmk-2 sniper rifle. This weapon used to belong to Max, the legendary guardian of Freedom.</text>
+		<text>A shortened sniper rifle with an increased rate of fire, ergonomic pistol grip, and 20-round magazine - a further development of the SVU concept. Previously belonged to Max, the legendary guardian of the Freedom faction.</text>
 	</string>
 	<string id="st_wpn_toz34">
-		<text>Hunting shotgun</text>
+		<text>TOZ-34</text>
 	</string>
 	<string id="st_wpn_toz34_descr">
-		<text>This extremely common over-and-under hunting shotgun can offer better protection against mutants than a pistol, thanks to its accuracy and stopping power. Used mostly by rookies on the outskirts of the Zone.</text>
+		<text>A widely distributed over-under hunting shotgun that, thanks to its adequate accuracy and good stopping power, provides more reliable protection against mutants than a pistol. Very cheap and accessible compared to most weapons, making it actively used by rookies and bandits on the outskirts of the Zone %c[0,153,255,255](to switch to double-shot mode, use the fire mode toggle key)%c[default].</text>
 	</string>
 	<string id="st_wpn_umirotvoritel">
-		<text>Unidentified weapon</text>
+		<text>Unknown Weapon</text>
 	</string>
 	<string id="st_wpn_umirotvoritel_descr">
-		<text>An unknown weapon, the firing mechanism of which has not been established. The weapon appears faulty - squeezing the trigger doesn't do anything.</text>
+		<text>An unidentified specimen whose operating mechanism has yet to be determined. In any case, the weapon is clearly inoperable: pulling the trigger produces no result whatsoever.</text>
 	</string>
 	<string id="st_wpn_usp">
-		<text>UDP Compact</text>
+		<text>HK USP.45 Compact</text>
 	</string>
 	<string id="st_wpn_usp_descr">
-		<text>Impeccable reliability and durability combined with excellent accuracy are the main noteworthy features of this weapon. Its minor drawbacks include its considerable size, relatively high center of gravity and massive bolt, which make it difficult to conceal but do not outweigh the weapon's positive features. The weapon is especially popular with the Zone's veterans.</text>
+		<text>The defining features of this weapon are its exceptional reliability and durability combined with excellent accuracy. Despite some drawbacks - such as its considerable size, high center of gravity, and bulky slide that makes concealed carry difficult - it enjoys significant popularity among Zone veterans.</text>
 	</string>
 	<string id="st_wpn_usp_nimble">
-		<text>March</text>
+		<text>FN FNX-45</text>
 	</string>
 	<string id="st_wpn_usp_nimble_descr">
-		<text>A compact, large caliber pistol with short bolt movement and lightweight bolt assembly. Used to belong to a mercenary called Wolfhound. Appears to be a modified UDP Compact pistol.</text>
+		<text>A semi-automatic pistol of joint Belgian-American manufacture, which lent its name to the FNX pistol series. Produced in Columbia, South Carolina, USA at the facilities of FN America (FN USA) - the American branch of the Belgian arms company FN Herstal. The weapon is produced with the marking "Fredericksburg, VA" on the slide, corresponding to the location where the production license was issued. This particular example already features an integrated suppressor.</text>
 	</string>
 	<string id="st_wpn_val">
-		<text>SA Avalanche</text>
+		<text>AS Val</text>
 	</string>
 	<string id="st_wpn_vintorez">
-		<text>Vintar BC </text>
+		<text>VSS Vintorez</text>
 	</string>
 	<string id="st_wpn_vintorez_descr">
-		<text>A special military sniper rifle purpose-built for silent, flashless sniping during special operations where early detection of the shooter may be critical. The Vintar BC provides high armor-piercing capability and stopping power, as well as being equipped with an integrated sniper and optical scope. Highly rated by many stalkers despite its small magazine.</text>
+		<text>The "Special Sniper Rifle" is designed for silent and flash-free sniper fire during special operations where it is necessary to conceal the shooter's position. Its ammunition delivers high armor-piercing and stopping power; furthermore, the weapon is fitted with an integrated suppressor and optics. Despite its small-capacity magazine, it is highly valued by stalkers.</text>
 	</string>
 	<string id="st_wpn_vintorez_nimble">
-		<text>Tide</text>
+		<text>VSSM</text>
 	</string>
 	<string id="st_wpn_vintorez_nimble_descr">
-		<text>A weapon made for military units on the basis of the silent sniper rifle. The rifle has higher stopping power than the Vintar BC, its predecessor, at the expense of its rate of fire, which allows the shooter to eliminate enemy forces one by one without revealing his position.</text>
+		<text>The Vintorez-M is an upgraded variant of the Vintorez sniper rifle, which entered service in the Russian Army back in 1987. The updated weapon features improved accuracy and grouping characteristics. The Vintorez has also become even more comfortable for the shooter thanks to an improved stock - recoil during firing is barely noticeable. The letter M stands for Modernized.</text>
+	</string>
+	<string id="st_wpn_val_nimble">
+		<text>SR-3M Vikhr</text>
+	</string>
+	<string id="st_wpn_val_nimble_descr">
+		<text>The SR-3 Vikhr is a compact Russian assault rifle developed on the basis of the AS Val suppressed assault rifle. The SR-3M is distinguished by the ability to use a suppressor, 30-round metal magazines, and optical and night vision scopes, a left-folding skeleton stock (borrowed from the AS Val), a lever-type safety modeled after the SVD, and a new forend with a folding vertical grip.</text>
 	</string>
 	<string id="st_wpn_walther">
-		<text>Walker P9m</text>
+		<text>Walther P99</text>
 	</string>
 	<string id="st_wpn_wincheaster1300">
-		<text>Chaser 13</text>
+		<text>Mossberg 590</text>
 	</string>
 	<string id="st_wpn_wincheaster1300_descr">
-		<text>A Western smoothbore shotgun that is extremely popular around the world thanks to its amazing reliability and faster reloading speed. Particularly valued for its functionality by the Zone's hunters. All of its parts are coated with an anticorrosion compound.</text>
+		<text>A Western-made pump-action smooth-bore shotgun that enjoys wide popularity thanks to its reliability and high reload speed. All parts of this weapon feature an anti-corrosion coating.</text>
 	</string>
 	<string id="st_wpn_wincheaster1300_trapper">
-		<text>Predator</text>
+		<text>Remington 870 (FD)</text>
 	</string>
 	<string id="st_wpn_wincheaster1300_trapper_descr">
-		<text>A tailor-made pump-action shotgun which used to belong to Trapper. The hunter's only requirement in respect of his weapon was that it needed to kill predators in one shot. This philosophy was based on the belief that no matter how many people an animal had killed, it was still just an animal, and thus should not suffer.</text>
+		<text>The Remington 870 is an American shotgun first introduced in 1950 by Remington Arms. The Remington 870, thanks to its distinctive pump action, is one of the most well-known pump-action shotguns in the world. The Remington 870 has been produced in numerous variants, suitable for military and police use as well as for hunters, sport shooters, and personal defense. The FD version is fitted with a pistol grip, stock, and forend from FAB Defense, and also features a 10-round magazine and a Remington choke.</text>
 	</string>
-	<string id="ammo-gauss_cardan">
-		<text>Homemade batteries</text>
+	<string id="st_ammo_gauss_cardan">
+		<text>Mini-IEMW Cartridge</text>
 	</string>
 	<string id="st_addon_scope_susat_custom">
-		<text>SUSAT Mera scope</text>
+		<text>ACOG Mera Scope</text>
 	</string>
 	<string id="st_wpn_abakan_descr">
-		<text>A modern assault rifle developed as a replacement for the ageing AKM 74/2. The main difference is its high speed 2-round burst firing mode, which allows two bullets to be fired at exactly the same spot on a target up to 100 meters away. This significantly increases the likelihood of hitting the target in comparison to the 1 round firing mode, which considerably improves kill potential, stopping power and armor piercing capability.</text>
+		<text>A modern assault rifle developed to replace the aging AKS-74. One of its key features is the ability to fire 2-round bursts with high accuracy, such that at one hundred meters both bullets strike the same point. This significantly increases the probability of hitting the target thanks to the combined stopping and penetrating effect of the two bullets.</text>
 	</string>
 	<string id="st_wpn_ak74_descr">
-		<text>This weapon, designed in 1974, signaled the adoption of small caliber and low impulse rounds by Warsaw Pact countries. A descendant of the most popular assault rifle in the world, the AKM-74/2 has an even bigger muzzle brake, resulting in a reduction of what was already manageable recoil. This facilitates better accuracy and groupings, especially when fired in fast single shots or bursts. As before, the rifle is very simple and reliable.</text>
+		<text>The AKS-74N (Kalashnikov Assault Rifle, Folding, 74, Night) is a 5.45x39mm assault rifle fitted with a side-folding metal shoulder stock, intended primarily for use by airborne infantry. The key design difference from the standard AKS-74 is the side-mounted dovetail rail for optical and night vision scopes.</text>
+	</string>
+	<string id="st_wpn_ak12_descr">
+		<text>The AK-12, or 6P70, is a Kalashnikov assault rifle of 2012. The first prototype was produced by the Kalashnikov Concern in 2011 and presented to the public in January 2012. It represented a fundamentally new assault rifle realized using the general layout and engineering solutions of previous AK models. The most noticeable improvement from a user perspective was enhanced ergonomics - full ambidextrous symmetry, a convenient safety/selector switch, and the introduction of a bolt catch. This allowed the rifle to be operated fully with one hand, for both right- and left-handed shooters. During development the receiver cover attachment and other components were revised, but the rifle's distinctive features make it easy to distinguish from traditional AKs.</text>
+	</string>
+	<string id="st_wpn_ak103_descr">
+		<text>The AK-103 is a derivative of the AK-100 series from the AK-74M, chambered for the M43 7.62x39mm cartridge, analogous to the AKM. The AK-103 can accept various sights including night and optical scopes, as well as a bayonet or grenade launcher. Newer versions can be fitted with Picatinny rails, allowing for more accessories. Where possible, plastic components replace wood or metal - such components include the pistol grip, forend, folding stock, and, depending on the variant, the magazine.</text>
 	</string>
 	<string id="st_wpn_ak74u_descr">
-		<text>Despite being similar to submachine guns in size, weight and tactical purpose, this weapon is classified as an assault rifle due to the fact that its internal mechanism is identical to that of the AKM 74/2. The weapon is notable for its mobility in close quarters and high armor-penetration capacity, while its drawbacks are its short effective range, despite the relatively long bullet range, a tendency to overheat and high ricochet propensity.</text>
+		<text>In terms of dimensions and weight it is close to submachine guns, yet its operating mechanism is almost entirely identical to the AKS-74. The weapon's compact size makes it well suited for use in urban environments and confined spaces, and its bullet's penetrating power is considerable. Its drawbacks include a short effective range and a tendency to overheat quickly.</text>
+	</string>
+	<string id="st_wpn_ak74u_snag_descr">
+		<text>The AK-105 is a compact assault rifle from the Kalashnikov "hundred series", developed for the 5.45x39mm cartridge for the Russian Army and law enforcement agencies. It replaces the obsolete Soviet AKS-74U in military service. This particular example features a 45-round magazine, an improved grip, and a forend with a Picatinny rail for mounting optics.</text>
 	</string>
 	<string id="st_wpn_colt1911_descr">
-		<text>An improved version of a classic automatic pistol, which passed all the major armed conflicts of the 20th century with flying colors and entered the new millennium with confidence. Produced by dozens if not hundreds of arms manufacturers around the world in both standard and modified configurations. The weapon’s only drawback, its mediocre magazine capacity, is largely compensated by the hard-hitting ammo it uses.</text>
+		<text>An improved model of a pistol that has become a classic of automatic weapons and served with distinction through all the armed conflicts of the 20th century. Both in its original and modified form it continues to be produced by dozens, if not hundreds, of manufacturers. Its only drawback can be considered its low magazine capacity, though this is offset to some degree by its powerful cartridge.</text>
 	</string>
 	<string id="st_wpn_eagle_descr">
-		<text>The ultimate hand cannon - bulky, heavy and highly lethal. Developed as a specialized weapon for hunting medium-sized and large game, as well as for shooting competitions involving firing at steel body targets at distances over 50 meters. Its limited use in the Zone can be attributed to its price, size and weight, which are all double those of other pistols.</text>
+		<text>A true pocket cannon - large, heavy, and possessing extraordinarily high stopping power. Designed as a specialized weapon for hunting medium and large game, as well as for sport shooting at silhouette targets at ranges of fifty meters and beyond. Due to its price, weight, and imposing dimensions, it has not found widespread use in the Zone.</text>
+	</string>
+	<string id="st_wpn_aug_descr">
+		<text>An Austrian 5.56mm automatic rifle in a bullpup layout. It was adopted by the Austrian Army in 1978, replacing the obsolete STG 58 (better known as the FN FAL). Fitted with a 1.5x optical scope and a tactical grip. There is no conventional fire mode selector as such - switching between fire modes is achieved by varying the degree of trigger pull. A partial pull produces a single shot; a full pull produces automatic fire. Exceptionally comfortable, lightweight, and cost-effective, this rifle remains popular both in the outside world and in the Zone.</text>
+	</string>
+	<string id="st_wpn_aug_a3_descr">
+		<text>The AUG A3 modification is fitted with a Picatinny rail in place of the earlier integrated optics mount, allowing the installation of virtually any optical, night vision, or red dot sight, as well as sight blocks and standard iron sights. This variant also introduces a bolt catch release button and is fitted with a 42-round magazine.</text>
 	</string>
 	<string id="st_wpn_fn2000_descr">
-		<text>This futuristic-looking weapon with a bullpup layout is actually a mass produced modular system, comprising a rifle & grenade complex with a computerized fire control system and a 40-mm grenade launcher. Despite its bulky appearance, the weapon is highly ergonomic, easy to use and benefits from good technical characteristics.</text>
+		<text>The FN F2000 is a Belgian assault rifle developed by FN Herstal in a bullpup configuration. The FN F2000 was first presented in 2001. This weapon is designed for combat operations in modern localized military conflicts. Developed in the late 1990s, it has been in serial production since 2001-2002.</text>
+	</string>
+	<string id="st_wpn_fn2000_nimble_descr">
+		<text>The FN F2000 Tactical is identical to the standard model, however it lacks an optical scope, in place of which an additional Picatinny rail is fitted, along with open iron sights, a 40-round magazine, and is finished in an FDE color scheme.</text>
 	</string>
 	<string id="st_wpn_fort_descr">
-		<text>A Ukrainian-made pistol predominantly used by law enforcement organizations. Provides higher accuracy, better ergonomics and has a larger magazine than the PMm.  These pistols make it into the Zone in large numbers thanks to the sale of defective weapons, which suffer from technical miscalculations in early design models. Despite this, the pistol is in demand among stalkers thanks to its good combat characteristics.</text>
+		<text>A Ukrainian-made pistol intended primarily for arming law enforcement and security forces. Offers better accuracy, handling, and magazine capacity compared to the PM. It mainly enters the Zone as part of the surplus goods widely traded here (mostly early production examples with all the typical teething problems). Nevertheless, it is in demand among stalkers due to its reasonably high combat performance.</text>
+	</string>
+	<string id="st_wpn_fort_snag_descr">
+		<text>The OTs-33 Pernach is a Russian automatic pistol developed in the mid-1990s by a team of designers at TsKIB SOO under the direction of I. Ya. Stechkin, as a replacement for the APS pistol.</text>
 	</string>
 	<string id="st_wpn_g36_descr">
-		<text>A new addition to the Western-made assault rifle family, which differs significantly from previous models in the series built on an automatic foundation with a semi-open bolt assembly, this weapon is more like American automatic gas-operated assault rifles with a short-stroke gas piston system. These changes ensure that the rifle is a first-rate example of a modern weapon - lightweight, reliable and ergonomic.</text>
+		<text>An embodiment of new trends in Western automatic weapons: the operating principle is based not on a braked blowback system but on a short-stroke gas piston. It must be said, the changes have clearly been beneficial - this assault rifle represents a first-class example of modern weaponry: lightweight, reliable, and ergonomic.</text>
+	</string>
+	<string id="st_wpn_g36_nimble_descr">
+		<text>The HK MG36 is a light machine gun based on the G36. It features a heavier barrel near the chamber and a bipod. Several hundred were produced in 1995, and serial production was cancelled that same year due to dissatisfaction among Bundeswehr soldiers with its sustained fire capability.</text>
 	</string>
 	<string id="st_wpn_l85_descr">
-		<text>This rifle’s considerable number of drawbacks caused most of these weapons to be modernized, with the retired stock making its way to the Zone via the black market. The rifle's main advantages are its built-in 4x scope, high single-shot accuracy and reliable upgrade technology. When the weapon is fired in bursts, its accuracy decreases significantly and the rifle's basic internal mechanisms become somewhat unreliable.</text>
+		<text>A British bullpup assault rifle. Its main strengths are high single-shot accuracy and strong upgrade potential. When firing in automatic mode, accuracy drops sharply and the action shows a tendency toward stoppages.</text>
 	</string>
 	<string id="st_wpn_lr300_descr">
-		<text>A new step in the development of this famous weapon family. The changes were made to the upper half of the steel construction comprising the barrel, gas tube and bolt assembly, reducing the weapon’s weight, improving ergonomics and its gas system. The weapon is highly accurate, although its propensity to catch dirt makes it a poor choice for the Zone’s difficult conditions.</text>
+		<text>The M4 is an automatic carbine developed in the United States on the basis of the M16A2 rifle, originally intended for arming crews of combat vehicles and weapons systems. Despite this, US Special Operations Command adopted the carbine as the standard weapon for all American special operations forces. The entire US Army has since transitioned to it as well. The main differences between the M4 and the M16A2 are its shorter barrel and a retractable telescoping stock. The Colt Model 921 variant (M4A1) differs from the M4 in its fire mode selector: SAFE/SEMI/AUTO; in all other respects it is identical to the M4.</text>
 	</string>
 	<string id="st_wpn_pb_descr">
-		<text>This pistol was developed in the second half of the 20th century on the basis of the PMm for use by special forces and scouting units. The front of the pistol’s barrel is covered with an integrated silencer, while the bolt mechanism is short, which prevents a back-moving spring from being located inside it, and it is therefore situated in the weapon’s handle. Morally obsolete, the weapon is still effective in the right hands.</text>
+		<text>The pistol was developed in the second half of the 20th century on the basis of the PM pistol for arming reconnaissance teams and intelligence service personnel. This model is considered obsolete, but in skilled hands it remains a very effective weapon.</text>
 	</string>
 	<string id="st_wpn_pm_descr">
-		<text>This Soviet legacy is the most common pistol in the Zone and is one of the best compact self-defense handguns available. It is small, highly reliable, easy to use and maintain in working order. It also suffers from several drawbacks, including its short range, low firing accuracy and poor stopping power, while also losing out to modern pistols in its class in terms of weight and magazine size.</text>
+		<text>The most common pistol in the Zone and a legacy of the Soviet era, the PM is one of the best representatives of the compact personal defense weapon class. It is distinguished by its small size, exceptional reliability, and ease of use and maintenance. Its drawbacks include limited range and accuracy, modest bullet effectiveness, and - compared to modern pistols of the same class - a fairly high weight relative to its insufficient magazine capacity.</text>
 	</string>
 	<string id="st_wpn_protecta_descr">
-		<text>A smoothbore combat revolver-type shotgun intended to provide extreme firepower for militarized units. The weapon benefits from a large magazine and a high effective rate of fire, but its bulkiness and considerable weight, combined with a long reload time, are the price to be paid for these advantages. Rare in the Zone and is used primarily to clear closed spaces of mutants.</text>
+		<text>A smooth-bore combat shotgun developed to increase the firepower of special army and police units. Its main strengths are high magazine capacity and a good practical rate of fire; its main drawbacks are its considerable size and weight, as well as a slow reload speed. Rarely encountered in the Zone and used primarily for clearing mutant lairs.</text>
 	</string>
 	<string id="st_wpn_rpg7_descr">
-		<text>This grenade launcher from the 1960s made its way into the Zone from army depots. The weapon is a smoothbore single-shot recoilless launch system with an open-rear tube. Comes with a PGO-7 x2.7 optical scope. Although its huge size and weight make it an unlikely choice for stalkers, given its huge destructive power and ease of use, it has found admirers in the Zone.</text>
+		<text>A grenade launcher from the 1960s, stockpiled in enormous quantities in army depots from which it found its way to the Zone. It is a smooth-bore, single-shot, recoilless launcher. Its imposing dimensions and great weight make it uncommon among stalkers, but owing to its enormous destructive power and ease of use it has found loyal admirers in the Zone.</text>
 	</string>
 	<string id="st_wpn_sig220_descr">
-		<text>The only remaining mass produced model of a globally renowned pistol, this weapon has earned a reputation for its excellent ergonomics and accuracy, and while its magazine is relatively small, it benefits from powerful ammo and a mechanism that functions like a Swiss watch. Some believe the SIP-t M200 to be the best mass produced .45ACP caliber handgun there is and it has certainly got a following among experienced stalkers and mercenaries.</text>
+		<text>The only model of this world-renowned pistol still in serial production. This weapon is notable for its excellent ergonomics and outstanding accuracy. Its low magazine capacity is compensated for by its powerful cartridge and Swiss-watch reliability. It is no surprise that the pistol enjoys consistent demand among seasoned stalkers and mercenaries.</text>
 	</string>
 	<string id="st_wpn_spas12_descr">
-		<text>This special purpose smoothbore automatic shotgun was designed in the second half of the 20th century and comes with pump-action and self-cocking firing modes. Used as an all-purpose weapon by the police and assault troops. Notable for its reliability and tactical flexibility. Despite its large weight, complex mechanism and considerable cost it is in demand in the Zone due to its effectiveness against mutants.</text>
+		<text>A smooth-bore automatic combat shotgun with selectable fire modes. Developed back in the second half of the 20th century, it continues to serve as a versatile combat weapon for police and army assault units. Distinguished by high reliability and tactical flexibility. Despite its considerable weight, complex design, and high price, it is quite popular in the Zone as an effective tool against mutants.</text>
 	</string>
 	<string id="st_wpn_svu_descr">
-		<text>A modernized version of the SVDm-2 sniper rifle in a compact bullpup design made on the order of rapid response forces. It allows faster precision fire and is considerably lighter, while its single shot firing accuracy at short and medium range is similar to that of its predecessor. These qualities have earned it the admiration of countless stalkers.</text>
+		<text>A more modern variant of the SVD sniper rifle, employing a bullpup layout to reduce overall length. It offers a higher practical rate of fire compared to its predecessor at a lower weight, while accuracy at short and medium ranges has remained roughly the same. Today it enjoys well-deserved popularity both in the military and among stalkers.</text>
 	</string>
 	<string id="st_wpn_val_descr">
-		<text>A modified version of the silent Vintar BC sniper rifle, this assault rifle was designed as a special forces weapon. The rifle’s primary purpose is effective fire against enemies employing modern personal protection equipment without disclosing the shooter’s location. Thanks to its integrated silencer and 9x39 caliber round with a heavy subsonic bullet, the weapon’s noise and muzzle flash have been reduced to a minimum.</text>
+		<text>This weapon was created on the basis of the VSS Vintorez special sniper rifle as a suppressed weapon for special operations troops. It allows the shooter to engage body-armor-protected enemies effectively without compromising their position. One of its key features is the use of an integrated suppressor and 9x39mm heavy-bullet ammunition.</text>
 	</string>
 	<string id="st_wpn_gauss_descr">
-		<text>A super-accurate hi-tech weapon known as item 62, this rifle was developed in secret laboratories located inside the Zone. The weapon operates by accelerating bullets to extremely high speeds using a system of electromagnets, which provides incredible stopping power with virtually no recoil.  The weapon is powered by using capsulated artifact fragments in the batteries.</text>
+		<text>This ultra-precise, high-technology weapon, known as "Product No. 62", was developed by the designers of secret laboratories within the Zone. Its operating principle is based on accelerating a projectile using a system of electromagnets; the projectile is capable of achieving supersonic velocities, delivering colossal penetrating power with virtually no recoil. To provide sufficient energy capacity, the batteries incorporate particles from certain artifacts.</text>
 	</string>
 	<string id="st_wpn_beretta_descr">
-		<text>Martha pistols enjoy the reputation of a relatively reliable, albeit somewhat cumbersome weapon, around the world. In service with armed forces and police across the ocean, as well as various military and law enforcement organizations worldwide.  The pistol is equally popular with members of the underworld, thanks to its powerful round and magazine capacity. Marthas found in the Zone are usually dated, probably from retired stock.</text>
+		<text>A semi-automatic pistol chambered in 9x19mm Parabellum, in service across all branches, arms, and services of the United States Armed Forces. Developed on the basis of the Italian Beretta 92F. Manufactured in the United States by a subsidiary of Beretta. It differs from Italian-made 92F series pistols in its simplified and faster production cycle, with automated manufacturing of certain components that are hand-crafted by gunsmiths in Italy.</text>
 	</string>
 	<string id="st_wpn_walther_descr">
-		<text>An excellent Western pistol known for its reliability, high capacity magazine and good accuracy, as well as being among the most ergonomic handguns in its class. One of the most widely used pistols in the Zone, both among professionals and rookies who can afford it.</text>
+		<text>An excellent Western-made pistol distinguished by high reliability, a large magazine capacity, good accuracy, and arguably the best ergonomics in its class. Upon reaching the Zone, it became one of the most widespread pistols among both professionals and well-funded rookies.</text>
 	</string>
-	<string id="ammo-gauss_descr">
-		<text>Batteries that use a capsulated fragment of the Flash artifact as their power source. Manufactured using hi-tech equipment.</text>
+	<string id="st_ammo_gauss_descr">
+		<text>A cassette consisting of projectile elements and an energy cell for the Gauss impulse electromagnetic rifle. 2mm capsules are used as projectile elements. The energy source is an encapsulated fragment of the Flash artifact.</text>
 	</string>
-	<string id="ammo-gauss_cardan_descr">
-		<text>These lower-capacity cells use capsulated fragments of the Flash artifact as their power source. Their lower capacity is due to makeshift production conditions and lack of specialized equipment.</text>
+	<string id="st_ammo_gauss_cardan_descr">
+		<text>A reduced-capacity cassette for the Gauss impulse electromagnetic rifle. The reduced capacity is a result of the artisanal conditions under which the components are manufactured.</text>
 	</string>
+    <string id="st_wpn_mine_name">
+    	<text>Petal Mine</text>
+  	</string>
+  	<string id="st_wpn_mine_descr">
+		<text>The PFM-1 anti-personnel mine, notorious for the large number of civilian casualties it has caused. Colloquially known as the petal mine due to its unusual shape.</text>
+  	</string>
+	
+	<string id="st_ammo_vog_25p">
+		<text>VOG-25P Grenade</text>
+	</string>
+	<string id="st_ammo_vog_25p_descr">
+		<text>A grenade for the GP-25 Kostyor underbarrel grenade launcher; also used with the OTs-14 Groza system and the RG-6 grenade launcher. Before detonating, the grenade bounces to a height of approximately one meter, increasing its lethal effect.</text>
+	</string>
+
+	<string id="st_addon_scope_eotech">
+		<text>EOTech Scope</text>
+	</string>
+	<string id="st_addon_scope_eotech_descr">
+		<text>EOTech is the world leader and exclusive manufacturer of holographic weapon sighting systems for small arms.</text>
+	</string>
+<!-- Прицел Aimpoint Micro T-1 -->
+	<string id="st_addon_scope_micro_t1">
+		<text>Aimpoint Micro T-1 Scope</text>
+	</string>
+	<string id="st_addon_scope_micro_t1_descr">
+		<text>The Aimpoint Micro T-1 is a tactical red dot sight, the most compact in the entire Aimpoint lineup, for those who need minimal weight and size while retaining the same outstanding performance and quality as full-size Aimpoint scopes.</text>
+	</string>
+<!-- Прицел Barska ELECTRO SIGHT AC10632 -->
+	<string id="st_addon_scope_ac10632">
+		<text>Barska ELECTRO SIGHT AC10632 Scope</text>
+	</string>
+	<string id="st_addon_scope_ac10632_descr">
+		<text>The ELECTRO SIGHT 1x22x33 red dot sight for rapid target acquisition. Shockproof, compatible with all weapons featuring a Picatinny rail.</text>
+	</string>
+<!-- Прицел ПСО-1М2-1 -->
+	<string id="st_addon_scope_pso_1m2_01">
+		<text>PSO-1M2-1 Scope</text>
+	</string>
+	<string id="st_addon_scope_pso_1m2_01_descr">
+		<text>The PSO-1M2-1 is a scope designed for precision shooting with the VSS special sniper rifle (rifled) in 9mm caliber and the AS special assault rifle in 9mm caliber. The ranging scales are calibrated for shooting from 100 m to 400 m (in 50 m increments). For low-light shooting, the scopes feature an illuminated reticle. The current power source is a standard AA battery, replacing the earlier 2RTs63 accumulator.</text>
+	</string>
+<!-- Глушитель 45-го калибра. -->
+	<string id="st_addon_sil_45">
+		<text>.45 ACP Suppressor</text>
+	</string>
+	<string id="st_addon_sil_45_descr">
+		<text>A sound suppressor for .45 caliber pistols.</text>
+	</string>
+<!-- ТГП-А -->
+	<string id="st_addon_sil_tgp_a">
+		<text>TGP-A Suppressor</text>
+	</string>
+	<string id="st_addon_sil_tgp_a_descr">
+		<text>The TGP-A-5.45 tactical suppressor/flash hider for 5.45mm AK-series assault rifles. The suppressor design does not use a rubber wiper and does not require the use of subsonic ammunition.</text>
+	</string>
+<!-- ПБС-4 -->
+	<string id="st_addon_sil_pbs_4">
+		<text>PBS-4 Suppressor</text>
+	</string>
+	<string id="st_addon_sil_pbs_4_descr">
+		<text>A device for silent and flash-free firing from the 5.45mm Kalashnikov short assault rifle (AKS-74U).</text>
+	</string>
+<!-- ПБС-1 -->
+	<string id="st_addon_sil_pbs_1">
+		<text>PBS-1 Suppressor</text>
+	</string>
+	<string id="st_addon_sil_pbs_1_descr">
+		<text>A device for silent and flash-free firing from the 7.62mm Kalashnikov assault rifle and the PP-19 Bizon.</text>
+	</string>
+<!-- ТГП-В -->
+	<string id="st_addon_sil_svd">
+		<text>TGP-V Suppressor</text>
+	</string>
+	<string id="st_addon_sil_svd_descr">
+		<text>A device for silent and flash-free firing from 7.62mm weapons and SVD rifles.</text>
+	</string>
+<!-- М5.56-А -->
+	<string id="st_addon_sil_nato">
+		<text>SureFire SOCOM556-RC2 Suppressor</text>
+	</string>
+	<string id="st_addon_sil_nato_descr">
+		<text>A device for silent and flash-free firing from NATO standard 5.56x45mm assault rifles.</text>
+	</string>
+<!-- М7.62-А -->
+	<string id="st_addon_sil_nato_762">
+		<text>AAC 762 SDN-6 Suppressor</text>
+	</string>
+	<string id="st_addon_sil_nato_762_descr">
+		<text>The AAC 762 SDN-6 is designed for use with the 7.62x51mm NATO cartridge. Can only be mounted on compatible muzzle devices with 51T-thread.</text>
+	</string>
+<!-- Глушитель 9x19 -->
+	<string id="st_addon_sil_9x19">
+		<text>GEMTECH Tundra-SV 9mm Suppressor</text>
+	</string>
+	<string id="st_addon_sil_9x19_descr">
+		<text>An effective sound suppressor for the 9x19mm caliber. The weapon barrel inside the suppressor body is surrounded by a roll of fine brass mesh; the front portion contains a set of metal baffles with apertures for bullet passage.</text>
+	</string>
+<!-- Гексагон-12К -->
+	<string id="st_addon_sil_gexagon">
+		<text>Hexagon 12K Suppressor</text>
+	</string>
+	<string id="st_addon_sil_gexagon_descr">
+		<text>A sound and flash suppressor from the company Hexagon, designed for 12-gauge carbines and shotguns.</text>
+	</string>
+<!-- Глушитель MP9 -->
+	<string id="st_addon_sil_mp9">
+		<text>MP9 Suppressor</text>
+	</string>
+	<string id="st_addon_sil_mp9_descr">
+		<text>A suppressor for the MP9, manufactured by Brugger Thomet.</text>
+	</string>
+<!-- Прицел Trijicon ACOG -->
+	<string id="st_addon_scope_acog">
+		<text>ACOG Scope</text>
+	</string>
+	<string id="st_addon_scope_acog_descr">
+		<text>A series of military optical scopes for medium-range small arms fire. Typically mounted on a standard Picatinny rail.</text>
+	</string>
+		<string id="st_addon_scope_1p78">
+		<text>1P78 Kashtan Scope</text>
+	</string>
+	<string id="st_addon_scope_1p78_descr">
+		<text>The 1P78 scope is designed for fitting to assault rifles and light machine guns for accurate fire at medium and long ranges. The scope has a magnification of 2.8x. Developed by the TsKB "Tochpribor" (Novosibirsk), chief designer S.I. Mikhalenko.</text>
+	</string>
+		<string id="st_addon_scope_okp">
+		<text>OKP-7 Scope</text>
+	</string>
+	<string id="st_addon_scope_okp_descr">
+		<text>The original OKP scope design enables accurate fire from unstable positions and in rapidly changing conditions, reduces shooter fatigue, and where necessary allows use of the standard mechanical iron sights.</text>
+	</string>
+    <string id="st_addon_ekp_8_02">
+        <text>Kobra EKP-8-02 Scope</text>
+    </string>
+    <string id="st_addon_ekp_8_02_descr">
+        <text>The EKP-8-02 Kobra is an open red dot sight. Designed for engaging fast-moving targets and handling short-duration engagements at close range in urban environments under varying lighting conditions. Provides clear aiming with one or both eyes, highly effective when firing from moving vehicles, and ideal for engaging fast-moving, small, and spontaneously appearing targets.</text>
+	</string>
+	    <string id="st_addon_scope_pu">
+        <text>PU Mosin Scope</text>
+    </string>
+    <string id="st_addon_scope_pu_descr">
+        <text>The PU (from "Pritsel Ukrochennyy" - Shortened Sight) is a Soviet optical scope originally developed in 1940.</text>
+	</string>
+	<string id="st_addon_scope_rakurs">
+		<text>Rakurs-A Scope</text>
+	</string>
+	<string id="st_addon_scope_rakurs_descr">
+		<text>The Rakurs-A collimator sight is a wide-angle 1x red dot sight designed for accurate fire at point-blank range distances.</text>
+	</string>
+<!-- Прицел ELCAN SpecterDR -->
+	<string id="st_addon_scope_specter">
+		<text>ELCAN SpecterDR Scope</text>
+	</string>
+	<string id="st_addon_scope_specter_descr">
+		<text>A variable-magnification optical scope intended to replace the 4x ACOG scope from Trijicon.</text>
+    </string>
+	<string id="st_wpn_dvl_10">
+		<text>DVL-10</text>
+	</string>
+	<string id="st_wpn_dvl_10_descr">
+		<text>The DVL-10 Saboteur is a lightweight, compact, and suppressed rifle chambered for new and existing subsonic ammunition, developed for special service and combat tasks requiring exceptional accuracy and range. Fitted with a folding stock unified with other SVL models. Comes equipped with a LOBAEV Hummer Barrels stainless steel match-grade barrel.</text>
+    </string>
+	<string id="st_wpn_sv98">
+		<text>SV-98</text>
+	</string>
+	<string id="st_wpn_sv98_descr">
+		<text>The SV-98 is a Russian sniper rifle developed between 1998 and 2000 by a design team under the direction of V. Stronsky. Serially produced by the Izhevsk Mechanical Plant. The rifle is magazine-fed with a bolt-action design and is intended to engage personnel at ranges of up to 1000 m.</text>
+    </string>
+	<string id="st_wpn_sv98m">
+		<text>SV-98M</text>
+	</string>
+	<string id="st_wpn_sv98m_descr">
+		<text>The SV-98M is a modernization of the SV-98 rifle in which the body and barrel have been completely replaced, resulting in reduced weight, improved ergonomics, increased range and accuracy, and the installation of a new higher-magnification scope.</text>
+    </string>
+	<string id="st_wpn_fiveseven">
+		<text>FN Five-seveN USG</text>
+	</string>
+	<string id="st_wpn_fiveseven_descr">
+		<text>Developed in the late 1990s as a companion to the FN P90 submachine gun. Its light weight, large magazine capacity, powerful cartridge, and high reliability make the Five-seveN one of the best pistols available, which is why it enjoys considerable popularity among mercenaries.</text>
+	</string>
+	<string id="st_wpn_mosin">
+		<text>Mosin Rifle</text>
+	</string>
+	<string id="st_wpn_mosin_descr">
+		<text>The Mosin rifle, also simply called the "Mosin-ka" or the three-line rifle, is the most well-known rifle in the post-Soviet space. Adopted into service in 1891, it continued to see mass use until the late 1950s. The Mosin rifle's caliber is 7.62mm. The name "three-line" comes from the caliber of the rifle, which equals three lines - an old unit of measurement equal to one-tenth of an inch, or 2.54 mm.</text>
+	</string>
+	<string id="st_ammo_5.7x28_fmj">
+        <text>5.7x28mm FN SB193 rounds</text>
+    </string>
+    <string id="st_ammo_5.7x28_fmj_s">
+        <text>5.7x28mm FN SB193</text>
+    </string>
+    <string id="st_ammo_5.7x28_fmj_descr">
+        <text>The 5.7x28mm FN SB193 cartridge with a 4-gram subsonic bullet featuring a lead core, in a reinforced copper jacket, in a brass case with a reduced charge. The powder load in this cartridge is adjusted to ensure cyclical firing when shooting from the FN Five-SeveN pistol and the FN P90 submachine gun, which provides a significant reduction in noise when used together with a silencer, and despite its low muzzle velocity, the bullet has good penetration against basic and medium-level body armor. \n \n%c[0,153,255,255] • %c[0,140,140,140] Muzzle velocity: %c[0,170,170,170]~305 m/s</text>
+    </string>
+	<string id="st_addon_sil_57">
+		<text>GEMTECH SFN57 PBS</text>
+	</string>
+	<string id="st_addon_sil_ash12">
+		<text>12.7x55 ASh-12 Suppressor</text>
+	</string>
+	<string id="st_addon_sil_ash12_descr">
+		<text>A suppressor for the ASh-12.</text>
+	</string>
+	<string id="st_addon_sil_57_descr">
+		<text>This sound suppressor was developed specifically for use with FN Five-seveN pistols whose barrels are equipped with a suppressor thread. It cannot be used with any other weapon.</text>
+	</string>
+	<string id="st_addon_sil_p90">
+		<text>FN Attenuator 5.7x28 PBS</text>
+	</string>
+	<string id="st_addon_sil_p90_descr">
+		<text>The Attenuator 5.7x28mm suppressor manufactured by Fabrique Nationale Herstal for the FN P90 submachine gun.</text>
+	</string>
+	<string id="st_wpn_bizon">
+		<text>PP-19 Bizon</text>
+	</string>
+	<string id="st_wpn_bizon_descr">
+		<text>A submachine gun developed on order for the Russian Ministry of Internal Affairs in the early 1990s. Like many other Izhevsk designs, its construction is based on Kalashnikov assault rifle components, making many parts interchangeable with it. In adapting the design for a pistol cartridge, the designers modified the operating system in favor of compactness, and in the PP-19 it operates on the energy of a free-bolt blowback action. The weapon is fitted with a compact and high-capacity helical magazine, and also features a dovetail mount for attaching optics.</text>
+    </string>
+	<string id="st_wpn_p90">
+		<text>FN P90</text>
+	</string>
+	<string id="st_wpn_p90_descr">
+		<text>A Belgian submachine gun developed in the mid-1990s by FN Herstal. It was designed primarily for tank crews and the crews of other combat vehicles. Features a progressive and user-friendly ergonomic design. The 5.7x28mm SS190 cartridge was developed specifically for the P90, offering high penetrating power and a low tendency to ricochet.</text>
+    </string>
+	<string id="st_wpn_sa58">
+		<text>DS Arms SA-58</text>
+	</string>
+	<string id="st_wpn_sa58_descr">
+		<text>The SA-58 OSW (Operations Specialist Weapon), produced by the American company DSA (David Selvaggio Arms) on the same production line as the StG-58, is an officially licensed copy of the FAL rifle. The civilian version is produced in semi-automatic configuration only; a select-fire modification is also produced for police and military units. The DSA-58 is fully compatible with all metric FN FAL magazines.</text>
+    </string>
+	<string id="st_wpn_sa58_sniper">
+		<text>DS Arms SA-58 Sniper</text>
+	</string>
+	<string id="st_wpn_sa58_sniper_descr">
+		<text>A sniper modification of the SA-58 rifle. Compared to the original, it features a 10-round magazine, an improved flash hider, a sniper stock, an ergonomic pistol grip, a new handguard and forend, a variable-magnification sniper scope, and increased damage achieved through a reduced rate of fire.</text>
+    </string>
+	<string id="st_wpn_saiga12">
+		<text>Saiga-12K</text>
+	</string>
+	<string id="st_wpn_saiga12_descr">
+		<text>The Saiga-12K is a self-loading shotgun developed at the Izhevsk Mechanical Plant on the basis of the Kalashnikov assault rifle, intended for commercial and recreational hunting of small and medium game and birds in regions with any climatic conditions.</text>
+	</string>
+	<string id="st_wpn_saiga12m">
+		<text>Saiga-12M</text>
+	</string>
+	<string id="st_wpn_saiga12m_descr">
+		<text>A customized upgraded variant of the Saiga-12K, commissioned by one of the special military units operating in the Zone - who they are and what they do remains a mystery. The upgrade included: a 10-round magazine, an ergonomic grip, a Picatinny rail, an improved bolt, a GK-02 muzzle brake/compensator, and the ability to fire in automatic mode.</text>
+	</string>
+	<string id="st_wpn_mp133">
+		<text>MP-133</text>
+	</string>
+	<string id="st_wpn_mp133_descr">
+		<text>The MP-133 is a Russian smooth-bore shotgun used for various types of hunting, sport shooting, security work, and personal defense. The shotgun was developed on the basis of the IZh-81 and has been serially produced by the Izhevsk Mechanical Plant since 2000.</text>
+	</string>
+	<string id="st_wpn_mp153">
+		<text>MP-153</text>
+	</string>
+	<string id="st_wpn_mp153_descr">
+		<text>The MP-153 is a Russian-made self-loading carbine. It was the first semi-automatic shotgun developed at the Izhevsk Mechanical Plant. It is one of the most popular Russian semi-automatic shotguns and is widely used by hunters throughout Russia. Also effective for hunting mutants.</text>
+	</string>
+	<string id="st_wpn_awm">
+		<text>AWM-F</text>
+	</string>
+	<string id="st_wpn_awm_descr">
+		<text>The Accuracy International AWM-F (Arctic Warfare Magnum-Folding) is a rifle designed for shooting at distances of up to 1500 meters with a magnum cartridge (in this case, .338 Lapua Magnum), equipped with a folding stock and a detachable five-round magazine. Under the designation L115A3, this sniper rifle is in service with the British Army. It is British sniper Craig Harrison who holds the record for the longest confirmed kill shot.</text>
+	</string>
+	<string id="st_wpn_vpo101">
+		<text>VPO-101 Vepr Hunter</text>
+	</string>
+	<string id="st_wpn_vpo101_descr">
+		<text>A self-loading hunting carbine chambered in 7.62x51mm, developed on the basis of the Kalashnikov assault rifle (AKM), identical to it in appearance, weight, and overall dimensions. Intended for commercial and recreational hunting of medium and large game, as well as sporting use.</text>
+	</string>
+	<string id="st_wpn_m700">
+		<text>Remington 700</text>
+	</string>
+	<string id="st_wpn_m700_descr">
+		<text>The Remington 700 is a bolt-action rifle of American manufacture. The standard cartridge is 7.62x51mm NATO (.308 Win). Technically it is a magazine-fed rifle with a rotating bolt-action. Magazine capacity varies by caliber and can range from 3 to 5 rounds. It is the flagship product of Remington Arms.</text>
+	</string>
+	<string id="st_wpn_scarh">
+		<text>FN SCAR-H</text>
+	</string>
+	<string id="st_wpn_scarh_descr">
+		<text>The FN SCAR-H is an assault rifle developed by FN Herstal for the United States Special Operations Command (SOCOM). This model is chambered in 7.62x51mm NATO (detachable box magazines with 20 rounds). The FN SCAR delivers high damage among assault rifles and is effective at any range. Against large groups of enemies, the small magazine capacity can be a limiting factor.</text>
+	</string>
+	<string id="st_wpn_rpk">
+		<text>RPK</text>
+	</string>
+	<string id="st_wpn_rpk_descr">
+		<text>The 7.62mm Kalashnikov light machine gun (RPK, GRAU index 6P2) is a Soviet light machine gun developed on the basis of the AKM assault rifle. Adopted into service by the Soviet Army in 1961. It replaced the Degtyaryov light machine gun as a more preferable option from the standpoint of standardization with other adopted small arms.</text>
+	</string>	
+	<string id="st_wpn_rpk74">
+		<text>RPK-74</text>
+	</string>
+	<string id="st_wpn_rpk74_descr">
+		<text>The 5.45mm Kalashnikov light machine gun (RPK-74, GRAU index 6P18) is a light machine gun developed to replace the RPK chambered in 7.62x39mm as part of the small arms system for the low-impulse 5.45x39mm cartridge. Adopted into service in 1974 alongside the AK-74 assault rifle.</text>
+	</string>
+	<string id="st_wpn_rpk74m">
+		<text>RPK-74(P)</text>
+	</string>
+	<string id="st_wpn_rpk74m_descr">
+		<text>A slightly improved version of the standard RPK-74, fitted with a four-stack 60-round magazine and a fully polymer furniture set.</text>
+	</string>
+	<string id="st_wpn_rpk16">
+		<text>RPK-16</text>
+	</string>
+	<string id="st_wpn_rpk16_descr">
+		<text>The Russian general-purpose light machine gun - the RPK-16 - chambered in 5.45x39mm, developed to replace the aging RPK-74. Key features of this weapon include quick-change barrels, improved ergonomics, and a forend and receiver cover fitted with Weaver-type rails.</text>
+	</string>
+	<string id="st_addon_sil_glock">
+		<text>SilencerCo Osprey 9 Suppressor</text>
+	</string>
+	<string id="st_addon_sil_glock_descr">
+		<text>A sound suppressor for Glock pistols. Requires a threaded barrel for installation.</text>
+	</string>
+	<string id="st_wpn_glock">
+		<text>Glock 17</text>
+	</string>
+	<string id="st_wpn_glock_descr">
+		<text>The Glock 17 is an Austrian pistol developed by Glock for the needs of the Austrian Army. Thanks to its combat qualities and reliability, it has seen widespread adoption as a police, sport, and civilian self-defense weapon.</text>
+	</string>
+	<string id="st_wpn_glock18">
+		<text>Glock 18C</text>
+	</string>
+	<string id="st_wpn_glock18_descr">
+		<text>The Glock 18C is a modification of the Glock 17 with the ability to fire in automatic mode. This particular example is fitted with a 33-round magazine.</text>
+	</string>
+	<string id="st_wpn_sr1m">
+		<text>SR-1MP Gyurza</text>
+	</string>
+	<string id="st_wpn_sr1m_descr">
+		<text>A Russian pistol designed for special force units. To effectively engage targets in body armor and other protective equipment, the Gyurza uses a powerful armor-piercing cartridge developed specifically for this pistol. The presence of grooves on the sides of the front frame allows for the attachment of various tactical accessories such as flashlights or laser sights. Despite its excellent characteristics, it is rarely encountered in the Zone - in part due to the difficulty of finding compatible ammunition.</text>
+	</string>
+	<string id="st_wpn_sr2m">
+		<text>SR-2MP Veresk</text>
+	</string>
+	<string id="st_wpn_sr2m_descr">
+		<text>The SR-2 Veresk ("Special Development 2") is a Russian submachine gun designed for engaging enemy personnel wearing individual body armor at close range (up to 200 m). This variant is an improved SR-2M Veresk featuring Picatinny rails on the receiver cover and forend. It also now supports suppressor attachment and has a redesigned stock.</text>
+	</string>
+	<string id="st_addon_sil_9x21">
+		<text>PBS Pistol 9x21mm</text>
+	</string>
+	<string id="st_addon_sil_9x21_descr">
+		<text>A sound suppressor for the 9x21mm caliber. Requires a threaded barrel for installation.</text>
+	</string>
+	<string id="st_addon_sil_9x21_sr2m">
+		<text>PBS 9x21mm for SR-2MP</text>
+	</string>
+	<string id="st_addon_sil_9x21_sr2m_descr">
+		<text>A sound suppressor manufactured specifically for the SR-2MP Veresk submachine gun. A very rare example.</text>
+	</string>
+	<string id="st_addon_sil_mosin">
+		<text>Custom Suppressor for Mosin Rifle</text>
+	</string>
+	<string id="st_addon_sil_mosin_descr">
+		<text>A homemade suppressor assembled specifically for the Mosin rifle by an unknown maker.</text>
+	</string>
+	<string id="st_ammo_9x21">
+		<text>9x21 SP-10 Rounds</text>
+	</string>
+	<string id="st_ammo_9x21_descr">
+		<text>A pistol cartridge with an enhanced armor-piercing bullet. Designed to engage personnel protected by individual body armor. The nose of the heat-hardened steel core protrudes from the jacket, which is what achieves the bullet's high penetrating action.</text>
+	</string>
+	<string id="st_addon_sil_apb">
+		<text>PBS for APB</text>
+	</string>
+	<string id="st_addon_sil_apb_descr">
+		<text>A suppressor for the APB pistol chambered in 9x18mm. Incompatible with other weapons.</text>
+	</string>
+	<string id="st_addon_sil_bizon">
+		<text>PBS 9mm Bizon</text>
+	</string>
+	<string id="st_addon_sil_bizon_descr">
+		<text>This suppressor is designed for installation on the family of 9mm Bizon submachine guns.</text>
+	</string>
+	<string id="st_addon_sil_sv98">
+		<text>SV-98 Suppressor</text>
+	</string>
+	<string id="st_addon_sil_sv98_descr">
+		<text>The factory-issue suppressor for the SV-98, manufactured by Izhevsk Mechanical Plant.</text>
+	</string>
+	<string id="st_wpn_toz34_hunter">
+		<text>TOZ-34 Hunter</text>
+	</string>
+	<string id="st_wpn_toz34_hunter_descr">
+		<text>A unique TOZ-34 example fitted with a PU scope. Thanks to barrel replacements, the effective range and grouping have improved, however the ability to fire shot is no longer available %c[0,153,255,255](to switch to double-shot mode, use the fire mode toggle key)%c[default].</text>
+	</string>
+	<string id="st_wpn_coltm45a1">
+		<text>Colt M45A1</text>
+	</string>
+	<string id="st_wpn_coltm45a1_descr">
+		<text>The improved M45A1 incorporates several changes over the original M1911A1 design. One notable feature is a dual recoil spring system that distributes the recoil force of the .45 ACP cartridge by reducing the peak recoil impulse. It also features 3-dot tritium night sights, a 5-inch barrel, an ambidextrous safety, a Picatinny rail, and a Cerakote finish in desert tan.</text>
+	</string>
+	<string id="st_wpn_tt33">
+		<text>TT-33</text>
+	</string>
+	<string id="st_wpn_tt33_descr">
+		<text>The first army semi-automatic pistol of the USSR, designed in 1930 by Soviet designer F.V. Tokarev and proving its worth during World War II. Although by modern standards it is already obsolete, thanks to its ease of maintenance, imposing appearance, powerful cartridge, and the large number of examples found in storage stockpiles, it consistently enjoys high popularity among certain categories of stalkers. This weapon is most often found in the hands of bandits.</text>
+	</string>
+	<string id="st_addon_sil_vpo">
+		<text>Rotor 43</text>
+	</string>
+	<string id="st_addon_sil_vpo_descr">
+		<text>The Rotor 43 muzzle brake/compensator is designed for installation on VPO carbines chambered in 7.62x51. It is marketed primarily as a muzzle brake, but also reduces the sound of firing.</text>
+	</string>
+	<string id="st_addon_scope_po4x34">
+		<text>PO 4x34 Scope</text>
+	</string>
+	<string id="st_addon_scope_po4x34_descr">
+		<text>A Soviet four-power optical scope designed for medium-range use. It is distinguished by its simple design and undemanding maintenance, though due to its limited adjustability it is not particularly popular among snipers. It is included as standard equipment with the OTs-14 Groza assault rifle/grenade launcher system and is most commonly used in conjunction with it.</text>
+	</string>
+	<string id="st_addon_sil_groza">
+		<text>9x39mm Groza Suppressor</text>
+	</string>
+	<string id="st_addon_sil_groza_descr">
+		<text>The suppressor included in the standard equipment package of the OTs-14 Groza assault rifle/grenade launcher system.</text>
+	</string>
+	<string id="st_addon_sil_vihr">
+		<text>9x39mm Vikhr Suppressor</text>
+	</string>
+	<string id="st_addon_sil_vihr_descr">
+		<text>A suppressor for the SR-3M Vikhr.</text>
+	</string>
+	<string id="st_grenade_launcher_groza">
+		<text>GP-5</text>
+	</string>
+	<string id="st_grenade_launcher_groza_descr">
+		<text>A grenade launcher module designed for use with the OTs-14 Groza assault rifle/grenade launcher system. Based on the GP-25 underbarrel grenade launcher, with a number of modifications and improvements. The most significant of these is a single trigger used both for firing grenades and for firing standard ammunition. Due to the altered method of attaching the launcher to the barrel, this module cannot be used with other weapons.\n \n%c[0,1,255,255]•%c[default] Ammunition: VOG-25, VOG-25P.</text>
+	</string>
+	<string id="st_wpn_rgm40">
+		<text>RGM-40 Kastet</text>
+	</string>
+	<string id="st_wpn_rgm40_descr">
+		<text>The 40mm RGM Kastet hand grenade launcher is designed for non-lethal incapacitation of personnel using special-purpose munitions (tear gas, impact rounds, etc.), as well as for engaging personnel with VOG-25 and VOG-25P fragmentation rounds in direct and indirect fire against personnel in the open, in trenches, foxholes, on reverse slopes, and other unarmored targets inaccessible to small arms fire.</text>
+	</string>
+	<string id="st_wpn_m320">
+		<text>HK M320</text>
+	</string>
+	<string id="st_wpn_m320_descr">
+		<text>The M320 underbarrel grenade launcher was created to replace the M203. The M320 was developed on the basis of the Heckler and Koch AG36, though they are not identical. Production began in November 2008. It can be used in two ways: it can be mounted under the barrel on M16 and M4 rifles, or it can be used as a standalone weapon.</text>
+	</string>
+	<string id="st_wpn_m249">
+		<text>FN M249 SAW</text>
+	</string>
+	<string id="st_wpn_m249_descr">
+		<text>The M249 SAW is the US Army variant of the FN Minimi light machine gun, chambered in 5.56x45mm, of American manufacture (produced by FN Manufacturing, Inc. - the local subsidiary of Belgian company FN Herstal), with serial production beginning in the 1980s.</text>
+	</string>
+	<string id="st_addon_sil_vityaz">
+		<text>9x19mm Suppressor for PP-19-01 Vityaz</text>
+	</string>
+	<string id="st_addon_sil_vityaz_descr">
+		<text>A sound suppressor manufactured by Izhevsk Mechanical Plant for earlier-generation Vityaz submachine guns.</text>
+	</string>
+	<string id="st_wpn_vityaz">
+		<text>PP-19-01 Vityaz</text>
+	</string>
+	<string id="st_wpn_vityaz_descr">
+		<text>The 9mm PP-19-01 Vityaz submachine gun was developed on the basis of the AK-105 Kalashnikov assault rifle design, chambered for the 9x19mm pistol cartridge, per the technical specifications of special units of the Russian Ministry of Internal Affairs. Thanks to its successful design, the Vityaz submachine gun is suitable for arming specialists of any profile, from special units to military personnel of specific specialties, for the purpose of ensuring their personal security.</text>
+    </string>
+		<string id="st_wpn_wa2000">
+		<text>Walther WA 2000</text>
+	</string>
+	<string id="st_wpn_wa2000_descr">
+		<text>The Walther WA 2000 (Walther Automat 2000) is a German precision sniper rifle. It was developed by the Carl Walther firearms company in the 1970s and early 1980s on order from the West German police, who required a long-range, compact, high-precision weapon.</text>
+    </string>
+	<string id="st_wpn_mdr">
+		<text>Desert Tech MDR</text>
+	</string>
+	<string id="st_wpn_mdr_descr">
+		<text>The MDR automatic rifle was designed and built in a bullpup configuration by the American company Desert Tech LLC. The rifle's base design is chambered for the relatively powerful 7.62x51mm NATO rifle cartridge and is intended for arming special operations units of police and military forces.</text>
+    </string>
+	<string id="st_wpn_mdr_drum">
+		<text>Desert Tech MDR (FDE D-50)</text>
+	</string>
+	<string id="st_wpn_mdr_descr_drum">
+		<text>The MDR automatic rifle was designed and built in a bullpup configuration by the American company Desert Tech LLC. The rifle's base design is chambered for the relatively powerful 7.62x51mm NATO rifle cartridge and is intended for arming special operations units of police and military forces. This version is finished in an FDE color scheme and is fitted with a 50-round Magpul drum magazine.</text>
+    </string>
+	<string id="st_wpn_g28">
+		<text>HK G28</text>
+	</string>
+	<string id="st_wpn_g28_descr">
+		<text>The Heckler and Koch HK G28 sniper rifle was designed and is produced by the German company Heckler Koch on order for the Bundeswehr (German Armed Forces). The G28 rifle itself was developed on the basis of the HK MR308 sporting and hunting semi-automatic rifle, which is in turn the civilian variant of the HK 417 automatic rifle.</text>
+    </string>
+	<string id="st_addon_sil_g28">
+		<text>BT QD 7.62x51 for G28</text>
+	</string>
+	<string id="st_addon_sil_g28_descr">
+		<text>The QD 7.62x51 is a suppressor manufactured by Brugger Thomet. Mounts onto the HK Prolonged flash hider.</text>
+    </string>
+	<string id="st_knife">
+		<text>Bars A-2607 Knife</text>
+	</string>
+	<string id="st_knife_descr">
+		<text>A Bars A-2607 knife, forged from 95Kh18 steel with a handle of fine wood and a brass guard.\n \n%c[0,1,255,255]•%c[default] Strike Force: %c[0,204,0,0]low \n%c[0,1,255,255]•%c[default] Strike Range: %c[0,204,0,0]low</text>
+	</string>
+	<string id="st_knife_ots04">
+		<text>OTs-04 Knife</text>
+	</string>
+	<string id="st_knife_ots04_descr">
+		<text>The OTs-04 combat knife - the abbreviation "OTs" stands for "TsKIB Weapon". The OTs-04 knife was developed at the Tula Central Design Research Bureau (TsKIB) in the late 1980s to early 1990s and was intended for special units of the Internal Troops of the Ministry of Internal Affairs.\n \n%c[0,1,255,255]•%c[default] Strike Force: %c[0,255,170,0]medium \n%c[0,1,255,255]•%c[default] Strike Range: %c[0,255,170,0]medium</text>
+    </string>
+	<string id="st_knife_m9">
+		<text>M9 Knife</text>
+	</string>
+	<string id="st_knife_m9_descr">
+		<text>The M9 (M9 Bayonet) is an American Army bayonet. It was developed by Qual-A-Tec owner Charles A. "Mickey" Finn as an improved copy of the AKM bayonet 6Kh3. The M9 was created to replace the obsolete M7 bayonet.\n \n%c[0,1,255,255]•%c[default] Strike Force: %c[0,255,170,0]medium \n%c[0,1,255,255]•%c[default] Strike Range: %c[0,204,0,0]low</text>
+    </string>
+	<string id="st_knife_extreme">
+		<text>MTech USA Xtreme Knife</text>
+	</string>
+	<string id="st_knife_extreme_descr">
+		<text>The MTech USA Xtreme MX-8054 is a tactical combat knife specifically designed for tactical purposes and combat scenarios. The blade of this knife was designed with strength and durability in mind.\n \n%c[0,1,255,255]•%c[default] Strike Force: %c[0,0,153,25]high \n%c[0,1,255,255]•%c[default] Strike Range: %c[0,255,170,0]medium</text>
+    </string>
+	<string id="st_knife_km2000">
+		<text>KM2000 Knife</text>
+	</string>
+	<string id="st_knife_km2000_descr">
+		<text>The KM2000 (from German: Kampfmesser - "combat knife") is a German combat knife. The knife is produced by the German company Eickhorn-Solingen Ltd. and has been adopted by the German Bundeswehr. The blade is styled in the American Tanto profile.\n \n%c[0,1,255,255]•%c[default] Strike Force: %c[0,0,153,25]high \n%c[0,1,255,255]•%c[default] Strike Range: %c[0,0,153,25]high</text>
+    </string>
+	<string id="st_wpn_b725">
+		<text>Browning B725</text>
+	</string>
+	<string id="st_wpn_b725_descr">
+		<text>The Browning B725 is the latest - seventh - version of the legendary B25 shotgun designed by John Browning himself nearly 90 years ago. The shotgun is sufficiently robust, durable, and superbly balanced, which is reflected in its ease of handling and shooting performance.</text>
+    </string>
+	<string id="st_wpn_galil">
+		<text>Galil ACE 22</text>
+	</string>
+	<string id="st_wpn_galil_descr">
+		<text>The Galil ACE is an Israeli family of automatic weapons, a further development of the Galil assault rifle. The family consists of the ACE 2x assault rifles (5.56x45mm caliber) and 3x (7.62x39mm caliber), as well as the 5x automatic rifles (7.62x51mm caliber), which are in turn subdivided into variants differing in barrel length.</text>
+    </string>
+	<string id="st_wpn_galil31">
+		<text>Galil ACE 31</text>
+	</string>
+	<string id="st_wpn_galil31_descr">
+		<text>The Galil ACE is an Israeli family of automatic weapons, a further development of the Galil assault rifle. The family consists of the ACE 2x assault rifles (5.56x45mm caliber) and 3x (7.62x39mm caliber), as well as the 5x automatic rifles (7.62x51mm caliber), which are in turn subdivided into variants differing in barrel length.</text>
+    </string>
+	<string id="st_wpn_vector">
+		<text>TDI KRISS Vector</text>
+	</string>
+	<string id="st_wpn_vector_descr">
+		<text>The KRISS Vector submachine gun is a compact weapons system for close-quarters combat, making it an ideal choice for law enforcement and armed forces personnel. The low bore axis, combined with the Super V recoil mitigation system, delivers the best results both in automatic fire and in rapid semi-automatic fire.</text>
+    </string>
+	<string id="st_wpn_mp43">
+		<text>MP-43-1C Sawn-Off</text>
+	</string>
+	<string id="st_wpn_mp43_descr">
+		<text>A classic double-barreled sawn-off shotgun. Chambered in 12-gauge.</text>
+    </string>
+	<string id="st_wpn_mp43_full">
+		<text>MP-43-1C</text>
+	</string>
+	<string id="st_wpn_mp43_full_descr">
+		<text>A hunter's dream. A double-barreled classic, elegant in its simplicity. Chambered in 12-gauge.</text>
+    </string>
+	<string id="st_wpn_usas12">
+		<text>Daewoo USAS-12</text>
+	</string>
+	<string id="st_wpn_usas12_descr">
+		<text>The USAS-12 is an automatic shotgun developed by John Treviranus in the late 1980s, based on the ideas of fellow American designer Maxwell Atchisson, who created the Atchisson Assault Shotgun (AA-12).</text>
+    </string>
+	<string id="st_ammo_vog_25_misfire">
+		<text>VOG-25 Grenade (spent)</text>
+	</string>
+	<string id="st_ammo_vog_25p_misfire">
+		<text>VOG-25P Grenade (spent)</text>
+	</string>
+	<string id="st_ammo_m209_misfire">
+		<text>M433 HEDP Grenade (spent)</text>
+	</string>
+	<string id="st_ammo_m397a1_misfire">
+		<text>M397A1 Grenade (spent)</text>
+	</string>
+	<string id="st_wpn_gauss_comp">
+		<text>Gauss Rifle M</text>
+	</string>
+	<string id="st_wpn_gauss_comp_descr">
+		<text>This ultra-precise, high-technology weapon, known as "Product No. 62", was developed by the designers of secret laboratories within the Zone. Its operating principle is based on accelerating a projectile using a system of electromagnets; the projectile is capable of achieving supersonic velocities, delivering colossal penetrating power with virtually no recoil. To provide sufficient energy capacity, the batteries incorporate particles from certain artifacts. The M version features an onboard computer for monitoring weapon status %c[0,153,255,255](use the fire mode toggle key)%c[default], a lighter and more reliable layout, an increased rate of fire, and an improved scope.</text>
+	</string>
+	<string id="st_wpn_mts255">
+		<text>MTs-255</text>
+	</string>
+	<string id="st_wpn_mts255_descr">
+		<text>The MTs-255 is a Russian single-barrel revolver shotgun developed at TsKIB SOO. It is one of the most original civilian weapon projects developed by domestic designers at the end of the last century. Intended for hunting medium-sized game. It is unique in that the forend extends almost to the cylinder itself. The shotgun is reloaded in the manner of most modern revolvers, by releasing the cylinder and swinging it out to the left and downward from the frame.</text>
+	</string>	
+	<string id="st_grenade_rgn">
+		<text>RGN Grenade</text>
+	</string>
+	<string id="st_grenade_rgn_descr">
+		<text>An anti-personnel fragmentation impact-and-delay hand offensive grenade. Designed to engage personnel in offensive combat. Fitted with a contact fuze that detonates on impact. Additional protection is provided against detonation should the grenade land dangerously close to the thrower.</text>
+	</string>
+	<string id="st_grenade_rgo">
+		<text>RGO Grenade</text>
+	</string>
+	<string id="st_grenade_rgo_descr">
+		<text>An anti-personnel impact-and-delay hand defensive grenade. Designed to engage personnel in defensive combat. Fitted with a contact fuze that detonates on impact. Additional protection is provided against detonation should the grenade land dangerously close to the thrower.</text>
+	</string>
+	<string id="st_wpn_ak74_rpm">
+		<text>AKS-74N Fast-Shooting</text>
+	</string>
+	<string id="st_wpn_ak74_rpm_descr">
+		<text>A unique example of an AKS-74N automatic rifle featuring a modified bolt mechanism that increases the rate of fire.</text>
+	</string>	
 </string_table>

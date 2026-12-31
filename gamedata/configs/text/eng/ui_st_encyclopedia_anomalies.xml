@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	
+	<string id="encyclopedia_anomalies">
+		<text>Anomalies</text>
+	</string>
+	
+		<string id="encyclopedia_anomalies_radiation">
+            <text>Radiation Hotspot</text>
+        </string>
+        <string id="encyclopedia_anomalies_radiation_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Radiation Hotspot%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Radiation%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nRadiation hotspots, or simply radiation, are zones with elevated radiation levels - over 50 mcR/h. Irradiated areas can also be considered an anomaly. You can only roughly determine the boundaries of the dangerous area by the crackling of a dosimeter. The most common sources of radiation in the Zone are artifacts, abandoned equipment, metal structures, and debris from the first disaster in 1986.        
+            </text>
+        </string>
+    
+        <string id="encyclopedia_anomalies_burner">
+            <text>Burner</text>
+        </string>
+        <string id="encyclopedia_anomalies_burner_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Burner%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Thermal%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nA common thermal anomaly. When any object or living creature enters it, it forms a fire vortex heated up to 1500K. You can only detect a 'Burner' with powerful detectors and metal objects. It often appears in basements, tunnels, and lowlands.        
+            </text>
+        </string>
+        
+        <string id="encyclopedia_anomalies_comet">
+            <text>Comet</text>
+        </string>
+        <string id="encyclopedia_anomalies_comet_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Comet%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Thermal%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nA mobile anomaly, similar to a pyrogeist, but moving only along a closed trajectory. The 'Comet' moves at a constant speed, leaving a trail of flame behind it. Even artifacts won't save you from its effects, so it's better to stay away. Coming into contact with the 'Comet' itself is often fatal, but it's not difficult to bypass it - just observe for a bit, and its route becomes extremely clear.
+            \nThis anomaly does not produce any artifacts.
+            </text>
+        </string>
+        
+        <string id="encyclopedia_anomalies_vortex">
+            <text>Vortex</text>
+        </string>
+        <string id="encyclopedia_anomalies_vortex_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Vortex%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Gravitational%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nAn extremely dangerous gravitational anomaly. The 'Vortex' drags everything nearby into itself, compresses it into a tight lump, and then tears it apart - there is no chance of surviving this. It always stays in one place. By the movement of air and leaves, the 'Vortex' is similar to a 'Springboard', but there is only one dark spot in the center, and fragments of unfortunate victims caught in the trap are scattered around. At night, this anomaly is very dangerous, as it can only be detected by detectors and metal objects.
+            </text>
+        </string>
+        
+        <string id="encyclopedia_anomalies_psi">
+            <text>Psy-field</text>
+        </string>
+        <string id="encyclopedia_anomalies_psi_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Psy-field%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Psy-emission%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nAn area with high Psy-impact. Such mind fields often form near power line towers and other metal structures that act as antennas when transmitting psy-waves from Kaimanov emitters. Hallucinations, loss of coordination, severe headaches, and various mental disorders are common in such places. With prolonged exposure to Psy-emissions, the human brain either completely collapses or undergoes irreversible changes, turning its host into a zombified stalker. One of the largest zones of psy-emissions is the Brain Scorcher. When caught under Psy-emissions, voices and whispers are heard, making it difficult to focus on shooting. 
+            \nA psy-emission field does not produce artifacts.
+            </text>
+        </string>
+        
+        <string id="encyclopedia_anomalies_springboard">
+            <text>Springboard</text>
+        </string>
+        <string id="encyclopedia_anomalies_springboard_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Springboard%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Gravitational%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nOne of the first anomalies discovered by man. Deals damage with a gravitational wave, sweeping away everything in its path. The 'Springboard' roams the Zone, staying in one place for about a week, and the longer it stays in a chosen location, the stronger it becomes. Consequently, injuries after falling into this anomaly vary: from bruises to a lethal outcome. During the day, it's easy to spot - there are red-brown spots on the ground beneath the 'Springboard', leaves spin inside it as if by themselves, and distortions are visible in the air. Any detector can spot this anomaly, and it reacts to objects tossed into it.
+            </text>
+        </string>
+        
+        <string id="encyclopedia_anomalies_whirligig">
+            <text>Whirligig</text>
+        </string>
+        <string id="encyclopedia_anomalies_whirligig_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Whirligig%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Gravitational%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nThis terrible anomaly has another name - 'Meatgrinder' - and it suits it much better. It lifts anyone who steps into it into the air, spins them, and tears them apart. A 'Whirligig' can be recognized by a light dust wind and scattered body parts around it. If you are being sucked into this anomaly - don't panic and try to jump aside, away from the central vortex. Then, perhaps, you'll manage to escape.
+            </text>
+        </string>
+        
+        <string id="encyclopedia_anomalies_fruit">
+            <text>Fruit Punch</text>
+        </string>
+        <string id="encyclopedia_anomalies_fruit_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Fruit Punch%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Chemical%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nA toxic, glowing bright green ooze that is easy to spot but hard to pass through without taking damage. Stalkers call it by different names - 'jelly', 'slime', and even 'ooze' - but the generally accepted name is 'Fruit Punch'. The anomaly is difficult to traverse due to the acid eating away at the skin and its toxic fumes. A closed-cycle respiratory system suit with high chemical protection helps a lot - then the damage becomes minimal.
+            </text>
+        </string>
+        
+        <string id="encyclopedia_anomalies_fuzz">
+            <text>Burnt Fuzz</text>
+        </string>
+        <string id="encyclopedia_anomalies_fuzz_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Burnt Fuzz%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Chemical%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nThe first endemic plant of the Zone. It looks like a pale gray lichen hanging from branches and wires. Found everywhere. For some reason, it does not react to slow-moving objects, but still inflicts damage if you get too close. It attacks fast creatures with a cloud of particles that corrode bare and poorly protected skin. It is best not to get close to them, and move near the 'Burnt Fuzz' as slowly as possible.
+            </text>
+        </string>
+        
+        <string id="encyclopedia_anomalies_gas">
+            <text>Gas</text>
+        </string>
+        <string id="encyclopedia_anomalies_gas_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Gas%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Chemical%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nAn anomaly invisible from afar, but close to it, a person loses the ability to distinguish all colors except green. 'Gas' hisses and releases a poisonous gas, from which even a closed-cycle breathing suit cannot save you. Outwardly, it resembles a 'Space Bubble'. Most often found in the north of the Zone, next to other anomalies of the chemical type.
+            </text>
+        </string>
+        
+        <string id="encyclopedia_anomalies_gascloud">
+            <text>Chemical Comet</text>
+        </string>
+        <string id="encyclopedia_anomalies_gascloud_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Chemical Comet%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Chemical%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nAn anomaly similar to the 'Comet' and 'Tesla'. It behaves exactly the same way - moving along a single route and burning if you get close to it. You must be extremely careful with the 'Chemical Comet' - even with a decent armored suit and high protection, it will eat you in a couple of hits.
+            </text>
+        </string>
+        
+        <string id="encyclopedia_anomalies_electro">
+            <text>Electro</text>
+        </string>
+        <string id="encyclopedia_anomalies_electro_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Electro%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Electrical%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \n'Electro' is a dangerous anomaly up to 10 meters in diameter, accumulating static electricity. Getting caught in it is almost always fatal - dozens of small lightning bolts leave no chance. During the day, a blue mist is visible above the 'Electro', and at night it can be detected by any detector or by throwing a bolt. In Call of Pripyat, there is one way to pass this anomaly - discharge it by throwing a metal object and run through before the 'Electro' charges up again.
+            </text>
+        </string>
+        
+        <string id="encyclopedia_anomalies_tesla">
+            <text>Tesla</text>
+        </string>
+        <string id="encyclopedia_anomalies_tesla_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Tesla%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Electrical%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \n'Tesla' is considered the next step in the evolution of the 'Electro'. It similarly affects the victim with a multiple electric discharge. On the other hand, the anomaly is also reminiscent of the 'Comet' - it moves along a single route and has the shape of a ball. 'Tesla' often forms in enclosed spaces and disables electrical appliances. You can avoid contact with it the same way as with the 'Comet' - just observe and bypass.
+            </text>
+        </string>
+        
+        <string id="encyclopedia_anomalies_space">
+            <text>Bubble</text>
+        </string>
+        <string id="encyclopedia_anomalies_space_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Bubble%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Spatial%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nA rare and poorly studied phenomenon of the Zone. Outwardly - a transparent bubble, slightly distorting the space around it. The mechanism of action is confusing - the 'Bubble' can teleport you anywhere, even into another anomaly, or it can lock you in an invisible cage. In such anomalous spaces, one can wander endlessly, constantly returning to the center. Sometimes the Compass artifact is generated in the 'Bubble', which points to the exit or entrance of the anomaly and helps to escape the looped trap.
+            </text>
+        </string>
+        
+        <string id="encyclopedia_anomalies_teleport">
+            <text>Teleport</text>
+        </string>
+        <string id="encyclopedia_anomalies_teleport_text">      
+            <text>%c[0,200,0,255]• %c[0,140,140,140]Name: %c[0,153,255,255]Teleport%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: %c[255,238,153,26]Spatial%c[0,140,140,140]
+            \n \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nAn amazing anomaly that transports a stalker from one place to another. It looks like a moving white-blue vortex and is most often found near the CNPP, closer to the center of the Zone. Some of them are controlled by the C-Consciousness, and Monolith fighters emerge from them; others appear randomly. The 'Teleport' itself is not dangerous, unlike the 'Bubble', but you will still never know where it will send you.
+            </text>
+        </string>
+		
+</string_table>

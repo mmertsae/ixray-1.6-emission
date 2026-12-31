@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<game_dialogs>
+
+<dialog id="request_to_no_go_nimble_bar">
+<dont_has_info>request_to_no_go_nimble_bar1</dont_has_info>
+<precondition>xr_conditions.if_actor_not_powerful</precondition>
+<phrase_list>
+    <phrase id="0">
+        <text>request_to_no_go_nimble_bar_0</text>
+        <next>1</next>
+    </phrase>
+    <phrase id="1">
+        <text>request_to_no_go_nimble_bar_1</text>
+<give_info>request_to_no_go_nimble_bar1</give_info>
+    </phrase>
+</phrase_list>
+</dialog>
+
+<dialog id="request_to_no_go_nimble_bar_1">
+<has_info>request_to_no_go_nimble_bar1</has_info>
+<dont_has_info>request_to_no_go_nimble_bar2</dont_has_info>
+<precondition>xr_conditions.if_actor_powerful</precondition>
+<phrase_list>
+    <phrase id="0">
+        <text>request_to_no_go_nimble_bar_1_0</text>
+        <next>1</next>
+    </phrase>
+    <phrase id="1">
+        <text>request_to_no_go_nimble_bar_1_1</text>
+<give_info>request_to_no_go_nimble_bar2</give_info>
+    </phrase>
+</phrase_list>
+</dialog>
+
+<dialog id="request_to_no_go_nimble_bar_2">
+<dont_has_info>request_to_no_go_nimble_bar1</dont_has_info>
+<dont_has_info>request_to_no_go_nimble_bar3</dont_has_info>
+<precondition>xr_conditions.if_actor_powerful</precondition>
+<phrase_list>
+    <phrase id="0">
+        <text>request_to_no_go_nimble_bar_2_0</text>
+        <next>1</next>
+    </phrase>
+    <phrase id="1">
+        <text>request_to_no_go_nimble_bar_2_1</text>
+<give_info>request_to_no_go_nimble_bar3</give_info>
+<give_info>request_to_no_go_nimble_bar2</give_info>
+    </phrase>
+</phrase_list>
+</dialog>
+
+<dialog id="guard1_meet_mlr">		
+        <phrase_list>
+            <phrase id="0">
+                <text>...</text>
+            </phrase>		
+        </phrase_list>
+    </dialog>
+
+<dialog id="request_go_to_nimble">	
+        <has_info>request_to_no_go_nimble_bar2</has_info>	
+        <dont_has_info>actor_meet_nimble_room</dont_has_info>
+        <phrase_list>
+            <phrase id="0">
+                <text>request_go_to_nimble</text>
+		    <give_info>actor_meet_nimble_room</give_info>	
+            <action>dialogs.break_dialog</action>				
+            </phrase>		
+        </phrase_list>
+    </dialog>	
+	
+	<!-- Medic general -->
+	<dialog id="dm_medic_general">
+		<phrase_list>
+			<phrase id="0"> <!-- actor -->
+				<text>st_dm_medic_general_text_0</text>
+				<action>dialogs_medic_healing.cache_healing_price</action>
+				<next>1</next>
+				<next>10</next>
+			</phrase>
+			<phrase id="1"> <!-- npc -->
+				<precondition>dialogs_medic_healing.is_actor_not_healthy</precondition>
+				<script_text>dialogs_medic_healing.st_dm_medic_general_text_1</script_text>
+				<next>2</next>
+				<next>3</next>
+				<next>4</next>
+				<next>5</next>
+			</phrase>
+			
+			<phrase id="2"> <!-- actor -->
+				<precondition>dialogs_medic_healing.is_actor_injured</precondition>
+				<script_text>dialogs_medic_healing.st_dm_medic_heal_actor_injury</script_text>
+				<action>dialogs_medic_healing.heal_actor_injury</action>
+				<!-- <action>medic_effects.medic_anim</action> -->
+				<next>6</next>
+			</phrase>
+			<phrase id="3"> <!-- actor -->
+				<precondition>dialogs_medic_healing.is_actor_irradiated</precondition>
+				<script_text>dialogs_medic_healing.st_dm_medic_heal_actor_radiation</script_text>
+				<action>dialogs_medic_healing.heal_actor_radiation</action>
+				<!-- <action>medic_effects.medic_rad_anim</action> -->
+				<next>6</next>
+			</phrase>
+			<phrase id="4"> <!-- actor -->
+				<precondition>dialogs_medic_healing.is_actor_injured_irradiated</precondition>
+				<script_text>dialogs_medic_healing.st_dm_medic_heal_actor_injury_radiation</script_text>
+				<action>dialogs_medic_healing.heal_actor_injury_radiation</action>
+				<!-- <action>medic_effects.medic_rad_full_anim</action> -->
+				<next>6</next>
+			</phrase>
+			<phrase id="5"> <!-- actor -->
+				<text>st_dm_medic_general_text_5</text>
+				<next>7</next>
+			</phrase>
+			
+			<phrase id="6"> <!-- npc -->
+				<text>st_dm_medic_general_text_6</text>
+			</phrase>
+			<phrase id="7"> <!-- npc -->
+				<text>st_dm_medic_general_text_7</text>
+			</phrase>
+			
+			<phrase id="10">  <!-- npc -->
+				<precondition>dialogs_medic_healing.is_actor_healthy</precondition>
+				<script_text>dialogs_medic_healing.st_dm_medic_general_text_10</script_text>
+			</phrase>
+		</phrase_list>
+    </dialog>
+	
+	<dialog id="zat_b18_request_trade">
+		<dont_has_info>achieved_geologist</dont_has_info>	
+		<phrase_list>
+			<phrase id="0">
+				<text>zat_b18_request_trade_0</text>
+				<next>1</next>
+			</phrase>
+			<phrase id="1">
+				<text>zat_b18_request_trade_1</text>
+			</phrase>
+		</phrase_list>
+	</dialog>
+	
+	<dialog id="radio_trader_on">
+		<precondition>xr_conditions.radio_disabled</precondition>
+		<phrase_list>			
+			<phrase id="0">
+				<text>radio_trader_on</text>
+				<action>ph_sound.radio_on</action>
+				<next>1</next>
+			</phrase>
+			<phrase id="1">
+				<text>radio_trader_end</text>
+			</phrase>
+		</phrase_list>		
+	</dialog>		
+		
+	<dialog id="radio_trader_off">	
+		<precondition>xr_conditions.radio_enabled</precondition>	
+		<phrase_list>	
+			<phrase id="0">
+				<text>radio_trader_off</text>
+				<action>ph_sound.radio_off</action>
+				<next>1</next>
+			</phrase>
+			<phrase id="1">
+				<text>radio_trader_end</text>
+			</phrase>
+		</phrase_list>		
+	</dialog>
+
+	<dialog id="dm_quest_documents">
+		<precondition>xr_conditions.tasks_quest_documents</precondition>
+		<precondition>dialogs.actor_has_quest_documents</precondition>
+		<phrase_list>
+			<phrase id="0"> <!-- actor -->
+				<text>st_trade_quest_documents_0</text>
+				<next>1</next>
+			</phrase>
+			<phrase id="1"> <!-- npc -->
+				<text>st_trade_quest_documents_1</text>
+				<next>2</next>
+			</phrase>
+			<phrase id="2"> <!-- actor -->
+				<text>st_trade_quest_documents_2</text>
+				<next>3</next>
+			</phrase>
+			<phrase id="3"> <!-- npc -->
+				<script_text>dialogs.st_trade_quest_documents_ask</script_text>
+				<next>4</next>
+				<next>8</next>	
+				<next>9</next>
+				<next>10</next>
+				<next>11</next>
+				<next>12</next>
+				<next>13</next>
+				<next>14</next>
+				<next>5</next>
+			</phrase>			
+			<phrase id="8">
+				<precondition>dialogs.actor_has_agro_documents</precondition>
+				<text>st_trade_agro_documents</text>
+				<action>dialogs.give_money_agro_documents</action>
+				<next>6</next>
+			</phrase>
+			<phrase id="9">
+				<precondition>dialogs.actor_has_x18_documents</precondition>
+				<text>st_trade_x18_documents</text>
+				<action>dialogs.give_money_x18_documents</action>
+				<next>6</next>
+			</phrase>
+			<phrase id="10">
+				<precondition>dialogs.actor_has_x16_documents</precondition>
+				<text>st_trade_x16_documents</text>
+				<action>dialogs.give_money_x16_documents</action>
+				<next>6</next>
+			</phrase>
+			<phrase id="11">
+				<precondition>dialogs.actor_has_x10_documents</precondition>
+				<text>st_trade_x10_documents</text>
+				<action>dialogs.give_money_x10_documents</action>
+				<next>6</next>
+			</phrase>
+			<phrase id="12">
+				<precondition>dialogs.actor_has_x8_documents</precondition>
+				<text>st_trade_x8_documents</text>
+				<action>dialogs.give_money_x8_documents</action>
+				<next>6</next>
+			</phrase>
+			<phrase id="13">
+				<precondition>dialogs.actor_has_jup_ug_documents</precondition>
+				<text>st_trade_jup_ug_documents</text>
+				<action>dialogs.give_money_jup_ug_documents</action>
+				<next>6</next>
+			</phrase>
+			<phrase id="14">
+				<precondition>dialogs.actor_has_mon_con_documents</precondition>
+				<text>st_trade_mon_con_documents</text>
+				<action>dialogs.give_money_mon_con_documents</action>
+				<next>6</next>
+			</phrase>			
+			<phrase id="4"> <!-- actor -->
+				<precondition>dialogs.actor_has_two_quest_documents</precondition>
+				<script_text>dialogs.st_trade_quest_documents_reward_ask</script_text>
+				<action>dialogs.trade_quest_documents_reward</action>
+				<next>6</next>
+			</phrase>
+			<phrase id="5"> <!-- actor -->
+				<text>st_trade_quest_documents_5</text>
+				<next>7</next>
+			</phrase>
+			<phrase id="6"> <!-- npc -->
+				<script_text>dialogs.st_trade_quest_documents_answer</script_text>
+			</phrase>
+			<phrase id="7"> <!-- npc -->
+				<text>st_trade_quest_documents_7</text>
+			</phrase>
+		</phrase_list>
+    </dialog>
+
+    <dialog id="barman_eat_and_drink">
+        <phrase_list>
+            <phrase id="0">
+                <text>st_dm_barman_eat_start</text>
+                <next>1</next>
+            </phrase>
+            <phrase id="1">
+                <text>st_dm_barman_eat_menu</text>
+                <next>14</next>				
+                <next>11</next>
+                <next>12</next>
+                <next>13</next>
+				<next>3</next>
+            </phrase>
+            <phrase id="11">
+				<precondition>dialogs_barman_eat.actor_needs_drink</precondition>
+                <text>st_dm_barman_eat_menu_low</text>
+                <action>dialogs_barman_eat.barman_drink</action>
+                <next>2</next>
+            </phrase>
+            <phrase id="12">
+				<precondition>dialogs_barman_eat.actor_needs_eat</precondition>
+                <text>st_dm_barman_eat_menu_med</text>
+                <action>dialogs_barman_eat.barman_eat</action>
+                <next>2</next>
+            </phrase>
+            <phrase id="13">
+				<precondition>dialogs_barman_eat.actor_needs_eat_drink</precondition>
+                <text>st_dm_barman_eat_menu_full</text>
+                <action>dialogs_barman_eat.barman_eat_full</action>
+                <next>2</next>
+            </phrase>
+            <phrase id="14">
+                <text>st_dm_barman_eat_menu_vodka</text>
+                <action>dialogs_barman_eat.barman_vodka</action>
+                <next>2</next>
+            </phrase>			
+            <phrase id="2">
+                <text>st_dm_barman_eat_end</text>
+            </phrase>
+            <phrase id="3">
+                <text>st_dm_barman_eat_broke</text>
+				<next>4</next>
+            </phrase>
+            <phrase id="4">
+                <text>st_dm_barman_eat_broke_answer</text>
+            </phrase>			
+        </phrase_list>
+    </dialog>	
+	
+</game_dialogs>

@@ -96,7 +96,7 @@
                 <level_map spot="actor_level_spot"/>
         </actor_location>
         <actor_level_spot x="0" y="0" width="25" height="25" alignment="c" location_level="-1">
-                <texture>ui_icons_newPDA_man</texture>
+                <texture></texture>
         </actor_level_spot>
 
         <actor_location_p hint="disable_hint">
@@ -105,10 +105,28 @@
         <actor_level_spot_p x="0" y="0" width="49" height="49" heading="1" alignment="c" location_level="-2">
                 <texture>ui_icons_newPDA_manArrow</texture>
         </actor_level_spot_p>
+		
+    	<fast_travel>
+                <level_map spot="fast_travel_spot"/>
+        </fast_travel>
+        <fast_travel_spot x="0" y="0" width="25" height="25" alignment="c" location_level="1" scale_max="1">
+                <texture>ui_hud_icon_sleep</texture>
+        </fast_travel_spot>
 
+        <level_changer_under>
+                <level_map spot="level_changer_under_spot" pointer="quest_pointer"/>
+				<mini_map spot="level_changer_under_spot_mini" pointer="quest_pointer"/>
+        </level_changer_under>
+        <level_changer_under_spot x="0" y="0" width="19" height="19" alignment="c" location_level="1">
+                <texture r="10" g="250" b="250">ui_pda2_filter</texture>
+        </level_changer_under_spot>
+        <level_changer_under_spot_mini x="0" y="0" width="19" height="19" alignment="c" location_level="1">
+                <texture r="10" g="250" b="250">ui_pda2_filter</texture>
+        </level_changer_under_spot_mini>
 
         <level_changer_up>
                 <level_map spot="level_changer_up_spot" pointer="quest_pointer"/>
+				<mini_map spot="level_changer_spot_mini" pointer="quest_pointer"/>
         </level_changer_up>
         <level_changer_up_spot x="0" y="0" width="19" height="21" alignment="c" location_level="1" heading_angle="1">
                 <texture r="10" g="250" b="250">ui_pda2_exit_point</texture>
@@ -116,6 +134,7 @@
 
         <level_changer_up_right>
                 <level_map spot="level_changer_up_right_spot" pointer="quest_pointer"/>
+				<mini_map spot="level_changer_spot_mini" pointer="quest_pointer"/>
         </level_changer_up_right>
         <level_changer_up_right_spot x="0" y="0" width="19" height="21" alignment="c" location_level="1" heading_angle="-45">
                 <texture r="10" g="250" b="250">ui_pda2_exit_point</texture>
@@ -123,6 +142,7 @@
 
         <level_changer_right>
                 <level_map spot="level_changer_right_spot" pointer="quest_pointer"/>
+				<mini_map spot="level_changer_spot_mini" pointer="quest_pointer"/>
         </level_changer_right>
         <level_changer_right_spot x="0" y="0" width="19" height="21" alignment="c" location_level="1" heading_angle="-90">
                 <texture r="10" g="250" b="250">ui_pda2_exit_point</texture>
@@ -130,6 +150,7 @@
 
         <level_changer_right_down>
                 <level_map spot="level_changer_right_down_spot" pointer="quest_pointer"/>
+				<mini_map spot="level_changer_spot_mini" pointer="quest_pointer"/>
         </level_changer_right_down>
         <level_changer_right_down_spot x="0" y="0" width="19" height="21" alignment="c" location_level="1" heading_angle="-135">
                 <texture r="10" g="250" b="250">ui_pda2_exit_point</texture>
@@ -137,6 +158,7 @@
 
         <level_changer_down>
                 <level_map spot="level_changer_down_spot" pointer="quest_pointer"/>
+				<mini_map spot="level_changer_spot_mini" pointer="quest_pointer"/>
         </level_changer_down>
         <level_changer_down_spot x="0" y="0" width="19" height="21" alignment="c" location_level="1" heading_angle="180">
                 <texture r="10" g="250" b="250">ui_pda2_exit_point</texture>
@@ -144,6 +166,7 @@
 
         <level_changer_down_left>
                 <level_map spot="level_changer_down_left_spot" pointer="quest_pointer"/>
+				<mini_map spot="level_changer_spot_mini" pointer="quest_pointer"/>
         </level_changer_down_left>
         <level_changer_down_left_spot x="0" y="0" width="19" height="21" alignment="c" location_level="1" heading_angle="135">
                 <texture r="10" g="250" b="250">ui_pda2_exit_point</texture>
@@ -151,30 +174,101 @@
 
         <level_changer_left>
                 <level_map spot="level_changer_left_spot" pointer="quest_pointer"/>
+				<mini_map spot="level_changer_spot_mini" pointer="quest_pointer"/>
         </level_changer_left>
         <level_changer_left_spot x="0" y="0" width="19" height="21" alignment="c" location_level="1" heading_angle="90">
                 <texture r="10" g="250" b="250">ui_pda2_exit_point</texture>
         </level_changer_left_spot>
-
+		
         <level_changer_left_up>
                 <level_map spot="level_changer_left_up_spot" pointer="quest_pointer"/>
+				<mini_map spot="level_changer_spot_mini" pointer="quest_pointer"/>
         </level_changer_left_up>
         <level_changer_left_up_spot x="0" y="0" width="19" height="21" alignment="c" location_level="1" heading_angle="45">
                 <texture r="10" g="250" b="250">ui_pda2_exit_point</texture>
         </level_changer_left_up_spot>
-
+        <level_changer_spot_mini x="0" y="0" width="19" height="21" alignment="c" location_level="1">
+                <texture r="10" g="250" b="250">ui_pda2_exit_point</texture>
+        </level_changer_spot_mini>
 
         <treasure hint="st_ui_pda_secret">
                 <level_map spot="treasure_spot" pointer="quest_pointer"/>
                 <mini_map  spot="treasure_spot_mini"/>
         </treasure>
-        <treasure_spot width="20" height="20" alignment="c" stretch="1"><!-- scale="1" scale_min="1.1" scale_max="3.1" light_anim="map_spot_secrets" la_cyclic="0" la_texture="1" la_text="0" la_alpha="1"-->
+		<treasure_spot width="12" height="12" alignment="c" stretch="1" scale="1" scale_min="1" scale_max="1.5">
                 <texture>ui_inGame2_PDA_icon_secret</texture>
         </treasure_spot>
-        <treasure_spot_mini width="17" height="17" alignment="c" stretch="1">
+        <treasure_spot_mini width="12" height="12" alignment="c" stretch="1">
                 <texture>ui_inGame2_PDA_icon_secret</texture>
         </treasure_spot_mini>
 
+		<treasure_player hint="st_ui_pda_secret">
+                <level_map spot="treasure_player_spot" pointer="quest_pointer"/>
+                <mini_map  spot="treasure_player_spot_mini"/>
+        </treasure_player>
+        <treasure_player_spot width="12" height="12" alignment="c" stretch="1" scale="1" scale_min="1" scale_max="1.5">
+                <texture>ui_inGame2_PDA_icon_secret_unique</texture>
+        </treasure_player_spot>
+        <treasure_player_spot_mini width="12" height="12" alignment="c" stretch="1">
+                <texture>ui_inGame2_PDA_icon_secret_unique</texture>
+        </treasure_player_spot_mini>
+		
+        <spot_player hint="st_ui_pda_secret">
+                <level_map spot="spot_player_spot" pointer="quest_pointer"/>
+                <mini_map  spot="spot_player_spot_mini"/>
+        </spot_player>
+		<spot_player_spot width="12" height="12" alignment="c" stretch="1" scale="1" scale_min="1" scale_max="1.5">
+                <!-- <texture>ui_icons_newPDA_perssign_h</texture> -->
+                <texture>ui_inGame2_PDA_icon_Actor_Box</texture>
+        </spot_player_spot>
+        <spot_player_spot_mini width="12" height="12" alignment="c" stretch="1">
+                <!-- <texture>ui_icons_newPDA_perssign_h</texture> -->
+                <texture>ui_inGame2_PDA_icon_Actor_Box</texture>
+        </spot_player_spot_mini>
+		
+		<treasure_unique hint="st_ui_pda_secret">
+                <level_map spot="treasure_unique_spot" pointer="quest_pointer"/>
+                <mini_map  spot="treasure_unique_spot_mini"/>
+        </treasure_unique>
+        <treasure_unique_spot width="12" height="12" alignment="c" stretch="1" scale="1" scale_min="1" scale_max="1.5">
+                <texture>ui_inGame2_PDA_icon_secret_player</texture>
+        </treasure_unique_spot>
+        <treasure_unique_spot_mini width="12" height="12" alignment="c" stretch="1">
+                <texture>ui_inGame2_PDA_icon_secret_player</texture>
+        </treasure_unique_spot_mini>
+		
+		<treasure_reward hint="st_ui_pda_secret">
+                <level_map spot="treasure_reward_spot" pointer="quest_pointer"/>
+                <mini_map  spot="treasure_reward_spot_mini"/>
+        </treasure_reward>
+        <treasure_reward_spot width="12" height="12" alignment="c" stretch="1" scale="1" scale_min="1" scale_max="1.5">
+                <texture>ui_inGame2_PDA_icon_secret_searched</texture>
+        </treasure_reward_spot>
+        <treasure_reward_spot_mini width="12" height="12" alignment="c" stretch="1">
+                <texture>ui_inGame2_PDA_icon_secret_searched</texture>
+        </treasure_reward_spot_mini>
+		
+		<campfire hint="st_ui_pda_campfire">
+                <level_map spot="campfire_spot" pointer="quest_pointer"/>
+                <mini_map  spot="campfire_spot_mini"/>
+        </campfire>
+        <campfire_spot width="12" height="12" alignment="c" stretch="1" scale="1" scale_min="1" scale_max="1.5">
+                <texture>ui_inGame2_PDA_icon_campfire</texture>
+        </campfire_spot>
+        <campfire_spot_mini width="12" height="12" alignment="c" stretch="1">
+                <texture>ui_inGame2_PDA_icon_campfire</texture>
+        </campfire_spot_mini>
+		
+		<ui_pda2_player_mine_location hint="st_ui_pda_legend_player_mine">
+                <level_map spot="ui_pda2_player_mine_location_spot"/>
+                <mini_map spot="ui_pda2_player_mine_location_mini_spot"/>
+        </ui_pda2_player_mine_location>
+        <ui_pda2_player_mine_location_spot x="0" y="0" width="19" height="19" stretch="1" alignment="c" location_level="-1" scale_min="3">
+                <texture>ui_inGame2_PDA_icon_Player_Mine</texture>
+        </ui_pda2_player_mine_location_spot>
+        <ui_pda2_player_mine_location_mini_spot x="0" y="0" width="14" height="14" stretch="1" alignment="c" location_level="-1">
+                <texture>ui_inGame2_PDA_icon_Player_Mine_small</texture>
+        </ui_pda2_player_mine_location_mini_spot>
 
         <alife_combat_fight>
                 <level_map spot="alife_combat_fight_spot" pointer="combat_pointer"/>
@@ -505,27 +599,6 @@
   <alife_presentation_squad_monster_spot_mini x="0" y="0" width="9" height="9" alignment="c" stretch="1" location_level="10" scale_min="3.0" scale_max="5.1" scale="0">
     <texture r="237" g="28" b="36">ui_mmap_squad_leader</texture>
   </alife_presentation_squad_monster_spot_mini>
-  
-  <alife_presentation_squad_friend_debug>
-	<level_map spot="alife_presentation_squad_friend_spot"/>
-    <mini_map spot="alife_presentation_squad_friend_spot_mini"/>
-  </alife_presentation_squad_friend_debug>
-
-  <alife_presentation_squad_neutral_debug>
-   <level_map spot="alife_presentation_squad_neutral_spot"/>
-    <mini_map spot="alife_presentation_squad_neutral_spot_mini"/>
-  </alife_presentation_squad_neutral_debug>
-
-  <alife_presentation_squad_enemy_debug>
-   <level_map spot="alife_presentation_squad_enemy_spot"/>
-	<mini_map spot="alife_presentation_squad_enemy_spot_mini"/>
-  </alife_presentation_squad_enemy_debug>
-
-  <alife_presentation_squad_monster_debug>
-   <level_map spot="alife_presentation_squad_monster_spot"/>
-    <mini_map spot="alife_presentation_squad_monster_spot_mini"/>
-  </alife_presentation_squad_monster_debug>
-  
 <!--
   <alife_presentation_squad_attack_point>
     <level_map spot="alife_presentation_squad_attack_point_spot"/>
@@ -578,14 +651,14 @@
 	</storyline_task_location>
 	<storyline_task_spot x="0" y="0" width="19" height="19" stretch="1" alignment="c" location_level="5">
 	    <texture>ui_inGame2_PDA_icon_Primary_mission</texture>
-	    <static_border x="-5" y="-5" width="29" height="29" stretch="1" light_anim="ui_slow_blinking_alpha" la_cyclic="1" la_texture="1" la_text="0" la_alpha="1">
+	    <static_border x="-4" y="-5" width="29" height="29" stretch="1" light_anim="ui_slow_blinking_alpha" la_cyclic="1" la_texture="1" la_text="0" la_alpha="1">
 		    <texture r="242" g="231" b="11">ui_pda2_stask_last_02</texture>
 	    </static_border>
 	</storyline_task_spot>
 
 	<storyline_task_spot_mini x="0" y="0" width="19" height="19" stretch="1" alignment="c" location_level="5">
 	    <texture>ui_inGame2_PDA_icon_Primary_mission</texture>
-	    <static_border x="-5" y="-5" width="29" height="29" stretch="1" light_anim="ui_slow_blinking_alpha" la_cyclic="1" la_texture="1" la_text="0" la_alpha="1">
+	    <static_border x="-4" y="-5" width="29" height="29" stretch="1" light_anim="ui_slow_blinking_alpha" la_cyclic="1" la_texture="1" la_text="0" la_alpha="1">
 		    <texture r="242" g="231" b="11">ui_mmap_stask_last_02</texture>
 	    </static_border>
 	    <texture_below>storyline_task_spot_below</texture_below>
@@ -599,14 +672,14 @@
 
 	<secondary_task_spot x="0" y="0" width="19" height="19" stretch="1" alignment="c" location_level="5">
 	    <texture>ui_inGame2_PDA_icon_Secondary_mission</texture>
-	    <static_border x="-5" y="-5" width="29" height="29" stretch="1" light_anim="ui_slow_blinking_alpha" la_cyclic="1" la_texture="1" la_text="0" la_alpha="1">
+	    <static_border x="-4" y="-5" width="29" height="29" stretch="1" light_anim="ui_slow_blinking_alpha" la_cyclic="1" la_texture="1" la_text="0" la_alpha="1">
 		    <texture>ui_pda2_stask_last_02</texture>
 	    </static_border>
 	</secondary_task_spot>
 
 	<secondary_task_spot_mini x="0" y="0" width="19" height="19" stretch="1" alignment="c" location_level="5">
 	    <texture>ui_inGame2_PDA_icon_Secondary_mission</texture>
-	    <static_border x="-5" y="-5" width="29" height="29" stretch="1" light_anim="ui_slow_blinking_alpha" la_cyclic="1" la_texture="1" la_text="0" la_alpha="1">
+	    <static_border x="-4" y="-5" width="29" height="29" stretch="1" light_anim="ui_slow_blinking_alpha" la_cyclic="1" la_texture="1" la_text="0" la_alpha="1">
 		    <texture>ui_mmap_stask_last_02</texture>
 	    </static_border>
 	    <texture_below>secondary_task_spot_below</texture_below>
@@ -717,6 +790,17 @@
         <ui_pda2_trader_location_mini_spot x="0" y="0" width="14" height="14" stretch="1" alignment="c" location_level="-1">
                 <texture>ui_inGame2_PDA_icon_Stalker_Trader_small</texture>
         </ui_pda2_trader_location_mini_spot>
+		
+        <ui_pda2_trader_uniq_location hint="st_ui_pda_legend_trader_uniq">
+                <level_map spot="ui_pda2_trader_uniq_location_spot"/>
+				<mini_map spot="ui_pda2_trader_uniq_location_mini_spot" pointer="quest_pointer"/>
+        </ui_pda2_trader_uniq_location>
+        <ui_pda2_trader_uniq_location_spot x="0" y="0" width="19" height="19" stretch="1" alignment="c" location_level="-1" scale_min="3">
+                <texture>ui_inGame2_PDA_icon_Stalker_Trader_Uniq</texture>
+        </ui_pda2_trader_uniq_location_spot>
+        <ui_pda2_trader_uniq_location_mini_spot x="0" y="0" width="14" height="14" stretch="1" alignment="c" location_level="-1">
+                <texture>ui_inGame2_PDA_icon_Stalker_Trader_Uniq_small</texture>
+        </ui_pda2_trader_uniq_location_mini_spot>		
 
         <ui_pda2_scout_location hint="st_ui_pda_legend_scout">
                 <level_map spot="ui_pda2_scout_location_spot"/>
@@ -739,6 +823,17 @@
         <ui_pda2_quest_npc_location_mini_spot x="0" y="0" width="14" height="14" stretch="1" alignment="c" location_level="-1">
                 <texture>ui_inGame2_PDA_icon_Stalker_VIP</texture>
         </ui_pda2_quest_npc_location_mini_spot>
+		
+		<ui_pda2_companion_location hint="st_ui_pda_companion">
+                <level_map spot="ui_pda2_companion_location_spot"/>
+                <mini_map spot="ui_pda2_companion_location_mini_spot"/>
+        </ui_pda2_companion_location>
+        <ui_pda2_companion_location_spot width="19" height="19" stretch="1" alignment="c" location_level="1" scale_min="3">
+                <texture>ui_inGame2_PDA_icon_Stalker_companion</texture>
+        </ui_pda2_companion_location_spot>
+        <ui_pda2_companion_location_mini_spot width="14" height="14" stretch="1" alignment="c" location_level="1">
+                <texture>ui_inGame2_PDA_icon_Stalker_companion</texture>
+        </ui_pda2_companion_location_mini_spot>
 
         <ui_pda2_medic_location hint="st_ui_pda_legend_medic">
                 <level_map spot="ui_pda2_medic_location_spot"/>

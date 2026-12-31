@@ -1,0 +1,228 @@
+;--------------------------------------------------------------------------------------------------
+; ASSAULT BANDIT BASE FOR SIDOROVICH TASK-
+
+[esc_m_trader_task_1]
+icon = ui_iconsTotal_new_capture_smart
+prior = 25
+storyline = false
+title = esc_m_trader_task_1_name
+descr = esc_m_trader_task_1_text
+job_descr = esc_m_trader_task_1_about
+task_complete_descr = esc_m_trader_task_1_finish
+
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = bandit
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=find_smart_under_faction_control_new(esc_m_trader_task_1_id:bandit)%
+on_complete = %=complete_task_inc_goodwill(50:stalker) =reward_random_money(2500:3000) =reward_stash(true) =inc_task_stage(esc_m_trader_task_1) =pstor_reset(esc_m_trader_task_1_id) =pstor_reset(esc_m_trader_task_1_target_id) =remove_task_companion(esc_2_12_stalker_fanat_squad)%
+on_fail = %=pstor_reset(esc_m_trader_task_1_id) =pstor_reset(esc_m_trader_task_1_target_id) =remove_task_companion(esc_2_12_stalker_fanat_squad)%
+on_cancel = %=pstor_reset(esc_m_trader_task_1_id) =pstor_reset(esc_m_trader_task_1_target_id) =remove_task_companion(esc_2_12_stalker_fanat_squad)%
+precondition = {=!is_faction_enemy_to_actor(stalker) =is_faction_enemy_to_actor(bandit) =all_avail_smart_stayed_squad_count_ge_by_faction(1:nil:false:bandit)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; ASSASSINATE BANDIT OR MILITARY FOR SIDOROVICH TASK-
+
+[esc_m_trader_task_2]
+icon = ui_inGame2_Odin_vistrel
+prior = 35
+storyline = false
+title = esc_m_trader_task_2_name
+descr = esc_m_trader_task_2_text
+job_descr = esc_m_trader_task_2_about
+task_complete_descr = esc_m_trader_task_2_finish
+target_functor = general_bounty_task
+status_functor = bounty_task
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=on_init_bounty_hunt(esc_m_trader_task_2:army:bandit)%
+on_complete = %complete_task_inc_goodwill(50:stalker) =reward_random_money(2500:3000) =reward_stash(true) =inc_task_stage(esc_m_trader_task_2)%
+precondition = {=is_faction_enemy_to_actor(army) =is_faction_enemy_to_actor(bandit) =on_init_bounty_hunt_precondition(esc_m_trader_task_2:army:bandit)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND ARTEFACT FOR SIDOROVICH TASK-
+
+[esc_m_trader_task_3]
+icon = ui_inGame2_Kontrakt_s_uchenimi
+prior = 5
+storyline = false
+title = esc_m_trader_task_3_name
+title_functor = general_fetch_task
+descr = esc_m_trader_task_3_text
+descr_functor = general_fetch_task
+job_descr = esc_m_trader_task_3_about
+fetch_descr = esc_m_trader_task_3_fetch_about
+task_complete_descr = esc_m_trader_task_3_fetch_finish
+fetch_func = %=setup_artefact1_fetch_task(esc_m_trader_task_3_fetch)%
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:stalker) =reward_stash_medic(true) =reward_item_cost_mult_and_remove(esc_m_trader_task_3_fetch:0.6) =inc_task_stage(esc_m_trader_task_3)%
+precondition = {=!is_faction_enemy_to_actor(stalker)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; GET ITEM FROM STASH FOR SIDOROVICH TASK-
+
+[esc_m_trader_task_4]
+icon = ui_inGame2_Poslednie_razrabotki
+storyline = false
+prior = 60
+repeat_timeout = 172800
+
+title = esc_m_trader_task_4_name
+descr = esc_m_trader_task_4_text
+job_descr = esc_m_trader_task_4_about
+task_complete_descr = esc_m_trader_task_4_finish
+descr_functor = drx_ql_quest_stash_task_target
+
+stage_complete = 1
+target_functor = drx_ql_quest_stash_task_target
+target_functor_params = quest_item_1
+status_functor = drx_ql_quest_stash_task_status
+status_functor_params = quest_item_1
+
+on_init = %=drx_ql_create_quest_stash(quest_item_1)%
+on_complete = %=complete_task_inc_goodwill(50:stalker) =reward_random_money(2250:3250) =remove_item(quest_item_1) =inc_task_stage(esc_m_trader_task_4) =pstor_reset(quest_item_1_stash_id)%
+precondition = {=!is_faction_enemy_to_actor(stalker)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; GET KANISTRA FOR SIDOROVICH TASK-
+[esc_m_trader_task_unique]
+icon = ui_inGame2_Issledovanie_anomaliy
+prior = 1
+storyline = false
+title = esc_m_trader_task_unique_name
+descr = esc_m_trader_task_unique_text
+target = nil
+
+;--------------------------------------------------------------------------------------------------
+; HUNT MUTANTS FOR VOLK TASK-
+
+[esc_2_12_stalker_wolf_task_1]
+icon = ui_iconsTotal_new_gar_kill_boars
+prior = 35
+storyline = false
+title = esc_2_12_stalker_wolf_task_1_name
+descr = esc_2_12_stalker_wolf_task_1_text
+job_descr = esc_2_12_stalker_wolf_task_1_about
+task_complete_descr = esc_2_12_stalker_wolf_task_1_finish
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = monster
+stage_complete = 1
+repeat_timeout = 86400
+on_init = %=find_smart_under_faction_control_new(esc_2_12_stalker_wolf_task_1_id:monster)%
+on_complete = %=complete_task_inc_goodwill(50:stalker) =reward_random_money(1750:2250) =reward_stash(true) =inc_task_stage(esc_2_12_stalker_wolf_task_1) =pstor_reset(esc_2_12_stalker_wolf_task_1_id) =pstor_reset(esc_2_12_stalker_wolf_task_1_target_id) =reward_random_item(ammo_12x70_buck:ammo_12x76_zhekan) =reward_random_item(bandage:medkit)%
+on_fail = %=pstor_reset(esc_2_12_stalker_wolf_task_1_id) =pstor_reset(esc_2_12_stalker_wolf_task_1_target_id)%
+on_cancel = %=pstor_reset(esc_2_12_stalker_wolf_task_1_id) =pstor_reset(esc_2_12_stalker_wolf_task_1_target_id)%
+precondition = {=all_avail_smart_stayed_squad_count_ge_by_faction(1:nil:false:monster)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 1 TOOLKIT FOR MECHANIC TASK-
+
+[esc_smart_terrain_5_7_loner_mechanic_stalker_task_1]
+icon = ui_inGame2_Instrumenti
+prior = 35
+storyline = false
+title = esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_name
+title_functor = general_fetch_task
+descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_text
+descr_functor = general_fetch_task
+job_descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_about
+fetch_descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_fetch_about
+fetch_func = %=setup_generic_fetch_task(esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_fetch:1:itm_repairkit_tier_1)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_fetch_finish
+on_complete = %+esc_smart_terrain_5_7_loner_mechanic_stalker_upgrade_tier_1 =complete_task_inc_goodwill(25:stalker) =reward_item_cost_mult_and_remove(esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_fetch:0.7) =inc_task_stage(esc_smart_terrain_5_7_loner_mechanic_stalker_task_1)%
+precondition = {-esc_smart_terrain_5_7_loner_mechanic_stalker_upgrade_tier_1 +finish_search_nabor_instrumentov} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 2 TOOLKIT FOR MECHANIC TASK-
+
+[esc_smart_terrain_5_7_loner_mechanic_stalker_task_2]
+icon = ui_inGame2_Instrumenti
+prior = 35
+storyline = false
+title = esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_name
+title_functor = general_fetch_task
+descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_text
+descr_functor = general_fetch_task
+job_descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_about
+fetch_descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_fetch_about
+fetch_func = %=setup_generic_fetch_task(esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_fetch:1:itm_repairkit_tier_2)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_fetch_finish
+on_complete = %+esc_smart_terrain_5_7_loner_mechanic_stalker_upgrade_tier_2 =complete_task_inc_goodwill(50:stalker) =reward_item_cost_mult_and_remove(esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_fetch:0.7) =inc_task_stage(esc_smart_terrain_5_7_loner_mechanic_stalker_task_2)%
+precondition = {+esc_smart_terrain_5_7_loner_mechanic_stalker_upgrade_tier_1 -esc_smart_terrain_5_7_loner_mechanic_stalker_upgrade_tier_2} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 3 TOOLKIT FOR MECHANIC TASK-
+
+[esc_smart_terrain_5_7_loner_mechanic_stalker_task_3]
+icon = ui_inGame2_Instrumenti
+prior = 35
+storyline = false
+title = esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_name
+title_functor = general_fetch_task
+descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_text
+descr_functor = general_fetch_task
+job_descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_about
+fetch_descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_fetch_about
+fetch_func = %=setup_generic_fetch_task(esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_fetch:1:itm_repairkit_tier_3)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_fetch_finish
+on_complete = %+esc_smart_terrain_5_7_loner_mechanic_stalker_upgrade_tier_3 =complete_task_inc_goodwill(75:stalker) =reward_item_cost_mult_and_remove(esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_fetch:0.7) =inc_task_stage(esc_smart_terrain_5_7_loner_mechanic_stalker_task_3)%
+precondition = {+esc_smart_terrain_5_7_loner_mechanic_stalker_upgrade_tier_2 -esc_smart_terrain_5_7_loner_mechanic_stalker_upgrade_tier_3} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND WEAPON FOR MECHANIC TASK-
+
+[esc_smart_terrain_5_7_loner_mechanic_stalker_task_4]
+icon = ui_iconsTotal_new_weapons
+prior = 35
+storyline = false
+title = esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_name
+title_functor = general_fetch_task
+descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_text
+descr_functor = general_fetch_task
+job_descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_about
+fetch_descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_fetch_about
+task_complete_descr = esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_fetch_finish
+fetch_func = %=setup_weapon1_fetch_task(esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_fetch)%
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:stalker) =reward_stash_addons(true) =reward_weapon_cost_mult_and_remove(esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_fetch:0.9) =inc_task_stage(esc_smart_terrain_5_7_loner_mechanic_stalker_task_4)%
+precondition = {+finish_search_nabor_instrumentov} true, false
+
+;--------------------------------------------------------------------------------------------------
+; WAIT FOR SHUSTRYI ORDER TASK-
+
+[esc_2_12_nimble_items]
+icon = ui_inGame2_Osobiy_zakaz
+prior = 35
+storyline = false
+title = {-esc_2_12_order_ready_task} esc_2_12_nimble_items_wait_order_name, esc_2_12_nimble_items_get_order_name
+descr = {-esc_2_12_order_ready_task} esc_2_12_nimble_items_wait_order_text, esc_2_12_nimble_items_get_order_text
+target = {-esc_2_12_order_ready_task} nil, esc_2_12_stalker_nimble
+condlist_0 = {-esc_2_12_order_in_process -esc_2_12_order_refused} complete
+condlist_1 = {-esc_2_12_order_in_process +esc_2_12_order_refused} reversed
+
+;--------------------------------------------------------------------------------------------------
+; SEARCH INSTRUMENT BOX FOR FUGRON
+[find_instruments_for_furgon]
+icon = ui_iconsTotal_new_recover_item
+prior = 1
+storyline = false
+title = m_furgon_task_instrument_go_to_search_name
+descr = m_furgon_task_instrument_go_to_search_descr
+target = nil

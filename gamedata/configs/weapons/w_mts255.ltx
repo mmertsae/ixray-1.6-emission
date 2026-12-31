@@ -1,0 +1,251 @@
+[wpn_mts255]:weapon_probability,default_weapon_params,wpn_mts255_sounds
+$npc                                               = on
+$prefetch                                          = 8
+$spawn                                             = "weapons\mts255"
+ammo_class                                         = ammo_12x70_buck, ammo_12x76_zhekan
+ammo_current                                       = 42
+ammo_elapsed                                       = 5
+ammo_limit                                         = 48
+ammo_mag_size                                      = 5
+ammo_mag_size_ui                                   = 5
+use_31_cartridge								   = false
+animation_slot                                     = 9
+bullet_speed                                       = 354
+block_bore										   = true
+allow_firemode_on_empty							   = false
+change_misfire_mag								   = false
+cam_return              						   = 0
+cam_relax_speed         						   = 12			;скорость возврата в исходное положение
+cam_relax_speed_ai     							   = 120.75
+cam_dispersion          						   = 4.0		;увеличения угла (в градусах) с первым выстрелом
+cam_dispersion_inc      						   = 1.9	;увеличениe cam_dispersion с каждым выстрелом
+cam_dispersion_frac     						   = 1.3    ;ствол будет подыматься на cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
+cam_max_angle									   = 50.0      ;максимальный угол отдачи
+cam_max_angle_horz      						   = 50.0      ;(degree) maximum shot horizontal degree
+cam_step_angle_horz     						   = 2.6		;(degree) size of step camera moved in horizontal position while shooting	
+cform                                              = skeleton
+class                                              = WP_PM
+condition_queue_shot_dec                           = 0.001
+condition_shot_dec                                 = 0.001
+control_inertion_factor                            = 1.2f
+cost                                               = 12500
+crosshair_inertion                                 = 6.85
+description                                        = st_wpn_mts255_descr
+discovery_dependency                               = 
+ef_main_weapon_type                                = 1
+ef_weapon_type                                     = 9
+fire_dispersion_base                               = 0.33
+fire_dispersion_condition_factor                   = 2
+fire_distance                                      = 130
+fire_modes                                         = 1
+fire_point                                         = 0.0, 0.133, 0.755
+flame_particles				                       = weapons\new_effects\shtg_bm16
+grenade_launcher_status                            = 0
+GroupControlSection                                = spawn_group
+hand_dependence                                    = 1
+hit_type                                           = fire_wound
+holder_fov_modifier                                = 1.00
+holder_range_modifier                              = 1.00
+hud                                                = wpn_mts255_hud
+installed_upgrades                                 = 
+inv_grid_height                                    = 2
+inv_grid_width                                     = 6
+inv_grid_x                                         = 44
+inv_grid_y                                         = 32
+inv_name                                           = st_wpn_mts255
+inv_name_short                                     = st_wpn_mts255
+inv_weight                                         = 3.7
+kill_msg_height                                    = 27
+kill_msg_width                                     = 46
+kill_msg_x                                         = 194
+kill_msg_y                                         = 123
+light_color                                        = 0.6,0.5,0.3
+light_disabled                                     = false
+light_range                                        = 7.0
+light_time                                         = 0.07
+light_var_color                                    = 0.1
+light_var_range                                    = 0.7
+max_radius                                         = 30
+min_radius                                         = 0
+misfire_end_condition                              = 0.1
+misfire_end_prob                                   = 0.05
+misfire_probability                                = 0.005
+misfire_start_condition                            = 0.6
+misfire_start_prob                                 = 0.0037
+PDM_disp_base 									   = 1.06
+PDM_disp_vel_factor 							   = 2.0
+PDM_disp_accel_factor 							   = 2.0
+PDM_disp_crouch	 								   = 1.0
+PDM_disp_crouch_no_acc 							   = 1.0
+ph_mass                                            = 4
+position                                           = -0.024, -0.100, 0.0
+orientation                                        = 0, -4, 0
+reload_dof                                         = 0.0, 0.5, 5, 4.1
+reload_empty_dof                                   = 0.0, 0.5, 5, 7.3
+rpm                                                = 155
+rpm_empty_click                                    = 200
+scheduled                                          = off
+scope_status                                       = 0
+;scope_zoom_factor                                  = 100
+scopes 											   = none
+parent_section  								   = wpn_mts255
+shell_dir                                          = 0.0, 0.0, 0.4
+shell_particles                                    = weapons\fake_shells
+shell_point                                        = 0.0, 0.133, 0.047
+;silencer_bullet_speed                              = 285
+;silencer_fire_distance                             = 400
+silencer_light_color                               = 0.6,0.5,0.3
+silencer_light_range                               = 0.01
+silencer_light_time                                = 0.2
+silencer_light_var_color                           = 0.05
+silencer_light_var_range                           = 0.5
+silencer_name                                      = sil_45
+silencer_smoke_particles                           = weapons\generic_weapon_svu
+silencer_status                                    = 0
+silencer_x                                         = -25
+silencer_y                                         = -20
+single_handed                                      = 0
+slot                                               = 2
+smoke_particles                                    = weapons\generic_weapon_riffle
+startup_ammo                                       = 90
+strap_orientation                                  = -15,-9,110
+strap_position                                     = -0.26,-0.10,0.05
+upgr_icon_height                                   = 100
+upgr_icon_width                                    = 400
+upgr_icon_x                                        = 2550
+upgr_icon_y                                        = 0
+upgrade_scheme                                     = upgrade_scheme_wincheaster1300
+upgrades                                           = up_gr_firstab_wincheaster1300, up_gr_seconab_wincheaster1300, up_gr_thirdab_wincheaster1300, up_gr_fourtab_wincheaster1300
+use_aim_bullet                                     = false
+visual                                             = dynamics\weapons\wpn_mts255\wpn_mts255.ogf
+weapon_class                                       = shotgun
+zoom_cam_relax_speed         					   = 10	    ; scope & ironsight
+zoom_cam_relax_speed_ai      					   = 360
+zoom_cam_dispersion          					   = 3.4
+zoom_cam_dispersion_inc      					   = 1.6
+zoom_cam_dispersion_frac     					   = 1.1
+zoom_cam_max_angle           					   = 50.0
+zoom_cam_max_angle_horz      					   = 50.0
+zoom_cam_step_angle_horz     					   = 1.6
+zoom_dof                                           = -1000, 1.0, 1000
+zoom_enabled                                       = true
+zoom_rotate_time                                   = 0.153846
+
+ammochange_time		 							   = 0.1
+
+use_empty_click_anim 					   		   = true
+use_revolver_scheme					   		  	   = true
+
+use_device_anims = true
+
+ammo_params_section_0 = wpn_red_ammo_bones
+ammo_params_section_1 = wpn_blue_ammo_bones
+
+[wpn_red_ammo_bones]
+;все кости участвующие в формировании визуальных патронов
+all_bones = bullet5_red, shell5_red, bullet4_red, shell4_red, bullet3_red, shell3_red, bullet2_red, shell2_red, bullet1_red, shell1_red, bullet5_blue, shell5_blue, bullet4_blue, shell4_blue, bullet3_blue, shell3_blue, bullet2_blue, shell2_blue, bullet1_blue, shell1_blue
+
+;конфигурации для каждого из значений счетчика патронов: какие из костей, указанных в all_bones, отображать при таком значении
+configuration_0 = shell5_red, shell4_red, shell3_red, shell2_red, shell1_red
+configuration_1 = bullet5_red, shell4_red, shell3_red, shell2_red, shell1_red
+configuration_2 = bullet5_red, bullet4_red, shell3_red, shell2_red, shell1_red
+configuration_3 = bullet5_red, bullet4_red, bullet3_red, shell2_red, shell1_red
+configuration_4 = bullet5_red, bullet4_red, bullet3_red, bullet2_red, shell1_red
+configuration_5 = bullet5_red, bullet4_red, bullet3_red, bullet2_red, bullet1_red
+configuration_6 = bullet5_red, bullet4_red, bullet3_red, bullet2_red, bullet1_red
+configuration_7 = bullet5_red, bullet4_red, bullet3_red, bullet2_red, bullet1_red
+
+[wpn_blue_ammo_bones]
+;все кости участвующие в формировании визуальных патронов
+all_bones = bullet5_red, shell5_red, bullet4_red, shell4_red, bullet3_red, shell3_red, bullet2_red, shell2_red, bullet1_red, shell1_red, bullet5_blue, shell5_blue, bullet4_blue, shell4_blue, bullet3_blue, shell3_blue, bullet2_blue, shell2_blue, bullet1_blue, shell1_blue
+
+;конфигурации для каждого из значений счетчика патронов: какие из костей, указанных в all_bones, отображать при таком значении
+configuration_0 = shell5_blue, shell4_blue, shell3_blue, shell2_blue, shell1_blue
+configuration_1 = bullet5_blue, shell4_blue, shell3_blue, shell2_blue, shell1_blue
+configuration_2 = bullet5_blue, bullet4_blue, shell3_blue, shell2_blue, shell1_blue
+configuration_3 = bullet5_blue, bullet4_blue, bullet3_blue, shell2_blue, shell1_blue
+configuration_4 = bullet5_blue, bullet4_blue, bullet3_blue, bullet2_blue, shell1_blue
+configuration_5 = bullet5_blue, bullet4_blue, bullet3_blue, bullet2_blue, bullet1_blue
+configuration_6 = bullet5_blue, bullet4_blue, bullet3_blue, bullet2_blue, bullet1_blue
+configuration_7 = bullet5_blue, bullet4_blue, bullet3_blue, bullet2_blue, bullet1_blue
+
+[wpn_mts255_hud]:hud_base
+aim_hud_offset_pos_16x9				= -0.006500,0.003400,0.000000
+aim_hud_offset_rot_16x9				= 0.002000,0.000750,0.000000
+aim_hud_offset_pos				    = -0.006500,0.003400,0.000000
+aim_hud_offset_rot				    = 0.002000,0.000750,0.000000
+anm_bore                                           = mts255_idle_aim
+anm_bore_empty                                     = mts255_idle_aim
+anm_hide                                           = mts255_holster
+anm_hide_empty                                     = mts255_holster
+anm_idle                                           = mts255_idle
+anm_idle_aim                                       = mts255_idle_aim
+anm_idle_aim_empty                                 = mts255_idle_aim
+anm_idle_empty                                     = mts255_idle
+anm_idle_moving_slow                               = mts255_moving_slow
+anm_idle_moving_slow_empty                         = mts255_moving_slow
+anm_idle_moving                                    = mts255_moving
+anm_idle_moving_empty                              = mts255_moving
+anm_idle_moving_crouch                             = mts255_crouch
+anm_idle_moving_crouch_empty                       = mts255_crouch
+anm_idle_aim_moving		 						   = mts255_moving_aim
+anm_idle_aim_moving_empty						   = mts255_moving_aim
+anm_sprint_start         						   = mts255_sprint_start
+anm_sprint_idle         						   = mts255_sprint
+anm_sprint_end         						   	   = mts255_sprint_end
+anm_sprint_start_empty         					   = mts255_sprint_start
+anm_sprint_idle_empty         					   = mts255_sprint
+anm_sprint_end_empty         					   = mts255_sprint_end
+anm_reload                                         = mts255_reload_five, reload_five
+anm_reload_misfire								   = mts255_misfire, misfire
+anm_shot_l                                         = mts255_shoot, shoot
+anm_shots                                          = mts255_shoot, shoot
+anm_shots_when_aim								   = mts255_shoot_aim, shoot
+anm_shot_l_when_aim								   = mts255_shoot_aim, shoot
+anm_show                                           = mts255_draw
+anm_show_empty                                     = mts255_draw
+anm_empty_click									   = mts255_click, shoot
+
+anm_reload_4                                       = mts255_reload_one, reload_one
+anm_reload_3                                       = mts255_reload_two, reload_two
+anm_reload_2                                       = mts255_reload_three, reload_three
+anm_reload_1                                       = mts255_reload_four, reload_four
+anm_reload_0                                       = mts255_reload_five, reload_five
+
+anm_switch_device                                  = mts255_flash
+anm_gasmask                                        = mts255_clear
+
+anm_switch_device_empty                            = mts255_flash
+anm_gasmask_empty                                  = mts255_clear
+
+attach_place_idx                                   = 0
+fire_bone                                          = muzzle
+fire_point                                         = 0,0,0
+gl_hud_offset_pos                                  = 0,0,0
+gl_hud_offset_rot                                  = 0,0,0
+hands_orientation                                  = 0,0,0
+hands_orientation_16x9				   			   = 0,0,0
+hands_position					   				   = 0.066325,0.036525,-0.114674
+hands_position_16x9				   				   = 0.066325,0.036525,-0.114674
+item_orientation                                   = 0,0,0
+item_position                                      = 0,0,0
+item_visual                                        = dynamics\weapons\wpn_mts255\wpn_mts255_hud.ogf
+lean_hud_offset_pos                                = 0,0,0
+lean_hud_offset_rot                                = 0,0,0
+shell_bone                                         = wpn_body
+shell_point                                        = 0,0,0
+zoom_hide_crosshair                                = true
+
+anim_aim_start 									   = aim_start_shotgun, 1, 1, 0.14, 0.15
+anim_aim_idle  									   = aim_idle_shotgun, 1, 1, 0.2, 0.2
+anim_aim_end   									   = aim_end_shotgun, 1, 1, 0.14, 0.15
+; IX-Ray HUD aliases
+anm_idle_sprint = mts255_sprint
+anm_idle_sprint_empty = mts255_sprint
+anm_idle_sprint_end = mts255_sprint_end
+anm_idle_sprint_end_empty = mts255_sprint_end
+anm_idle_sprint_start = mts255_sprint_start
+anm_idle_sprint_start_empty = mts255_sprint_start
+anm_shot_l_aim = mts255_shoot_aim, shoot
+anm_shots_aim = mts255_shoot_aim, shoot
+

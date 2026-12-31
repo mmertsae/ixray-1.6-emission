@@ -1,0 +1,230 @@
+-- basic dynamic msg_box
+-- alundaio
+
+local ini = ini_file("sr_teleport_sections.ltx")
+
+class "msg_box_ui" (CUIScriptWnd)
+function msg_box_ui:__init(obj,disable_msg,item) super()
+	self:SetWndRect(Frect():set(0,0,1024,768))
+	self:SetAutoDelete(true)
+	
+	self.name = obj and obj:name()
+	self.disable_msg = disable_msg
+	self.item = item
+
+	if (string.find(self.name,obj:id())) then
+		local story_name = story_objects.get_story_objects_registry():get_story_id(obj:id())
+		self.name = story_name or self.name
+	end
+
+	if (not self.name or not ini:section_exist(self.name)) then
+		printf("sr_teleport_sections.ltx: section doesn't exist %s",obj and obj:name())
+		return
+	end
+	
+	if (xr_conditions.surge_started() or surge_manager.is_presurge_active()) then
+		SetHudMsg(game.translate_string("st_travel_emission"),5)
+		self:InitCallBacks()
+		self:OnMsgCancel()		
+		return
+	end	
+
+	local enable = ini:r_string_ex(self.name,"enable")
+	enable = enable and xr_logic.pick_section_from_condlist(db.actor,obj,xr_logic.parse_condlist(obj,"enable",self.name,enable))
+
+	if (enable ~= "true") then
+		local reject_on_disable = ini:r_bool_ex(self.name,"reject_on_disabled",false)
+		if (reject_on_disable) then
+			local warning = ini:r_string_ex(self.name,"warning")
+			if (warning) then
+				SetHudMsg(game.translate_string(warning),5)
+			end
+			self:InitCallBacks()
+			self:OnMsgCancel()
+		end
+		return
+	end
+	
+	self.obj = obj
+
+	self.message_box = CUIMessageBoxEx()
+	self:Register(self.message_box, "msg_box")
+
+	self:InitCallBacks()
+	self:InitControls()
+end
+
+function msg_box_ui:__finalize()
+end
+
+function msg_box_ui:InitCallBacks()
+	self:AddCallback("msg_box",     ui_events.MESSAGE_BOX_OK_CLICKED,			self.OnMsgOk,						self)
+	self:AddCallback("msg_box",     ui_events.MESSAGE_BOX_CANCEL_CLICKED,		self.OnMsgCancel,					self)
+	self:AddCallback("msg_box",     ui_events.MESSAGE_BOX_YES_CLICKED,			self.OnMsgOk,						self)
+	self:AddCallback("msg_box",     ui_events.MESSAGE_BOX_NO_CLICKED,			self.OnMsgCancel,					self)
+end
+
+-- The drop point is on this map. IX-Ray supplies the real destination
+-- packet only after the actor enters the level changer at that point.
+local pending
+local local_routes = {
+    mar_teleport_from_base_to_north=true,
+    mar_teleport_from_base_to_west=true,
+    mar_teleport_to_base=true
+}
+
+local function clear_travel()
+    pending = nil
+    RemoveTimeEvent(0, "delay_travel")
+end
+
+local function release_travel(t, reason)
+    pending = nil
+    if t.locked and db.actor and level.name() == t.origin then
+        level.enable_input()
+        if t.indicators then level.show_indicators() end
+        level.remove_pp_effector(1313)
+        local con = get_console()
+        con:execute("snd_volume_music "..tostring(t.music))
+        con:execute("snd_volume_eff "..tostring(t.effects))
+        _G.mus_vol, _G.amb_vol = 0, 0
+    end
+    if reason then printf("! [IWP] Level transfer %s stopped: %s", t.name, tostring(reason)) end
+end
+
+local function resolve_point(name, key)
+    local raw = ini:r_string_ex(name, key)
+    if raw then
+        local v = alun_utils.str_explode(raw, ",")
+        local x,y,z = tonumber(v[1]),tonumber(v[2]),tonumber(v[3])
+        if not (x and y and z) then return end
+        return vector():set(x,y,z),tonumber(v[4])
+    end
+    local path = ini:r_string_ex(name, key == "position" and "path" or "reject_path")
+    if not path or not level.patrol_path_exists(path) then return end
+    local point = patrol(path)
+    if not point or point:count() < 1 then return end
+    return vector():set(point:point(0)),nil,point
+end
+
+local function interval(name,unit,first,last)
+    local low = tonumber(ini:r_string_ex(name,unit.."_min")) or first
+    local high = tonumber(ini:r_string_ex(name,unit.."_max")) or last
+    return math.random(math.max(0,math.min(low,high)),math.max(0,low,high))
+end
+
+local function advance_time(t)
+    level.change_game_time(0, t.hours, t.minutes)
+    surge_manager.get_surge_manager().time_forwarded = true
+    psi_storm_manager.get_psi_storm_manager().time_forwarded = true
+    level_weathers.get_weather_manager():forced_weather_change()
+end
+
+local function accept_transfer(packet)
+    local t = pending
+    if not (t and t.moved and packet and packet:r_elapsed() >= 30) then return end
+    -- The actor binder restores sound on detach. Never unlock the next level here.
+    pending = nil
+    local ok, err = pcall(advance_time,t)
+    if not ok then printf("! [IWP] Travel time for %s: %s",t.name,tostring(err)) end
+end
+
+function on_game_start()
+    RegisterScriptCallback("on_before_level_changing",accept_transfer)
+    RegisterScriptCallback("actor_on_net_destroy",clear_travel)
+    RegisterScriptCallback("on_game_load",clear_travel)
+end
+
+local function move_to_changer(t)
+    local car = db.actor:get_attached_vehicle()
+    if car and ini:r_bool_ex(t.name,"allow_vehicle",true) then
+        car:force_set_position(t.pos)
+    else
+        if car then
+            local reject,_,path = resolve_point(t.name,"reject")
+            db.actor:detach_vehicle()
+            if path then
+                TeleportObject(car:id(),reject,path:level_vertex_id(0),path:game_vertex_id(0))
+            elseif reject then
+                car:force_set_position(reject)
+            end
+        end
+        db.actor:set_actor_position(t.pos)
+    end
+    if t.angle then db.actor:set_actor_direction(t.angle) end
+end
+
+local function travel_tick()
+    local t = pending
+    if not t then return true end
+    if not db.actor or level.name() ~= t.origin then pending = nil return true end
+    if not t.moved then
+        t.moved = time_global()
+        local ok, err = pcall(move_to_changer,t)
+        if ok and pending == t and local_routes[t.name] then
+            ok,err = pcall(advance_time,t)
+            release_travel(t,err)
+        elseif not ok and pending == t then
+            release_travel(t,err)
+        end
+        return pending ~= t
+    end
+    if time_global() - t.moved < 5000 then return false end
+    release_travel(t,"no level changer packet after 5 s")
+    return true
+end
+
+function msg_box_ui:OnMsgOk()
+    if pending or not db.actor then return end
+    local pos,angle = resolve_point(self.name,"position")
+    if not pos then
+        printf("! [IWP] Invalid level transfer point for %s",tostring(self.name))
+        return
+    end
+    local t = {
+        name=self.name, pos=pos, angle=angle, origin=level.name(),
+        hours=interval(self.name,"hours",1,2), minutes=interval(self.name,"minutes",1,59),
+        locked=not self.disable_msg
+    }
+    local con = get_console()
+    t.music, t.effects = con:get_float("snd_volume_music"), con:get_float("snd_volume_eff")
+    t.indicators = level.is_ui_shown()
+    -- Arm the timer before muting or locking input. Never retain the UI userdata.
+    RemoveTimeEvent(0,"delay_travel")
+    pending = t
+    CreateTimeEvent(0,"delay_travel",2,travel_tick)
+    if t.locked then
+        local ok, err = pcall(function()
+            xr_effects.disable_ui_change_level(db.actor, nil)
+            level.add_pp_effector("change_level.ppe",1313,false)
+        end)
+        if not ok then
+            RemoveTimeEvent(0,"delay_travel")
+            release_travel(t,err)
+        end
+    end
+end
+
+function msg_box_ui:OnMsgCancel()
+    if pending or not db.actor then return end
+    local pos,angle = resolve_point(self.name,"reject")
+    if not pos then return end
+    db.actor:set_actor_position(pos)
+    db.actor:set_actor_direction(angle or -device().cam_dir:getH())
+end
+
+function msg_box_ui:InitControls()
+	if (self.disable_msg) then
+		if (not self.item or db.actor:object(self.item)) then
+			self:OnMsgOk()
+		else
+			self:OnMsgCancel()
+		end
+		return
+	end
+
+	self.message_box:InitMessageBox("message_box_yes_no")
+	self.message_box:ShowDialog(true)
+	local str = game.translate_string(ini:r_string_ex(self.name,"text") or "")
+	self.message_box:SetText(str)
+end

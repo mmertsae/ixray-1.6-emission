@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+    <string id="ka_travel_dialog_ask">
+        <text>Мне нужен надёжный проводник. Это можно как-то устроить?</text>
+    </string>
+    <string id="ka_travel_dialog_response">
+        <text>Без проблем, но есть несколько условий: не враждуй с группировками в тех краях и убедись, что ты там уже бывал. Так куда надо?</text>
+    </string>
+	<string id="ka_travel_dialog_nevermind">
+		<text>Неважно. Уже никуда.</text>
+	</string>
+    <string id="ka_travel_dialog_accept">
+        <text>По рукам.</text>
+    </string>
+    <string id="ka_travel_dialog_change">
+        <text>На самом деле, мне нужно в другое место...</text>
+    </string>
+    <string id="ka_travel_dialog_deny">
+        <text>Слишком дорого.</text>
+    </string>
+	<string id="ka_travel_dialog_cost">
+		<text>Это будет стоить %c[ui_orange][%s руб]%c[default].</text>
+	</string>
+	
+    <string id="ka_travel_dialog_zaton">
+        <text>Затон. «Скадовск».</text>
+    </string>
+    <string id="ka_travel_dialog_jupiter">
+        <text>Окрестности «Юпитера». Бункер учёных.</text>
+    </string>
+    <string id="ka_travel_dialog_jupiter_2">
+        <text>Окрестности «Юпитера». Склад контейнеров.</text>
+    </string>
+    <string id="ka_travel_dialog_yantar">
+        <text>Янтарь. Лагерь учёных.</text>
+    </string>
+    <string id="ka_travel_dialog_cordon">
+        <text>Кордон. Деревня новичков.</text>
+    </string>
+    <string id="ka_travel_dialog_bar">
+        <text>Росток. Бар «100 Рентген».</text>
+    </string>
+    <string id="ka_travel_dialog_warehouses">
+        <text>Военные Склады. База «Свободы».</text>
+    </string>
+    <string id="ka_travel_dialog_city">
+        <text>Мёртвый Город. Магазин «Коопторг».</text>
+    </string>
+    <string id="ka_travel_dialog_agroprom">
+        <text>НИИ «Агропром».</text>
+    </string>
+    <string id="ka_travel_dialog_swamp">
+        <text>Болота. База «Чистого Неба».</text>
+    </string>
+    <string id="ka_travel_dialog_darkvalley">
+        <text>Тёмная Долина. База «Бандитов».</text>
+    </string>
+</string_table>

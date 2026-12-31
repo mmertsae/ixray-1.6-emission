@@ -1,0 +1,171 @@
+    <!-- 											 -->
+    <!--				 Actor 						 -->
+    <!-- 											 -->   
+    <specific_character id="actor" no_random="1">
+    <name>st_actor_generic_name</name>
+    <icon>ui_inGame2_neutral_1</icon>
+    <map_icon x="2" y="5" />
+    <team>Actor</team>
+    <!--- must remain empty for faction select feature -->    
+    <supplies />
+        <money min="0" max="0" infinitive="0" />
+        <class>actor</class>
+        <community>actor</community>
+        <rank>0</rank>
+        <reputation>0</reputation>
+        <visual>actors\stalker_neutral\stalker_neutral_1</visual>
+        <terrain_sect>stalker_terrain</terrain_sect>
+        </specific_character>
+        
+        <!--- START FACTION DIVERSITY	-->        
+        <specific_character id="actor_stalker" no_random="1">
+        <name>st_actor_generic_name</name>
+        <icon>ui_inGame2_neutral_1_gas</icon>
+        <map_icon x="2" y="5" />
+        <team>Actor</team>
+    <supplies />
+        <money min="250" max="500" infinitive="0" />
+        <class>actor</class>
+        <community>actor_stalker</community>
+        <rank>0</rank>
+        <reputation>0</reputation>
+        <visual>actors\stalker_neutral\stalker_neutral_0</visual>
+        <terrain_sect>stalker_terrain</terrain_sect>
+        </specific_character>
+        
+        <specific_character id="actor_bandit" no_random="1">
+        <name>st_actor_generic_name</name>
+        <icon>ui_inGame2_bandit_1</icon>
+        <map_icon x="2" y="5" />
+        <team>Actor</team>
+    <supplies />
+        <money min="250" max="500" infinitive="0" />
+        <class>actor</class>
+        <community>actor_bandit</community>
+        <rank>0</rank>
+        <reputation>0</reputation>
+        <visual>actors\stalker_bandit\stalker_bandit_a</visual>
+        <terrain_sect>stalker_terrain</terrain_sect>
+        </specific_character>
+        
+        <specific_character id="actor_dolg" no_random="1">
+        <name>st_actor_generic_name</name>
+        <icon>ui_inGame2_Dolg_0</icon>
+        <map_icon x="2" y="5" />
+        <team>Actor</team>
+    <supplies />
+        <money min="350" max="700" infinitive="0" />
+        <class>actor</class>
+        <community>actor_dolg</community>
+        <rank>0</rank>
+        <reputation>0</reputation>
+        <visual>actors\stalker_neutral\stalker_neutral_1</visual>
+        <terrain_sect>stalker_terrain</terrain_sect>
+        </specific_character>
+        
+        <specific_character id="actor_freedom" no_random="1">
+        <name>st_actor_generic_name</name>
+        <icon>ui_inGame2_freedom_nov</icon>
+        <map_icon x="2" y="5" />
+        <team>Actor</team>
+    <supplies />
+        <money min="350" max="700" infinitive="0" />
+        <class>actor</class>
+        <community>actor_freedom</community>
+        <rank>0</rank>
+        <reputation>0</reputation>
+        <visual>actors\stalker_neutral\stalker_neutral_1</visual>
+        <terrain_sect>stalker_terrain</terrain_sect>
+        </specific_character>
+        
+        <specific_character id="actor_army" no_random="1">
+        <name>st_actor_generic_name</name>
+        <icon>ui_inGame2_soldier_1_camo_paint</icon>
+        <map_icon x="2" y="5" />
+        <team>Actor</team>
+    <supplies />
+        <money min="300" max="600" infinitive="0" />
+        <class>actor</class>
+        <community>actor_army</community>
+        <rank>0</rank>
+        <reputation>0</reputation>
+        <visual>actors\stalker_neutral\stalker_neutral_1</visual>
+        <terrain_sect>stalker_terrain</terrain_sect>
+        </specific_character>
+        
+        <specific_character id="actor_csky" no_random="1">
+        <name>st_actor_generic_name</name>
+        <icon>ui_inGame2_csky_4</icon>
+        <map_icon x="2" y="5" />
+        <team>Actor</team>
+    <supplies />
+        <money min="350" max="700" infinitive="0" />
+        <class>actor</class>
+        <community>actor_csky</community>
+        <rank>0</rank>
+        <reputation>0</reputation>
+        <visual>actors\stalker_nebo\stalker_nebo_r2</visual>
+        <terrain_sect>stalker_terrain</terrain_sect>
+        </specific_character>
+        
+        <specific_character id="actor_ecolog" no_random="1">
+        <name>st_actor_generic_name</name>
+        <icon>ui_inGame2_ecolog_guard_blue</icon>
+        <map_icon x="2" y="5" />
+        <team>Actor</team>
+    <supplies />
+        <money min="400" max="800" infinitive="0" />
+        <class>actor</class>
+        <community>actor_ecolog</community>
+        <rank>0</rank>
+        <reputation>0</reputation>
+        <visual>actors\stalker_neutral\stalker_neutral_1</visual>
+        <terrain_sect>stalker_terrain</terrain_sect>
+        </specific_character>
+        
+        <specific_character id="actor_killer" no_random="1">
+        <name>st_actor_generic_name</name>
+        <icon>ui_inGame2_merc_2</icon>
+        <map_icon x="2" y="5" />
+        <team>Actor</team>
+    <supplies />
+        <money min="500" max="1000" infinitive="0" />
+        <class>actor</class>
+        <community>actor_killer</community>
+        <rank>0</rank>
+        <reputation>0</reputation>
+        <visual>actors\stalker_merc\stalker_mercen2a_mask</visual>
+        <terrain_sect>stalker_terrain</terrain_sect>
+        </specific_character>
+        
+        <specific_character id="actor_monolith" no_random="1">
+        <name>st_actor_generic_name</name>
+        <icon>ui_inGame2_monolit_2</icon>
+        <map_icon x="2" y="5" />
+        <team>Actor</team>
+    <supplies />
+        <money min="400" max="800" infinitive="0" />
+        <class>actor</class>
+        <community>actor_monolith</community>
+        <rank>0</rank>
+        <reputation>0</reputation>
+        <visual>actors\stalker_neutral\stalker_neutral1b</visual>
+        <terrain_sect>stalker_terrain</terrain_sect>
+        </specific_character>
+        
+        <specific_character id="actor_zombied" no_random="1">
+        <name>st_actor_generic_name</name>
+        <icon>ui_inGame2_Zombied_1</icon>
+        <map_icon x="2" y="5" />
+        <team>Actor</team>
+    <supplies />
+        <money min="250" max="500" infinitive="0" />
+        <class>actor</class>
+        <community>actor_zombied</community>
+        <rank>0</rank>
+        <reputation>0</reputation>
+        <visual>actors\stalker_zombied\stalker_zombied_1</visual>
+        <terrain_sect>stalker_terrain</terrain_sect>
+        </specific_character>
+        
+         <!--- END FACTION DIVERSITY	-->

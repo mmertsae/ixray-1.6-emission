@@ -1,0 +1,72 @@
+
+--[[
+ Скрипт проигрывания звуков предметом на террейне
+ В конфиге укажи
+ script_binding  = ffx_item_sound_binder.bind
+--]]
+
+-- двойные слеши в путях обязательны
+local sound_items_sections = {
+	["tech_rew"] = {
+		sound_path = "device\\rew_idle",
+		volume_coeff = 1.0,
+	},
+	-- ["qoest_item_Section_b"] = {
+		-- sound_path = "FFx0001\\field_generator_on",
+		-- volume_coeff = 2.0,
+	-- },
+}
+
+
+function bind(obj) 
+	obj:bind_object(SoundItem(obj))
+end
+
+class "SoundItem" (object_binder)
+function SoundItem:__init(obj) 
+	super(obj)
+	
+	self.snd = nil
+	self.snd_vol = 1.0
+	
+	if sound_items_sections[self.object:section()] ~= nil then
+		self.snd = sound_object(sound_items_sections[self.object:section()].sound_path)
+		self.snd_vol = sound_items_sections[self.object:section()].volume_coeff
+	end
+end
+
+function SoundItem:update(delta)
+	object_binder.update(self, delta)
+	
+	if db.actor and self.snd then
+		local parent = self.object:parent()
+		if not parent and not self.snd:playing() then
+			self.snd:play_at_pos(self.object, self.object:position(), 0, sound_object.s3d)
+			self.snd.volume = self.snd_vol
+		end
+		
+		if self.snd:playing() and parent then
+			self.snd:stop()
+		end
+	end
+end
+
+function SoundItem:reload(section)
+	object_binder.reload(self, section)
+end
+
+function SoundItem:net_spawn(se_abstract)
+	if object_binder.net_spawn(self, se_abstract) == false then
+		return false
+	end
+	
+	return true
+end
+
+function SoundItem:net_destroy()
+	object_binder.net_destroy(self)
+end
+
+function SoundItem:reinit()
+	object_binder.reinit(self)
+end

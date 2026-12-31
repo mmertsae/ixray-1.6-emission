@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	
+	<string id="encyclopedia_options_ui_hud">
+		<text>Options (UI/HUD)</text>
+	</string>
+	
+	<string id="encyclopedia_options_ui_hud_dynamic_news">
+		<text>Dynamic news</text>
+	</string>
+	<string id="encyclopedia_options_ui_hud_dynamic_news_text">
+		<text>
+			%c[0,153,255,255]Dynamic news%c[0,140,140,140] allows stalkers to report on their experiences in the Zone.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nStalkers will comment on events that they have seen or heard near their location, or on their current activities, using the PDA communications network.\n
+			\nThese events and activities can range from something as mundane as complaining about the price of goods sold by a trader, to requesting help from faction allies when under attack.\n
+			\nMany other features also tie into the system; stalkers may comment on suspicious activity when you are hunting a bounty, giving you an idea where your target is, or may mention if somebody has a job available.\n
+			\nThis feature can be toggled from the UI/HUD options menu and is enabled by default.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_options_ui_hud_extended_hud">
+		<text>Advanced HUD</text>
+	</string>
+	<string id="encyclopedia_options_ui_hud_extended_hud_text">
+		<text>
+			%c[0,153,255,255]Advanced HUD%c[0,140,140,140] allows the display of additional on-screen information.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nWith this feature enabled brief companion information and a miniaturized version of the artifact belt are made visible on the heads-up display.\n
+			\nThis feature can be toggled from the UI/HUD options menu and is enabled by default.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_options_ui_hud_portrait_by_outfit">
+		<text>Outfit Portrait</text>
+	</string>
+	<string id="encyclopedia_options_ui_hud_portrait_by_outfit_text">
+		<text>
+			%c[0,153,255,255]Outfit Portrait%c[0,140,140,140] changes your portrait based on your current outfit.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nWith this feature enabled, every time you equip or unequip an outfit (not including headgear) your character's portrait will be updated to reflect this, mimicking how portraits for the AI match with how they look.\n
+			\nThis feature can be toggled from the UI/HUD options menu and is enabled by default.
+		</text>
+	</string>
+	
+</string_table>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="windows-1251" ?>
 <string_table>
 	<string id="not_enough_money_actor">
-		<text>У вас не хватает денег</text>
+		<text>Недостаточно денег</text>
 	</string>
 	<string id="not_enough_money_partner">
 		<text>У персонажа не хватает денег</text>
@@ -60,8 +60,11 @@
 	<string id="st_eat">
 		<text>съесть</text>
 	</string>
+	<string id="st_donate">
+		<text>подарить</text>
+	</string>
 	<string id="st_kg">
-		<text>кг</text>
+		<text>кг.</text>
 	</string>
 	<string id="st_move_on_belt">
 		<text>повесить на пояс</text>
@@ -97,7 +100,7 @@
 		<text>разрядить</text>
 	</string>
 	<string id="st_use">
-		<text>использовать</text>
+		<text>применить</text>
 	</string>
 	<string id="st_weight">
 		<text>Вес</text>
@@ -108,6 +111,18 @@
 	<string id="ui_inv_accuracy">
 		<text>Точность</text>
 	</string>
+	<string id="ui_inv_upgrades">
+		<text>УЛУЧШЕНИЯ</text>
+	</string>
+	<string id="ui_inv_properties">
+		<text>ХАРАКТЕРИСТИКИ</text>
+	</string>
+	<string id="ui_inv_info_boost">
+		<text>ЭФФЕКТЫ</text>
+	</string>
+	<string id="ui_inv_info_art">
+		<text>СВОЙСТВА</text>
+	</string>	
 	<string id="ui_inv_ammo_pistol">
 		<text>Купить базовые патроны для пистолета (Q)</text>
 	</string>
@@ -171,6 +186,9 @@
 	<string id="ui_inv_ok">
 		<text>OK</text>
 	</string>
+	<string id="ui_inv_outfit_hit_fraction_actor">
+		<text>Защита от разрыва</text>
+	</string>
 	<string id="ui_inv_outfit_additional_weight">
 		<text>Переносимый вес</text>
 	</string>
@@ -192,8 +210,23 @@
 	<string id="ui_inv_outfit_telepatic_protection">
 		<text>Пси-защита</text>
 	</string>
-	<string id="ui_inv_outfit_wound_protection">
+	<string id="ui_inv_outfit_strike_protection">
 		<text>Гашение удара</text>
+	</string>
+	<string id="ui_inv_outfit_wound_protection">
+		<text>Разрыв</text>
+	</string>
+	<string id="ui_inv_outfit_explosion_protection">
+		<text>Взрыв</text>
+	</string>
+	<string id="ui_inv_outfit_thirst_restore">
+		<text>Насыщение</text>
+	</string>
+	<string id="ui_inv_outfit_satiety_restore">
+		<text>Сытость</text>
+	</string>
+	<string id="ui_inv_outfit_sleep_restore">
+		<text>Бодрость</text>
 	</string>
 	<string id="ui_inv_power">
 		<text>Восст. сил</text>
@@ -216,6 +249,12 @@
 	<string id="ui_inv_rate_of_fire">
 		<text>Темп огня</text>
 	</string>
+	<string id="ui_bullet_speed">
+		<text>Скорость пули</text>
+	</string>
+	<string id="st_bullet_speed">
+		<text>м/с</text>
+	</string>
 	<string id="ui_inv_reset_items(C)">
 		<text>Очистить (C)</text>
 	</string>
@@ -223,7 +262,7 @@
 		<text>Автоматы</text>
 	</string>
 	<string id="ui_inv_satiety">
-		<text>Насыщение</text>
+		<text>Сытость</text>
 	</string>
 	<string id="ui_inv_scope_rifle">
 		<text>Купить оптический прицел для винтовки (S)</text>
@@ -267,9 +306,6 @@
 	<string id="ui_total_weight">
 		<text>Общий вес:</text>
 	</string>
-	<string id="ui_total_volume">
-		<text>Объем:</text>
-	</string>
 	<string id="st_drink">
 		<text>выпить</text>
 	</string>
@@ -283,7 +319,7 @@
 		<text>Макс. вес</text>
 	</string>
 	<string id="st_ui_health_sensor">
-		<text>Состояние здоровья</text>
+		<text>Состояние здоровья:</text>
 	</string>
 	<string id="ui_ammo_types">
 		<text>Боеприпасы</text>
@@ -294,13 +330,46 @@
 	<string id="ui_inv_seconds_short">
 		<text>сек.</text>
 	</string>
+	<string id="ui_inv_units_short">
+		<text>ед.</text>
+	</string>
 	<string id="ui_inv_survive_surge">
-		<text>Позволяет пережить выброс</text>
+		<text>Позволяет пережить выброс или пси-шторм</text>
+	</string>
+	<string id="st_dress_helmet">
+		<text>надеть шлем</text>
 	</string>
 	<string id="st_undress_helmet">
 		<text>снять шлем</text>
 	</string>
-	<string id="st_dress_helmet">
-		<text>надеть шлем</text>
+	<string id="st_unequip">
+		<text>убрать в рюкзак</text>
+	</string>
+		<string id="st_open">
+		<text>открыть</text>
+	</string>
+	<string id="ui_inv_af_condition">
+		<text>Заряд</text>
+	</string>
+	<string id="ui_st_usable_parts">
+		<text>Доступны запчасти</text>
+	</string>
+	<string id="ui_st_repairable_equipment">
+		<text>Требует ремонта</text>
+	</string>
+	<string id="st_proc">
+        <text>%</text>
+    </string>
+	<string id="st_pcs">
+        <text>шт.</text>
+    </string>
+	<string id="st_undress_backpack">
+		<text>снять рюкзак</text>
+	</string>
+	<string id="st_dress_backpack">
+		<text>надеть рюкзак</text>
+	</string>
+	<string id="st_merge_stack">
+		<text>объединить</text>
 	</string>
 </string_table>

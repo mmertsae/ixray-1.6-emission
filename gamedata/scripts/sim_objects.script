@@ -1,19 +1,19 @@
 --'******************************************************
---'*	Р РµРµСЃС‚СЂ РїРµСЂСЃРѕРЅР°Р¶РµР№.
+--'*	Реестр персонажей.
 --'******************************************************
 
---' РўР°Р±Р»РёС†Р° СЃРѕРґРµСЂР¶Р°С‰Р°СЏ РѕР±СЉРµРєС‚С‹ Рё РґР°РЅРЅС‹Рµ Рѕ РЅРёС… РІ С„РѕСЂРјР°С‚Рµ:
+--' Таблица содержащая объекты и данные о них в формате:
 --' npc = { smart_id, squad_id, flags}
 local objects = {}
 
---' РўР°Р±Р»РёС†Р° СЃРѕРґРµСЂР¶Р°С‰Р°СЏ РѕР±СЉРµРєС‚С‹ СЃРіСЂСѓРїРёСЂРѕРІР°РЅРЅС‹Рµ РїРѕ squad_id:
+--' Таблица содержащая объекты сгрупированные по squad_id:
 local squad_objects = {}
 
---' Р—РЅР°С‡РµРЅРёСЏ С„Р»Р°РіРѕРІ:
---' alive - Р¶РёРІРѕР№ РїРµСЂСЃРѕРЅР°Р¶ РёР»Рё РјРµСЂС‚РІС‹Р№
---' marked - РїРѕРјРµС‡РµРЅ Р»Рё РѕРЅ РјР°РїСЃРїРѕС‚РѕРј.
+--' Значения флагов:
+--' alive - живой персонаж или мертвый
+--' marked - помечен ли он мапспотом.
 
---' Р РµРіРёСЃС‚СЂР°С†РёСЏ РЅРѕРІРѕРіРѕ РїРµСЂСЃРѕРЅР°Р¶Р°.
+--' Регистрация нового персонажа.
 function register_object(obj)
 	if objects[obj.id] ~= nil then
 		abort("Object already exist in list [%s]", obj:name())
@@ -26,22 +26,18 @@ function register_object(obj)
 
 	show_object_spot(obj)
 
-	--' Р’Р Р•РњР•РќРќРћ. Р—РґРµСЃСЊ Р±СѓРґРµРј РІС‹Р±РёСЂР°С‚СЊ СЃРјР°СЂС‚С‚РµСЂСЂРµР№РЅ.
-	local obj_ini = obj:spawn_ini()
-	local smart = utils.cfg_get_string(obj_ini, "logic", "smart_terrain", obj, false, "", "")
-	printf("SMART = %s", smart)
-	local smart_obj = sim_board.get_sim_board():get_smart_by_name(smart)
-
-	if smart_obj == nil then
-		return
+	--' ВРЕМЕННО. Здесь будем выбирать смарттеррейн.
+	local spawn_ini = self:spawn_ini()
+	local smartn = spawn_ini and spawn_ini:r_string_ex("logic","smart_terrain")
+	local smart = smartn and SIMBOARD:get_smart_by_name(smartn)
+	
+	if (smart) then 
+		smart:register_npc(self) 
 	end
-
-	printf("SMART_ID = %s ", smart_obj.id)
-	alife():object(smart_obj.id):register_npc(obj)
 	--obj.m_smart_terrain_id = tonumber(smart_id)
 end
 
---' РђРЅР РµРіРёСЃС‚СЂР°С†РёСЏ РїРµСЂСЃРѕРЅР°Р¶Р°.
+--' АнРегистрация персонажа.
 function unregister_object(obj)
 	if objects[obj.id] == nil then
 		abort("Trying to unregister nil object [%s]", obj:name())
@@ -52,13 +48,13 @@ function unregister_object(obj)
 	objects[obj.id] = nil
 end
 
---' РћС‚РјРµС‚РёС‚СЊ РѕР±СЉРµРєС‚ РєР°Рє РїРѕРјРµСЂС€РёР№.
+--' Отметить объект как померший.
 function object_die(obj)
 	objects[obj.id].flags.alive = false
 
 	hide_object_spot(obj)
 
-	--' РЈР±СЂР°С‚СЊ РѕР±СЉРµРєС‚ РёР· РѕС‚СЂСЏРґР°.
+	--' Убрать объект из отряда.
 	local squad_id = objects[obj.id].squad_id
 	squad_objects[squad_id][obj.id] = nil
 	objects[obj.id].squad_id = nil
@@ -67,9 +63,8 @@ function object_die(obj)
 	print_table(objects[obj.id])
 end
 
---' РџРѕРєР°Р·Р°С‚СЊ РѕР±СЉРµРєС‚ РЅР° РєР°СЂС‚Рµ
+--' Показать объект на карте
 function show_object_spot(obj)
-	dbg_remove_spots()
 	if objects[obj.id].flags.marked then
 		return
 	end
@@ -78,30 +73,18 @@ function show_object_spot(obj)
 	end
 
 	objects[obj.id].flags.marked = true
-
-	local community = getObjComunity(obj)
-	if(_G.dev_debug) then
-		level.map_add_object_spot(obj.id, "alife_presentation_"..community, obj:name())	
-		dbg_register_spot(obj.id, "alife_presentation_"..community)
-	end
 end
 
---' РЈР±СЂР°С‚СЊ РѕР±СЉРµРєС‚ СЃ РєР°СЂС‚С‹
+--' Убрать объект с карты
 function hide_object_spot(obj)
-	dbg_remove_spots()
 	if not objects[obj.id].flags.marked then
 		return
 	end
 
 	objects[obj.id].flags.marked = false
-
-	local community = getObjComunity(obj)
-	if(_G.dev_debug) then
-		level.map_remove_object_spot(obj.id, "alife_presentation_"..community)
-	end 
 end
 
---' РџРѕР»СѓС‡РёС‚СЊ РіСЂСѓРїРїРёСЂРѕРІРєСѓ РѕР±СЉРµРєС‚Р°
+--' Получить группировку объекта
 function getObjComunity(obj)
 	if obj:clsid() == clsid.script_stalker then
 		return obj:community()
@@ -111,7 +94,7 @@ function getObjComunity(obj)
 end
 
 
---' РћР±РЅСѓР»РµРЅРёРµ СЃРїРёСЃРєР° РЅР° СЃРѕР·РґР°РЅРёРё РёРіСЂС‹.
+--' Обнуление списка на создании игры.
 function clear()
 	objects = {}
 	squad_objects = {}
@@ -119,7 +102,7 @@ end
 
 
 
---' РўРµСЃС‚РѕРІС‹Рµ С„СѓРЅРєС†РёРё
+--' Тестовые функции
 function print()
 	printf("Object list:")
 	print_table(objects)

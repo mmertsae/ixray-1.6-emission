@@ -1,5 +1,20 @@
 ; «десь содержатс€ дескрипшены сквадов, которые потом можно создавать использу€ спец функции.
 
+;COC Jup A6
+[jup_a6_freedom_trader_ashot_squad]:online_offline_group
+faction = freedom
+npc = jup_a6_freedom_trader_ashot
+target_smart = jup_a6
+spawn_point = jup_a6_spawn_point
+story_id = jup_a6_freedom_trader_ashot_squad
+
+[jup_b19_freedom_yar_squad]:online_offline_group
+faction = freedom
+npc = jup_b19_freedom_yar                                                                                                   
+target_smart = jup_a6 
+spawn_point = jup_a6_spawn_point
+story_id = jup_b19_freedom_yar_squad
+
 ;----------------------------- B208 ----------------------------------------
 
 [jup_b208_burers_squad]:online_offline_group
@@ -27,6 +42,7 @@ spawn_point = {=actor_in_zone(jup_b212_chimera_spawn_zone)} jup_b212_chimera_spa
 
 [jup_a10_bandit_squad]:online_offline_group
 faction = bandit
+;relationship = neutral
 npc = sim_default_bandit_3, sim_default_bandit_2, sim_default_bandit_2
 story_id = jup_a10_bandit_squad
 target_smart = {+jup_a10_vano_give_task_end} nil, {+jup_a10_fals} nil, jup_a10_smart_terrain
@@ -35,6 +51,7 @@ sympathy = 0
 
 [jup_a10_bandit_squad_1]:online_offline_group
 faction = bandit
+;relationship = neutral
 npc = sim_default_bandit_3, sim_default_bandit_2, sim_default_bandit_2
 story_id = jup_a10_bandit_squad_1
 target_smart = {+jup_a10_vano_give_task_end} nil, {+jup_a10_fals} nil, jup_a10_smart_terrain
@@ -43,6 +60,7 @@ sympathy = 0
 
 [jup_a10_bandit_squad_2]:online_offline_group
 faction = bandit
+;relationship = neutral
 npc = sim_default_bandit_3, sim_default_bandit_3, sim_default_bandit_2
 story_id = jup_a10_bandit_squad_2
 target_smart = {+jup_a10_vano_give_task_end} nil, {+jup_a10_fals} nil, jup_a10_smart_terrain
@@ -51,11 +69,19 @@ sympathy = 0
 
 [jup_a10_bandit_squad_3]:online_offline_group
 faction = bandit
+;relationship = neutral
 npc = jup_a10_bandit_leader, sim_default_bandit_3, sim_default_bandit_3, sim_default_bandit_3
 story_id = jup_a10_bandit_squad_3
 target_smart = {+jup_a10_vano_give_task_end} nil, {+jup_a10_fals} nil, jup_a10_smart_terrain
 spawn_point = jup_a10_smart_terrain_walker_4_walk
 sympathy = 0
+
+[jup_a10_dolg_squad]:online_offline_group
+faction = dolg
+npc = sim_default_duty_1, sim_default_duty_2, sim_default_duty_3
+npc_in_squad = 3, 4
+target_smart = jup_a10_smart_terrain
+spawn_point = jup_a10_spawn_point
 
 ;----------------------------- B200 ----------------------------------------
 
@@ -68,13 +94,16 @@ story_id = jup_b200_tushkano_squad
 
 [jup_b25_alex_squad]:online_offline_group
 faction = stalker
-npc = jup_b217_stalker_tech, jup_a10_stalker_vano, jup_b220_trapper
+;relationship = neutral
+;npc = jup_b217_stalker_tech, jup_b220_trapper
+npc = jup_b220_trapper
 target_smart = jup_a6
 spawn_point = jup_a6_spawn_point
 story_id = jup_b25_alex_squad
 
 [jup_b200_stalker_squad]:online_offline_group
 faction = stalker
+;relationship = neutral
 npc = sim_default_stalker_2, sim_default_stalker_2, sim_default_stalker_2, sim_default_stalker_2, sim_default_stalker_2
 target_smart = {+jup_b200_tech_materials_brought_some} nil, {+jup_b200_tech_materials_brought_all} nil, jup_b200
 spawn_point = jup_b200_walker_2_walk
@@ -91,21 +120,18 @@ story_id = jup_b4_squad
 
 [jup_b4_squad_duty]:online_offline_group
 faction = dolg
+relationship = neutral
 npc =  jup_b4_monolith_squad_soldier_1_duty_skin, jup_b4_monolith_squad_soldier_2_duty_skin, jup_b4_monolith_squad_soldier_3_duty_skin,jup_b4_monolith_squad_soldier_4_duty_skin, jup_b4_monolith_squad_soldier_5_duty_skin
 ;target_smart = {+jup_b4_monolith_squad_on_base} nil , {+jup_b4_duty_go_home} jup_a6, jup_b4 
 target_smart = {+jup_b4_duty_go_home} jup_a6:nil, {+jup_b4_duty_go_home_alone} jup_a6:nil, jup_b4 
 spawn_point = jup_b4_spawn_point
 story_id = jup_b4_squad_duty
 
-[jup_b4_squad_duty_leader]:online_offline_group
-faction = dolg
-npc = jup_b4_monolith_squad_leader_duty_skin
-target_smart = {+jup_b4_duty_go_home} jup_a6, {+jup_b4_duty_go_home_alone} jup_a6, jup_b4 
-spawn_point = jup_b4_spawn_point
-story_id = jup_b4_squad_duty_leader
+
 
 [jup_b4_squad_freedom]:online_offline_group
 faction = freedom
+relationship = neutral
 npc = jup_b4_monolith_squad_soldier_1_freedom_skin, jup_b4_monolith_squad_soldier_2_freedom_skin, jup_b4_monolith_squad_soldier_3_freedom_skin,jup_b4_monolith_squad_soldier_4_freedom_skin, jup_b4_monolith_squad_soldier_5_freedom_skin
 ;target_smart = {+jup_b4_monolith_squad_on_base} nil , {+jup_b4_freedom_go_home} jup_a6, jup_b4
 target_smart = {+jup_b4_freedom_go_home} jup_a6:nil, {+jup_b4_freedom_go_home_alone} jup_a6:nil, jup_b4
@@ -114,6 +140,7 @@ story_id = jup_b4_squad_freedom
 
 [jup_b4_squad_freedom_leader]:online_offline_group
 faction = freedom
+relationship = neutral
 npc = jup_b4_monolith_squad_leader_freedom_skin
 target_smart = {+jup_b4_freedom_go_home} jup_a6, {+jup_b4_freedom_go_home_alone} jup_a6, jup_b4
 spawn_point = jup_b4_spawn_point
@@ -121,6 +148,7 @@ story_id = jup_b4_squad_freedom_leader
 
 [jup_b4_duty_squad]:online_offline_group
 faction = dolg
+relationship = neutral
 npc = jup_b4_duty_leader,jup_b4_duty_help
 ;target_smart = {+jup_b4_duty_in_b25} nil ,{+jup_b4_monolith_squad_out} jup_a6, {+jup_b4_duty_go_home} jup_a6, jup_b4
 target_smart = {+jup_b4_duty_go_home} jup_a6:nil, {+jup_b4_duty_go_home_alone} jup_a6:nil, jup_b4 
@@ -129,6 +157,7 @@ story_id = jup_b4_duty_squad
 
 [jup_b4_freedom_squad]:online_offline_group
 faction = freedom
+relationship = neutral
 npc = jup_b4_freedom_leader,jup_b4_freedom_help
 ;target_smart = {+jup_b4_freedom_in_b25} nil, {+jup_b4_monolith_squad_out}jup_a6, {+jup_b4_freedom_go_home} jup_a6, jup_b4
 target_smart = {+jup_b4_freedom_go_home} jup_a6:nil, {+jup_b4_freedom_go_home_alone} jup_a6:nil, jup_b4
@@ -169,7 +198,8 @@ story_id = jup_b209_squad_snork_2
 
 [jup_a12_bandit_chief_squad]:online_offline_group
 faction = bandit
-npc = jup_a12_bandit_chief, sim_default_bandit_1, sim_default_bandit_1
+;relationship = neutral
+npc = sim_default_bandit_1, sim_default_bandit_1
 target_smart = jup_a12
 spawn_point = jup_a12_bandit_chief_squad_spawn_point
 sympathy = 0
@@ -178,6 +208,7 @@ always_arrived = true
 
 [jup_a12_bandit_cashier_squad]:online_offline_group
 faction = bandit
+;relationship = neutral
 npc = jup_a12_bandit_cashier, sim_default_bandit_1, sim_default_bandit_1, sim_default_bandit_0
 target_smart = jup_a12
 spawn_point = jup_a12_bandit_cashier_squad_spawn_point
@@ -187,6 +218,7 @@ always_arrived = true
 
 [jup_a12_bandit_guard_squad]:online_offline_group
 faction = bandit
+;relationship = neutral
 npc = jup_a12_bandit_guard, sim_default_bandit_1, sim_default_bandit_1, sim_default_bandit_0 
 target_smart = jup_a12
 spawn_point = jup_a12_bandit_guard_squad_spawn_point
@@ -196,6 +228,7 @@ always_arrived = true
 
 [jup_a12_bandit_sim_squad]:online_offline_group
 faction = bandit
+;relationship = neutral
 npc = sim_default_bandit_0, sim_default_bandit_0, sim_default_bandit_0, sim_default_bandit_0, sim_default_bandit_0, sim_default_bandit_0
 target_smart = {-jup_a12_task_done} jup_a12, {+jup_a12_task_done} nil
 spawn_point = jup_a12_bandit_cashier_squad_spawn_point
@@ -203,24 +236,9 @@ sympathy = 0
 story_id = jup_a12_bandit_sim_squad
 always_arrived = true
 
-[jup_a12_prisoner]:online_offline_group
-faction = stalker
-npc = jup_a12_stalker_prisoner
-target_smart = {+jup_a12_stalkers_on_base} jup_a6, {+jup_a12_stalker_prisoner_cheats_to_base} jup_a6, {+jup_a12_stalker_prisoner_free_dialog_done} jup_a12_merc, {+jup_a12_stalker_prisoner_out_of_containers} jup_a12_merc, jup_a12 
-spawn_point = jup_a12_prisoner_spawn_point
-story_id = jup_a12_prisoner
-always_arrived = true
-
-[jup_a12_stalker_squad]:online_offline_group
-faction = stalker
-npc = jup_a12_stalker_assaulter, jup_a12_stalker_diplomat
-target_smart = jup_a6
-spawn_point = jup_a6_spawn_point
-story_id = jup_a12_stalker_squad
-always_arrived = true
-
 [jup_a12_merc_stalker_squad]:online_offline_group
 faction = stalker
+;relationship = neutral
 npc = jup_a12_merc_cover, sim_default_stalker_3, sim_default_stalker_3
 target_smart = {+jup_a12_task_done} nil, {-jup_a12_merc_attack_started} jup_a12_merc, {+jup_a12_merc_attack_started} jup_a12
 spawn_point = {-jup_a12_spawn_merc_squad} jup_a12_merc_stalker_squad_spawn_point_2, {+jup_a12_spawn_merc_squad} jup_a12_merc_stalker_squad_spawn_point
@@ -231,6 +249,7 @@ always_arrived = true
 
 [jup_b25_freedom_flint_squad]:online_offline_group
 faction = freedom
+relationship = neutral
 npc = jup_b25_freedom_flint;, sim_default_freedom_2, sim_default_freedom_2
 target_smart = jup_a6
 spawn_point = jup_a6_spawn_point
@@ -238,6 +257,7 @@ story_id = jup_b25_freedom_flint_squad
 
 [jup_b25_stalker_senya_squad]:online_offline_group
 faction = stalker
+relationship = neutral
 npc = jup_b25_stalker_senya
 target_smart = jup_b25
 spawn_point = jup_b25_way
@@ -247,6 +267,7 @@ story_id = jup_b25_stalker_senya_squad
 
 [jup_b1_stalker_squad]:online_offline_group
 faction = stalker
+relationship = neutral
 npc = jup_b1_stalker_1, jup_b1_stalker_2, jup_b1_stalker_3, jup_b1_stalker_4
 target_smart = {+jup_b6_anom_2} jup_b6_anom_2, {+jup_b6_anom_1} jup_b211, {+jup_b1_st_mission} jup_b1, jup_b41
 spawn_point = jup_b41_stalker_spawn
@@ -282,10 +303,12 @@ target_smart = jup_b1
 [jup_b1_stalker_pro_squad]:jup_b1_stalker_squad
 npc = jup_b1_pro_stalker_1, jup_b1_pro_stalker_2, jup_b1_pro_stalker_3, jup_b1_pro_stalker_4
 faction = ecolog
+relationship = neutral
 target_smart = jup_b41
 
 [jup_b6_scientist_group]:online_offline_group
 faction = ecolog
+relationship = neutral
 npc = jup_b6_scientist_tech, jup_b6_scientist_nuclear_physicist, jup_b6_scientist_biochemist
 target_smart = jup_b41
 spawn_point = jup_b41_sci_spawn
@@ -295,6 +318,7 @@ story_id = jup_b6_scientist_group
 
 [jup_b6_stalker_freedom_squad]:online_offline_group
 faction = freedom
+relationship = neutral
 npc = jup_b6_freedom_stalker_1, jup_b6_freedom_stalker_2, jup_b6_freedom_stalker_3, jup_b6_freedom_stalker_4
 target_smart = {+jup_b6_anom_2} jup_b6_anom_2, {+jup_b6_anom_1} jup_b211, jup_b41
 spawn_point = jup_b41_stalker_spawn
@@ -302,6 +326,7 @@ story_id = jup_b6_stalker_freedom_squad
 
 [jup_b6_stalker_duty_squad]:online_offline_group
 faction = dolg
+relationship = neutral
 npc = jup_b6_duty_stalker_1, jup_b6_duty_stalker_2, jup_b6_duty_stalker_3, jup_b6_duty_stalker_4
 target_smart = {+jup_b6_anom_2} jup_b6_anom_2, {+jup_b6_anom_1} jup_b211, jup_b41
 spawn_point = jup_b41_stalker_spawn
@@ -309,6 +334,7 @@ story_id = jup_b6_stalker_duty_squad
 
 [jup_b6_stalker_gonta_squad]:online_offline_group
 faction = stalker
+relationship = neutral
 npc = jup_b6_stalker_gonta, jup_b6_stalker_garmata, jup_b6_stalker_crab
 target_smart = {+jup_b6_anom_2} jup_b6_anom_2, {+jup_b6_anom_1} jup_b211, jup_b41
 spawn_point = jup_b41_stalker_spawn
@@ -316,6 +342,7 @@ story_id = jup_b6_stalker_gonta_squad
 
 [jup_b6_stalker_exprisoner_squad]:online_offline_group
 faction = stalker
+relationship = neutral
 npc = jup_b6_stalker_prisoner, jup_b6_stalker_assaulter, jup_b6_stalker_diplomat
 target_smart = {+jup_b6_anom_2} jup_b6_anom_2, {+jup_b6_anom_1} jup_b211, jup_b41
 spawn_point = jup_b41_stalker_spawn
@@ -354,7 +381,7 @@ story_id = jup_b6_boar_horde_2
 [jup_b6_swamp_hunters]:online_offline_group
 faction = monster_predatory_night
 npc = jup_b6_bloodsucker_1, jup_b6_bloodsucker_2, jup_b6_bloodsucker_3
-target_smart = jup_b211
+target_smart = {+jup_b6_complete_end} nil, jup_b211
 spawn_point = jup_b211_mob_home_hunter_prime
 story_id = jup_b6_swamp_hunters
 
@@ -398,6 +425,7 @@ story_id = jup_b6_zombie_squad_5
 ;------------------- jup_b43 ------------------ 
 [jup_b43_stalker_assistant_squad_sq]:online_offline_group
 faction = stalker
+relationship = neutral
 npc = jup_b43_stalker_assistant
 target_smart = {+pri_a17_give_task_get_gauss_rifle} jup_a6, jup_b41
 spawn_point = {+pri_a17_give_task_get_gauss_rifle} jup_a6_actor_look, jup_b41_jup_b43_stalker_assistant_walk
@@ -406,6 +434,7 @@ story_id = jup_b43_stalker_assistant_squad_sq
 
 [jup_b202_stalker_snag_squad]:online_offline_group
 faction = stalker
+relationship = neutral
 sympathy = 0
 npc = jup_b202_stalker_snag
 target_smart = {+jup_b202_snag_teleported -jup_b202_stalker_snag_go_base} jup_b202, jup_a6
@@ -414,6 +443,7 @@ story_id = jup_b202_stalker_snag_squad
 
 [jup_a6_stalker_medik_squad]:online_offline_group
 faction = stalker
+relationship = neutral
 npc = jup_a6_stalker_medik
 target_smart = jup_a6
 spawn_point = jup_a6_spawn_point
@@ -421,15 +451,16 @@ story_id = jup_a6_stalker_medik_squad
 
 [jup_b15_zulus_squad]:online_offline_group
 faction = stalker
+relationship = neutral
 npc = jup_b15_zulus
 target_smart = jup_a6
-;relation = neutral
 story_id = jup_b15_zulus_squad
 spawn_point = jup_a6_jup_b218_squad_member_arrive_walk
 always_arrived = true
 
 [jup_a6_stalker_barmen_squad]:online_offline_group
 faction = stalker
+relationship = neutral
 npc = jup_a6_stalker_barmen
 target_smart = jup_a6
 spawn_point = jup_a6_barmen_spawn
@@ -445,6 +476,7 @@ story_id = jup_a6_stalker_barmen_squad
 
 [jup_b202_bandit_squad]:online_offline_group
 faction = bandit
+relationship = neutral
 sympathy = 0
 npc = jup_b202_bandit
 target_smart = {-jup_b202_bandit_go_away} jup_b202, jup_b204
@@ -452,15 +484,6 @@ spawn_point = jup_b202_snag_wounded_look
 story_id = jup_b202_bandit_squad
 
 ;----------------------- B19----------------------------------------
-
-[jup_b19_freedom_yar_squad]:online_offline_group
-faction = freedom
-npc = jup_b19_freedom_yar                                                                                                   
-target_smart = {+jup_b19_destroy_yar -jup_b19_yar_switch_smart_terrain} jup_b19, jup_a6 
-spawn_point = {+jup_b19_destroy_yar -jup_b19_yar_switch_smart_terrain} jup_b19_freedom_yar_spawn_point_kopachy, jup_a6_spawn_point
-story_id = jup_b19_freedom_yar_squad
-always_arrived = true
-
 
 [jup_b19_kopatci_zombied_squad]:online_offline_group
 faction = zombied
@@ -472,6 +495,7 @@ always_arrived = true
 
 [jup_b19_merc_squad]:online_offline_group
 faction = killer
+relationship = neutral
 npc = jup_b19_merc_1 , jup_b19_merc_2, jup_b19_merc_3, jup_b19_merc_4, jup_b19_merc_5
 target_smart =  {+jup_b19_mercs_free} nil, jup_b19  
 spawn_point = jup_b19_merc_spawn_point
@@ -481,6 +505,7 @@ always_arrived = true
 ;-------------------Zaton B215 on Jupiter-------------------------
 [zat_b215_stalker_guide_jupiter_squad]:online_offline_group
 faction = stalker
+relationship = neutral
 sympathy = 1
 npc = zat_b215_stalker_guide_jupiter
 target_smart = jup_a6
@@ -490,6 +515,7 @@ story_id = zat_b215_stalker_guide_jupiter_squad
 ;-------------------Freedom Leader -------------------------------
 [jup_a6_freedom_leader_squad]:online_offline_group
 faction = freedom
+relationship = neutral
 sympathy = 1
 npc = jup_a6_freedom_leader
 target_smart = jup_a6
@@ -499,6 +525,7 @@ story_id = jup_a6_freedom_leader_squad
 ;------------------Duty Leader -----------------------------------
 [jup_a6_duty_leader_squad]:online_offline_group
 faction = dolg
+relationship = neutral
 sympathy = 1
 npc = jup_a6_duty_leader
 target_smart = jup_a6
@@ -508,6 +535,7 @@ story_id = jup_a6_duty_leader_squad
 ;------ Jupiter B207 ------------------------------------------
 [jup_b207_zat_b7_duty_illicit_dealer]:online_offline_group
 faction = dolg
+relationship = neutral
 npc = zat_b7_duty_illicit_dealer
 target_smart = jup_a6
 spawn_point = jup_a6_spawn_point
@@ -546,6 +574,7 @@ story_id = jup_b207_merc_2
 
 [jup_b207_duty_base]:online_offline_group
 faction = dolg
+relationship = neutral
 npc = jup_b207_duty_security_squad_leader, sim_default_duty_1, sim_default_duty_2, sim_default_duty_2
 target_smart = {+jup_b207_attack_started} jup_b207, {+jup_b207_freedom_in_depot} jup_b207_depot_attack, {+jup_b207_duty_knows_about_depot +jup_b207_ui} jup_b207_depot_attack, jup_a6
 spawn_point = jup_a6_spawn_point
@@ -554,6 +583,7 @@ always_arrived = true
 
 [jup_b207_freedom_base]:online_offline_group
 faction = freedom
+relationship = neutral
 npc = jup_b207_freedom_assault_squad_leader, sim_default_freedom_1
 target_smart = {+jup_b207_freedom_knows_about_depot} jup_b207, {+jup_b207_attack_started} nil, jup_a6
 spawn_point = jup_a6_spawn_point
@@ -562,30 +592,12 @@ always_arrived = true
 
 [jup_b207_freedom_depot]:online_offline_group
 faction = freedom
+relationship = neutral
 npc = jup_b207_freedom_recon_squad_leader, sim_default_freedom_2, sim_default_freedom_1, sim_default_freedom_1
 target_smart = jup_b207
 spawn_point = jup_b207_depot_spawn
 story_id = jup_b207_freedom_depot
 always_arrived = true
-
-;------------------Sokolov B218----------------------------
-[jup_b218_sokolov]:online_offline_group
-faction = army
-sympathy = 1
-npc = pri_a15_sokolov
-target_smart = jup_b41
-spawn_point = jup_b41_pri_a15_sokolov_look
-story_id = jup_b218_sokolov
-
-;------------------Sokolov in Suit B218----------------------------
-
-[jup_b218_sokolov_sci]:online_offline_group
-faction = army
-sympathy = 1
-npc = pri_a15_sokolov_sci
-target_smart = jup_a6
-spawn_point = jup_a6_jup_b218_gather_squad_sokolov_look
-story_id = jup_b218_sokolov_sci
 
 ;--------------------- b203------------------------
 [jup_b203_zombied_squad]:online_offline_group
@@ -616,8 +628,10 @@ story_id = jup_b204_squad
 
 [jup_b10_stalker_drunk_squad]:online_offline_group
 faction = stalker
+relationship = neutral
 sympathy = 0
-npc = jup_b10_stalker_drunk
+;npc = jup_b10_stalker_drunk
+npc = jup_b217_stalker_tech, jup_b10_stalker_drunk
 target_smart = jup_a6
 spawn_point = jup_a6_spawn_point
 story_id = jup_b10_stalker_drunk_squad
@@ -666,17 +680,16 @@ story_id = jup_b205_monster_04_squad
 ;------------------------- b47 ----------------------
 
 [jup_b47_merc_guard_squad]:online_offline_group
-sympathy = 0
-relationship = neutral;friend
-faction = killer
-npc = jup_b47_merc_01, jup_b47_merc_02, jup_b47_merc_03, jup_b47_merc_04, jup_b47_merc_05
-;, jup_b47_merc_06, jup_b47_merc_07
-target_smart = {-jup_b47_actor_pick_docs} jup_b41, jup_b47
-spawn_point = {-jup_b47_actor_pick_docs} jup_b41_merc_guard_spown, jup_b47_merc_guard_attak_spown
+relationship = neutral
+faction = stalker
+npc = sim_default_stalker_3, sim_default_stalker_3, sim_default_stalker_4, sim_default_stalker_3
+target_smart = jup_b41
+spawn_point =  jup_b41_merc_guard_spown
 story_id = jup_b47_merc_guard_squad
 
 [jup_b47_bunker_guard_freedom]:online_offline_group
 faction = freedom
+relationship = neutral
 npc = sim_default_freedom_3, sim_default_freedom_2, sim_default_freedom_1, sim_default_freedom_1, sim_default_freedom_1
 target_smart = jup_b41
 spawn_point = jup_b41_merc_guard_spown
@@ -684,13 +697,14 @@ story_id = jup_b47_bunker_guard_freedom
 
 [jup_b47_bunker_guard_duty]:online_offline_group
 faction = dolg
+relationship = neutral
 npc = sim_default_duty_3, sim_default_duty_2, sim_default_duty_1, sim_default_duty_1, sim_default_duty_1
 target_smart = jup_b41
 spawn_point = jup_b41_merc_guard_spown
 story_id = jup_b47_bunker_guard_duty
 
 [jup_b47_bunker_guard_lost_merc]:online_offline_group
-relationship = friend;neutral
+relationship = friend
 faction = killer
 npc = zat_b103_lost_merc_leader, zat_b103_lost_merc_1, zat_b103_lost_merc_2, zat_b103_lost_merc_3, zat_b103_lost_merc_4
 ;, zat_b103_lost_merc_5, zat_b103_lost_merc_6
@@ -700,6 +714,7 @@ story_id = jup_b47_bunker_guard_lost_merc
 
 [jup_b47_bunker_guard_stalker_leader]:online_offline_group
 faction = stalker
+relationship = neutral
 npc = zat_b7_stalker_victim_1, sim_default_stalker_2, sim_default_stalker_2, sim_default_stalker_2, sim_default_stalker_2
 target_smart = jup_b41
 spawn_point = jup_b41_merc_guard_spown
@@ -709,6 +724,7 @@ story_id = jup_b47_bunker_guard_stalker_leader
 [jup_b219_squad]:online_offline_group
 sympathy = 0
 faction = stalker
+relationship = neutral
 npc = jup_b219_zulus
 target_smart = jup_b219
 spawn_point = jup_b219_spawn_spown
@@ -717,6 +733,7 @@ story_id = jup_b219_squad
 [jup_b219_stalker_tech_squad]:online_offline_group
 sympathy = 0
 faction = stalker
+relationship = neutral
 npc = jup_b219_stalker_tech
 target_smart = jup_b219
 spawn_point = jup_b219_tech_spawn_spown
@@ -727,6 +744,7 @@ story_id = jup_b219_stalker_tech_squad
 [jup_b221_duty_squad]:online_offline_group
 sympathy = 0
 faction = dolg
+relationship = neutral
 npc = sim_default_duty_0;, sim_default_duty_0, sim_default_duty_0, sim_default_duty_0
 target_smart = jup_a6
 spawn_point = jup_a6_spawn_point 
@@ -735,6 +753,7 @@ story_id = jup_b221_duty_squad
 [jup_b221_freedom_squad]:online_offline_group
 sympathy = 0
 faction = freedom
+relationship = neutral
 npc = sim_default_freedom_0;, sim_default_freedom_0, sim_default_freedom_0, sim_default_freedom_0
 target_smart = jup_a6
 spawn_point = jup_a6_spawn_point 
@@ -746,7 +765,7 @@ faction = monster_predatory_day
 npc = dog_weak, dog_strong, dog_normal, dog_normal, dog_normal 
 target_smart = jup_b47;jup_a9:jup_sim_19:loop;:jup_b47
 spawn_point = jup_b47_dogs_spawn
-story_id = jup_a9_dogs_normal
+;story_id = jup_a9_dogs_normal
 on_death = %+jup_a9_dogs_normal_dead%
 
 
@@ -757,3 +776,28 @@ npc = tushkano_normal
 target_smart = bes_test
 spawn_point = jup_b203_tushkano_spawn_point
 story_id = jup_b203_tushkano
+
+
+
+
+;-------------------------NEW-----------------------------
+[jup_a6_kardan_squad]:online_offline_group
+faction = stalker
+npc = zat_a2_stalker_mechanic
+target_smart = jup_a6
+spawn_point = jup_a6_spawn_point
+story_id = jup_a6_kardan_squad
+
+[jup_a6_kolhoznik_squad]:online_offline_group
+faction = freedom
+npc_random = sim_default_freedom_0, sim_default_freedom_1, sim_default_freedom_2
+npc_in_squad = 5, 6
+target_smart = jup_a6
+spawn_point = jup_a6_spawn_point
+
+[jup_b41_kolhoznik_squad]:online_offline_group
+faction = ecolog
+npc_random = sim_default_ecolog_2, sim_default_ecolog_3
+npc_in_squad = 5, 6
+target_smart = jup_b41
+spawn_point = jup_b41_merc_guard_spown

@@ -2,7 +2,7 @@
 -- Code Pad
 ----------------------------------------------------------------------------------------------------
 -- Author: Jim
--- Р”РѕСЂР°Р±РѕС‚РєР°: 2006 @ Oleg Kreptul (Haron) okreptul@yahoo.com
+-- Доработка: 2006 @ Oleg Kreptul (Haron) okreptul@yahoo.com
 ----------------------------------------------------------------------------------------------------
 function printf() end
 
@@ -20,7 +20,6 @@ function codepad:reset_scheme()
 end
 
 function codepad:update(delta)
-    xr_logic.try_switch_to_another_section(self.object, self.st, db.actor)
 end
 
 function codepad:use_callback(obj, who)
@@ -29,23 +28,18 @@ function codepad:use_callback(obj, who)
 end
 
 function codepad:OnNumberReceive(text)
-    if not text or text == "" then
-        return
-    end
     if self.st.code then
         if tonumber(text) == self.st.code then
             if self.st.on_code then
                 printf("ph_code <OnNumberReceive>: on_code [%s]", text)
-                local section = xr_logic.pick_section_from_condlist(db.actor, self.object, self.st.on_code.condlist)
-                xr_logic.switch_to_section( self.object, self.st.ini, section )
+                xr_logic.pick_section_from_condlist(db.actor, self.object, self.st.on_code.condlist)
             end
         end
     else
         local condlist = self.st.on_check_code[text]
         if condlist then
             printf("ph_code <OnNumberReceive>: on_check_code [%s]", text)
-            local section = xr_logic.pick_section_from_condlist(db.actor, self.object, condlist)
-            xr_logic.switch_to_section( self.object, self.st.ini, section )
+            xr_logic.pick_section_from_condlist(db.actor, self.object, condlist)
         end
     end
 end
@@ -57,23 +51,23 @@ end
 function add_to_binder(npc, ini, scheme, section, storage)
     local new_action = codepad(npc, storage)
 
-    -- Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ РІСЃРµ actions, РІ РєРѕС‚РѕСЂС‹С… РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РІС‹Р·РІР°РЅ РјРµС‚РѕРґ reset_scheme РїСЂРё РёР·РјРµРЅРµРЅРёРё РЅР°СЃС‚СЂРѕРµРє СЃС…РµРјС‹:
+    -- Зарегистрировать все actions, в которых должен быть вызван метод reset_scheme при изменении настроек схемы:
     xr_logic.subscribe_action_for_events(npc, storage, new_action)
 end
 
 function set_scheme(npc, ini, scheme, section, gulag_name)
-    printf("ph_code <set_scheme>: START [%s]", npc:name())
+    --printf("ph_code <set_scheme>: START [%s]", npc:name())
 
     local st = xr_logic.assign_storage_and_bind(npc, ini, scheme, section)
     st.logic = xr_logic.cfg_get_switch_conditions(ini, section, npc)
 
-	st.tips  = utils.cfg_get_string(ini, section, "tips", npc, false, "", "st_codelock")
+	st.tips  = ini:r_string_ex(section,"tips") or "st_codelock"
     npc:set_tip_text(st.tips)
     
-    st.code = utils.cfg_get_number(ini, section, "code", npc, false)    
+    st.code = ini:r_float_ex(section,"code")   
     if st.code then
         st.on_code = xr_logic.cfg_get_condlist(ini, section, "on_code", npc)
-        printf("ph_code <set_scheme>: on_code [%d]", st.code)
+        --printf("ph_code <set_scheme>: on_code [%d]", st.code)
     else
         st.on_check_code = {}
 
@@ -82,11 +76,11 @@ function set_scheme(npc, ini, scheme, section, gulag_name)
 
         while cc do
             st.on_check_code[cc.v1] = cc.condlist
-            printf("ph_code <set_scheme>: on_check_code [%s]", cc.v1)
+            --printf("ph_code <set_scheme>: on_check_code [%s]", cc.v1)
             i = i + 1
             cc = xr_logic.cfg_get_string_and_condlist(ini, section, "on_check_code" .. i, npc)
         end
     end
 
-    printf("ph_code <set_scheme>: END [%s]", npc:name())
+    --printf("ph_code <set_scheme>: END [%s]", npc:name())
 end

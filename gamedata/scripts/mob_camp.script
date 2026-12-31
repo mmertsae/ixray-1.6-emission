@@ -1,7 +1,7 @@
 ----------------------------------------------------------------------------------------------------
 -- Mob Camp
 ----------------------------------------------------------------------------------------------------
--- Р Р°Р·СЂР°Р±РѕС‚С‡РёРє: Jim
+-- Разработчик: Jim
 ----------------------------------------------------------------------------------------------------
 
 local STATE_CAMP					= 1
@@ -199,7 +199,7 @@ function mob_camp:select_state()
 		end
 	end
 	
-	-- РћС‚РїСѓСЃРєР°С‚СЊ РІ alife РјРѕРЅСЃС‚СЂРѕРІ, РєРѕС‚РѕСЂС‹С… РѕР±СЃС‚СЂРµР»СЏР»Рё
+	-- Отпускать в alife монстров, которых обстреляли
 	local h = self.object:get_monster_hit_info()
 	if (enemy == nil) and (h.who) and (h.time ~= 0) and (IsMonster(h.who) or IsStalker(h.who))then
 		local dist = self.object:position():distance_to(home_position)
@@ -302,16 +302,16 @@ end
 -- ADD_TO_BINDER
 ----------------------------------------------------------------------------------------------------
 function add_to_binder(npc, ini, scheme, section, storage)
-	printf("DEBUG: add_to_binder: npc:name()='%s', scheme='%s', section='%s'", npc:name(), scheme, section)
+	--printf("DEBUG: add_to_binder: npc:name()='%s', scheme='%s', section='%s'", npc:name(), scheme, section)
 
 	local new_action = mob_camp(npc, storage)
 
-	-- Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ РІСЃРµ actions, РІ РєРѕС‚РѕСЂС‹С… РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РІС‹Р·РІР°РЅ РјРµС‚РѕРґ reset_scheme РїСЂРё РёР·РјРµРЅРµРЅРёРё РЅР°СЃС‚СЂРѕРµРє СЃС…РµРјС‹:
+	-- Зарегистрировать все actions, в которых должен быть вызван метод reset_scheme при изменении настроек схемы:
 	xr_logic.subscribe_action_for_events(npc, storage, new_action)
 end
 
 ----------------------------------------------------------------------------------------------------
--- SET_SCHEME
+-- set_scheme
 ----------------------------------------------------------------------------------------------------
 function set_scheme(npc, ini, scheme, section, gulag_name)
 	local storage				= xr_logic.assign_storage_and_bind(npc, ini, scheme, section)
@@ -320,11 +320,11 @@ function set_scheme(npc, ini, scheme, section, gulag_name)
 	
 	storage.state				= mob_state_mgr.get_state(ini, section, npc)
 	
-	storage.look_point			= utils.cfg_get_string(ini, section, "path_look",			npc, false, gulag_name)
-	storage.home_point			= utils.cfg_get_string(ini, section, "path_home",			npc, false, gulag_name)
-	storage.time_change_point	= utils.cfg_get_number(ini, section, "time_change_point",	npc, false, 10000)
-	storage.home_min_radius		= utils.cfg_get_number(ini, section, "home_min_radius",		npc, false, 30)
-	storage.home_max_radius		= utils.cfg_get_number(ini, section, "home_max_radius",		npc, false, 40)
+	storage.look_point			= utils.prefix_r_string(ini,section,"path_look",gulag_name)
+	storage.home_point			= utils.prefix_r_string(ini,section,"path_home",gulag_name)
+	storage.time_change_point	= ini:r_float_ex(section,"time_change_point") or 10000
+	storage.home_min_radius		= ini:r_float_ex(section,"home_min_radius") or 20
+	storage.home_max_radius		= ini:r_float_ex(section,"home_max_radius") or 35
 	 
 	
 	-- check min and max radius

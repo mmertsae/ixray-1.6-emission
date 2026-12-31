@@ -1,221 +1,289 @@
-local trade_manager = {}
-local conditions = setmetatable({}, { __mode = "v" })
-
-local function log_slow_trade(stage, cfg, started, ini_ms)
-	local elapsed = time_global_async() - started
-	if elapsed >= 10 then
-		printf("[trade] %s %s: total=%d ms, ini=%d ms, processing=%d ms", stage, cfg, elapsed, ini_ms, elapsed - ini_ms)
-	end
-end
-
-local function read_conditions(config, npc, field, mandatory, default)
-	local source = utils.cfg_get_string(config, "trader", field, npc, mandatory, "", default)
-	if source == nil then
-		return nil
-	end
-
-	-- Share parsed rules only. Evaluate them against live NPC and actor state.
-	local parsed = conditions[source]
-	if not parsed then
-		parsed = xr_logic.parse_condlist(npc, "trade_manager", field, source)
-		conditions[source] = parsed
-	end
-	return parsed
-end
-
+local tm = {}
 function trade_init(npc, cfg)
-	local started = time_global_async()
-	local config = get_cached_ini(cfg)
-	local ini_ms = time_global_async() - started
-	local tt = { cfg_ltx = cfg, config = config }
-	trade_manager[npc:id()] = tt
-	tt.buy_condition = read_conditions(config, npc, "buy_condition", true)
-	tt.sell_condition = read_conditions(config, npc, "sell_condition", true)
-	tt.buy_supplies = read_conditions(config, npc, "buy_supplies", false)
-	tt.buy_item_condition_factor = read_conditions(config, npc, "buy_item_condition_factor", false, "0.7")
-	log_slow_trade("init", cfg, started, ini_ms)
+	if not (db.actor) then 
+		return 
+	end 
+	
+	-- no use having trade for enemies or zombied (no dialogs)
+	if (npc:relation(db.actor) == game_object.enemy or npc:character_community() == "zombied") then 
+		return 
+	end
+	
+	local id = npc:id()
+	if (tm[id] and tm[id].cfg_ltx == cfg) then
+		tm[id].config = get_cached_ini(cfg)
+		return 
+	end
+	
+	tm[id] = empty_table(tm[id])
+	tm[id].cfg_ltx = cfg
+	tm[id].config = get_cached_ini(cfg)
+	if not (tm[id].config) then
+		tm[id] = nil
+	end
 end
+
+function setup_buy_sell_conditions(npc,id)
+	
+	local condlist = xr_logic.parse_condlist(npc, "trader", "buy_condition", tm[id].config:r_string_ex("trader", "buy_condition") or "")
+	local str = condlist and xr_logic.pick_section_from_condlist(db.actor, npc, condlist)
+	if (str == nil or str == "") then
+		printf("Wrong section in buy_condition condlist for npc [%s]!", npc:name())
+		return
+	end
+	
+	npc:buy_condition(tm[id].config, str)
+	tm[id].current_buy_condition = str
+
+	condlist = xr_logic.parse_condlist(npc, "trader", "sell_condition", tm[id].config:r_string_ex("trader", "sell_condition") or "")
+	str = condlist and xr_logic.pick_section_from_condlist(db.actor, npc, condlist)
+	if(str == nil or str == "") then
+		printf("Wrong section in sell_condition condlist for npc [%s]!", npc:name())
+		return
+	end
+
+	npc:sell_condition(tm[id].config, str)
+	tm[id].current_sell_condition = str
+
+	condlist = xr_logic.parse_condlist(npc, "trader", "buy_item_condition_factor", tm[id].config:r_string_ex("trader", "buy_item_condition_factor") or "0.7")
+	str = condlist and xr_logic.pick_section_from_condlist(db.actor, npc, condlist)
+	if (str == nil or str == "") then
+		printf("Wrong section in buy_item_condition_factor condlist for npc [%s]!", npc:name())
+		return 
+	end
+	
+	str = tonumber(str) or 0.7
+	npc:buy_item_condition_factor(str)
+	tm[id].current_buy_item_condition_factor = str
+end 
 
 function update(npc)
-	local tt = trade_manager[npc:id()]
-
-	if tt == nil then
-		printf("TRADE [%s]:  tt is nil", npc:name())
+	local id = npc and npc:id()
+	if not (id) then 
+		return 
+	end
+	
+	if (tm[id] == nil or tm[id].config == nil) then
+		--printf("TRADE [%s]:  trade_manager is nil", npc:name())
 		return
 	end
-
-	if tt.update_time ~= nil and tt.update_time < time_global() then
+	
+	setup_buy_sell_conditions(npc,id)
+	
+	local tg = time_global()
+	if (tm[id].resupply_time and game.get_game_time():diffSec(tm[id].resupply_time) < 86400)  then
 		return
 	end
-	tt.update_time = time_global() + 3600000
+	tm[id].resupply_time = game.get_game_time()
+	
+	local str = tm[id].config:r_string_ex("trader", "buy_supplies")
+	if not (str) then 
+		return -- no buy_supplies this is normal
+	end
 
-	local str = xr_logic.pick_section_from_condlist(db.actor, npc, tt.buy_condition)
+	local condlist = xr_logic.parse_condlist(npc, "trader", "buy_supplies", str)
+	str = condlist and xr_logic.pick_section_from_condlist(db.actor, npc, condlist)
 	if(str=="" or str==nil) then
-		abort("Wrong section in buy_condition condlist for npc [%s]!", npc:name())
-	end
-	if tt.current_buy_condition ~= str then
-		--'printf("TRADE [%s]: buy condition = %s", npc:name(), str)
-		npc:buy_condition(tt.config, str)
-		tt.current_buy_condition = str
-	end
-
-	str = xr_logic.pick_section_from_condlist(db.actor, npc, tt.sell_condition)
-	if(str=="" or str==nil) then
-		abort("Wrong section in buy_condition condlist for npc [%s]!", npc:name())
-	end
-	if tt.current_sell_condition ~= str then
-		printf("TRADE [%s]: sell condition = %s", npc:name(), str)
-		npc:sell_condition(tt.config, str)
-		tt.current_sell_condition = str
-	else
-		printf("TRADE [%s]: current = %s   sell = %s", npc:name(), tostring(tt.current_sell_condition), tostring(str))
-	end
-
-	str = tonumber(xr_logic.pick_section_from_condlist(db.actor, npc, tt.buy_item_condition_factor))
-	if tt.current_buy_item_condition_factor ~= str then
-		npc:buy_item_condition_factor(str)
-		tt.current_buy_item_condition_factor = str
-	end
-
-	if tt.buy_supplies == nil then
+		printf("Wrong section in buy_supplies condlist for npc [%s]!", npc:name())
 		return
 	end
+	if (tm[id].current_buy_supplies == nil or tm[id].current_buy_supplies ~= str) then
+		npc:buy_supplies(tm[id].config, str)
+		tm[id].current_buy_supplies = str
+	end	
+end
 
-	str = xr_logic.pick_section_from_condlist(db.actor, npc, tt.buy_supplies)
-	if(str=="" or str==nil) then
-		abort("Wrong section in buy_condition condlist for npc [%s]!", npc:name())
-	end
-	if tt.current_buy_supplies ~= str then
-		if tt.resuply_time ~= nil and tt.resuply_time < time_global() then
-			return
-		end
-		--'printf("TRADE [%s]: buy_supplies = %s", npc:name(), str)
-		npc:buy_supplies(tt.config, str)
-		tt.current_buy_supplies = str
-		tt.resuply_time = time_global() + 24*3600000
+function on_npc_death(npc)
+	if (npc) then
+		tm[npc:id()] = nil
 	end
 end
+
+function save_state(id,m_data)
+	if not (id and tm[id] and tm[id].cfg_ltx) then
+		return
+	end
+	if not (utils.valid_pathname(tm[id].cfg_ltx)) then 
+		printf("ERROR: trade_manager: Invalid pathname %s.",tm[id].cfg_ltx)
+		return
+	end
+	
+	m_data.trade_manager = empty_table(m_data.trade_manager)
+	m_data.trade_manager.cfg_ltx = tm[id].cfg_ltx
+	m_data.trade_manager.current_buy_condition = tm[id].current_buy_condition
+	m_data.trade_manager.current_sell_condition = tm[id].current_sell_condition
+	m_data.trade_manager.current_buy_supplies = tm[id].current_buy_supplies
+	m_data.trade_manager.resupply_time = tm[id].resupply_time
+end 
+
+function load_state(id,m_data)
+	if not (id and m_data.trade_manager and m_data.trade_manager and m_data.trade_manager.cfg_ltx) then
+		m_data.trade_manager = nil
+		return
+	end
+	local npc = db.storage[id] and db.storage[id].object
+	if not (npc and npc:alive()) then 
+		return 
+	end
+	
+	if (npc:character_community() == "zombied") then 
+		return 
+	end 
+	
+	tm[id] = tm[id] or {}
+	tm[id].cfg_ltx = m_data.trade_manager.cfg_ltx
+	tm[id].config = get_cached_ini(tm[id].cfg_ltx)
+	if not (tm[id].config) then 
+		printf("ERROR: trade_manager: Invalid pathname %s.",tm[id].cfg_ltx)
+		return
+	end
+	tm[id].current_buy_condition = m_data.trade_manager.current_buy_condition
+	tm[id].current_sell_condition = m_data.trade_manager.current_sell_condition
+	tm[id].current_buy_supplies = m_data.trade_manager.current_buy_supplies
+	tm[id].resupply_time = m_data.trade_manager.resupply_time or game.get_game_time()
+	
+	m_data.trade_manager = nil
+end 
 
 
 function save(obj, packet)
-	local tt = trade_manager[obj:id()]
-	set_save_marker(packet, "save", false, "trade_manager")
-	--' Сохраняем присутствует ли инициализированная торговля в принципе.
-	if tt == nil then
-		printf("TRADE SAVE [%s]: ignored", obj:name())
+	local id = obj:id()
+	if (tm[id] == nil or not obj:alive()) then
 		packet:w_bool(false)
 		return
-	else
+	end 
+	if not (utils.valid_pathname(tm[id].cfg_ltx)) then 
+		printf("ERROR: trade_manager: Invalid pathname %s.",tm[id].cfg_ltx)
+		packet:w_bool(false)
+		return
+	else 
 		packet:w_bool(true)
 	end
-
-	packet:w_stringZ(tt.cfg_ltx)
-
-	printf("TRADE SAVE [%s]: current_buy_condition = %s", obj:name(), tostring(tt.current_buy_condition))
-	if tt.current_buy_condition == nil then
-		packet:w_stringZ("")
-	else
-		packet:w_stringZ(tt.current_buy_condition)
-	end
-
-	printf("TRADE SAVE [%s]: current_sell_condition = %s", obj:name(), tostring(tt.current_sell_condition))
-	if tt.current_sell_condition == nil then
-		packet:w_stringZ("")
-	else
-		packet:w_stringZ(tt.current_sell_condition)
-	end
-
-	printf("TRADE SAVE [%s]: current_buy_supplies = %s", obj:name(), tostring(tt.current_buy_supplies))
-	if tt.current_buy_supplies == nil then
-		packet:w_stringZ("")
-	else
-		packet:w_stringZ(tt.current_buy_supplies)
-	end
+	
+	set_save_marker(packet, "save", false, "trade_manager")
+		
+	packet:w_stringZ(tm[id].cfg_ltx)
+	packet:w_stringZ(tm[id].current_buy_condition or "")
+	packet:w_stringZ(tm[id].current_sell_condition or "")
+	packet:w_stringZ(tm[id].current_buy_supplies or "")
 
 	local cur_tm = time_global()
-
-	if tt.update_time == nil then
+	if tm[id].update_time == nil then
 		packet:w_s32(-1)
 	else
-	 	packet:w_s32(tt.update_time - cur_tm)
+	 	packet:w_s32(tm[id].update_time - cur_tm)
 	end
 
-	if tt.resuply_time == nil then
+	if tm[id].resupply_time == nil then
 		packet:w_s32(-1)
 	else
-	 	packet:w_s32(tt.resuply_time - cur_tm)
+	 	packet:w_s32(tm[id].resupply_time - cur_tm)
 	end
 	set_save_marker(packet, "save", true, "trade_manager")
 end
 
 function load(obj, packet)
-	set_save_marker(packet, "load", false, "trade_manager")
 	local a = packet:r_bool()
 	if a == false then
 		return
 	end
 
-	trade_manager[obj:id()] = {}
+	set_save_marker(packet, "load", false, "trade_manager")
+	
+	local id = obj:id()
+	tm[id] = {}
 
-	local tt = trade_manager[obj:id()]
-
-	tt.cfg_ltx = packet:r_stringZ()
-
-	local started = time_global_async()
-	tt.config = get_cached_ini(tt.cfg_ltx)
-	local ini_ms = time_global_async() - started
+	tm[id].cfg_ltx = packet:r_stringZ()
+	if not (utils.valid_pathname(tm[id].cfg_ltx)) then 
+		-- save most likely corrupt
+		tm[obj:id()] = nil
+		set_save_marker(packet, "load", true, "trade_manager")
+		return
+	end 
+	
+	tm[id].config = get_cached_ini(tm[id].cfg_ltx)
+	--printf("TRADE LOAD [%s]: cfg_ltx = %s", obj:name(), tostring(tm[id].cfg_ltx))
 
 	a = packet:r_stringZ()
+	--printf("TRADE LOAD [%s]: current_buy_condition = %s", obj:name(), tostring(a))
 	if a ~= "" then
-		tt.current_buy_condition = a
-		obj:buy_condition(tt.config, a)
+		tm[id].current_buy_condition = a
+		obj:buy_condition(tm[id].config, a)
 	end
 
 	a = packet:r_stringZ()
+	--printf("TRADE LOAD [%s]: current_sell_condition = %s", obj:name(), tostring(a))
 	if a ~= "" then
-		tt.current_sell_condition = a
-		obj:sell_condition(tt.config, a)
+		tm[id].current_sell_condition = a
+		obj:sell_condition(tm[id].config, a)
 	end
 
 	a = packet:r_stringZ()
+	--printf("TRADE LOAD [%s]: current_buy_supplies = %s", obj:name(), tostring(a))
 	if a ~= "" then
-		tt.current_buy_supplies = a
+		tm[id].current_buy_supplies = a
 	end
 
 	local cur_tm = time_global()
 
 	a = packet:r_s32()
 	if a ~= -1 then
-		tt.update_time = cur_tm + a
+		tm[id].update_time = cur_tm + a
 	end
 
 	a = packet:r_s32()
 	if a ~= -1 then
-		tt.resuply_time = cur_tm + a
+		tm[id].resupply_time = cur_tm + a
+	end
+	
+	if not (obj:alive()) then 
+		tm[id] = nil
 	end
 	set_save_marker(packet, "load", true, "trade_manager")
-	log_slow_trade("load", tt.cfg_ltx, started, ini_ms)
 end
 ----------- NOT TO DELETE!!!!!!!!! called from engine
 function get_buy_discount(npc_id)
-	local str = utils.cfg_get_string(trade_manager[npc_id].config, "trader", "discounts", nil, false, "", "")
-	if(str=="") then
+	--alun_utils.debug_write("get_buy_discount")
+	if not (tm[npc_id]) then
 		return 1
 	end
 
-	local sect = xr_logic.pick_section_from_condlist(db.actor, nil, xr_logic.parse_condlist(nil, "trade_manager", "discounts", str))
-	str = utils.cfg_get_number(trade_manager[npc_id].config, sect, "buy", nil, false, 1)
-		return str
+	if not (tm[npc_id].config) then 
+		return 1 
+	end 
+	
+	local str = tm[npc_id].config:r_string_ex("trader","discounts")
+	if(str == nil or str=="") then
+		return 1
+	end
+
+	local sect = xr_logic.pick_section_from_condlist(db.actor, nil, xr_logic.parse_condlist(db.actor, "trader", "discounts", str))
+	if (sect == nil or sect == "") then 
+		return 1 
+	end
+
+	return tm[npc_id].config:r_float_ex(sect,"buy") or 1
 end
 ----------- NOT TO DELETE!!!!!!!!! called from engine
 function get_sell_discount(npc_id)
-	local str = utils.cfg_get_string(trade_manager[npc_id].config, "trader", "discounts", nil, false, "", "")
-	if(str=="") then
+	--alun_utils.debug_write("get_sell_discount")
+	if not (tm[npc_id]) then
+		return 1
+	end
+
+	if not (tm[npc_id].config) then 
+		return 1 
+	end 
+	
+	local str = tm[npc_id].config:r_string_ex("trader","discounts")
+	if(str == nil or str=="") then
 		return 1
 	end
 
 	local sect = xr_logic.pick_section_from_condlist(db.actor, nil, xr_logic.parse_condlist(npc, "trade_manager", "discounts", str))
-	str = utils.cfg_get_number(trade_manager[npc_id].config, sect, "sell", nil, false, 1)
-
-	return str
+	if (sect == nil or sect == "") then 
+		return 1 
+	end
+	
+	return tm[npc_id].config:r_float_ex(sect,"sell") or 1
 end

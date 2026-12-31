@@ -1,0 +1,17 @@
+[smart_terrain]
+squad_id = 1
+max_population = 2
+respawn_params = respawn@rad_after_valley
+respawn_idle = 60000
+
+[respawn@rad_after_valley]
+spawn_zondbe1
+spawn_zondbe2
+
+[spawn_zondbe1]
+spawn_squads = zombied_sim_squad_advanced, zombied_sim_squad_advanced
+spawn_num = {-bar_deactivate_radar_done} 2, 0
+
+[spawn_zondbe2]
+spawn_squads = zombied_sim_squad_veteran, zombied_sim_squad_advanced
+spawn_num = {+bar_deactivate_radar_done} 1, 0

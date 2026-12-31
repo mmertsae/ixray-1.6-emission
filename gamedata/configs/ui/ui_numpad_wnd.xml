@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <numpad>	
-	<background x="0" y="0" width="339" height="369">
+	<background x="0" y="0" width="338" height="369">
 		<texture>ui_numpad_lockframe</texture>
 	</background>
 	

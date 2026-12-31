@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+
+	<string id="encyclopedia_detectors">
+		<text>Gadgets and Devices</text>
+	</string>
+
+	<string id="encyclopedia_detectors_simple">
+		<text>Echo detector</text>
+	</string>
+	<string id="encyclopedia_detectors_simple_text">
+		<text>
+			%c[0,153,255,255]Echo detector%c[0,140,140,140] - the cheapest and least effective detector.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThis dated anomalous activity detector produces an alarm signal when anomalous particles enter a special chamber, identifying the presence of artifacts and determining the distance to the nearest one. The distance is indicated by the frequency of the sound the detector emits.\n
+			\nTo turn on the detector, open the device's front cover. Due to its simple design, the Echo detector can only be used to locate the most common artifacts.\n
+			\n%c[0,0,255,30]Specification%c[0,140,140,140]
+			\n%c[0,200,0,255]• %c[0,140,140,140]Detection level: artifacts rank 1\n%c[0,200,0,255]• %c[0,140,140,140]Indication: sound
+		</text>
+	</string>
+
+	<string id="encyclopedia_detectors_advanced">
+		<text>Bear detector</text>
+	</string>
+	<string id="encyclopedia_detectors_advanced_text">
+		<text>
+			%c[0,153,255,255]Bear detector%c[0,140,140,140] - a previous-generation anomalous activity detector.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe Bear detector is the most common detector among stalkers. It has an anomalous formation locator and a color diode panel. The direction to the artifact is indicated by the position of the indicator, and the distance is determined by the increasing frequency of the sound signal.\n
+			\nTo turn on the detector, open the device's front cover. Unfortunately, the device is programmed with a somewhat outdated list of detectable artifacts.\n
+			\n%c[0,0,255,30]Specification%c[0,140,140,140]
+			\n%c[0,200,0,255]• %c[0,140,140,140]Detection level: artifacts rank 1-2\n%c[0,200,0,255]• %c[0,140,140,140]Indication: visual / sound
+		</text>
+	</string>
+
+	<string id="encyclopedia_detectors_elite">
+		<text>Veles detector</text>
+	</string>
+	<string id="encyclopedia_detectors_elite_text">
+		<text>
+			%c[0,153,255,255]Veles detector%c[0,140,140,140] - a next-generation scientific detection scanner.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIt is widely used by scientists in the Zone. Thanks to three modernized detection chambers, the position of artifacts is shown on a special display screen. When detected, the artifact is displayed as a bright green dot on the LED display.\n
+			\nTo turn on the device, open the front LED display. The detector is capable of locating all artifacts known to science.\n
+			\n%c[0,0,255,30]Specification%c[0,140,140,140]
+			\n%c[0,200,0,255]• %c[0,140,140,140]Detection level: artifacts rank 1-3\n%c[0,200,0,255]• %c[0,140,140,140]Indication: visual
+		</text>
+	</string>
+
+	<string id="encyclopedia_detectors_scientific">
+		<text>Svarog detector</text>
+	</string>
+	<string id="encyclopedia_detectors_scientific_text">
+		<text>
+			%c[0,153,255,255]Svarog detector%c[0,140,140,140] - a prototype of an expanded functionality anomalous frequency scanner.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThis device comes with a program used to identify static areas of anomalous activity. The location of artifacts is displayed on a special screen.\n
+			\nThe artifact search mode can be activated by opening the front LED display. The device also includes software designed to detect anomalous formations currently unknown to science.\n
+			\n%c[0,0,255,30]Specification%c[0,140,140,140]
+			\n%c[0,200,0,255]• %c[0,140,140,140]Detection level: artifacts rank 1-4 / anomaly fields\n%c[0,200,0,255]• %c[0,140,140,140]Indication: visual
+		</text>
+	</string>
+
+	<string id="encyclopedia_detectors_geiger">
+		<text>Geiger counter</text>
+	</string>
+	<string id="encyclopedia_detectors_geiger_text">
+		<text>
+			%c[0,153,255,255]Geiger counter%c[0,140,140,140] - an electronic device for detecting and measuring ionizing radiation.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe Geiger counter can detect ionizing radiation such as alpha and beta particles, neutrons, and gamma rays using the ionization effect produced in a Geiger-Muller tube. The device produces audible clicks representing the number of ionization events detected.\n
+			\nIt is always turned on and present in the inventory of all stalkers entering the Zone.\n
+			\n%c[0,0,255,30]Specification%c[0,140,140,140]
+			\n%c[0,200,0,255]• %c[0,140,140,140]Detection level: ionizing radiation\n%c[0,200,0,255]• %c[0,140,140,140]Indication: sound
+		</text>
+	</string>
+
+	<string id="encyclopedia_detectors_anomaly">
+		<text>Universal Anomaly Detector</text>
+	</string>
+	<string id="encyclopedia_detectors_anomaly_text">
+		<text>
+			%c[0,153,255,255]Universal Anomaly Detector%c[0,140,140,140] - an electronic device for detecting the presence of anomaly fields.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe device produces a beeping sound when approaching an active anomaly.\n
+			\nIt is always turned on and present in the inventory of all stalkers entering the Zone.\n
+			\n%c[0,0,255,30]Specification%c[0,140,140,140]
+			\n%c[0,200,0,255]• %c[0,140,140,140]Detection level: anomaly activity\n%c[0,200,0,255]• %c[0,140,140,140]Indication: sound
+		</text>
+	</string>
+
+</string_table>

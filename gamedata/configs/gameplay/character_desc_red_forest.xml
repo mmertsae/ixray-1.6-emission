@@ -1,0 +1,155 @@
+    <?xml version='1.0' encoding="windows-1251"?>
+    <xml>
+        <!-------------------------- FORESTER ------------------------>
+        <specific_character id="red_forester_tech" team_default="1">
+        <name>red_forester_name</name>
+        <icon>ui_inGame2_forester</icon>
+        <bio>red_forester_name</bio>
+        <class>red_forester</class>
+        <community>trader</community>
+        <map_icon x="1" y="0"/>
+        <terrain_sect>stalker_terrain</terrain_sect>
+        <rank>28902</rank>
+        <reputation>2425</reputation>
+		<money min="1000000" max="1000000" infinitive="1" />
+        <visual>actors\stalker_lesnik\stalker_lesnik_1</visual>
+		<mechanic_mode>1</mechanic_mode>		
+        <supplies>
+        [spawn] \n
+#include "gameplay\character_items_nd.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+    </supplies>
+    <start_dialog>red_forester_hello_dialog</start_dialog>
+    <actor_dialog>red_forester_who_are_you</actor_dialog>
+    <actor_dialog>red_forester_about_zone</actor_dialog>
+    <actor_dialog>red_forester_about_forest</actor_dialog>
+    <actor_dialog>dm_add_trade</actor_dialog>
+	<actor_dialog>radio_trader_on</actor_dialog>
+	<actor_dialog>radio_trader_off</actor_dialog>	
+    <actor_dialog>actor_break_dialog</actor_dialog>
+	<actor_dialog>red_forester_radio_fail_start</actor_dialog>
+	<actor_dialog>red_forester_radio_search_detail_complete</actor_dialog>
+	<actor_dialog>red_forester_radio_go_to_rew</actor_dialog>
+	<actor_dialog>red_forester_radio_deliver_rew_finish</actor_dialog>
+	<actor_dialog>red_forester_radio_about</actor_dialog>
+    </specific_character>
+	
+    <!-- ECOLOG LOST GROUP -->	
+	<specific_character id="red_ecolog_scanner_dead1" team_default="1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_inGame2_ecolog_brown</icon>
+		<map_icon x="1" y="0" />
+		<bio>Member of mobile science camp. Detailed information is missing.</bio>
+		<class>red_ecolog_scanner_dead1</class>
+		<community>ecolog</community>
+		<terrain_sect>stalker_terrain</terrain_sect>
+		<money min="1000" max="3000" infinitive="0" />
+		<rank min="3000" max="9999"/>
+		<reputation min="-2250" max="2250"/>
+		<visual>actors\stalker_ecologist\stalker_ecolog_brown</visual>
+		<snd_config>characters_voice\human_03\ecolog\</snd_config>
+		<supplies>
+#include "gameplay\loadouts\ecolog_tier_2.ltx"		
+			[spawn] \n	
+			jup_b32_scanner_device_prectine = 1 \n
+		</supplies>
+#include "gameplay\character_criticals_3.xml"
+		<start_dialog>yan_ecolog_kruglov_start_dialog</start_dialog>
+		<actor_dialog>actor_break_dialog</actor_dialog>
+	</specific_character>	
+	
+	<specific_character id="red_ecolog_scanner_dead2" team_default="1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_inGame2_ecolog_orange</icon>
+		<map_icon x="1" y="0" />
+		<bio>Member of mobile science camp. Detailed information is missing.</bio>
+		<class>red_ecolog_scanner_dead2</class>
+		<community>ecolog</community>
+		<terrain_sect>stalker_terrain</terrain_sect>
+		<money min="1000" max="3000" infinitive="0" />
+		<rank min="3000" max="9999"/>
+		<reputation min="-2250" max="2250"/>
+		<visual>actors\stalker_ecologist\stalker_ecolog</visual>
+		<snd_config>characters_voice\human_03\ecolog\</snd_config>
+		<supplies>
+#include "gameplay\loadouts\ecolog_tier_2.ltx"		
+			[spawn] \n	
+			jup_b32_scanner_device_prectine = 1 \n
+		</supplies>
+#include "gameplay\character_criticals_3.xml"
+		<start_dialog>yan_ecolog_kruglov_start_dialog</start_dialog>
+		<actor_dialog>actor_break_dialog</actor_dialog>
+	</specific_character>
+	
+	<specific_character id="red_ecolog_scanner_dead3" team_default="1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_inGame2_ecolog_yellow</icon>
+		<map_icon x="1" y="0" />
+		<bio>Member of mobile science camp. Detailed information is missing.</bio>
+		<class>red_ecolog_scanner_dead3</class>
+		<community>ecolog</community>
+		<terrain_sect>stalker_terrain</terrain_sect>
+		<money min="1000" max="3000" infinitive="0" />
+		<rank min="3000" max="9999"/>
+		<reputation min="-2250" max="2250"/>
+		<visual>actors\stalker_ecologist\stalker_ecolog_yellow</visual>
+		<snd_config>characters_voice\human_03\ecolog\</snd_config>
+		<supplies>
+#include "gameplay\loadouts\ecolog_tier_2.ltx"		
+			[spawn] \n	
+			jup_b32_scanner_device_prectine = 1 \n
+		</supplies>
+#include "gameplay\character_criticals_3.xml"
+		<start_dialog>yan_ecolog_kruglov_start_dialog</start_dialog>
+		<actor_dialog>actor_break_dialog</actor_dialog>
+	</specific_character>
+	
+	<specific_character id="red_ecolog_scanner_dead4" team_default="1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_inGame2_ecolog_orange</icon>
+		<map_icon x="1" y="0" />
+		<bio>Member of mobile science camp. Detailed information is missing.</bio>
+		<class>red_ecolog_scanner_dead4</class>
+		<community>ecolog</community>
+		<terrain_sect>stalker_terrain</terrain_sect>
+		<money min="1000" max="3000" infinitive="0" />
+		<rank min="3000" max="9999"/>
+		<reputation min="-2250" max="2250"/>
+		<visual>actors\stalker_ecologist\stalker_ecolog</visual>
+		<snd_config>characters_voice\human_03\ecolog\</snd_config>
+		<supplies>
+#include "gameplay\loadouts\ecolog_tier_2.ltx"		
+			[spawn] \n	
+			jup_b32_scanner_device_prectine = 1 \n
+		</supplies>
+#include "gameplay\character_criticals_3.xml"
+		<start_dialog>yan_ecolog_kruglov_start_dialog</start_dialog>
+		<actor_dialog>actor_break_dialog</actor_dialog>
+	</specific_character>
+
+    <!-- ECOLOG LOST GROUP UNIQE -->
+	<specific_character id="red_ecolog_document_dead" team_default="1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_inGame2_ecolog_green</icon>
+		<map_icon x="1" y="0" />
+		<bio>Member of mobile science camp. Detailed information is missing.</bio>
+		<class>red_ecolog_document_dead</class>
+		<community>ecolog</community>
+		<terrain_sect>stalker_terrain</terrain_sect>
+		<money min="1500" max="3500" infinitive="0" />
+		<rank min="3000" max="9999"/>
+		<reputation min="-2250" max="2250"/>
+		<visual>actors\stalker_ecologist\stalker_ecolog_military</visual>
+		<snd_config>characters_voice\human_03\ecolog\</snd_config>
+		<supplies>
+#include "gameplay\loadouts\ecolog_tier_3.ltx"		
+			[spawn] \n
+			jup_b32_scanner_device_prectine = 1 \n		
+			documents_for_sakharov = 1 \n
+		</supplies>
+#include "gameplay\character_criticals_3.xml"
+		<start_dialog>yan_ecolog_kruglov_start_dialog</start_dialog>
+		<actor_dialog>actor_break_dialog</actor_dialog>
+	</specific_character>
+</xml>

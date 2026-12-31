@@ -1,0 +1,77 @@
+--gunsl_bloodscreen.script
+--Description: покраснение экрана при хреновом здоровье
+--Creator: Sin!
+--Last Edit: 30 Mar 2017
+
+local bloodscreen_bleeding_treasure = 0.25 --при более сильном кровотечении по€витс€ кровавый экран
+local snd = sound_object("affects\\heartbeat")
+local vol_speed = 2000 --врем€ нарастани€ звука до максимума
+local vol_speed_down = 2000 --врем€ затухани€ звука с максимума
+local cur_vol = 0
+
+local main_starttime = nil
+local main_period = 1000 * (101/150)
+
+function Update(dt)
+	if (axr_main.config:r_value("mm_options","enable_actor_bleeding",1,true) == false) then
+	return end
+	local act = db.actor
+	local hud = get_hud()
+	
+	if (act~=nil) and act:alive() then		
+		local bleeding = act.bleeding
+		if bleeding>bloodscreen_bleeding_treasure then
+			--необходим bloodscreen_main(циклический)
+			if not snd:playing() then
+				--звук кончилс€. ѕерезапускаем звук и циклический статик(дл€ синхронизации)
+				snd:play_at_pos(db.actor, vector():set (0, 0, 0), 0, sound_object.s2d)
+				main_starttime = device():time_global()
+				
+				if hud:GetCustomStatic("gunsl_bloodyscreen_end")~=nil then
+					hud:RemoveCustomStatic("gunsl_bloodyscreen_end")
+				end	
+
+				if hud:GetCustomStatic("gunsl_bloodyscreen_main")~=nil then
+					hud:RemoveCustomStatic("gunsl_bloodyscreen_main")				
+				end
+				hud:AddCustomStatic("gunsl_bloodyscreen_main", true)
+			end
+			if cur_vol<1 then
+				cur_vol = cur_vol+dt/vol_speed
+			end				
+			snd.volume = cur_vol						
+		else
+			--—осто€ние в норме. ≈сли есть циклический статик - убираем его и показываем статик-завершитель 
+			if hud:GetCustomStatic("gunsl_bloodyscreen_main")~=nil then
+				--провер€ем, что мы находимс€ около наивысшей точки кровавого экрана				
+				local periods_cnt = (device():time_global() - main_starttime)/main_period
+				local last_period_val = periods_cnt - math.floor(periods_cnt)				
+				if ( last_period_val > 0.9 ) then
+					--сейчас циклический статик в самом начале пути (уменьшение прозрачности). —амое врем€ подменить его.
+					hud:RemoveCustomStatic("gunsl_bloodyscreen_main")
+					hud:AddCustomStatic("gunsl_bloodyscreen_end", true)
+				end								
+			end	
+			
+			if (cur_vol > 0) then
+				--звук должен игратьс€. ѕересчитываем громкость.
+				if cur_vol < dt/vol_speed_down then
+					cur_vol = 0
+				else
+					cur_vol = cur_vol - dt/vol_speed_down
+				end
+				
+				if snd:playing() then
+					snd.volume = cur_vol
+					if cur_vol <= 0 then
+						snd:stop()
+					end	
+				else
+					if cur_vol > 0 then
+						snd:play_at_pos(db.actor, vector():set (0, 0, 0), 0, sound_object.s2d)
+					end
+				end				
+			end				
+		end	
+	end	
+end	

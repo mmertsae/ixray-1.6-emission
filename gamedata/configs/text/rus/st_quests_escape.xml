@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<!-- ASSAULT BANDIT BASE FOR SIDOROVICH TASK -->
+	<string id="esc_m_trader_task_1_name">
+		<text>Уничтожить лагерь бандитов для Сидоровича</text>
+	</string>
+	<string id="esc_m_trader_task_1_text">
+		<text>Организовать нападение на лагерь и уничтожить находящихся там бандитов.</text>
+	</string>
+	<string id="esc_m_trader_task_1_about">
+		<text>%c[ui_8]В округе нарисовалась новая банда бандитов. Эти сволочи грабят и убивают всех, кто возвращается в деревню с хабаром. А это, знаешь ли, неслабо ударяет по бизнесу! Короче, нужно, с ними разобраться... ну, ты понял. Если будет тяжко, можешь %c[ui_orange]обратиться за помощью к Фанату%c[ui_8], найдёшь его в лагере, если он ещё жив.</text>
+	</string>
+	<string id="esc_m_trader_task_1_finish">
+		<text>Отлично сработал, сталкер! Я вижу, мы сработаемся. Вот, как обещал.</text>
+	</string>
+
+	<!-- ASSASSINATE STALKER FOR SIDOROVICH TASK -->
+	<string id="esc_m_trader_task_2_name">
+		<text>Устранить цель для Сидоровича</text>
+	</string>
+	<string id="esc_m_trader_task_2_text">
+		<text>Сидорович попросил устранить человека, перешедшего ему дорогу.</text>
+	</string>
+	<string id="esc_m_trader_task_2_about">
+		<text>%c[ui_8]Есть у меня список особ, с которыми надо разобраться. Обычно туда попадают всякие уроды, или те, кто просто не в тот момент оказался не в том месте - ну, сам понимаешь. Но тебя это не должно волновать. Всё, что от тебя требуется - это разобраться с одним из таких. Сделать всё нужно без лишнего шума, понял? Так что, возьмёшься?</text>
+	</string>
+	<string id="esc_m_trader_task_2_finish">
+		<text>Отлично, одно проблемой меньше! Вот награда, как обещал.</text>
+	</string>
+
+	<!-- FIND ARTEFACT FOR SIDOROVICH TASK -->
+	<string id="esc_m_trader_task_3_name">
+		<text>Найти артефакт %s для Сидоровича</text>
+	</string>
+	<string id="esc_m_trader_task_3_text">
+		<text>Сидорович просил найти для него простой артефакт %s.</text>
+	</string>
+	<string id="esc_m_trader_task_3_about">
+		<text>Артефакты - это прибыльный бизнес. Спрос на них есть и внутри Зоны, и за её пределами. Для таких парней, как ты, поиск артефактов является выгодным промыслом. Интересно?</text>
+	</string>
+	<string id="esc_m_trader_task_3_fetch_about">
+		<text>%c[ui_8]Я ищу артефакт %c[ui_orange]%s%c[ui_8]. Он довольно распространённый, и найти его не составит большого труда даже с простым детектором. Так что всё просто: ты приносишь артефакт, я плачу - всё ясно.</text>
+	</string>
+	<string id="esc_m_trader_task_3_fetch_finish">
+		<text>Хорошая работа. С тобой приятно иметь дело.</text>
+	</string>
+
+	<!-- GET ITEM FROM STASH FOR SIDOROVICH TASK -->
+	<string id="esc_m_trader_task_4_name">
+		<text>Забрать документы из тайника и отнести Сидоровичу</text>
+	</string>
+	<string id="esc_m_trader_task_4_text">
+		<text>Отправиться в указанное место, забрать папку с документами из тайника и принести Сидоровичу.</text>
+	</string>
+	<string id="esc_m_trader_task_4_about">
+		<text>%c[ui_8]Один из сталкеров нёс мне кое-какие документы. Рискуя нарваться на бандитов, парень спрятал их в надёжном месте и сбросил координаты. На связь после этого он так и не вышел. Что с ним стало, я потом разберусь, а сейчас мне нужно проверить тайник. Принеси мне папку с документами и получишь компенсацию за труды.</text>
+	</string>
+	<string id="esc_m_trader_task_4_finish">
+		<text>Молодец! Вот, держи, как обещал.</text>
+	</string>
+
+	<!-- HUNT MUTANTS FOR VOLK TASK -->
+	<string id="esc_2_12_stalker_wolf_task_1_name">
+		<text>Уничтожить мутантов для Волка</text>
+	</string>
+	<string id="esc_2_12_stalker_wolf_task_1_text">
+		<text>Волк попросил уничтожить логово мутантов, чтобы обезопасить и новичков в деревне, и прочих сталкеров, что приходят на Кордон.</text>
+	</string>
+	<string id="esc_2_12_stalker_wolf_task_1_about">
+		<text>%c[ui_8]Есть тут одна проблема, с которой, думаю, ты сможешь разобраться. Дело в том, что с каждым днём на Кордоне становится всё опаснее. Здесь устраивают логова всё более опасные мутанты, и нам нужно сократить их поголовье! Я отметил на твоём КПК территорию для охоты. Убивай каждую тварь, что увидишь. Если сделаешь - в долгу не останусь. Ну, так что?</text>
+	</string>
+	<string id="esc_2_12_stalker_wolf_task_1_finish">
+		<text>Спасибо, благодаря тебе новички будут в относительной безопасности. Вот твоя награда.</text>
+	</string>
+
+	<!-- FIND LEVEL 1 TOOLS FOR MECHANIC TASK -->
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_name">
+		<text>Найти Фургону %s</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_text">
+		<text>Необходимо принести Фургону %s, чтобы он мог проводить модернизацию снаряжения 1-го уровня.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_about">
+		<text>Мне нужна помощь, сталкер. В данный момент у меня нет нужных инструментов. А так я бы с радостью улучшил любое снаряжение, будь у меня нужный набор. Братан, можешь мне с этим помочь?</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_fetch_about">
+		<text>%c[ui_8]Мне нужна помощь, сталкер. В данный момент у меня нет нужных инструментов. А так я бы с радостью улучшил любое снаряжение. Братан, сможешь помочь? Мне нужны %c[ui_orange]%s%c[ui_8]. А в них должно быть всё, что нужно. Если сможешь - принеси, наградой не обижу.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_1_fetch_finish">
+		<text>Спасибо, именно то, что мне нужно. Вот, я обещал тебе награду - держи. А теперь иди, не отсвечивай.</text>
+	</string>
+
+	<!-- FIND LEVEL 2 TOOLS FOR MECHANIC TASK -->
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_name">
+		<text>Найти Фургону %s</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_text">
+		<text>Необходимо принести Фургону %s, чтобы он мог проводить модернизацию снаряжения 2-го уровня.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_about">
+		<text>Дела пошли в гору, и ощутимо! Всё больше сталкеров приходят ко мне за улучшениями. Но, будь у меня больше инструментов, я бы такое забацал!.. Тот набор, что ты принёс, отличный, но в нём не всё, что мне нужно. Принеси более полный набор, если найдёшь -  а за мной не заржавеет.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_fetch_about">
+		<text>%c[ui_8]Дела пошли в гору, и ощутимо! Всё больше сталкеров приходят ко мне за улучшениями. Но, будь у меня больше инструментов, я бы такое забацал!.. Набор, что ты принёс, отличный, но в нём не всё, что нужно. Если сможешь найти %c[ui_orange]%s%c[ui_8], неси мне - получишь награду.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_2_fetch_finish">
+		<text>Отлично! Вот твоя награда, заслужил! А теперь иди, куда шёл, у меня и без тебя дел полно!</text>
+	</string>
+
+	<!-- FIND LEVEL 3 TOOLS FOR MECHANIC TASK -->
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_name">
+		<text>Найти Фургону %s</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_text">
+		<text>Необходимо принести Фургону %s, чтобы он мог проводить модернизацию снаряжения 3-го уровня.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_about">
+		<text>Инструменты, что ты мне принёс, отличные, но кое-чего, всё же, недостаёт. Если принесёшь более полный набор - моя благодарность будет безграничной, в разумных пределах.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_fetch_about">
+		<text>%c[ui_8]Тот набор, что ты принёс, отличный, но и в нём кое-чего недостаёт. Если найдёшь %c[ui_orange]%s%c[ui_8] - моя благодарность будет безграничной, в разумных пределах, конечно.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_3_fetch_finish">
+		<text>Да! Да! Вот твоя награда. А теперь попрошу освободить помещение, у меня работы невпроворот!</text>
+	</string>
+
+	<!-- FIND WEAPON FOR MECHANIC TASK -->
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_name">
+		<text>Найти Фургону %s</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_text">
+		<text>Фургон попросил достать ему %s. Оружие должно быть в хорошем состоянии.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_about">
+		<text>Мне необходимо кое-какое оружие для разборки на запчасти. Если интересует, могу рассказать подробности. Ну так что?</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_fetch_about">
+		<text>%c[ui_8]Мне нужно определенное оружие. Сейчас я ищу %c[ui_orange]%s%c[ui_8] и чтобы в хорошем состоянии. Думаю, тебе не составит труда это найти. А если нужно привести оружие в порядок, используй %c[ui_orange]Ремнабор%c[ui_8]. Или можешь мне принести - помогу, но не за спасибо.</text>
+	</string>
+	<string id="esc_smart_terrain_5_7_loner_mechanic_stalker_task_4_fetch_finish">
+		<text>Отлично! Держи, как обещал. А теперь иди, куда шёл, не мозоль глаза!</text>
+	</string>
+
+	<!-- UNIQUE TASK FOR SIDOROVICH -->
+	<string id="esc_m_trader_task_unique_name">
+		<text>Топливный кризис</text>
+	</string>
+	<string id="esc_m_trader_task_unique_text">
+		<text>Сидорович выдал спец. задание по доставке трёх канистр дефицитного топлива с территории Тёмной Лощины.</text>
+	</string>
+	<!-- FIND BASED INSTRUMENTS FOR MECHANIC TASK -->
+	<string id="m_furgon_task_instrument_go_to_search_name">
+		<text>"Для ремонта - это база" - найти комплект инструментов</text>
+	</string>
+	<string id="m_furgon_task_instrument_go_to_search_descr">
+		<text>Фургон попросил забрать его набор инструментов со старой фермы, без него он не сможет снова заниматься ремонтом. Набор должен находиться в правом здании, на мастерском столе.</text>
+	</string>	
+</string_table>

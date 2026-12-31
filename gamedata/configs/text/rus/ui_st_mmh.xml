@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+    <string id="mmh_title">
+        <text>mmertsae · Improved HUD</text>
+    </string>
+    <string id="mmh_layout">
+        <text>Расположение</text>
+    </string>
+    <string id="mmh_bars">
+        <text>Здоровье и выносливость</text>
+    </string>
+    <string id="mmh_bars_hint">
+        <text>Артефакты и усиления остаются над полосами. Боезапас переходит на другую сторону.</text>
+    </string>
+    <string id="mmh_map">
+        <text>Миникарта</text>
+    </string>
+    <string id="mmh_map_hint">
+        <text>Если миникарта справа, уведомление о сохранении появляется под ней.</text>
+    </string>
+    <string id="mmh_edge">
+        <text>Положение компаса</text>
+    </string>
+    <string id="mmh_left">
+        <text>Слева</text>
+    </string>
+    <string id="mmh_right">
+        <text>Справа</text>
+    </string>
+    <string id="mmh_top">
+        <text>Сверху</text>
+    </string>
+    <string id="mmh_bottom">
+        <text>Снизу</text>
+    </string>
+    <string id="mmh_navigation">
+        <text>Тактический компас</text>
+    </string>
+    <string id="mmh_compass">
+        <text>Показывать компас</text>
+    </string>
+    <string id="mmh_compass_hint">
+        <text>Включает шкалу и все выбранные метки. Действие custom1 временно скрывает их вместе.</text>
+    </string>
+    <string id="mmh_degrees">
+        <text>Азимут в градусах</text>
+    </string>
+    <string id="mmh_route">
+        <text>Активная задача и расстояние</text>
+    </string>
+    <string id="mmh_places">
+        <text>Тайники, стоянки и переходы</text>
+    </string>
+    <string id="mmh_people">
+        <text>Лидеры отрядов, специалисты, квестовые НПС и спутники</text>
+    </string>
+    <string id="mmh_bodies">
+        <text>Погибшие поблизости</text>
+    </string>
+    <string id="mmh_bodies_hint">
+        <text>Показывать на компасе трупы в радиусе 45 м. Новые отметки в ПДА не записываются.</text>
+    </string>
+    <string id="mmh_metres">
+        <text>м</text>
+    </string>
+</string_table>

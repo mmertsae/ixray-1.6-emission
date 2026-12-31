@@ -1,0 +1,1376 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	
+	<string id="encyclopedia_weapons">
+		<text>Weapons</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_abakan">
+		<text>AN-94 Abakan</text>
+	</string>
+	<string id="encyclopedia_weapons_abakan_text">
+		<text>
+			%c[0,153,255,255]AN-94 Abakan%c[0,140,140,140] - The 5.45mm Nikonov assault rifle AN-94 (Abakan) is a model of individual combat handheld automatic small arms chambered for the 5.45mm assault rifle cartridge (5.45x39), and is a component of the assault rifle complex.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe AN-94 assault rifle was developed during the Abakan research and development project at the design bureau of the Izhevsk Machine-Building Plant under the direction of G. N. Nikonov, and was adopted into service in 1997 under the designation "5.45mm Nikonov assault rifle model 1994 (AN-94)". Production of AN-94 assault rifles was carried out by the Izhevsk Machine-Building Plant.\n
+			\nThe AN-94 assault rifle is an individual weapon designed to engage enemy personnel and unarmored weapons, military and special equipment. All types of 5.45mm assault rifle cartridges (5.45x39) are used for firing.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1998-2008
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_ash12">
+		<text>ASh-12</text>
+	</string>
+	<string id="encyclopedia_weapons_ash12_text">
+		<text>
+			%c[0,153,255,255]ASh-12%c[0,140,140,140] - a Russian large-caliber assault rifle developed at TsKIB SOO for the needs of FSB Russia special operations units, alongside the VSSK sniper rifle.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIt represents a weapon-cartridge complex, as a new large-caliber 12.7x55mm PS 12 cartridge was developed for it at TsKIB SOO with several bullet types: armor-piercing with a protruding core, full metal jacket, dual-bullet with tandem bullet placement, etc.\n
+			\nDue to the high stopping power of the heavy large-caliber bullet, the ASh-12 assault rifle is a highly effective close-quarters combat weapon.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russia\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2010-present
+		</text>
+	</string>
+	
+	
+	<string id="encyclopedia_weapons_ak103">
+		<text>AK-103</text>
+	</string>
+	<string id="encyclopedia_weapons_ak103_text">
+		<text>
+			%c[0,153,255,255]AK-103%c[0,140,140,140] - an export version of the AK-74M assault rifle, differing in the use of 5.56x45mm (NATO SS109 standard) and 7.62x39mm (Soviet 1943 pattern cartridge) ammunition, respectively.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe 7.62mm AK-103 Kalashnikov assault rifle was developed on the basis of the standard Russian Army AK-74M assault rifle to replace the classic Kalashnikov assault rifle chambered for the 7.62x39mm cartridge.\n
+			\nThe AK-103 is built on the "classic AK layout", noted for its reliable operation even under difficult conditions, high manufacturability, and ease of mastery by personnel of any training level.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1994-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_ak12">
+		<text>AK-12</text>
+	</string>
+	<string id="encyclopedia_weapons_ak12_text">
+		<text>
+			%c[0,153,255,255]AK-12 model 2012%c[0,140,140,140] - a Russian next-generation assault rifle chambered for the 5.45x39 cartridge, adopted by the Russian Army in January 2018.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe first prototype was created by the Kalashnikov Concern in 2011 and presented to the public in January 2012. The AK represented a fundamentally new assault rifle, implemented using the general layout and technical solutions of previous Kalashnikov assault rifles. Development was led by the design team of the Kalashnikov Concern under the direction of Vladimir Zlobin on an initiative basis from 2012. The AK-12 is considered a fifth-generation Kalashnikov assault rifle (in order: AK; AKM; AK-74; AK-74M; AK-12).\n
+			\nThe most noticeable improvement from the user's perspective was enhanced ergonomics - full symmetry of the rifle, a convenient safety/selector switch, and the introduction of a bolt hold-open device. This allowed the rifle to be operated entirely with one hand, for both right- and left-handed users. During refinement, the receiver cover attachment and other details were changed, but the distinctive features of the rifle make it easy to distinguish from traditional AK models.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2011-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_ak74">
+		<text>AKS-74N</text>
+	</string>
+	<string id="encyclopedia_weapons_ak74_text">
+		<text>
+			%c[0,153,255,255]AKS-74N%c[0,140,140,140] - the "night" variant of the folding AKS-74, with a side rail for mounting night-vision sights.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe 5.45mm Kalashnikov assault rifle model 1974 (GRAU index - 6P20) is a 5.45mm caliber assault rifle developed in 1970 by Soviet designer M. T. Kalashnikov and adopted by the armed forces of the USSR in 1974. The AK-74 assault rifle was created to replace the 7.62mm AKM Kalashnikov assault rifle and its variants at the design bureau of the Izhevsk Machine-Building Plant under the direction of M. T. Kalashnikov, and was adopted in 1974 under the designation "5.45mm Kalashnikov assault rifle model 1974 (AK-74)". Simultaneously with the AK-74, its variants were developed: the folding-stock AKS-74 and the night-sight versions AK-74N and AKS-74N.\n
+			\nThe development of the AK-74 was linked to the transition to the new low-impulse 5.45x39mm cartridge. It was first used in the Afghan War, and subsequently in all conflicts across the post-Soviet space. Currently, this rifle is used by most countries of Eastern Europe and Asia.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1974-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_ak74u">
+		<text>AKS-74UN</text>
+	</string>
+	<string id="encyclopedia_weapons_ak74u_text">
+		<text>
+			%c[0,153,255,255]AKS-74UN%c[0,140,140,140] - 5.45x39 Kalashnikov assault rifle, folding, compact, AKS-74U (GRAU index - 6P26) - a shortened variant of the AKS-74.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIt was developed in the late 1970s - early 1980s to arm combat vehicle crews, aviation personnel, gun crews, and paratroopers. After the end of World War II and the widespread adoption of the AK small arms family in the Soviet Armed Forces, no serial submachine guns (SMGs) remained in service. After the creation of the AK-74, the idea emerged to develop a weapon for paratroopers and tank, APC, and other vehicle crews.\n
+			\nIn 1980, under the designation AKS-74U (6P26), the rifle began entering Soviet troops. It is also used in the Interior Ministry and security services due to its compact size. From a mechanical standpoint, the AKS-74U is fully analogous to the AK-74, with the exception of the hammer rotation limiter installed in place of the rate-of-fire reducer.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1979-1993
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_ak74u_snag">
+		<text>AK-105 Tactical</text>
+	</string>
+	<string id="encyclopedia_weapons_ak74u_snag_text">
+		<text>
+			%c[0,153,255,255]AK-105%c[0,140,140,140] - a compact Kalashnikov assault rifle of the "hundred series". Developed for the 5.45x39mm cartridge for the Russian Army and law enforcement agencies. This variant features a 45-round magazine, an improved grip and handguard with a Picatinny rail for mounting sights.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe external difference from the AK-74M is a shortened barrel and the addition of a flash hider. It replaces the obsolete Soviet AKS-74U in the army. The AK-105 is equipped with a side rail for mounting an optical or reflex sight, as well as a suppressor. The folding stock provides convenience when moving on the march, during transport and airborne operations, while still allowing firing with the stock folded.\n
+			\nModern materials are used in its construction. The stock, magazine, handguard, barrel shroud, and pistol grip are made of impact-resistant plastic with high durability against external influences. The use of protective coatings ensures high corrosion resistance of metal components. It is used by CIS special forces.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1994-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_aug">
+		<text>Steyr AUG A1</text>
+	</string>
+	<string id="encyclopedia_weapons_aug_text">
+		<text>
+			%c[0,153,255,255]Steyr AUG A1%c[0,140,140,140] (Armee Universal Gewehr - Army Universal Rifle) - a small arms system released in 1977 by the Austrian company Steyr-Daimler-Puch (now Steyr Arms GmbH).\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIn Australia, the rifle is produced under license under the designation F88. It features interchangeable barrels of different lengths: the standard 508mm barrel, as well as shortened barrels of 350mm and 407mm, and a heavy 621mm barrel. This rifle employs a bullpup layout, in which the magazine and bolt assembly are located behind the pistol grip and trigger.\n
+			\nThere are two fire modes: single shots and automatic fire. Modification for single shots and 3-round burst fire is also possible. The AUG was original in many respects, with one of the rifle's main advantages being its modularity.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Austria\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1978-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_aug_a3">
+		<text>Steyr AUG A3</text>
+	</string>
+	<string id="encyclopedia_weapons_aug_a3_text">
+		<text>
+			%c[0,153,255,255]Steyr AUG A3%c[0,140,140,140] (Armee Universal Gewehr - Army Universal Rifle) - a small arms system released in 1977 by the Austrian company Steyr-Daimler-Puch (now Steyr Arms GmbH).\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe Steyr AUG A3 differs from the base model by featuring four Picatinny rails: the top rail serves for mounting sights, an underbarrel grenade launcher or vertical foregrip can be attached to the bottom rail, and a laser designator or other additional equipment can be mounted on the side rails (this particular model has only the top rail).\n
+			\nAlso added was a bolt hold-open release button, and this particular variant features a 42-round magazine.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Austria\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1978-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_awm">
+		<text>Accuracy International AWM</text>
+	</string>
+	<string id="encyclopedia_weapons_awm_text">
+		<text>
+			%c[0,153,255,255]Accuracy International AWM%c[0,140,140,140] - a British sniper rifle developed by Accuracy International for Magnum rifle cartridges. Comes equipped with an optical sight. It is part of the AW (Arctic Warfare) rifle family.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIn 1996, the British company Accuracy International developed and began production of the Accuracy International AWM sniper rifle. In essence, it is a rifle from the Arctic Warfare family reworked for a more powerful Magnum cartridge, allowing for increased range and accuracy. Structurally, it differs from the Accuracy International L96A1 / Arctic Warfare only in its firing and feeding mechanism (bolt and magazine), which were redesigned to handle the larger dimensions and higher working pressure of Magnum cartridges.\n
+			\nIn 2009, this rifle was used to set a record for precision range. British sniper Craig Harrison engaged two enemy combatants in Afghanistan at a distance of 2,477 meters using an L115A3 rifle. In 2012, Accuracy International ceased production of the Arctic Warfare Magnum (AWM) rifles; shortly after, production of the Arctic Warfare (AW) rifles was also discontinued. In their place, the more advanced Accuracy International AX / AXMC family of rifles is now produced.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: sniper rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: United Kingdom\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1996-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_b725">
+		<text>Browning B725</text>
+	</string>
+	<string id="encyclopedia_weapons_b725_text">
+		<text>
+			%c[0,153,255,255]Browning B725%c[0,140,140,140] - The B725 model from Browning Arms Company is a further development of the popular over-and-under B25. The manufacturer improved the design somewhat, resulting in a very well-balanced shotgun with excellent ballistics.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe B725 shotgun can be used in a wide variety of applications, from hunting and sport shooting to law enforcement and self-defense. The B725 smooth-bore hunting shotgun is produced at Browning's overseas (BELGIUM) facility. It looks solid and imposing, giving the impression of a powerful weapon that can be relied upon even in the harsh conditions of the Zone.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Belgium\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2012-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_beretta">
+		<text>Beretta M9A1</text>
+	</string>
+	<string id="encyclopedia_weapons_beretta_text">
+		<text>
+			%c[0,153,255,255]Beretta M9A1%c[0,140,140,140] - a semi-automatic pistol chambered for the 9x19mm Parabellum cartridge, in service with all branches, arms, and services of the United States Armed Forces. Developed on the basis of the Italian Beretta 92F pistol.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIt differs from the Italian-manufactured 92F series pistols in its simplified and faster manufacturing process and the automated production of certain components that are hand-crafted by gunsmiths in Italy. One of the main advantages of the Beretta M9 is its reliability and durability. However, the pistol also has its drawbacks. It is fairly heavy and uncomfortable to carry, especially during extended shooting sessions.\n
+			\nThe M9A1 is a 2006 modification featuring a universal Picatinny rail under the barrel (for mounting a tactical flashlight, laser designator, and other accessories). Overall, the Beretta M9 continues to be one of the most recognizable and popular pistols in the world, owing to its reliability, accuracy, and ease of use.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Italy/USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1990-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_bizon">
+		<text>PP-19 Bizon</text>
+	</string>
+	<string id="encyclopedia_weapons_bizon_text">
+		<text>
+			%c[0,153,255,255]PP-19 Bizon%c[0,140,140,140] - a model 19 submachine gun developed in 1993 by V. M. Kalashnikov (son of designer M. T. Kalashnikov) and Alexei Dragunov (son of E. F. Dragunov), commissioned by the Ministry of Internal Affairs of the Russian Federation (MVD Russia).\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe weapon was developed on the basis of the AKS-74U design (achieving up to 60% parts commonality), however its action operates on blowback using free-bolt energy. The external distinguishing feature of this submachine gun is its helical underbarrel magazine with a capacity of up to 64 rounds. The muzzle of the barrel is fitted with a compact flash hider with two wide rectangular openings. The barrel shroud is plastic. On the left side of the receiver is a standard rail for mounting sighting devices.\n
+			\nThis submachine gun was adopted by Russian law enforcement agencies. Serial production began in 1996, and the model was produced in limited numbers. The Bizon is chambered for the 9x18mm Makarov cartridge. The 9x18mm cartridge was the standard pistol and submachine gun cartridge in the Soviet Union and Warsaw Pact countries. However, it is less powerful and inferior in armor penetration compared to the standard 9x19mm Parabellum cartridge.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: submachine gun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1996
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_bm16">
+		<text>TOZ-66</text>
+	</string>
+	<string id="encyclopedia_weapons_bm16_text">
+		<text>
+			%c[0,153,255,255]TOZ-66%c[0,140,140,140] - well known to experienced hunters. In the opinion of its users, the Tula Arms Plant managed to incorporate all the advantages of previous external-hammer shotgun models into this double-barrel.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe creation of the TOZ-66 12-gauge hunting shotgun was a true gift to Soviet hunters, who had long dreamed of receiving a classic Tula external-hammer gun in this caliber. The Tula Arms Plant produced different grades of the TOZ-66. The most common were standard-grade guns with a birch stock. In addition to these, improved-grade double-barrels with a beech stock were also sold. The custom-order TOZ-66 featured a walnut stock and higher-quality fitting of components.\n
+			\nThe TOZ-66 is the sturdiest of all Tula external-hammer double-barrel shotguns. It is suitable for both professional and novice hunters alike. Overall, the TOZ-66 12-gauge shotgun is a reliable, simple, and elegant hunting weapon. Notably, even modern TOZ double-barrel models are considerably inferior in durability to the TOZ-66, which received a reinforced receiver %c[0,153,255,255](to switch to double-shot mode, use the fire mode toggle key)%c[0,140,140,140].\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1968-1974
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_colt1911">
+		<text>Colt M1911A1</text>
+	</string>
+	<string id="encyclopedia_weapons_colt1911_text">
+		<text>
+			%c[0,153,255,255]Colt M1911A1%c[0,140,140,140] - a semi-automatic pistol chambered for the .45 ACP cartridge. Designed by John Moses Browning in 1908 (U.S. Patent 984519, February 14, 1911). The M1911A1 is the 1926 model.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIt was created over 100 years ago, served through two World Wars and countless smaller conflicts, remains in service to this day, is produced by numerous manufacturers worldwide, and is actively used by military personnel, law enforcement officers, sport shooters, and civilians alike. The first foreign nation to adopt the M1911 was Norway. The M1911 then spread across the world, in both American-made and locally produced, licensed or otherwise, variants. Russia was no exception, having ordered a batch of "Colts" during World War I.\n
+			\nOn March 29, 1911, the Colt pistol was officially adopted by the U.S. Army as the "Model of 1911". The pistol was in service with commissioned and non-commissioned officers of all branches, arms, and services of the U.S. Armed Forces from 1911 to 1985, and is still authorized for use by military and law enforcement personnel as a personal sidearm.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1911-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_coltm45a1">
+		<text>Colt M45A1</text>
+	</string>
+	<string id="encyclopedia_weapons_coltm45a1_text">
+		<text>
+			%c[0,153,255,255]Colt M45A1%c[0,140,140,140] pistol, produced by Colt under the designation M1070CQBP, represents the most modern version of the legendary M1911 family from the iconic American firearms manufacturer, adapted for contemporary operational requirements.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe upgraded M45A1 incorporates several changes from the original M1911A1 design. One notable feature is a dual recoil spring system, which distributes the recoil force of the .45 ACP cartridge by reducing the peak recoil impulse. It also features tritium 3-dot night sights, a 5-inch barrel, an ambidextrous safety, a Picatinny rail, and a Cerakote finish in desert tan.\n
+			\nThe current M45A1 does not bear the "USMC" marking on the slide, for either military or civilian sales. Marine Corps headquarters required Colt to cease such markings on the pistols. All M45A1s are currently marked "COLT***M45A1".\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1911-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_deagle">
+		<text>Desert Eagle</text>
+	</string>
+	<string id="encyclopedia_weapons_deagle_text">
+		<text>
+			%c[0,153,255,255]Desert Eagle%c[0,140,140,140] - a large-caliber semi-automatic pistol (up to 12.7mm). It is marketed as a hunting weapon, sporting firearm, and weapon for self-defense against wild animals and criminal threats.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIt was developed in 1983 in the USA by Magnum Research, with subsequent refinement by the Israeli company Israel Military Industries, which later handled production. Due to its size and intimidating appearance, it is frequently featured in films, television productions, and video games. Over the years, the Desert Eagle has been released in several main variants: Mark I and Mark VII, Mark XIX, as well as several less popular ones such as the reduced-size Baby Eagle and Micro Desert Eagle. The pistols differ primarily in caliber, and some also in dimensions.\n
+			\nThe ability to fire monstrous 12.7mm cartridges from a semi-automatic pistol is precisely what the Desert Eagle was designed for from the outset. Incidentally, before the Eagle was created, it was widely believed among designers that building a reliably functioning semi-automatic pistol for such a cartridge was most likely impossible.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA/Israel\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1983-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_dvl_10">
+		<text>LOBAEV Arms DVL-10 Saboteur</text>
+	</string>
+	<string id="encyclopedia_weapons_dvl_10_text">
+		<text>
+			%c[0,153,255,255]Lobaev Sniper Rifle%c[0,140,140,140] - a family of modern Russian sniper rifles by Vladislav Evgenyevich Lobaev.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe DVL-10 - a lightweight, compact, and suppressed rifle for new and existing subsonic ammunition - was developed for special operational and combat tasks requiring exceptional precision and range. It is equipped with a folding stock unified with other SVL models. It comes fitted with a LOBAEV Hummer Barrels match-grade stainless steel barrel. It is not offered as a single fixed model. The caliber and other specifications of this rifle vary according to the customer's requirements. The barrel is made of stainless steel, and the rifle is equipped with a Picatinny rail for mounting various types of sights. The rifles are noted for their exceptionally high accuracy.\n
+			\nIt should also be added that, unlike mass-produced firearms, all Lobaev rifles are modular weapons with the ability to be precisely configured for the specific task facing the shooter. However, the Saboteur is one of the more expensive examples in the suppressed weapons category.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: sniper rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2010-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_grenade_f1">
+		<text>F-1 Grenade</text>
+	</string>
+	<string id="encyclopedia_weapons_grenade_f1_text">
+		<text>
+			%c[0,153,255,255]F-1%c[0,140,140,140] (colloquially - "limonka", or "lemon") - a hand anti-personnel defensive grenade. The grenade is designed to engage enemy personnel in defensive combat. Due to its significant fragmentation radius (up to 50 meters), it can only be thrown from cover, an armored personnel carrier, or a tank.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe F-1 grenade belongs to the category of hand anti-personnel fragmentation defensive grenades with a time-delay fuze. Its design proved so successful that it has survived to the present day with no fundamental changes. The fuze design was modified and refined several times to improve operational reliability. In open terrain, the effective lethal radius against enemy personnel from the grenade's direct blast effect is 3-5 meters. The guaranteed fragmentation kill radius against personnel is 7 meters. The chance of being struck by grenade fragments remains present at distances of up to 200 meters. F-1 grenades are also frequently used as tripwire booby traps.\n
+			\nAs for the nickname "limonka" (lemon), it originated during World War I. Many believe the grenade earned this name due to its characteristic shape, but this is not accurate. In fact, the F-1 that we commonly call "limonka" today is nothing other than a copy of the French model 1915 hand grenade of the same designation - simply in French: F.1.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: hand grenade\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1940-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_fiveseven">
+		<text>FN Five-seveN</text>
+	</string>
+	<string id="encyclopedia_weapons_fiveseven_text">
+		<text>
+			%c[0,153,255,255]FN Five-seveN%c[0,140,140,140] - a semi-automatic pistol developed and manufactured by the Belgian company Fabrique Nationale d'Herstal. The name is a combination: on one hand, Five-seveN reads as "5-7" (5.7 being the caliber of the weapon, equal to .224), and on the other, the first and last letters of the name, written in uppercase, form the abbreviation of the company Fabrique Nationale.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nAs a companion pistol to the FN P90 submachine gun, the Five-seveN shares many similar characteristics. The 5.7x28mm cartridge for the P90 submachine gun was developed by FN in the early 1990s, and the Five-seveN was developed by FN in the late 1990s as a pistol using the same cartridge. Since its introduction, it has also been offered in various commercial configurations, most recently the Five-seveN USG. The 5.7x28mm cartridge for the Five-seveN was first developed alongside the pistol and the FN P90 submachine gun in the 1990s. It was subsequently improved and introduced in 1993 as the 5.7x28mm SS190. Following the release of the SS190 cartridge, FN officially announced the Five-seveN pistol in 1995. A prototype was then presented to the general public in 1996. With some modifications, the double-action-only variant of the pistol entered production in 1998.\n
+			\nThe Five-seveN has enjoyed growing popularity on the civilian market, and the pistol's characteristics have also made it popular with special forces and similar fields. By 2009, the Five-seveN was in use by more than 300 law enforcement agencies in the United States.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Belgium\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1998-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_fn2000">
+		<text>FN F2000</text>
+	</string>
+	<string id="encyclopedia_weapons_fn2000_text">
+		<text>
+			%c[0,153,255,255]FN F2000%c[0,140,140,140] - a Belgian assault rifle developed by FN Herstal in a bullpup configuration. The FN F2000 was first presented in 2001. This weapon is designed for combat operations in modern local military conflicts. Developed in the late 1990s, serial production began in 2001-2002.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe F2000's action operates via gas operation, with rotary bolt locking. The layout is bullpup. Thanks to a patented front ejection system for spent casings (casings are expelled outward near the muzzle), the primary problem of weapons with this layout - the inability to be used by left-handed shooters due to spent casings being ejected into the face - is resolved. As a result, the weapon can be used by both left- and right-handed shooters. The receiver is made from polymer materials; the handguard is plastic and easily detachable, and can be replaced with various additional modules: a laser designator, flashlight, or 40mm grenade launcher. The standard sight is a 1.6x optical sight with a wide field of view. It can be quickly replaced with any other sight with compatible mounts, such as a specialized computerized fire control module.\n
+			\nThe F2000 Tactical is identical to the standard model, but lacks the optical sight, which is replaced by an additional Picatinny rail, as well as iron sights.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Belgium\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2001-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_fort">
+		<text>Fort-12</text>
+	</string>
+	<string id="encyclopedia_weapons_fort_text">
+		<text>
+			%c[0,153,255,255]Fort-12%c[0,140,140,140] - a Ukrainian semi-automatic pistol chambered for the 9x18mm PM cartridge.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe pistol was developed in the early 1990s by the NPO "Fort" on commission from the Ministry of Internal Affairs of Ukraine, due to the moral and physical obsolescence of the Soviet Makarov pistols then in service. The development drew on the experience of the Czech firearms company Ceska Zbrojovka. The first prototype batch of Fort-12 pistols was manufactured in May 1995. In 1997, testing and trial use of the Fort-12 pistols were completed, and in June 1998, the research and development work was concluded. Serial production (using machine tooling from the Czech Republic) began in 1998. Until 2002, barrels were supplied from the Czech Republic.\n
+			\nThe Fort-12 differs from the PM in its improved ergonomics, increased shooting accuracy, reduced felt recoil, higher rate of fire, and greater weight and dimensions. The only exception is the ejector, which according to some shooters needed to be shortened to prevent its deformation and bolt jamming. The Fort-12 pistol can be equipped with the LT-6A tactical flashlight, a laser designator, and - in the Fort-12B variant - a suppressor.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Ukraine\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1998-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_fort_snag">
+		<text>OTs-33 Pernach</text>
+	</string>
+	<string id="encyclopedia_weapons_fort_snag_text">
+		<text>
+			%c[0,153,255,255]OTs-33 Pernach%c[0,140,140,140] - a Russian automatic pistol developed in the mid-1990s by a team of designers at TsKIB SOO under the direction of I. Ya. Stechkin, intended to replace the APS pistol.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe OTs-33 was developed on the basis of the OTs-23 Drotik automatic pistol design. The Pernach is an automatic pistol developed to replace the Stechkin APS in various special units of the Russian police OMON, the Ministry of Internal Affairs of Russia (MVD), and other paramilitary formations. The weapon is constructed almost entirely from steel, with plastic grip panels. The pistol is fed from standard double-stack magazines with a capacity of 18 rounds, or from extended magazines with a capacity of 27 rounds. Rails for attaching a tactical flashlight or laser designator are integrated into the frame beneath the barrel.\n
+			\nCurrently, following the incorporation of TsKIB SOO into the Tula KBP Instrument Design Bureau, production and promotion of the OTs-33 is handled by KBP. The OTs-33 is in service in limited numbers with various units of the MVD Russian Federation. Compared to the Stechkin APS pistol, the OTs-33 has a considerably simpler design and a lower rate of fire, and is more comfortable to handle.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1996-unknown
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_g28">
+		<text>HK G28</text>
+	</string>
+	<string id="encyclopedia_weapons_g28_text">
+		<text>
+			%c[0,153,255,255]HK G28%c[0,140,140,140] - the Heckler Koch sniper rifle, developed and manufactured by the German company Heckler Koch on commission from the Bundeswehr (German Armed Forces).\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThis rifle emerged in response to the needs of German forces operating in Afghanistan, as a fire support weapon for small infantry units. The Heckler Koch HK G28 sniper rifle became a conceptual counterpart to the Soviet/Russian Dragunov SVD sniper rifle. The Heckler Koch HK G28 was developed on the basis of the HK MR308 semi-automatic sporting and hunting rifle, which is itself the civilian variant of the HK 417 automatic rifle. The rifle is fed from detachable box magazines with a capacity of 10 or 20 rounds.\n
+			\nThe HK G28 can currently be configured in two setups that can be changed at a field base - "standard" and "patrol". The standard configuration of the HK G28 includes an extended handguard, a telescoping adjustable stock with a cheek rest, a folding bipod, and a Schmidt Bender PMII 3-20x50 optical sight with a laser rangefinder mounted above it. The patrol configuration allows the weapon to be lightened for use on foot patrols; for this purpose the rifle is fitted with a shorter and lighter handguard, a lighter adjustable stock without a cheek rest, and a Schmidt Bender PMII 1-8x24 sight. Various types of night-vision sights and laser designators can additionally be mounted on the rifle.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: sniper rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Germany\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2014-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_g36">
+		<text>HK G36</text>
+	</string>
+	<string id="encyclopedia_weapons_g36_text">
+		<text>
+			%c[0,153,255,255]HK G36%c[0,140,140,140] - a family of small arms developed in the early 1990s by the German company Heckler Koch, under the internal designation HK 50, to replace the well-known HK G3 automatic rifle.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIn 1995, the G36 assault rifle was adopted by the Bundeswehr, and in 1999 by the Spanish Armed Forces. In addition, the G36 is used by British police and is supplied to a number of other countries for their law enforcement and military organizations. The G36 is also used by British police and exported to the USA and several other countries for sale to their law enforcement and military organizations. The G36 is fed from transparent plastic 30-round magazines featuring special attachments for coupling magazines together into "packs" for faster reloading. Since the G36's magazine well conforms to NATO standards, the HK G36 can accept any standard NATO-compatible magazine, including the Beta C-Mag 100-round dual-drum magazine.\n
+			\nFrom a mechanical standpoint, the action is a variant of the AR-18 rifle developed in the early 1960s in the USA, but manufactured with extensive use of modern materials, including high-strength polymers for the receiver. In March 2015, the German federal government and Ministry of Defense acknowledged that the G36 has significant accuracy issues, and that its use should be restricted due to overheating during sustained fire or in high ambient temperatures. In April 2015, the German Ministry of Defense announced its decision to gradually phase out all 167,000 G36 rifles.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Germany\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1997-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_g36_nimble">
+		<text>HK MG36</text>
+	</string>
+	<string id="encyclopedia_weapons_g36_nimble_text">
+		<text>
+			%c[0,153,255,255]HK MG36%c[0,140,140,140] - a light machine gun based on the G36. It features a heavier barrel near the chamber and a bipod. Several hundred were produced in 1995, and serial production was cancelled that same year due to Bundeswehr soldiers' dissatisfaction with the sustained fire capability.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nLike the assault rifle, the machine gun features a carrying handle with an integrated 3x optical sight, a folding stock, and a muzzle compensator/flash hider. It is fed from a 30-round magazine. A special Beta C-Mag variant for the G36 was developed to increase the ammunition load. It holds 100 rounds and, thanks to its design, can be used in the prone position. The MG36 has a cyclic rate of fire of 750 rounds per minute. Despite its heavier barrel, the MG36's fire support capabilities are fairly limited.\n
+			\nThe MG36 was intended to enter German military service. A total of 4,700 units were ordered in 1995, but the order was subsequently cancelled in 1997. The MG36 was produced in limited numbers and was never officially adopted by any country. An export version of the machine gun, designated MG36E, is produced, differing from the standard model in its less powerful 1.5x optical sight.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: light machine gun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Germany\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1995
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_galil">
+		<text>Galil ACE</text>
+	</string>
+	<string id="encyclopedia_weapons_galil_text">
+		<text>
+			%c[0,153,255,255]Galil ACE%c[0,140,140,140] - an Israeli family of automatic weapons and a further development of the Galil assault rifle. The family consists of the ACE 2x assault rifles (5.56x45mm caliber) and 3x (7.62x39mm caliber), as well as the 5x automatic rifles (7.62x51mm caliber), which are in turn subdivided into variants differing in barrel length. The Galil ACE 22 is chambered for the 5.56x45mm cartridge and has a 332mm barrel.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe Galil ACE family of assault and automatic rifles was developed and is produced by the Israeli firearms company IWI Ltd. The Galil ACE family is based on the design of the Galil assault rifle, which is itself a development of the Kalashnikov AK. In the Galil ACE lineup, primary emphasis was placed on the ergonomics of the weapon, ease of use, compatibility with additional accessories, and operational flexibility. The main differences from its predecessors include the relocation of the charging handle to the left side of the weapon (allowing the bolt to be conveniently charged with the left hand without releasing the pistol grip with the right), the addition of a bolt hold-open device, integrated Picatinny rails for mounting optics and accessories, and a telescoping adjustable stock.\n
+			\nCurrently, 5.56mm Galil ACE assault rifles have been adopted by the Colombian Army and are produced there under IWI license by the Colombian manufacturer Indumil. Additionally, Israeli-produced Galil ACE rifles are offered for export.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Israel\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2006-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_gauss">
+		<text>Gauss Rifle</text>
+	</string>
+	<string id="encyclopedia_weapons_gauss_text">
+		<text>
+			%c[0,153,255,255]Gauss Rifle (also "Item No. 62")%c[0,140,140,140] - a sniper rifle that uses an electromagnetic coil system powered by the energy of the Flash artifact to accelerate its projectile.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIt takes the form of a rifle with a metal body, a black carbon fiber stock, and a built-in sight with adjustable magnification. Six magnetic coils are mounted around the barrel, which accelerate the outgoing projectile. A weapon of extreme precision, assembled by engineers within the Zone. It operates almost silently, as it uses artifact energy rather than propellant gases for firing. Despite the colossal power of its shot, the recoil and rate of fire of the Gauss Gun are very low (after each shot, the capacitors require several seconds to accumulate a new charge). In terms of accuracy and stopping power, it surpasses any conventional firearm. However, finding this rifle anywhere across the Zone is exceedingly difficult.\n
+			\nThere is also unconfirmed information regarding the existence of an M version of the rifle somewhere within the CEZ. What it looks like and its approximate location are unknown.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: sniper rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Ukraine\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: unknown
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_glock">
+		<text>Glock 17</text>
+	</string>
+	<string id="encyclopedia_weapons_glock_text">
+		<text>
+			%c[0,153,255,255]Glock 17%c[0,140,140,140] - an Austrian pistol developed by Glock for the needs of the Austrian Armed Forces.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe Glock 17 was the first firearm ever developed by the company. The resulting design proved quite successful and practical, which is why it was later adopted by the Austrian Armed Forces under the designation P80. Owing to its combat qualities and reliability, it became widely used as a civilian self-defense weapon. A distinctive feature of the pistol's design is the absence of an external safety lever and an external hammer. The pistol is largely constructed from high-strength, heat-resistant plastic, making the Glock 17 lightweight and exceptionally durable. Its operating principle is "draw and fire" - the safety is concealed within the trigger, meaning the pistol will not fire without a full pull of the "safe action" trigger.\n
+			\nThanks to its successful design, the pistol has become widely used across the world. Various modifications of the Glock 17 are in service with the armies and police of more than 30 countries, including Austria, Sweden, and Norway. The model has been approved by NATO leadership as one of the standard personal sidearms, and various Glock variants are in service with the police and special services of the USA, Canada, Mexico, India, the Philippines, Saudi Arabia, and many other countries.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Austria\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1982-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_glock18">
+		<text>Glock 18C</text>
+	</string>
+	<string id="encyclopedia_weapons_glock18_text">
+		<text>
+			%c[0,153,255,255]Glock 18%c[0,140,140,140] - an Austrian automatic pistol manufactured by Glock GmbH, chambered for the 9x19mm Parabellum cartridge. Intended for arming special units of the army and police.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe Glock 18 was developed in 1986 for the Austrian federal police anti-terrorist special unit EKO Cobra (Einsatzkommando Cobra), which required a lightweight, compact weapon capable of automatic fire. The Glock 18 was developed on the basis of the Glock 17 pistol and differs primarily in the addition of a fire mode selector, allowing it to fire in semi-automatic or fully automatic mode. In the latter case, the rate of fire is approximately 1,200 rounds per minute. Variants firing in 3-round burst or fully automatic modes can be produced, but not within the same model. The Glock 18 also differs in the dimensions of its frame rails and slide, as well as its trigger group components and barrel, which were deliberately made incompatible with other models to prevent the illegal conversion of legally sold semi-automatic civilian pistols into automatic weapons.\n
+			\nThe Glock 18 attracted interest from law enforcement and military organizations, however it did not achieve the expected popularity, due to the limited effectiveness of automatic fire compared even to fairly compact submachine guns. Overall, the Glock 18 inherited all the advantages of the base Glock 17 pistol and is structurally very similar to it.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Austria\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1989-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_groza">
+		<text>OTs-14-4A Groza</text>
+	</string>
+	<string id="encyclopedia_weapons_groza_text">
+		<text>
+			%c[0,153,255,255]OTs-14 Groza%c[0,140,140,140] - a Russian assault rifle/grenade launcher complex developed by TsKIB SOO in 1993. It is a bullpup variant of the OTs-12 Tiss assault rifle (which was itself developed on the basis of the AKS-74U). The rifle uses 9x39mm subsonic cartridges (SP-5, SP-6, and PAB-9), also used in the VSS, AS Val, and SR-3.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nA somewhat simplified variant of the detachable underbarrel GP-25 Kostyor grenade launcher is mounted on it (the simplification primarily consists of the absence of a pistol grip with trigger guard and trigger). This layout allowed for the creation of a compact yet powerful weapon. Rifle and grenade launcher fire are both controlled by a single trigger. Switching between "rifle" and "grenade launcher" modes is accomplished via a push-button selector located on the right side of the receiver. The open-type sight is mounted on a U-shaped bracket, which can also serve as a carrying handle. Provision is made for mounting a suppressor, laser designator, optical sight, and tactical flashlight. The complex shares 70% parts commonality with the AKS-74U.\n
+			\nThe modular design allowed the rifle to be used with an extended muzzle device and front grip, or with a suppressor replacing them, as well as in the rifle/grenade launcher configuration. The Groza underwent field trials during the First Chechen Campaign in 1995-1996. The OTs-14-4A is the assault variant (rifle with grenade launcher).\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1993-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_hpsa">
+        <text>CZ 75B</text>
+    </string>
+    <string id="encyclopedia_weapons_hpsa_text">
+        <text>
+            %c[0,153,255,255]CZ 75B%c[0,140,140,140] - a semi-automatic pistol developed in Czechoslovakia in 1975. It has become widely popular around the world. In the Czech Republic itself, it remains mainly in service with the police (the army uses the CZ 82).\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nThe CZ 75 pistol was developed by brothers Josef and Frantisek Koucky in the town of Uhersky Brod. The design was originally intended for export and was positioned as a modern replacement for "heavy" police and army pistols chambered for the 9x19mm Parabellum cartridge (such as the Browning Hi-Power). The pistol was developed based on the design of the 1935 Browning model. Later, the pistol was adapted to fire the more powerful .40 SW and 9x21mm IMI cartridges.\n
+            \nThe pistol was first presented to the general public at an exhibition in Madrid in 1976, where it received a large number of positive reviews. In 1977, serial production was launched by Ceska zbrojovka Uhersky Brod. The pistol was not adopted for service in Czechoslovakia or the Warsaw Pact countries, as it used a cartridge that was not in standard service. However, it was used by Warsaw Pact special services, as its combat and operational qualities surpassed those of pistols chambered for the standard PM and TT cartridges. The CZ 75 pistol was subsequently supplied to Western countries, Turkey, Iraq, and Iran.\n
+            \nSince the 1990s, the pistol has been exported to Western Europe and the United States. In the early 1990s, the CZ 75 model was replaced by the CZ 75B pistol, equipped with an automatic firing pin block safety. By the end of December 2007, one million CZ 75 pistols and their modifications had been produced. The license to manufacture the pistol was sold to the Italian company Fratelli Tanfoglio S.N.C. and the Swiss company ITM. Later, the pistol began to be manufactured in Israel, the United States, and Turkey. The CZ 75 design has ultimately served as the basis for many pistol models manufactured globally.\n            
+            \n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+            \n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Czechoslovakia\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1976-present
+        </text>
+    </string>
+	
+	<string id="encyclopedia_weapons_knife">
+		<text>Bars A-2607 Knife</text>
+	</string>
+	<string id="encyclopedia_weapons_knife_text">
+		<text>
+			%c[0,153,255,255]Bars A-2607 Knife%c[0,140,140,140] - a forged knife made from 95Kh18 steel with a handle of premium hardwood and a brass guard.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nBars knives are well known among knife enthusiasts across the CIS. The manufacturer is located in the town of Vorsma in the Nizhny Novgorod region. In crafting its knives, the company adheres to classical forms and proven materials. The A-2607 model is one of the company's most popular. It is produced in various grades, with different steels and different handle materials. The most affordable version features 95Kh18 steel and a walnut handle. These knives are simple and inexpensive, which does not make them poor quality.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: knife\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_knife_m9">
+		<text>M9 Bayonet</text>
+	</string>
+	<string id="encyclopedia_weapons_knife_m9_text">
+		<text>
+			%c[0,153,255,255]M9 Bayonet%c[0,140,140,140] - a military bayonet. The M9 bayonet blade is single-edged with a saw spine.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe M9 bayonet was developed by Charles A. "Mickey" Finn, owner of Qual-A-Tec, as an improved copy of the AKM 6Kh3 bayonet. The M9 was created to replace the obsolete M7 bayonet. The guiding principle behind the design of this knife was the desire to produce a bayonet that functions more as a tool than a weapon. It is a multipurpose instrument that allows the user not only to cut, but also to chop, stab, open crates and ammunition cans, cut barbed wire including electrified wire, and perform a wide variety of other tasks. The M9 bayonet was adopted by the United States Army in 1986 and continues to be produced to this day.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: knife\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1984-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_knife_ots04">
+		<text>OTs-04 Knife</text>
+	</string>
+	<string id="encyclopedia_weapons_knife_ots04_text">
+		<text>
+			%c[0,153,255,255]OTs-04 Knife%c[0,140,140,140] was developed at the Tula Central Design Research Bureau (TsKIB) in the late 1980s - early 1990s, and was intended for special units of the Internal Troops of the MVD.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe abbreviation "OTs" stands for "Weapon of TsKIB". The knife features a modern, aggressive design. The spear-point blade is single-edged. The edge is formed by long fullers. The front portion of the spine has a false edge, while the greater part of the spine consists of a fine-toothed saw. The knife has a very robust construction, with a spine thickness of 7mm. The blade has a slight drop at the front. The spine of the blade features a double-row saw, though due to the low tooth height its effectiveness is relatively limited, particularly when sawing green wood. The blade delivers powerful thrusting strikes, while slashing and cutting strikes are less effective.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: knife\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1980-1990
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_knife_extreme">
+		<text>MTech USA Xtreme Knife</text>
+	</string>
+	<string id="encyclopedia_weapons_knife_extreme_text">
+		<text>
+			%c[0,153,255,255]MTech USA Xtreme Knife%c[0,140,140,140] - a fully black, brutalist, full-tang tactical knife from Mtech.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe blade of the Mtech Tactical Fighter knife is made from 440 chromium bearing steel, known for its high corrosion resistance, wear resistance, strength, and hardness. It features a fuller and a coarse serration on the spine. The black anti-glare finish on the blade improves wear resistance, enhances cutting edge durability, and reduces material adhesion. The spine near the handle has jimping, providing a convenient thumb rest during power cuts. The handle features pronounced finger grooves and is made from fiberglass-reinforced plastic, a strong and impact-resistant material that handles moisture well and offers enhanced fire resistance.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: knife\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_knife_km2000">
+		<text>KM2000 Knife</text>
+	</string>
+	<string id="encyclopedia_weapons_knife_km2000_text">
+		<text>
+			%c[0,153,255,255]KM2000 Knife%c[0,140,140,140] - the German Bundeswehr combat knife.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe knife is manufactured by the German company Eickhorn-Solingen Ltd. and has been adopted by the German Bundeswehr. The blade is styled in the "American tanto" form. The blade is single-edged, with serration on the lower portion of the edge (the half closest to the guard). The sheath is carbon fiber with a metal throat. The KM2000 handle is 40% fiberglass with polyamide resin. The spine is straight with a wedge-shaped cross-section. The full-tang construction extends through the entire handle and protrudes from the pommel, allowing it to be used as a hammer. The front face of the sheath features a diamond-coated abrasive strip for sharpening the blade.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: knife\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Germany\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_l85">
+		<text>SA-80 L85A2</text>
+	</string>
+	<string id="encyclopedia_weapons_l85_text">
+		<text>
+			%c[0,153,255,255]SA-80%c[0,140,140,140] (SA-80 - Small Arms for 1980) - a British small arms system developed in the mid-1980s, consisting of the L85 assault rifle, the L86 light support weapon, the L22 carbine, and the L98 cadet rifle. The system is in service with the British Army.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nFrom 1974, development was carried out around a specially created 4.85x49mm cartridge, but after NATO countries adopted the 5.56x45mm (SS109) cartridge, both designs were reconfigured for it. This resulted in the 5.56mm SA-80 system, comprising the L85A1 assault rifle and the L86A1 light support weapon, with 80% of their components being interchangeable. Recoil is considerably lighter than in larger-caliber examples, which simplifies training and reduces muzzle climb during firing. The bolt group design, locking and gas operation systems were borrowed from the American AR-18 rifle. Due to a number of shortcomings, including poor reliability, the German company Heckler Koch was contracted in 2000 to modernize the rifle. The result was the L85A2, which was significantly reworked, and complaints (according to the developers) about the rifle's "temperamental" and unreliable nature ceased.\n
+			\nThe SA-80 uses a bullpup layout - the magazine is located behind the trigger - and can be fitted with a 4x optical sight. This rifle offers high accuracy in both single-shot and 2-round burst fire. In early 2011, the British military contingent in Afghanistan received over 100,000 Magpul EMAG plastic magazines. In August 2018, the British Ministry of Defense announced its intention to retire the auxiliary 5.56x45mm L86A2 LSW variant, designed to extend engagement range, in favor of the 7.62x51mm NATO L129A1 sharpshooter rifle.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: United Kingdom\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1985-present
+		</text>
+	</string>
+
+	<string id="encyclopedia_weapons_lr300">
+		<text>M4A1</text>
+	</string>
+	<string id="encyclopedia_weapons_lr300_text">
+		<text>
+			%c[0,153,255,255]M4%c[0,140,140,140] - an automatic carbine developed in the United States on the basis of the M16A2 rifle, originally intended to arm combat vehicle crews and weapons system operators. The M4A1 is a variant developed in 1994, distinguished by the ability to fire fully automatic, similar to the M16A2E3.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nDespite this, United States Special Operations Command adopted this carbine as the standard weapon for all American special operations forces. Currently, the entire U.S. Army has also transitioned to it, as the convenience of a shorter carbine under modern conditions - where the majority of the army consists of mechanized infantry, combat vehicle crews, and support troops - more than compensates for the slight reduction in performance compared to the rifle. The main differences between the M4 and the M16A2 are the shorter barrel and the collapsible telescoping stock. The M4A1 variant differed from the M4 in its fire modes: SAFE/SEMI/AUTO, while being otherwise completely identical to the M4.\n
+			\nIt is commonly stated that the M4 is simply an M16 with a shorter barrel and a shorter telescoping stock. In reality the situation is somewhat more complex: although the M16 is based on the AR-10 platform, both the M16 and the M4 are indeed derived from the same base model - the AR-15 - yet their differences are not limited to barrel length and stock design. A number of other relatively minor differences also exist.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1994-present
+		</text>
+	</string>
+
+	<string id="encyclopedia_weapons_m249">
+		<text>M249 SAW</text>
+	</string>
+	<string id="encyclopedia_weapons_m249_text">
+		<text>
+			%c[0,153,255,255]M249 SAW%c[0,140,140,140] - the U.S. Army variant of the FN Minimi light machine gun, chambered for 5.56x45mm and manufactured domestically (by FN Manufacturing, Inc. - the local subsidiary of the Belgian company FN Herstal); serial production began in the 1980s.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIn the United States, following the adoption of the 5.56mm M16 (M16A1) Stoner-system assault rifle, numerous attempts were made to develop a light machine gun chambered for the same cartridge. Development began in the early 1960s; the weapon was initially designed for the M193 5.56x45mm cartridge, but was later adapted for the SS109 5.56x45mm cartridge. Prototypes appeared in the early 1970s, but serial production of the machine gun only began in the 1980s. The machine gun is manufactured in Columbia, South Carolina, by a local FN subsidiary. In the late 1970s, the U.S. Marine Corps and Army issued a joint requirement for a squad automatic weapon. A number of systems were evaluated - the American Stoner-86, CMG-2 Colt, XM233 Maremont, Rodman, XM234 Philco-Ford, and the Belgian FN Minimi. Following rigorous testing, the Minimi demonstrated superior reliability across varied conditions and was adopted in 1984 by the Marine Corps and Army under the designation M249 SAW.\n
+			\nThe machine gun entered service with the armed forces of a number of countries, including: Australia, Belgium, Canada, France, Greece, Spain, Italy, Indonesia, Malaysia, New Zealand, Thailand, Sweden, the United Kingdom, and the United States (M249 SAW). The weapon is currently manufactured at FN Herstal factories, as well as under license in Australia, Greece, and the USA. Indirect foreign competitors of the Minimi include the German HK MG4 and the Israeli Negev.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: light machine gun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Belgium/USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1984-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_m320">
+		<text>M320</text>
+	</string>
+	<string id="encyclopedia_weapons_m320_text">
+		<text>
+			%c[0,153,255,255]M320%c[0,140,140,140] - the M320 underbarrel grenade launcher was developed to replace the M203 underbarrel grenade launcher.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nPicatinny Arsenal held a competition for a new 40mm underbarrel grenade launcher. The competition was won by Heckler Koch in early 2006. The M320 was developed on the basis of the Heckler Koch AG36, though the two are not fully identical. Production began in November 2008. The grenade launcher was officially unveiled in July 2009 at Fort Bragg, North Carolina. The M320 consists of 3 main components: the launcher, a day/night vision device manufactured by Insight Technology Inc., and a handheld laser rangefinder.\n
+			\nSome of the advantages of the M320 include: it can be used in two ways. It can be mounted underbarrel on M16 and M4 rifles, or it can be used as a standalone weapon. The sight on the grenade launcher is foldable. This resolves problems encountered with the M203 model. The sight on the M203 was mounted on top of the launcher, which could obstruct rifle aiming; to address this, the sight was made foldable. The M320 can fire all NATO grenade types - high-explosive, smoke, and illumination.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: grenade launcher\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Germany\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2008-present
+		</text>
+	</string>
+
+	<string id="encyclopedia_weapons_m700">
+		<text>Remington M700</text>
+	</string>
+	<string id="encyclopedia_weapons_m700_text">
+		<text>
+			%c[0,153,255,255]Remington M700%c[0,140,140,140] - a bolt-action rifle manufactured in the USA.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nNumerous variants exist chambered for different cartridges. The standard cartridge is 7.62x51mm NATO (.308 Win). Technically it is a bolt-action rifle with a rotating bolt. Magazine capacity depends on caliber and ranges from 3 to 5 rounds. It is the flagship product of Remington Arms. The rifle can be equipped with optical sights from various manufacturers. Developed on the basis of the Mauser brothers' rifle design. Production of the rifle began in 1962. The Model 700 has numerous variants and is widely used in the USA as a large-caliber sniper, sporting, and hunting rifle, produced across a wide range of calibers from .17 Rem (4.5mm) to .338 Lapua Magnum (8.6mm).\n
+			\nThe weapon offers high accuracy (from 1 MOA for hunting variants to 0.5 MOA for target rifles) and high manufacturing quality. The rifle's popularity is also bolstered by the large number of aftermarket components produced by third-party manufacturers. Extensive customization of this rifle model to individual customer requirements by private gunsmiths is widespread.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: sniper rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1962-present
+		</text>
+	</string>	
+	
+	<string id="encyclopedia_weapons_mdr">
+		<text>Desert Tech MDR</text>
+	</string>
+	<string id="encyclopedia_weapons_mdr_text">
+		<text>
+			%c[0,153,255,255]Desert Tech MDR%c[0,140,140,140] (abbreviation for Micro Dynamic Rifle) is a family of bullpup semi-automatic rifles developed by Desert Tech (formerly Desert Tactical Arms) in 2014.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe MDR automatic rifle was developed by the American company Desert Tech LLC (known in the recent past as DesertTech / Desert Tactical Arms). The rifle was first shown to the public in early 2014 at the SHOT Show in the USA, with serial production planned to begin in 2015. Built in a bullpup configuration, the base variant of this rifle is a modular, multi-caliber automatic weapon intended to arm special operations units of both police and military forces. In addition, a semi-automatic-only civilian variant is planned, though according to a company representative, the automatic variant will be the primary model.\n
+			\nThe MDR rifle is designed to be operable from either side. The rifle is compatible with Desert Tech caliber conversion kits, which allow the rifle's caliber to be changed. This enables a unique feature whereby the rifle chassis can accept both intermediate and full-power rifle cartridges under the same serial number.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2015-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_mosin">
+		<text>Mosin Rifle</text>
+	</string>
+	<string id="encyclopedia_weapons_mosin_text">
+		<text>
+			%c[0,153,255,255]Mosin Rifle%c[0,140,140,140] - a bolt-action rifle adopted by the Imperial Russian Army in 1891.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nProduction of the rifle began in 1892 at the Tula, Izhevsk, and Sestroretsk arms factories. Due to the limited production capacity of these factories, an order for 500,000 rifles was placed with the French arms factory in Chatellerault. Already in the first years after the rifle's adoption, changes to the original design were introduced during production and field use. In 1893, a wooden barrel shroud was added to protect the shooter's hands from burns; in 1896, a new cleaning rod was introduced - longer and with a larger-diameter head that would not pass through the barrel, simplifying cleaning. The knurling on the sides of the magazine box cover, which wore through uniforms during carry, was eliminated. These improvements were also retrofitted to previously manufactured rifles. On March 21, 1897, the 500,000th rifle was produced. By the outbreak of the Russo-Japanese War, approximately 3,800,000 rifles had been delivered to the army. In 1931, 154,000 were produced; in 1938, 1,124,664; and in 1940, 1,375,822.\n
+			\nIt is also known by several other names - the 7.62mm rifle model 1891 (1891/30), the "three-line rifle", the Mosin rifle, "Mosin-ka", and similar designations. The name "three-line rifle" derives from the barrel caliber, which equals three lines (an obsolete unit of length equal to one-tenth of an inch, or 2.54mm). It was widely used from 1892 through to the late 1950s (in the PLA and KPA), and was repeatedly modernized during this period. A whole range of sporting and hunting firearms, both rifled and smoothbore, were developed on the basis of the 1891 model rifle and its variants.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1892-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_mp133">
+		<text>MP-133</text>
+	</string>
+	<string id="encyclopedia_weapons_mp133_text">
+		<text>
+			%c[0,153,255,255]MP-133%c[0,140,140,140] - a Russian smoothbore shotgun used for various types of hunting, sport shooting, security, and self-defense. The shotgun was developed on the basis of the IZh-81 and has been serially produced by the Izhevsk Mechanical Plant since 2000.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe reloading mechanism operates via a sliding fore-end ("pump-action" reloading). Barrel locking is achieved by a tilting locking block located in the bolt (wedge-type), which in the firing position engages a recess in the barrel extension. The hammer-type trigger group, non-standard for pump-action shotguns, is constructed as a removable unit and features a triple safety system: protection against firing with an incompletely locked bolt; a lock preventing inadvertent bolt unlocking before firing; and a non-automatic safety that blocks the trigger. The shotgun's receiver is made from an aluminum alloy; the furniture (fore-end and stock) is made from either wood or plastic.\n
+			\nCartridges are fed from an underbarrel tubular magazine with a standard capacity of 4 rounds (which can be increased by fitting magazine extensions). Barrels are fitted with interchangeable chokes. MP-133 shotguns are produced in several different variants and configurations: with interchangeable choke tubes for lead and steel shot, and with various stock and fore-end options.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pump-action shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2000-2013
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_mp153">
+		<text>MP-153</text>
+	</string>
+	<string id="encyclopedia_weapons_mp153_text">
+		<text>
+			%c[0,153,255,255]MP-153%c[0,140,140,140] - a Russian semi-automatic smoothbore shotgun, colloquially known as the "murka", used for various types of hunting, sport shooting, law enforcement, and self-defense. Since 2011, it has been succeeded in production by the MP-155.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nMP-153 shotguns use a gas-operated action with an annular gas piston mounted around the magazine tube. The gas system incorporates an automatic gas regulator (located around the magazine tube) that vents excess propellant gas into the atmosphere. Components exposed to propellant gases (the bore, chamber, piston, gas port, and outer surface of the magazine tube) are chrome-lined. The valve and piston rings are made from stainless steel. The shotgun is equipped with an automatic bolt hold-open device: after the last round is fired, the bolt locks back in the rearmost position, which simplifies and speeds up subsequent reloading and alerts the shooter that the ammunition has been expended.\n
+			\nThe magazine is a tubular underbarrel type with a capacity of 4 rounds. Magazine capacity can be increased to 8 rounds by fitting an extension. MP-153 shotguns are produced in several variants: with interchangeable choke tubes for lead and steel shot, without a sighting rib, with a front bead, without interchangeable choke tubes, and with various stock and fore-end options.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: semi-automatic shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2000-2011
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_mp43">
+		<text>MP-43-1C</text>
+	</string>
+	<string id="encyclopedia_weapons_mp43_text">
+		<text>
+			%c[0,153,255,255]MP-43%c[0,140,140,140] - a shotgun for connoisseurs of classic hunting. Side-by-side smoothbore shotguns have been manufactured at the Izhevsk Mechanical Plant for over 55 years and have a reputation as affordable, exceptionally reliable firearms with excellent ballistics.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe MP-43 is a descendant of the IZh-58, a shotgun long beloved by Soviet hunters, and differs very little from its predecessor in design. It retains the same Purdey-style bottom-lug locking system - though significantly simplified - a similar trigger group, and so on. The MP-43 side-by-side is the most widespread and sought-after type of hunting firearm in modern Russia. Its popularity is due to its exceptionally long service life - its guaranteed round count is 15,000 shots. In addition to its reliability, this shotgun has quality shot patterns and delivers a uniform shot spread at distances of up to 50m.\n
+			\nA high degree of safety during driven hunts and in dense woodland is ensured by the reliable construction of the automatic safety, which locks both sears and triggers. The shotgun's good balance allows for convenient and quick target acquisition. Bores and chambers are chrome-lined for corrosion protection. The shotgun is produced both with fixed chokes and with interchangeable choke tubes, ensuring consistent shot pattern density. The fore-end and stock of the MP-43 and its variants are made from high-quality walnut or beech.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2000-2011
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_mp5">
+		<text>HK MP5</text>
+	</string>
+	<string id="encyclopedia_weapons_mp5_text">
+		<text>
+			%c[0,153,255,255]HK MP5%c[0,140,140,140] - a family of submachine guns developed by the German firearms manufacturer Heckler Koch (HK) in the 1960s on the basis of the HK G3. A widely recognized submachine gun, known primarily as the weapon of GSG 9 and similar law enforcement agencies worldwide, as well as a frequent fixture in cinema and video games.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe MP5 submachine gun was first introduced by Heckler Koch in 1966 under the designation HK54. This name was chosen according to the company's old model numbering system: the number "5" identified the weapon as a submachine gun, while the number "4" indicated it was chambered for the 9x19mm Parabellum cartridge. It received its modern designation after the West German government adopted it in mid-1966 for police and border service use as the Maschinenpistole 5, or MP5 for short. In terms of design, the MP5 is essentially a scaled-down, pistol-caliber copy of the German HK G3 rifle. It inherited from the G3 both the stamped steel receiver with a hinged and detachable trigger group module, and the roller-delayed blowback bolt. The MP5 always fires from a closed bolt, which improves accuracy and shot grouping, but increases the risk of a cartridge cooking off in the chamber if the weapon overheats.\n
+			\nAs of 2001, HK MP5 submachine guns and their variants had been adopted and were in use by armies, police forces, and special services in more than 50 countries. One of the most well-known operators of the submachine gun is the U.S. Navy's special warfare unit - the Navy SEALs. For special operations use, the dedicated MP5SD variant was developed on the basis of the HK MP5, featuring a non-removable integrated suppressor. The MP5 owes its success, beyond the company's very effective marketing strategy, to its properties of reliability, ease of handling, and high shooting accuracy.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: submachine gun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Germany\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1966-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_mp5_nimble">
+		<text>HK UMP45</text>
+	</string>
+	<string id="encyclopedia_weapons_mp5_nimble_text">
+		<text>
+			%c[0,153,255,255]HK UMP45%c[0,140,140,140] - a submachine gun developed by the German company Heckler Koch in the 1990s as a supplement to the HK MP5 submachine gun family.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe design of the new weapon was simplified, while more modern materials were employed. The company planned to offer this model on the U.S. law enforcement market, which drove the choice of ammunition - the .45 ACP and .40 SW cartridges popular in the USA; a variant chambered for 9x19mm Parabellum appeared a year later. The HK UMP submachine gun operates on a blowback action and fires from a closed bolt. During its development, the stopping power of the cartridge's bullet was the primary consideration. Overall, the weapon proved to be sufficiently reliable and easy to maintain. The folding stock makes the UMP submachine gun considerably more practical compared to similar weapons. Since the UMP was originally designed to fire large-caliber cartridges, and due to feeding difficulties with .45 ACP compared to 9x19mm Parabellum, the practical rate of fire was artificially reduced to 600 rounds per minute, making it one of the "slowest" in its class.\n
+			\nThe submachine gun's design allows for the fitting of various reflex sights, tactical flashlights, and suppressors. The UMP can additionally be equipped with a detachable foregrip. Up to four Picatinny rails can be mounted - on top of the receiver, and on the right, left, and bottom of the body. A vertical foregrip aids weapon control during automatic fire.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: submachine gun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Germany\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1999-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_mp9">
+		<text>Brugger Thomet MP9</text>
+	</string>
+	<string id="encyclopedia_weapons_mp9_text">
+		<text>
+			%c[0,153,255,255]Brugger Thomet MP9%c[0,140,140,140] - a compact and high-rate-of-fire weapon manufactured by the Swiss firearms company Brugger Thomet. It is in service with special operations units and is widely used by security services and companies responsible for protecting heads of state and high-profile individuals.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe MP9 submachine gun was developed by the Swiss company BT AG (Brugger Thomet AG) and first presented to the public in 2001. This weapon was developed primarily for military and law enforcement use, though a semi-automatic variant for civilian and police use has also been developed on its basis. The BT MP9 submachine gun can use 15, 20, 25, and 30-round magazines. It has three safeties: a fire mode selector, a trigger safety, and an automatic drop safety. It is a further development of the Steyr TMP, acquired from Steyr in 2001. It differs from the TMP in its side-folding stock, trigger safety, and integrated Picatinny rail.\n
+			\nThe primary customers for the Swiss MP9 submachine gun are special police and intelligence service units. The weapon is suited for assault operations, hostage rescue, concealed carry, and use in small, confined spaces (preferably without a suppressor). This is where the model's compactness best proves itself - it can easily be concealed under clothing, and in such cases the submachine gun draws no attention, blending into the silhouette of the person carrying it.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: submachine gun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Switzerland\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2001-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_p90">
+		<text>FN P90</text>
+	</string>
+	<string id="encyclopedia_weapons_p90_text">
+		<text>
+			%c[0,153,255,255]FN P90%c[0,140,140,140] - a Belgian submachine gun (personal defense weapon), developed in 1986-1987 by FN Herstal. It was designed primarily for tank crews and combat vehicle drivers.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe FN P90 uses a bullpup layout with a blowback action. It fires from a closed bolt. The trigger group is of the hammer type, permitting both semi-automatic and automatic fire (in fixed 3-round bursts). The magazine is mounted on top of the receiver and holds 50 rounds; cartridges are oriented perpendicular to the barrel and rotate 90 degrees before being chambered. The magazine is made from transparent plastic, allowing the shooter to see the remaining round count. Spent casings are ejected downward through the hollow pistol grip. The FN P90 is fitted with an integrated 1x reflex sight with a T-shaped reticle. One of the primary design goals was to minimize the weight of the weapon and its ammunition. This weapon-cartridge system was intended to eventually replace pistols and submachine guns chambered for the traditional 9mm Parabellum cartridge in the active armies of NATO member states.\n
+			\nThe 5.7x28mm SS190 cartridge was developed specifically for the P90, offering high penetration capability and low ricochet tendency. The bullet of this cartridge achieves a muzzle velocity of up to 715 m/s and is capable of penetrating a titanium/Kevlar body armor vest meeting the NATO CRISAT standard at distances of up to 20 meters.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: submachine gun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Belgium\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1991-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_pb">
+		<text>PB</text>
+	</string>
+	<string id="encyclopedia_weapons_pb_text">
+		<text>
+			%c[0,153,255,255]PB (Silenced Pistol)%c[0,140,140,140] was developed to arm army reconnaissance units and KGB USSR personnel, and was adopted into service in 1967.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe PB (GRAU index 6P9), fitted with an integrated and detachable suppressor, was designed by A. A. Deryagin at TsNII TochMash. The PB is an independent system as a result of the numerous changes and reworkings of the weapon's mechanisms compared to the PM. Since the slide is significantly shortened, the recoil spring is mounted vertically inside the grip and interacts with the slide via a pivoting two-arm lever. Unlike most comparable systems, the suppressor is designed to be disassembled into two parts. This solution allows the pistol to be carried and stored with the front portion of the suppressor (the muzzle attachment) removed, and for the attachment to be quickly fitted to the weapon before use. The pistol retains the ability to fire safely for the shooter with the attachment removed, which is important in critical situations. Naturally, without the attachment the sound of firing is comparable to that of a standard PM pistol. However, even with the attachment fitted, the pistol is not completely silent, as the sound of the cycling slide still reveals the shooter's position.\n
+			\nDespite its substantial suppressor, the PB has good balance. The pistol is noted for its high service durability and longevity. Examples are known with round counts several times exceeding the guaranteed figure, with no serious defects. Currently the PB remains in service with FSB special units and MVD RF internal troops, but is gradually being replaced by the PSS pistol. However, from 2017 onwards the PB once again became the sidearm of all officers of reconnaissance and special forces (SpN) units. There is a widespread belief that the PB was developed on the basis of the Makarov pistol; however, this is not the case, although it is true that its designers were instructed to use the trigger group and magazine from the PM.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1967-1989 (2003-present)
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_tt33">
+		<text>TT-33</text>
+	</string>
+	<string id="encyclopedia_weapons_tt33_text">
+		<text>
+			%c[0,153,255,255]Tula-Tokarev (TT)%c[0,140,140,140] - a semi-automatic pistol developed in 1930 by Soviet designer Fyodor Vasilyevich Tokarev. The first semi-automatic pistol of Soviet design to be adopted into service in the USSR.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe TT pistol was developed for the 1929 competition for a new army pistol, announced with the aim of replacing the Nagant revolver and several models of foreign-made revolvers and pistols that had been in service with the Red Army since the mid-1920s. The German 7.63x25mm Mauser cartridge was adopted as the standard round, as it had been procured in significant quantities for the Mauser C96 pistols then in service. Several thousand units were produced between 1930 and 1932. In early 1934 the new pistol was officially adopted under the designation "7.62mm semi-automatic pistol model 1933". After the war, the Tokarev pistol became popular in criminal circles due to its availability - a result of large stocks held in military warehouses and a correspondingly low price on the black market - as well as the fact that many units of this weapon had never been entered into ballistic databases, making it difficult to identify individual weapons and trace their use history.\n
+			\nThe TT pistol is noted for its simple design, which results in low production costs and ease of maintenance. The unusually powerful cartridge - atypical for pistols - provides an exceptionally high penetrating capability and a muzzle energy of approximately 500 J. The pistol has a short, light trigger pull and delivers considerable shooting accuracy; a skilled shooter is capable of hitting targets at distances exceeding 50 meters. The pistol is flat and sufficiently compact, making it convenient for concealed carry. However, operational use also revealed drawbacks. The TT is characterized by a flat trajectory and the high penetrating power of its pointed bullet, which is capable of penetrating a military helmet or light body armor. The penetrating capability of the TT bullet exceeds that of the 9x19mm Parabellum.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1930-1953
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_pkm">
+		<text>PKM</text>
+	</string>
+	<string id="encyclopedia_weapons_pkm_text">
+		<text>
+			%c[0,153,255,255]PKM%c[0,140,140,140] - a crew-served, man-portable, vehicle-portable, or emplaced automatic firearm chambered for the 7.62mm rifle/machine gun cartridge (7.62x54R), and a component of the general-purpose machine gun system.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe PKM machine gun was developed in the late 1960s on the basis of the PK general-purpose machine gun at the design bureau of the Izhevsk Machine-Building Plant under the direction of M. T. Kalashnikov, and was adopted into service in 1969 under the designation "7.62mm modernized Kalashnikov machine gun, PKM", GRAU index 6P6M. Serial production of the PKM and its variants was carried out by the Kovrov Mechanical Plant until the closure of its weapons production facility. Since 2006, the machine gun has been produced at the Degtyarev Plant (Kovrov). The goal of the modernization program was to reduce the weight of the machine gun and its mount. During the upgrade, the barrel, receiver, receiver cover, bolt carrier, gas piston tube, feed tray base, and ammunition boxes were all lightened. The shape of the stock was also revised and a new flash hider was developed. The stock received a new recoil pad and a folding shoulder rest.\n
+			\nThe 7.62mm PKM machine gun is designed to engage enemy personnel, including those wearing personal body armor, as well as unarmored and lightly armored weapons, military and special equipment, at ranges of up to 1,500m. The most effective fire is delivered at distances up to 1,000m. The machine gun provides high fire density at close range and can engage important grouped and individual distant targets. Fire from the general-purpose machine gun is delivered in short (up to 10 rounds) or long (up to 30 rounds) bursts, or in bursts of arbitrary length.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: light machine gun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1969-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_pm">
+		<text>PM</text>
+	</string>
+	<string id="encyclopedia_weapons_pm_text">
+		<text>
+			%c[0,153,255,255]9mm Makarov Pistol (PM)%c[0,140,140,140] - a Soviet semi-automatic pistol developed by Soviet designer Nikolai Fyodorovich Makarov in 1948 and adopted into service in 1951. It serves as a personal offensive and defensive sidearm intended for engaging the enemy at close range, used across the armed forces and law enforcement agencies, and is one of the most widely produced pistols in the USSR and the post-Soviet space.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nDespite the apparently simple design of the PM pistol, significant difficulties arose during the transition to serial production. The designer's drive to minimize the number of components made it necessary to give each part multiple functions, and therefore a highly complex geometry. This contributed to difficulties in manufacturing the pistol. Initially, the rejection rate during production was very high. At the time, specialists described the PM pistol as a prime example of "poor manufacturability". Achieving high reliability and manufacturability was only possible through the considerable efforts of the designers and process engineers at the Izhevsk Mechanical Plant. The development and implementation of new manufacturing processes and the use of modern equipment enabled mass production of the PM pistol.\n
+			\nThe pistol is designed to engage exposed enemy personnel in close-quarters combat. All types of 9mm pistol cartridges (9x18mm) are used for firing. Currently, the PM pistol remains in service with all power ministries and agencies of Russia. In the Russian Army, the PM is the primary personal sidearm of officers and certain categories of military personnel. In the early 21st century, to enhance the combat capabilities of the PM, a 9mm armor-piercing pistol cartridge (2003) and a 9mm pistol cartridge with enhanced ballistic performance (2005) were developed and adopted.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1951-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_pm_actor">
+		<text>APB</text>
+	</string>
+	<string id="encyclopedia_weapons_pm_actor_text">
+		<text>
+			%c[0,153,255,255]9mm Stechkin Automatic Pistol (APS)%c[0,140,140,140] - an automatic pistol developed in the late 1940s - early 1950s by designer I. Ya. Stechkin and adopted by the Armed Forces of the USSR in 1951, simultaneously with the Makarov pistol. The APS was intended to arm officers taking direct part in combat operations, as well as soldiers and sergeants of certain special units.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nDevelopment of the pistol began in 1948 by Igor Yakovlevich Stechkin, a young engineer who had joined TsKB-14 that same year, and the first prototype was presented in 1949. Following approval of the design, factory trials, a series of refinements, and field trials, the pistol was adopted into service. The weapon could fire both in semi-automatic and fully automatic modes. The APS was intended to arm officers, sergeants, soldiers of specific specialties, and combat vehicle crews who were not issued an assault rifle or carbine by their table of organization. It was rightly considered that the PM pistol would be insufficient for self-defense in the event of a firefight with the enemy. In 1958 the APS was taken out of production, and in the 1960s the bulk of the army's pistols ended up in storage (though it remained in service with certain categories of personnel - in particular RPG-7 gunners and PK machine gunners - until the early 1980s). At the same time, the APS, which offered better shooting accuracy, lower recoil, less muzzle rise during fire, and somewhat greater firepower than the PM, continued to be used by the KGB USSR and certain GRU special forces personnel.\n
+			\nAfter the dissolution of the USSR, the pistol was used in various local conflicts. The APB pistol (AO-44, item 6P13) is a "silenced" variant fitted with a suppressor, developed in the early 1970s by designer A. S. Neugodov and adopted into service in 1972.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1951-1958
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_protecta">
+		<text>Armsel Protecta</text>
+	</string>
+	<string id="encyclopedia_weapons_protecta_text">
+		<text>
+			%c[0,153,255,255]Armsel Protecta%c[0,140,140,140] - also known as the Sentinel Arms Co Striker-12, Protecta, Protecta Bulldog, and SWD Street Sweeper - is a 12-gauge revolving cylinder combat shotgun designed for riot suppression and combat.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe weapon was designed by Rhodesian-born Hilton Walker in the early 1980s. The first production examples of the combat shotgun were released in the mid-1980s in South Africa. The weapon was noted for its large magazine capacity and high practical rate of fire. On the other hand, the drum magazine was heavy and awkward to handle, and the mechanism had several shortcomings. For these reasons, Walker improved his design in the late 1980s, naming the new shotgun the Protecta. The Protecta is currently manufactured in South Africa by Reutech Defense Industries and is used domestically as well as exported.\n
+			\nThe Protecta is built on a revolver layout, with a double-action-only hammer trigger group and feeding from a 12-round non-detachable revolving cylinder. The shotgun is reloaded one round at a time through a loading port in the rear face of the cylinder housing.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: South Africa\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1980
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_protecta_nimble">
+		<text>AA-12</text>
+	</string>
+	<string id="encyclopedia_weapons_protecta_nimble_text">
+		<text>
+			%c[0,153,255,255]AA-12 (Auto Assault-12)%c[0,140,140,140] - a fully automatic shotgun created by Maxwell Atchisson on the basis of his earlier Atchisson Assault Shotgun design.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe AAS was developed by Atchisson drawing on lessons from the Vietnam War, which demonstrated the effectiveness of shotguns in close-quarters jungle combat. One means of increasing firepower was to automate the reloading process, and so after the war development of several such systems began simultaneously. In the early 1980s the system was redesigned, resulting in the AA-12. Atchisson spent the next 20 years refining his design, which never entered serial production. In the 2000s, the American company Military Police Systems acquired the rights to the AA-12, hoping to begin production for U.S. law enforcement and military customers. It was never offered for commercial civilian sale. The automatic USAS-12 shotgun was also developed in South Korea drawing on Atchisson's concepts.\n
+			\nThe main difference between the AA-12 and its predecessor is the use of gas operation - characteristic of assault rifles, automatic rifles, and light machine guns - made necessary by the ability to use more powerful cartridges. New magazines were designed for the AA-12: the box magazine now holds 8 rounds, while the drum, as before, holds 20. The overall dimensions of the shotgun also changed, becoming shorter at 965mm, while the barrel length remained unchanged. A notable feature of the shotgun is its "recoil impulse absorption" system. The principle behind this design is the interaction of two recoil springs, which spreads the recoil impulse over time. In 2004, 10 AA-12 units were produced and demonstrated to the United States Marine Corps.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: automatic shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: never serially produced
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_rg6">
+		<text>RG-6 Gnome</text>
+	</string>
+	<string id="encyclopedia_weapons_rg6_text">
+		<text>
+			%c[0,153,255,255]RG-6 Gnome%c[0,140,140,140] (GRAU index - 6G30) - a hand-held revolver grenade launcher.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIt was developed in 1993 at TsKIB SOO by designers Valery Telesh and V. A. Borzov. Small-batch production of the RG-6 began in 1994 at the Tula Arms Plant, and the first batch of six grenade launchers was handed over for field trials in the first quarter of 1994. It has seen use in Chechnya and Georgia. The RG-6 was developed under the clear influence of the South African Milkor MGL grenade launcher; however, since the RG-6 uses fundamentally different caseless grenades, its design incorporates a number of notable differences. The RG-6 design is characterized by extreme simplicity and ease of manufacture. The RG-6 uses a revolver layout; the cylinder chambers are formed by six rifled muzzle-loading barrels taken from GP-25 grenade launchers. Accordingly, the cylinder is loaded from the front, after the front portion of the grenade launcher - along with its false barrel - is folded sideways and upward. Grenades are retained in the chambers by dedicated spring-loaded detents. Cylinder rotation is driven by a spring that is manually cocked during the reloading process.\n
+			\nThe trigger group is double-action-only and is largely borrowed from the GP-25 grenade launcher. The grenade launcher is fitted with a false barrel, which has a smooth (unrifled) bore and serves only as a mounting point for the foregrip and sight. The sights are folding and of the stepped-range type. The stock is a telescoping sliding type with a rubber recoil pad. Due to the rushed nature of its development, early-production grenade launchers were prone to certain issues, in particular unreliable trigger group function.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: hand-held revolver grenade launcher\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1994-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_rgd5">
+		<text>RGD-5 Grenade</text>
+	</string>
+	<string id="encyclopedia_weapons_rgd5_text">
+		<text>
+			%c[0,153,255,255]RGD-5%c[0,140,140,140] - a Soviet offensive hand grenade, belonging to the category of time-fuze anti-personnel fragmentation hand grenades of the offensive type.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe grenade's designation, RGD-5, stands for "hand grenade, time-fuze, fifth model". The grenade is designed to engage enemy personnel through the blast effect of the explosive charge and fragments produced by the rupture of the metal casing. The grenade reaches its target by being thrown by hand. "Time-fuze" means that the grenade will detonate after a set period of time (3.2-4.2 seconds) after it is released, regardless of other conditions. "Offensive type" means that the grenade's fragments are relatively lightweight and travel a shorter distance than the maximum throwing range.\n
+			\nIn 1954 the RGD-5 was adopted by the Soviet Armed Forces, replacing the offensive RG-42 grenade. The grenades have been used in combat operations in Syria. Live grenades are painted in an olive-gray color.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: hand grenade\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1954-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_rgm40">
+		<text>RGM-40 Kastet</text>
+	</string>
+	<string id="encyclopedia_weapons_rgm40_text">
+		<text>
+			%c[0,153,255,255]RGM-40 Kastet%c[0,140,140,140] stands for hand-held grenade launcher, compact, 40mm caliber. The grenade launcher is designed to fire caseless VOG-25 and VOG-25P grenades, and other variants, against enemy personnel and unarmored targets. The grenade launcher was created in 1997 by weapons designer V. N. Telesh for MVD units.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe RGM-40 grenade launcher is a single-shot weapon developed on the basis of the GP-30 Obuvka underbarrel grenade launcher. Unlike the GP-30, the RGM-40 cannot be mounted on an assault rifle; the mounting bracket has been replaced by a tube into which the stock folds, making the grenade launcher a standalone weapon. The grenade launcher consists of a rifled barrel loaded through the muzzle. The grenade can be extracted by pressing the extractor. It features a plastic pistol grip borrowed from the Kalashnikov assault rifle. The trigger group is double-action-only - the shot is fired after pressing the trigger and striking the primer. To reduce overall size, the stock is telescoping. A rubber recoil pad is fitted over the stock to reduce recoil.\n
+			\nThe 40mm RGM Kastet hand-held grenade launcher is designed to incapacitate personnel non-lethally using special ammunition (tear gas, impact rounds, etc.), as well as to engage targets using VOG-25 and VOG-25P fragmentation rounds via direct and high-angle fire against personnel in the open or sheltering in trenches, foxholes, or on reverse slopes, and other unarmored targets inaccessible to small arms fire. The grenade launcher did not gain widespread use, as it has no dedicated military application, given that the standard underbarrel grenade launcher can be used instead.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: hand-held grenade launcher\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1997-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_rpg7">
+		<text>RPG-7</text>
+	</string>
+	<string id="encyclopedia_weapons_rpg7_text">
+		<text>
+			%c[0,153,255,255]RPG-7%c[0,140,140,140] - a Soviet reusable hand-held anti-tank rocket launcher.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe RPG-7 is a lightweight recoilless (no recoil upon firing) weapon. The launcher and its round were based on the recoilless reusable launcher design and the over-caliber warhead round that had proven themselves in the RPG-2. The launcher consists of a barrel with optical and iron sights, a trigger group with safety, and a firing pin mechanism. The barrel of the launcher consists of a tube and a nozzle and serves to direct the flight of the grenade and vent propellant gases upon firing. Unlike the RPG-2, the RPG-7 features an enlarged section in the middle of the barrel - the firing chamber - for more complete utilization of the propellant charge's energy, and a flared bell at the breech end to ensure the recoilless operation of the system.\n
+			\nIt is designed to engage tanks, self-propelled artillery, and other armored vehicles, and can also be used to eliminate personnel in fortified positions and to engage low-flying, slow-moving aerial targets. The launcher was developed by GSKB-47 (now GNPP "Bazalt") and was adopted by the Soviet Armed Forces in 1961. The lead designer was Valentin Konstantinovich Firulin. Over 9 million units have been produced. It has been used in virtually every armed conflict since 1968 and remains in service with the armed forces of many nations to this day. Thanks to the availability of new ammunition types, the RPG-7 remains a significant threat even to modern weapons systems and military equipment, keeping it in demand well into the 21st century.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: hand-held anti-tank rocket launcher\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1961-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_rpk74">
+		<text>RPK-74</text>
+	</string>
+	<string id="encyclopedia_weapons_rpk74_text">
+		<text>
+			%c[0,153,255,255]RPK-74%c[0,140,140,140] - a light machine gun developed to replace the RPK machine gun chambered for the 7.62x39mm cartridge, as part of the small arms system built around the low-impulse 5.45x39mm cartridge.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nSerial production of the RPK-74 light machine gun and its variants was carried out by the "Molot" machine-building plant in Vyatskie Polyany from 1975 to 1993. The high parts commonality between the RPK-74 and the AK-74 assault rifle simplified not only its production, but also its adoption and maintenance in the field. The 5.45mm RPK-74 light machine gun and its variants are the most powerful automatic small arms in a motorized rifle squad, and are designed to engage enemy personnel, unarmored weapons, military and special equipment. All types of 5.45mm assault rifle cartridges (5.45x39mm) are used for firing from the RPK-74 and its variants. The light machine gun system based on the RPK-74 provides high fire density at close range and is capable of engaging important grouped and individual distant targets. Fire from the light machine gun is delivered in short (up to 5 rounds) or long (up to 15 rounds) bursts.\n
+			\nIt was adopted into service in 1974 together with the AK-74 assault rifle. In 1993, following the development of the AK-74M, the Izhevsk Machine-Building Plant and the Vyatka-Polyany "Molot" machine-building plant carried out a corresponding upgrade of the RPK-74 to the RPK-74M standard, in keeping with the principle of parts commonality. For export, the RPK-201 variant chambered for 5.56x45mm NATO - using magazines from the same-caliber AK-101 - and the RPK-203 chambered for 7.62x39mm were also developed on the basis of the RPK-74M.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: light machine gun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1974-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_rpk16">
+		<text>RPK-16</text>
+	</string>
+	<string id="encyclopedia_weapons_rpk16_text">
+		<text>
+			%c[0,153,255,255]RPK-16%c[0,140,140,140] - a Russian light machine gun chambered for the 5.45x39mm cartridge. It is an initiative development by the Kalashnikov Concern.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nPer the customer's requirements, the RPK-16 was developed as a domestic counterpart to foreign 5.56x45mm machine guns such as the M249 and FN Minimi, which combine high firepower with adequate mobility, offer quick-change barrel capability, and can feed from both metallic belts and box magazines (the NATO standard for assault rifles). However, the RPK-16's developers opted against dual-feed capability, retaining compatibility with AK-74 / RPK-74 magazines instead. The RPK-16 shares a layout similar to the AK-12 but with improved ergonomics. The machine gun weighs approximately 4.5 kg. It also retains the classic Kalashnikov long-stroke gas piston operating system, ensuring high reliability. With a low recoil coefficient, the RPK-16 offers high shooting accuracy and noticeably surpasses the RPK-74 in firepower. Its rate of fire is up to 700 rounds per minute. Fire is delivered in semi-automatic or automatic modes from a closed bolt. Thanks to Picatinny rail sections on the top and bottom of the handguard, any required additional equipment can be quickly mounted, including all modern sighting systems. The machine gun can be fitted with a folding bipod.\n
+			\nThis machine gun is being evaluated as a potential replacement for the Kalashnikov RPK-74 light machine gun, both in conventional forces and in special operations units. The weapon was designed on the basis of engineering solutions developed during the AK-12 assault rifle and RPK-400 light machine gun development programs. According to Kalashnikov Concern expert Sergei Radkevich, the machine gun incorporates lessons from modern armed conflicts. The RPK-16 was first presented at the "Army-2017" forum. The designation RPK-16 stands for Ruchnoy Pulemyot Kalashnikova (Kalashnikov Light Machine Gun) model 2016.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: light machine gun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2017-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_sa58">
+		<text>DS Arms SA-58</text>
+	</string>
+	<string id="encyclopedia_weapons_sa58_text">
+		<text>
+			%c[0,153,255,255]SA-58 (FN FAL)%c[0,140,140,140] - a NATO firearm manufactured in Belgium by Fabrique Nationale de Herstal. One of the most recognized and widely used automatic rifles.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe FN FAL was originally developed as a weapon for medium-range combat. The substitution of the intermediate 7.92x33mm cartridge for the 7.62x51mm NATO round increased the bullet's muzzle energy and consequently the weapon's effective range. The result was a model capable of delivering fairly effective semi-automatic fire at distances up to 1,000 meters and satisfactory accuracy in short bursts at distances not exceeding 100-200 meters. Alongside the Kalashnikov assault rifle and the M16, the FN FAL is one of the most widely distributed automatic firearms in the world. It is used globally and, in various configurations, has been in service with the armies of more than 90 countries. The FN FAL has achieved wide distribution worldwide, with numerous different variants existing across various countries.\n
+			\nThe SA-58 OSW (Operations Specialist Weapon), manufactured by the American company DSA (David Selvaggio Arms) on the same production line as the StG-58, is an officially licensed copy of FAL rifles. The civilian version is produced in semi-automatic configuration only; a fully automatic variant is also produced for law enforcement and military units. The DSA-58 is fully compatible with any metric FN FAL magazines.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Belgium\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1954-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_saiga12">
+		<text>Saiga-12K</text>
+	</string>
+	<string id="encyclopedia_weapons_saiga12_text">
+		<text>
+			%c[0,153,255,255]Saiga-12K%c[0,140,140,140] - a semi-automatic 12-gauge shotgun manufactured at the Izhevsk Machine-Building Plant on the basis of the Kalashnikov assault rifle, designed for commercial and recreational hunting of small and medium game and birds in regions with any climatic conditions.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nSaiga smoothbore shotguns inherited the general layout and mechanism of the AK, with a gas-operated action and rotary bolt locking. The bolt group and receiver were redesigned to accommodate hunting cartridges, the trigger group had its auto-sear removed, and a gas regulator was added to the gas system to ensure reliable cycling with both standard and "magnum" high-power cartridges. In addition, some models feature Picatinny rails allowing the use of additional accessories (reflex sights, flashlights, etc.).\n
+			\nThe Saiga-12K is a compact semi-automatic shotgun - a "smoothbore carbine". The stock and pistol grip (and on some variants the handguard as well) are borrowed from the Kalashnikov assault rifle. A safety interlock mechanism is incorporated into the design, preventing the weapon from being taken off safe until the stock has been unfolded. Barrel length is 430mm. Sights are of the hunting or "assault rifle" type.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: semi-automatic shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1997-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_scarh">
+		<text>FN SCAR-H</text>
+	</string>
+	<string id="encyclopedia_weapons_scarh_text">
+		<text>
+			%c[0,153,255,255]FN SCAR%c[0,140,140,140] - a weapons system developed by the American division of the Belgian company FN Herstal for the USSOCOM competition to create a new assault rifle for special operations forces in 2004.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIn December 2004, this system was declared the competition winner, and the rifles are currently being fielded by U.S. Army Rangers. In July 2007, the United States Armed Forces conducted testing of new assault rifles intended to replace the M4 carbine. The German HK416, the Belgian FN SCAR, and the joint German-American XM8 all participated in the trials. The majority of testing was conducted in desert conditions. The FN SCAR posted the best results in the trials. On November 13, 2008, the United States officially announced it would be adopted into service. In 2010, the FN SCAR was fielded by units serving in Afghanistan. In 2013, USSOCOM declined further purchases of the SCAR-L and announced plans to retire remaining stocks. In their place, SCAR-H rifles with 5.56mm conversion kits will be procured, compensating for the absence of the SCAR-L.\n
+			\nThe SCAR weapons system comprises two base variants - the "light" Mk.16 SCAR-L (Light) and the "heavy" Mk.17 SCAR-H (Heavy). The primary differences between the SCAR-L and SCAR-H are the ammunition used: SCAR-L rifles are chambered exclusively for the 5.56x45mm NATO cartridge (with both standard M855 and heavier Mk.262 projectiles). SCAR-H rifles use the significantly more powerful 7.62x51mm NATO cartridge as their base round, with the intended ability to accept other cartridges following replacement of the necessary components (bolt, barrel, lower receiver with magazine well) - though these plans have not yet been implemented. In both base configurations, SCAR rifles are intended to be available in three variants - the standard "S" (Standard), the shortened close-quarters "CQC" (Close Quarters Combat), and the "SV" (Sniper Variant).\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Belgium/USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2003-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_sig220">
+		<text>SIG Sauer P220</text>
+	</string>
+	<string id="encyclopedia_weapons_sig220_text">
+		<text>
+			%c[0,153,255,255]SIG Sauer P220%c[0,140,140,140] - a pistol developed in the mid-1960s and produced by the Swiss-German company SIG Sauer.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nDevelopment of a new service pistol for the Swiss Army to replace the very high-quality but expensive and increasingly outdated SIG P210 began in the early 1970s. The well-known Swiss company SIG developed such a pistol, and in the mid-1970s it was adopted under the designation Pistole 75. The pistol undoubtedly had significant export potential, but due to strict restrictions imposed by Swiss law, its export was limited. SIG therefore entered into a partnership with the well-known German firearms manufacturer J. P. Sauer und Sohn, which enabled production of the pistols - given the commercial designation SIG-Sauer P220 - in Germany. Over time, all calibers other than .45 ACP were phased out of the P220 lineup, and the P220 continues to be produced in that caliber to this day. The 9mm P220 is in service with the armies of Switzerland and Japan; the .45 ACP variant is widely used by various police departments in the USA. A full range of P220 variants in .45 caliber is currently produced, aimed at both the civilian market and the law enforcement market.\n
+			\nThe P220 pistols, like all subsequent SIG-Sauer designs, are justifiably renowned for high reliability, good ergonomics, and excellent shooting accuracy. This weapon is quite popular among security organizations and law enforcement agencies in the USA, as well as among special operations personnel in many countries worldwide. The SIG-Sauer P220R is a variant featuring a rail for mounting a laser designator.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Switzerland/Germany\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1975-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_sig550">
+		<text>SIG SG 552 Commando</text>
+	</string>
+	<string id="encyclopedia_weapons_sig550_text">
+		<text>
+			%c[0,153,255,255]SIG SG 550/Stgw 90%c[0,140,140,140] - a Swiss assault rifle developed in 1979-1980 on the basis of the SIG SG 540, to replace the outdated SIG SG 510 automatic rifle.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe SIG SG-550 was developed on the basis of its predecessors, the SIG SG-540 and SG-541, with the primary modifications focused on reducing the weapon's weight. In 1983, the SIG SG-550 was officially adopted by the Swiss Army under the designation Stgw.90, but production - due to funding issues - did not begin until 1986. The SG-551 carbine and the compact SG-552 assault rifle were later developed on the basis of the SG-550, along with their civilian variants, which lack the ability to fire in automatic mode. Overall, the SIG SG-550 family of assault rifles ranks among the best in its class, distinguished by high reliability, shooting accuracy, and ease of handling. The SG-550 can be fitted with a bayonet and an optical sight mount. In the Swiss Army, Stgw.90 rifles are sometimes fitted with a 4x sight; export variants of all configurations can be equipped with commercial optical or reflex ("red dot") sights. Current-production rifles can be fitted with a Picatinny rail on the top of the receiver, either alongside or in place of the iron sights.\n
+			\nThe magazines for the classic SG-550 are the original semi-transparent plastic type, which can be coupled together like G36 magazines. In the Swiss Army, the standard magazines hold 20 rounds, though 30-round and larger magazines are also available. Civilian magazines hold 10 rounds. On the SG-556 model, the lower receiver's magazine well is adapted for standard M16 magazines. This model is particularly popular in the United States. The SIG SG 552 Commando is an even more compact variant with a 226mm barrel, intended for special police units. Unlike the SG-550, the recoil spring is located behind the bolt carrier and acts on it directly rather than on the gas piston rod. The rifle features a revised flash hider and can be equipped with Picatinny rails for mounting additional accessories.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Switzerland\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1990-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_sig550_nimble">
+		<text>HK416 A5</text>
+	</string>
+	<string id="encyclopedia_weapons_sig550_nimble_text">
+		<text>
+			%c[0,153,255,255]HK416%c[0,140,140,140] - a German assault rifle adapted to the American AR-15 modular platform, developed by Heckler Koch. Despite its external similarity to the M4 carbine, the rifle's mechanism is in fact closer to the German HK G36 than to the AR-pattern American rifles.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nHeckler Koch sought to enter the U.S. military and law enforcement market with a new, alternative system designated the HK416. This modular assault rifle combines the ergonomics and appearance familiar to any American from the M16 with significantly enhanced reliability, achieved through a range of measures. Chief among these is the replacement of the M16's direct impingement gas system with a more reliable (per the manufacturer's claims) and far less fouling-sensitive short-stroke gas piston system, borrowed from the G36 rifle. Initially the HK416 was developed as a separate replacement upper module for installation on any M16 or M4 lower receiver; however, HK subsequently began producing complete HK416 carbines.\n
+			\nHK416-series rifles are currently in service with special operations units of many countries. The designation HK416 denotes NATO-standard magazine compatibility with the M4 and M16. The latest variant of the rifle is designated the HK416A5. A variant chambered for 7.62x51mm - the HK417 - is also available and competes with the FN SCAR. It has been adopted by the Bundeswehr under the designation G38 family.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Germany/USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2005-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_sks">
+		<text>Molot OP-SKS</text>
+	</string>
+	<string id="encyclopedia_weapons_sks_text">
+		<text>
+			%c[0,153,255,255]7.62mm Simonov Self-Loading Carbine (SKS)%c[0,140,140,140] - a Soviet semi-automatic carbine designed by Sergei Simonov, adopted into service in 1949.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThese carbines are highly popular among commercial hunters due to their low cost, ease of maintenance, robustness, and reliability. The carbine operates reliably at temperatures ranging from -50 to +50°C. It is generally accepted that these SKS variants are used primarily for hunting fast and relatively small animals such as wolves or foxes, as the 7.62x39mm cartridge is not well suited for taking large game. By the late 1950s, with the goal of standardizing small arms in the Soviet Army, the decision was made to universally replace carbines with assault rifles in infantry units. Nevertheless, the SKS remained in service with air defense troops and a number of engineering, military construction, and support units - where engaging in firefights was not the primary task - until the early 1990s. Given the enormous quantities of SKS carbines currently held in storage in the Russian Federation, Ukraine, Belarus, and other former Soviet republics, a number of manufacturers in these countries convert SKS carbines into the OP-SKS and "Arkhar" variants, after which the carbines enter civilian retail in their sporting configuration. The primary global civilian market for the SKS is the United States, where a large industry producing accessories for this carbine has developed. Detachable magazines, synthetic stocks, and optics mounting brackets are all produced.\n
+			\nDue to the near-total absence of protruding elements, the carbine is well suited for precise drill movements with the weapon. It is also approved for civilian sale in the RF and a number of other countries with the appropriate documentation, and is used primarily by hunters. The OP-SKS (Okhotniche-Promysloviy, or hunting/commercial) is an SKS converted at the "Molot" plant or the Tula Arms Plant from a military weapon into a hunting firearm by removing the bayonet lug, limiting the sight to 300 meters via a retaining pin, and applying new markings (in accordance with the RF Federal Law "On Weapons"). In all other respects, the SKS and OP-SKS are identical.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: semi-automatic carbine\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1949-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_spas12">
+		<text>Franchi SPAS-12</text>
+	</string>
+	<string id="encyclopedia_weapons_spas12_text">
+		<text>
+			%c[0,153,255,255]Franchi SPAS-12%c[0,140,140,140] (Special Purpose Automatic Shotgun) - an Italian shotgun developed in the late 1970s.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe Franchi SPAS-12 is a dual-mode shotgun, meaning it can be used as either a semi-automatic or pump-action weapon. Switching between fire modes is accomplished by pressing a button under the fore-end and moving the fore-end slightly forward or backward until it clicks. One of the unique features of the SPAS-12 is a switch visible on the shotgun's folding stock. This switch can be rotated 90 degrees so that the shotgun rests under the shooter's forearm. Theoretically, holding the shotgun by the pistol grip, the shooter can fire one-handed - from the hip or with an extended arm - though in practice this is unlikely due to the shotgun's weight. Despite its heavy barrel, the SPAS-12 has the lowest felt recoil of any 12-gauge shotgun. A grenade launcher with a range of 150m can be attached to the muzzle.\n
+			\nThe first and most common variant of the SPAS-12 featured a metal folding stock and an eight-round magazine. A small number of early models had a removable wooden stock. Following the introduction of import restrictions on shotguns in the USA in 1989, a variant with a fixed plastic stock and a five- or six-round magazine was produced to comply with the required limitations. The successor to the SPAS-12 was the semi-automatic/pump-action Franchi SPAS-15.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: semi-automatic shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Italy\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1979-2000
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_spas12_nimble">
+		<text>Benelli M4 Super 90</text>
+	</string>
+	<string id="encyclopedia_weapons_spas12_nimble_text">
+		<text>
+			%c[0,153,255,255]Benelli M4 Super 90%c[0,140,140,140] - a smoothbore semi-automatic magazine-fed shotgun developed in Italy by Benelli Armi S.p.A.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nDeveloped in Italy in 1998. Used by military and law enforcement organizations of various countries as well as by civilians worldwide. Distinguished by high reliability. The shotgun's action operates by diverting gases from the barrel into two symmetrically positioned gas cylinders located beneath the barrel. The military version (U.S. Army designation M1014) has two fire modes - semi-automatic and manual pump - and a 6-round magazine. Various reflex sights and electronic optics can be mounted on the weapon. The civilian variant lacks the fire mode selector and has a 4-round magazine.\n
+			\nOn the Russian civilian market, the Benelli M4 Super 90 semi-automatic smoothbore shotgun is sold in a configuration fully equivalent to that of the U.S. Army M1014 combat shotgun. A range of accessories and additional equipment is produced for the Benelli M4, including tactical flashlights (including fore-end-integrated models), folding and telescoping stocks, tactical slings, and more.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: semi-automatic shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Italy\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1998-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_sr1m">
+		<text>SR-1MP Gyurza</text>
+	</string>
+	<string id="encyclopedia_weapons_sr1m_text">
+		<text>
+			%c[0,153,255,255]SR-1%c[0,140,140,140] Serdyukov Self-Loading Pistol (SPS, Gyurza, GRAU index 6P53) - a pistol developed for special operations force units under the "Grach" RD program by TsNIITochMash designers P. I. Serdyukov and I. V. Belyaev, chambered for the high-efficiency 9x21mm cartridge, model 1995.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe need for a pistol fundamentally different from the personal sidearms then in service and use across the army, law enforcement agencies, special services, and special units arose in the 1980s. The reason was the widespread adoption of lightweight personal body armor of various protection classes by the armed forces of most countries worldwide. For example, a Class II body armor vest can stop 7.62mm steel-core bullets fired from a TT pistol at close range, and 9mm standard NATO cartridge rounds fired from a Beretta 92FS. The pistol was developed to replace the APS in use by special units of the security services. The tactical and technical requirements included the ability to deliver accurate fire at ranges up to 100 meters, to defeat targets wearing personal body armor, and to disable motor vehicles and other unarmored equipment.\n
+			\nVariants and modifications: the SR-1M pistol - serially produced for the FSO and FSB since 2003. Compatible with various ammunition types, including hollow-point rounds. Features a grip with an enlarged safety button. Push-button magazine release and frame as on the SPS. Revised sights. After a magazine change, the bolt is automatically released from the bolt hold-open. The SR-1MP pistol - the latest modification, distinguished by grooves on the sides of the front frame section, to which a Picatinny rail can be attached for mounting various accessories: reflex sights, laser designators, and tactical flashlights. A suppressor can also be fitted to the SR-1MP for quiet shooting.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1996-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_sr2m">
+		<text>SR-2MP Veresk</text>
+	</string>
+	<string id="encyclopedia_weapons_sr2m_text">
+		<text>
+			%c[0,153,255,255]SR-2 Veresk%c[0,140,140,140] ("special development 2") - a Russian submachine gun designed for close-quarters combat engagement (at distances up to 200m) of enemy personnel wearing individual body armor.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nDevelopment of a new submachine gun chambered for the high-effectiveness 9x21mm cartridge, model 1993, was initiated in the mid-1990s at the Klimovsk TsNIITochMash, commissioned by the FSK. The new weapon was presented in 1999 under the provisional designation SR-2. Together with the SR-1 Gyurza pistol, the SP-10 and SP-11 cartridges, and the unified KP SR-2 reflex sight, this submachine gun forms part of an enhanced-effectiveness weapons complex intended for special units. The Veresk was designed from the outset as a weapon capable of defeating enemies wearing Class II individual body armor and unarmored vehicles at distances up to 200m. These requirements dictated the choice of ammunition. The SR-2 guarantees 100% penetration of a 4mm steel plate at 100m. The Veresk submachine gun has been adopted by the FSB (in particular, the "Vympel" unit) and the FSO of Russia, as well as certain MVD RF special units (in particular, the Moscow OMON).\n
+			\nVariants and modifications: SR-2 Veresk - the first model, no longer in production. SR-2M Veresk - a modernized model: the fixed fore-end stop has been replaced by a folding foregrip, improving weapon handling and shot grouping (when folded, the grip becomes part of the fore-end); the safety lever has been slightly revised; the muzzle device has been changed - it is no longer a muzzle brake/compensator, but a muzzle guard that protects the shooter's wrist from sliding forward and from propellant gas burns. SR-2MP Veresk - an improved variant of the SR-2M Veresk featuring Picatinny rails on the receiver cover and handguard. A suppressor and a revised stock can now also be fitted.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: submachine gun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1999-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_sv98">
+		<text>SV-98</text>
+	</string>
+	<string id="encyclopedia_weapons_sv98_text">
+		<text>
+			%c[0,153,255,255]SV-98%c[0,140,140,140] - a Russian bolt-action sniper rifle developed in 1998-2000 by a team of designers under the direction of Vladimir Dmitrievich Stronsky and serially produced by the Izhmash Concern. The SV-98 is designed to engage targets at distances of up to 1,000m.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThis rifle is built to the classic layout for such weapons: the bolt locks on three locking lugs; after firing, the bolt must be manually opened to extract the spent case and closed again to chamber the next round. The rifle features a match-grade trigger group. The stock is made from laminated wood; a recess is cut into the front section for folding the bipod, and a carrying handle is attached at the center. The recoil pad and cheek rest are both adjustable. The rifle is also supplied with telescoping bipod legs, a mirage band for the barrel to eliminate sight picture distortion caused by heat shimmer during sustained fire, a suppressor, and the 1P69 "Hyperion" variable-power scope. The rifle delivers effective fire at distances of 700-800m. The Kalashnikov Concern currently produces an updated SV-98 variant with an aluminum chassis featuring a folding adjustable stock and a Picatinny rail on the receiver for mounting optical and night-vision sights.\n
+			\nA skilled marksman can engage a standing-height target at 1,200 meters with this rifle. Comparable rifles include the American Remington 700, the German Blaser R93, and similar weapons. In Russia it is used by special units of the Ministry of Defense, Ministry of Justice, MVD, FSO, and FSB. In December 2012, an order was placed for 49 units for MVD special forces (the Drug Control Directorate - UKON). By early August 2015, the SV-98 had become the primary sniper rifle type in the Airborne Forces. In 2013, Izhmash modernized the rifle. Unlike its predecessor, the SV-98M received a new duralumin alloy chassis.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: sniper rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2004-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_svd">
+		<text>SVD</text>
+	</string>
+	<string id="encyclopedia_weapons_svd_text">
+		<text>
+			%c[0,153,255,255]7.62mm Dragunov Sniper Rifle%c[0,140,140,140] - a Soviet semi-automatic sniper rifle developed between 1957 and 1963 by a team of designers under the direction of Yevgeny Dragunov, and adopted by the Soviet Army on July 3, 1963, together with the PSO-1 optical sight.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe SVD fires 7.62x54mmR rifle cartridges with ball, tracer, and armor-piercing incendiary bullets, as well as the 7N1 sniper cartridge, the 7N14 sniper armor-piercing cartridge; it can also fire cartridges with JHP and JSP expanding bullets. The SVD fires in semi-automatic mode only. Cartridges are fed from a 10-round detachable box magazine. A flash hider with five longitudinal slots is fitted to the muzzle, concealing the muzzle flash and protecting the barrel from fouling. A gas regulator for adjusting the cycling speed of the moving parts ensures reliable operation. A tactical suppressor/flash hider known as the TGP-V, developed by NPO "Special Equipment and Communications" and mounting over the standard flash hider, was produced in small quantities for the SVD, though its effectiveness was a matter of some debate.\n
+			\nThe PSO-1 sight is calibrated for firing up to 1,300 meters. It is generally considered that at such range only area targets can be effectively engaged, or harassing fire delivered. However, in 1985 in Afghanistan, sniper Vladimir Ilyin of the 345th Guards Parachute Regiment engaged an enemy at a distance of 1,350 meters - a record not only for the SVD, but for any 7.62mm caliber rifle. The SVDS is a variant of the SVD for airborne forces, featuring a folding stock and a shortened but thickened barrel; developed in 1991 and adopted into service in 1995.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: sniper rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1963-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_svu">
+		<text>SVU</text>
+	</string>
+	<string id="encyclopedia_weapons_svu_text">
+		<text>
+			%c[0,153,255,255]SVU%c[0,140,140,140] (Samozaryadnaya Vintovka Ukorachennaya - Compact Self-Loading Rifle) (OTs-03) - a bullpup semi-automatic sniper rifle developed by TsKIB SOO on the basis of the SVD.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nDevelopment of a compact sniper rifle based on the SVD, intended for the Soviet Airborne Forces, began at TsKIB SOO in 1977. In 1979, prototype SVU rifles designed by L. V. Bondarev were offered to airborne units, but production did not proceed at that time. Serial production of the SVU began in 1991; the first production rifles were issued to the 106th Guards Airborne Division, where they underwent field trials. In the early 1990s, the rifle was offered to the Russian Ministry of Internal Affairs as a sniper weapon for urban operations. The MVD adopted the SVU and also requested the development of a fully automatic variant. Bondarev developed the fully automatic version in 1991, indexed OTs-03AS - a compact, automatic sniper rifle with bipod. Based on operational experience with SVU rifles during the Chechen War, the SVU-AS was developed in 2001.\n
+			\nIn terms of shot grouping at short and medium ranges, the SVU is approximately comparable to the SVD. The ability to fire automatically in the SVU-A and SVU-AS is provided only for emergency use (for example, in close-quarters combat that poses a genuine threat to the sniper's life), since the powerful cartridge and the rifle's low weight result in significant recoil during automatic fire, and the small magazine does not permit sustained firing. SVU-A (OTs-03A) - the fully automatic variant.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: sniper rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1990-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_taurus">
+		<text>Taurus Raging Bull</text>
+	</string>
+	<string id="encyclopedia_weapons_taurus_text">
+		<text>
+			%c[0,153,255,255]Raging Bull%c[0,140,140,140] - a revolver manufactured by the Brazilian firearms company Taurus International. This weapon is marketed as a hunting firearm, owing to its caliber. For example, the .454 Casull allows hunting of such large animals as the African buffalo or African elephant.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nFrom a technical standpoint, the Raging Bull is a solid-frame revolver with a swing-out cylinder for reloading and a double-action trigger group (single-action variants also exist). Sights are open - a fixed front blade and an adjustable rear sight. Alternative sighting options are also possible, thanks to an optionally included Picatinny rail. To compensate for recoil when firing powerful cartridges, a muzzle brake/compensator is incorporated into the front of the barrel in the form of ports in the slots on either side of the front sight. The revolver frame can be made from steel, titanium, or stainless steel; the grip is rubber. Depending on the cartridge used, the cylinder capacity can be 5, 6, 7, or 8 rounds, and barrel length options are 4, 5, 6, 8, or 10 inches.\n
+			\nThe Raging Bull sits very solidly in the hand and features a red rubber insert that reduces felt recoil, allowing the shooter to feel more comfortable.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: revolver\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Brazil\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_toz34">
+		<text>TOZ-34</text>
+	</string>
+	<string id="encyclopedia_weapons_toz34_text">
+		<text>
+			%c[0,153,255,255]TOZ-34%c[0,140,140,140] - a lightweight double-barrel hunting shotgun with a low-profile over-and-under barrel configuration, designed for commercial and recreational hunting.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe TOZ-34 was designed by gunsmith Nikolai Ivanovich Korovyakov. The shotgun was intended for recreational hunters, commercial hunters, and sport shooters. Originally designed with a 12-gauge barrel, the Tula Arms Plant planned to produce it in various configurations - with smoothbore barrels from 12 to 32 gauge and in combination with rifled barrels of various calibers. From 1964, the shotgun was produced in custom-order batches at the Tula Arms Plant. In 1965, the TOZ-34 was awarded a gold medal at the Leipzig Trade Fair for its design originality, as it differed significantly from domestic and foreign shotguns known at the time. Overall, it became the lightest Soviet serial-production double-barrel 12-gauge hunting shotgun. Since 1969, the shotgun has been produced in large series.\n
+			\nThe TOZ-34 is a hammerless double-barrel hunting shotgun with an over-and-under barrel configuration. At various times it was produced in 12, 16, 20, 28, and 32 gauges. The weight of the TOZ-34 reached 3.1 kg. The shotguns are noted for their clean modern lines, good balance and handling, and high shot pattern density. The 12- and 28-gauge models are produced in standard, custom-order, and commemorative grades. The 20- and 32-gauge variants were produced in limited numbers %c[0,153,255,255](to switch to double-shot mode, use the fire mode toggle key)%c[0,140,140,140].\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1964-1995
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_usas12">
+		<text>Daewoo USAS-12</text>
+	</string>
+	<string id="encyclopedia_weapons_usas12_text">
+		<text>
+			%c[0,153,255,255]USAS-12%c[0,140,140,140] - an automatic shotgun developed by John Nolan in the late 1980s, based on the concepts of fellow American designer Maxwell Atchisson, creator of the Atchisson Assault Shotgun.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nNolan worked at the small company Gilbert Equipment Co., which had no manufacturing capacity. After a lengthy search for potential manufacturers for the new weapon, the South Korean conglomerate Daewoo's subsidiary - Daewoo Precision Industries - was selected. Korean engineers made certain refinements to the design, after which the USAS-12 entered production. The primary buyers were police and military organizations in Southeast Asian countries. Gilbert Equipment Co. attempted to import semi-automatic variants into the USA for civilian sale, but the Bureau of Alcohol, Tobacco and Firearms prohibited this. Domestically produced variants, assembled by RAMO Defense from South Korean components, were sold to U.S. government and law enforcement agencies. No information is currently available on the USAS-12 being in active use by any organization.\n
+			\nThe USAS-12 uses a gas-operated action with barrel locking via a cylindrical tilting component that rises into a circular recess in a lug on the barrel. As with the AAS/AA-12, the plastic stock is hollow to allow the bolt group to recoil into it during firing. This design reduces the rate of fire and lessens felt recoil. To allow ambidextrous operation, the ejection port as well as the charging handle recesses are present on both sides of the receiver. The three-position safety/fire selector is analogous to that of the M16 assault rifle. A carrying handle is integrated into the receiver.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: automatic shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA/Republic of Korea\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1990
+		</text>
+	</string>
+
+	<string id="encyclopedia_weapons_usp45">
+		<text>HK USP45</text>
+	</string>
+	<string id="encyclopedia_weapons_usp45_text">
+		<text>
+			%c[0,153,255,255]Heckler Koch USP%c[0,140,140,140] - a semi-automatic pistol developed by the German company Heckler Koch. First presented in 1993. Designed to arm police and military personnel.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nWork on a new next-generation pistol, intended primarily for the American market (both civilian and law enforcement), was initiated by Heckler Koch in mid-1989. The goal was to develop a sufficiently versatile pistol offering various trigger group configurations, meeting the requirements of different customers, and delivering high performance. The name of the new weapon - USP - stood for Universal Selbstlade Pistole, meaning "Universal Self-Loading Pistol". The primary requirements for the new pistol were ease of everyday use and reliability. In 1996, it was adopted by the U.S. Navy special warfare unit SEAL under the naval designation Mk 23 Mod 0. This pistol is a significantly heavier and more robust variant of the USP chambered for .45 ACP and is currently considered the most accurate semi-automatic pistol in .45 caliber.\n
+			\nThe HK USP is currently produced in the following chamberings: .40 SW, 9x19mm Parabellum, and .45 ACP. It is noted for high service life and reliability, and good shooting accuracy. Among its drawbacks are its considerable dimensions even in the compact variant, a relatively high center of gravity, and a bulky slide that somewhat hinders concealed carry. One of the distinguishing features of the USP is the wide variety of its configurations. Nine different variants currently exist, all generally sharing the same operating system.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Germany\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1993-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_usp45_nimble">
+		<text>FN FNX45</text>
+	</string>
+	<string id="encyclopedia_weapons_usp45_nimble_text">
+		<text>
+			%c[0,153,255,255]FN FNX%c[0,140,140,140] - a semi-automatic pistol of joint Belgian-American manufacture, which gave its name to the FNX pistol series.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nManufactured in Columbia, South Carolina, USA at the FN America (FN USA) plant - the American division of the Belgian firearms company FN Herstal. The weapon is produced with the marking "Fredericksburg, VA" on the slide, corresponding to the location where the manufacturing license was issued. Produced in four variants chambered for 9x19mm Parabellum, .40 SW, and .45 ACP. All variants of this pistol share such common features as an ambidextrous frame-mounted safety lever, an ambidextrous magazine release, and a bolt hold-open device. All variants are also equipped with a 3-dot sight with white or tritium inserts, a Picatinny rail, and a magazine load indicator on the right side. Current models are constructed from rigid polymer and are supplied with three magazines and two (since 2012, four) interchangeable grip panels. The grip panels differ in thickness, texture, and color. Unlike pistols from Glock, SIG Sauer, Heckler Koch, and many others, the FNX pistol is not sufficiently widespread on the market. It is used by some U.S. law enforcement agencies. Relatively few companies produce accessories and spare parts for it. Some variants include barrels of different lengths, as well as alternative hammers, safeties, and holsters.\n
+			\nAs of early October 2012, only the FNX-9 and FNX-40 variants had been developed, differing in their slides (matte black, blued, or stainless steel). In early October, the FNX-45 variant was developed, manufactured from stainless steel with various finishes. It comes supplied with magazines featuring 12 count holes (marked from 4 to 15), allowing the shooter to more accurately determine the number of rounds remaining in the magazine.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA/Belgium\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2012-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_val">
+		<text>AS Val</text>
+	</string>
+	<string id="encyclopedia_weapons_val_text">
+		<text>
+			%c[0,153,255,255]AS special assault rifle Val%c[0,140,140,140] - a suppressed assault rifle developed at the Klimovsk TsNIITochMash by designers P. Serdyukov and V. Krasnikov in the second half of the 1980s, on the basis of the VSS suppressed sniper rifle. The Val and the VSS are visually similar and share 70% parts commonality.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nPrior to the 1970s, Soviet special operations units primarily employed modified general-purpose assault rifle and grenade launcher systems fitted with suppressors and using special subsonic cartridges. Examples include the "Tishina" complex based on the AKM and the "Kanarejka" complex based on the AKS-74U, as well as the PB and APB pistols. However, such solutions had their own drawbacks (for example, significant size increase for pistols fitted with suppressors, a sharp reduction in effective range for assault rifles fitted with the PBS-1 suppressor, and the PBS-1's limited service life). Consequently, TsNIITochMash, under the direction of the KGB and GRU scientific research institutes, was simultaneously developing dedicated special-purpose weapons that could provide greater operational concealment for special units.\n
+			\nThe AS Val special assault rifle operates on a long-stroke gas piston system. It uses special 9mm subsonic SP-5 and SP-6 cartridges. The bullet of the SP-5 sniper cartridge (with a steel core) penetrates Class II body armor or a 6mm steel plate at 100m, and a 2mm steel plate at the full effective range, while retaining sufficient energy to defeat a concealed enemy. The armor-piercing SP-6 cartridge with an enlarged hardened steel core is capable of disabling a vehicle and even lightly armored equipment. It penetrates an 8mm steel plate at 100m, and a 5mm steel plate or Class III body armor at the full effective range. These figures are comparable to those of standard 5.56mm and 5.45mm cartridges, which possess several times greater muzzle energy. The rifle's magazines are interchangeable with those of the VSS Vintorez.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1987-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_val_nimble">
+		<text>SR-3M Vikhr</text>
+	</string>
+	<string id="encyclopedia_weapons_val_nimble_text">
+		<text>
+			%c[0,153,255,255]SR-3 Vikhr%c[0,140,140,140] - a compact Russian assault rifle developed on the basis of the AS Val suppressed assault rifle.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nDevelopment of a compact 9mm assault rifle based on the AS Val design began in 1989 under TsNIITochMash designer A. D. Borisov. In 1991, the first prototype was produced (designated RG051). In 1994, with the participation of designer V. N. Levchenko, a second prototype - the SR-3 Vikhr - was produced, which successfully completed state trials in late 1994. It was brought to production readiness by designer A. I. Tashlykov. In 1995, SR-3 Vikhr rifles entered trial service with special units, and in mid-1996 were officially accepted for service issue. A modernized variant, the SR-3M, was subsequently developed to combine the best qualities of the SR-3, VSS, and AS. The SR-3 shares its primary components with the AS Val, which benefits both production and maintenance. The SR-3's mechanism is broadly analogous to the AS Val: a gas-operated action with a 6-lug rotating bolt. The SR-3 can be fitted with a suppressor.\n
+			\nWhen using SP-6 armor-piercing cartridges, the rifle can theoretically defeat enemies wearing Class V body armor (ceramic plate) at distances up to 25m, and Class II protection (steel) up to 100m. The SR-3's compact dimensions facilitate concealed carry. The SR-3M differs from the SR-3 in its ability to accept a suppressor, 30-round metal magazines, and optical and night-vision sights; it also features a left-folding wire stock (borrowed from the AS Val), an SVD-style safety lever, and a new handguard with a folding foregrip.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: assault rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1996-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_vector">
+		<text>KRISS Vector</text>
+	</string>
+	<string id="encyclopedia_weapons_vector_text">
+		<text>
+			%c[0,153,255,255]KRISS Vector%c[0,140,140,140] - a submachine gun developed by Transformational Defense Industries. The KRISS Vector uses a delayed blowback system that redirects the recoil-driven bolt group downward at a steep angle. This system is called the Kriss Super V.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe primary goal of the weapon's designers was to achieve the maximum possible accuracy during automatic fire using .45 ACP cartridges - which offer high stopping power - while simultaneously minimizing the overall dimensions and weight of the submachine gun. The engineers at manufacturer Transformational Defense Industries, Inc. (TDI) chose to utilize patents held by French designer Renaud Kerbrat to achieve these objectives. Prototype testing of the weapon began in 2005. Test results demonstrated that when firing the TDI KRISS Super V submachine gun in automatic mode, muzzle rise is minimal, ensuring high automatic fire accuracy and excellent weapon control during firing. In these respects, the TDI KRISS Super V significantly outperforms comparable weapons such as the German 11.43mm HK UMP45 submachine gun.\n
+			\nThree main variants of the submachine gun currently exist: the "combat" Vector SMG intended for security services, law enforcement, and military use, with a short (140mm) barrel and automatic fire capability; the civilian Vector CRB/SO carbine with a barrel extended to 406mm (under U.S. law, civilian long guns must have a barrel of no less than 16 inches, otherwise they are classified as short-barreled firearms, for which licensing is considerably more difficult to obtain in a number of states), fitted with a shroud that mimics a suppressor for aesthetic purposes, and capable of semi-automatic fire only; and the Vector SDP with a 5.5-inch (140mm) barrel and a semi-automatic trigger group, which is legally classified as a pistol under U.S. law. All KRISS Vector variants feature Picatinny rails on top of the receiver and beneath the barrel, allowing them to be fitted with any type of iron, reflex, or optical sight, flashlights, laser designators, and additional foregrips.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: submachine gun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2009-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_vss">
+		<text>VSS Vintorez</text>
+	</string>
+	<string id="encyclopedia_weapons_vss_text">
+		<text>
+			%c[0,153,255,255]VSS special sniper rifle Vintorez%c[0,140,140,140] - a suppressed sniper rifle for special operations units. GRAU index - 6P29. Developed in the 1980s at TsNIITochMash in Klimovsk under the direction of P. I. Serdyukov and with the participation of V. F. Krasnikov. The name Vintorez (meaning "thread cutter") remained in common use after appearing in the design documentation. The VSS should not be confused with the AS Val, which was developed on the basis of the VSS and is visually similar to it.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe new rifle passed preliminary trials; however, in 1985 requirements were approved for a suppressed assault rifle specifying that it must be capable of defeating an enemy in 6B2 body armor at a range of 400m. In light of this, the rifle's designers concluded that the RG037 cartridge would prove ineffective against enemies in next-generation personal protection systems, and further work on it was discontinued; the sniper rifle was completely redesigned around the newly developed 9x39mm cartridge. It entered service with KGB and GRU special units in 1987 and subsequently served as the basis for the development of the AS Val. The VSS features a dovetail mount, allowing the attachment of PSO-1, PSV (1P43), any standard night-vision sight (MBNP-1, NSPUM, NSPU-3), as well as PO 4x34 type sights with a special adapter, and the KOP-2 combined optical sight; an open tangent-type rear sight is also mounted on the suppressor housing.\n
+			\nThe official service life of the VSS is 1,500 rounds, but with timely care, cleaning, and lubrication the weapon sustains up to 5,000 rounds without any degradation in accuracy. The VSS is not a completely silent weapon. The sound of its shot is approximately equivalent to that of a small-caliber rifle and can only be detected in silence, which is considerably better than conventional suppressed weapons. However, a weapon fitted with a conventional suppressor and also using subsonic ammunition - as the VSS does - can often achieve a comparable report level.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: sniper rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1987-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_vss_nimble">
+		<text>VSSM</text>
+	</string>
+	<string id="encyclopedia_weapons_vss_nimble_text">
+		<text>
+			%c[0,153,255,255]VSSM%c[0,140,140,140] - the VSS Modernized special sniper rifle (6P29M).\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nUnder the "Ratnik" program, TsNIITochMash (Klimovsk) is developing the modernized 9mm sniper rifle 6P29M - an evolution of the suppressed sniper complex (BSK) VSS (Vintorez special sniper rifle) adopted into service in 1987. The Vintorez can now be fitted with a bipod, a variable-power optical sight, and a new 30-round magazine. The stock has been revised - the wooden stock has been replaced with a polymer one; it is impact-resistant, though the exact composition is not publicly known. The stock is rubber-coated, the pistol grip now features checkering, and in addition to being lighter, it has been made adjustable to fit individual shooters. Another new change is the receiver cover, which is no longer removable but is now hinged - that is, it folds open - though it can of course still be removed for full disassembly. A Picatinny rail has also been added to the cover, and the side dovetail mount has been removed as it is no longer needed; optics of any type can now be mounted directly to the receiver. A new and useful addition is a muzzle attachment featuring Picatinny rails on three sides, making it possible to mount a large number of additional accessories that were previously difficult to fit. A foregrip, tactical flashlight, and bipod can all now be attached.\n
+			\nThe new weapon will be in high demand among special forces. In addition to the ergonomic improvements, the modernized models have received a doubled guaranteed service life - from five thousand to ten thousand rounds. This was made possible through the use of new materials in both the internal components and the body of the weapon. The new standard sight for these models is the 1P86, a variable-power optical sight with 1x and 4x magnification.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: sniper rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_vityaz">
+		<text>PP-19-01 Vityaz</text>
+	</string>
+	<string id="encyclopedia_weapons_vityaz_text">
+		<text>
+			%c[0,153,255,255]PP-19-01 Vityaz%c[0,140,140,140] - a Russian submachine gun developed in 2004 by the Izhmash company. Based, depending on the variant, on either the AKS-74U or the AK-105.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe weapon was developed by the Izhmash Concern for the Vityaz Russian Internal Troops special operations unit, after which it was named. It is used to engage personnel (including those protected by body armor) and unarmored vehicles (cars and trucks). The Vityaz is produced in two variants: the base PP-19-01 variant 10, and the modified PP-19-01 variant 20 Vityaz-SN. The second variant differs in having the safety and charging handle relocated to the left side, and an additional Picatinny rail on the receiver cover. One of the primary differences between the Vityaz-SN and the base PP-19-01 is that it is based on the AK-105 rather than the AKS-74U. This is primarily expressed in the replacement of the receiver and trigger group with those from the AK hundred-series, the installation of the standard handguard and gas tube cover from the AK-74M family, and the replacement of the AKS-74U's flip-type rear sight with an open tangent-type sight.\n
+			\nThe standard submachine gun used by RF MVD personnel, Russian police, Rosgvardia, FSIN, and other security forces. It is a further development of the PP-19 Bizon.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: submachine gun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2008-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_vpo101">
+		<text>VPO-101 Vepr Hunter</text>
+	</string>
+	<string id="encyclopedia_weapons_vpo101_text">
+		<text>
+			%c[0,153,255,255]Vepr%c[0,140,140,140] - a family of semi-automatic hunting carbines developed on the basis of the 7.62mm Kalashnikov light machine gun. The family's founding model was the SOK-94 carbine, designed in 1995 by engineers P. M. Mokrushin, V. I. Lyamin, A. I. Kabatchikov, and others at the Vyatka-Polyany "Molot" machine-building plant.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nVepr carbines are produced in numerous variants and configurations chambered for 5.45x39mm, 7.62x39mm, 7.62x54mmR, 9x9mm, 9.6/53 Lancaster, .366 TKM, .223 Remington, .243 Winchester, .308 Winchester, and .30-06 Springfield. The carbines offer high reliability and consistent performance under various operating conditions. Automatic reloading is achieved through the use of propellant gases vented from the barrel into the gas chamber upon firing, and the energy of the recoil spring. To improve durability, the bore and chamber are chrome-lined; on a number of models, a flash hider or compensator is fitted at the muzzle to reduce muzzle flash. To prevent possible inertial firing pin strikes, the firing pin is spring-loaded. Optics are mounted via a side dovetail mount on the receiver or a Picatinny rail on the receiver cover. The Vepr series' rear sight allows effective fire at ranges up to 300m.\n
+			\nIn the civilian firearms markets of Italy, Turkey, Germany, and parts of northwestern North America, Vepr carbines have been popular among Kalashnikov enthusiasts due to their mechanical similarity and, in certain models, use of the AK's native 7.62x39mm cartridge. The carbines are designed for commercial and recreational hunting of medium and large game. The Vepr-Hunter is produced in two variants: VPO-101 Vepr-Hunter chambered for 7.62x51mm; and VPO-102 Vepr-Hunter M chambered for 7.62x63mm.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: semi-automatic carbine\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1995-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_wa2000">
+		<text>Walther WA 2000</text>
+	</string>
+	<string id="encyclopedia_weapons_wa2000_text">
+		<text>
+			%c[0,153,255,255]WA2000%c[0,140,140,140] (Walther Automat 2000) - a bullpup sniper rifle developed by the Walther firearms concern.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nDevelopment of the weapon began following the tragedy at the 1972 Munich Olympics, which exposed the unpreparedness of West German police and security services for such attacks. Alongside a comprehensive restructuring of the security forces, the Walther firearms concern was tasked with developing a highly accurate weapon effective in urban conditions. The rifle was produced from 1982 until November 1988. Production was discontinued due to the excessive unit cost (Walther offered this sniper system at a price of 9,885 Deutsche Marks) compared to other sniper rifles (for reference, in 1982 the Steyr SSG-69 sniper rifle was offered at a price of $1,974 USD). The last units were sold in 1988 at prices ranging from $9,000 to $12,500 USD. It is now a collector's rarity due to the small number of units produced. By some estimates, the current value of a single WA2000 rifle is in the range of $40,000-$50,000, with some reports citing figures up to $75,000. According to Walther, only 176 rifles of this type were produced. Additional examples have been produced by independent gunsmiths given the rifle's great popularity among collectors. Specialists note the weapon's excellent ergonomics, characteristic of many German, Austrian, and Swiss designs. Its use is only viable as a "police" rifle; it is noted for extremely poor dirt resistance and also had a number of engineering shortcomings. The rifle was originally designed around four cartridge types: 7.62x67mm (.300 Winchester Magnum), 7.62x51mm NATO, 7.5x54mm French rifle cartridge, and 7.5x55mm Swiss rifle cartridge, with the .300 Winchester Magnum intended as the primary cartridge. This cartridge was developed from the large-caliber .338 Winchester Magnum (which provides high accuracy at medium distances and is used by police snipers), but did not achieve widespread adoption by military or police services. It is currently used as a hunting cartridge, which was its original intended purpose.\n
+			\nThe rifle is built in a bullpup configuration, which allowed a barrel length typical of sniper rifles to be retained while reducing the overall length of the weapon. The WA-2000 is a semi-automatic rifle operating via a gas-operated action. The rifle has no iron sights. The receiver cover features a mount for optical and night-vision sights. The standard optical sight was a Schmidt Bender 2.5-10x60. The bipod has a non-standard design; its pivoting assembly can be moved along a dedicated rail located above the barrel. The rifle effectively hangs beneath the bipod attachment point, which benefits aiming comfort. The wooden stock is adjustable to the shooter in terms of length of pull and cheek rest position. The rifle featured a modular design, allowing quick barrel and bolt changes via a coupling located above the pistol grip. Due to a design peculiarity, it is impossible to fire the rifle from the left shoulder, as the ejection port is located very close to the shooter; no provision is made for switching ejection to the left side.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: sniper rifle\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Germany\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1982-1988
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_walther">
+		<text>Walther P99</text>
+	</string>
+	<string id="encyclopedia_weapons_walther_text">
+		<text>
+			%c[0,153,255,255]Walther P99%c[0,140,140,140] - a German pistol developed by the Walther firearms company from the early 1990s. The project, named Hammerless Pistol - HLP, was led by Horst Wesp. Serial production of the pistol began in 1999.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nCarl Walther Sportwaffen GmbH began development of the P99 in 1994. The primary goal was to create a modern police and self-defense pistol capable of achieving greater commercial success than its predecessor - the Walther P88, which, despite its excellent characteristics, proved too expensive. Development of the P99 was completed by 1996, and the result was quite successful. It features excellent ergonomics, is thoroughly reliable, and is produced in several variants differing in trigger group operation. Since 1999, all variants of the P99 series have also been produced in .40 SW caliber. In 2004, the Walther P99 family underwent some revisions - the trigger guard shape was slightly altered and the slide serrations were repositioned; in addition, the model designations were changed, with the P990 variant in particular being renamed the P99 DAO. Compact variants with shortened barrels and grips were also added to the lineup.\n
+			\nThe pistol frame is made from polymer materials and is available in black or dark green (in the Military variant). A distinctive feature of the P99 is the removable backstrap; the pistol is supplied with three interchangeable backstraps of different sizes, allowing it to be fitted to each individual shooter's hand. The front of the frame beneath the barrel features rails for mounting a laser designator or flashlight. The pistol can also be supplied, on request from relevant organizations, with a special extended barrel with a threaded muzzle, allowing the fitting of a factory-made suppressor.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pistol\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Germany\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1999-present
+		</text>
+	</string>
+	
+	<string id="encyclopedia_weapons_wincheaster1300">
+		<text>Mossberg 590</text>
+	</string>
+	<string id="encyclopedia_weapons_wincheaster1300_text">
+		<text>
+			%c[0,153,255,255]Mossberg 500%c[0,140,140,140] - a family of multi-shot shotguns from the USA.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe Mossberg 500 shotgun appeared at the end of 1961. The Mossberg 500 is a typical pump-action shotgun, reloaded by moving the fore-end back and forth, with the barrel locked by a vertically moving locking lug inside the bolt (engaging the barrel extension). Cartridges are fed from an under-barrel tubular magazine, which can vary in length and capacity (from 4 to 8 rounds). On top of the receiver there are four threaded holes intended for mounting rails for optical, collimator, or diopter sights. Most structural elements are also highly durable and reliable, which, combined with its reasonable cost, made the Mossberg 500 very widespread among police forces. Mossberg also produces military variants. A characteristic feature of this pump shotgun is the safety located on top of the receiver and operated by the thumb. According to most shooters, this safety, similar to those found on double-barreled shotguns, is more convenient than the trigger-guard button safety used on most pump shotguns.\n
+			\nIt is currently produced in various modifications intended for hunting, as well as for police, security personnel, and self-defense. The Mossberg 590 is a model developed in the 1970s as a replacement for the Mossberg 500. It differs by a different method of attaching the barrel to the magazine (a nut instead of a screw), more durable bluing, and a number of other changes. It is also worth mentioning that during the Vietnam War, cartridges for Mossberg 500 shotguns were loaded not with shot or slugs, but with solid metal flechette projectiles. In jungle conditions, they did not disperse like shot, but struck the target despite significant obstacles such as leaves and even small branches.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pump-action shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1961-present
+		</text>
+	</string>
+
+	<string id="encyclopedia_weapons_wincheaster1300_trapper">
+		<text>Remington 870</text>
+	</string>
+	<string id="encyclopedia_weapons_wincheaster1300_trapper_text">
+		<text>
+			%c[0,153,255,255]Remington 870%c[0,140,140,140] - an American shotgun first introduced in 1950 by Remington Arms. Thanks to its characteristic pump-action mechanism, the Remington 870 is one of the most famous pump shotguns in the world.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe Remington 870 is the fourth popular pump shotgun model developed by Remington. John Pedersen developed the fragile Remington Model 10 (later improved into the Remington Model 29). John Browning developed the Remington Model 17 (which was later adopted by Ithaca as the Ithaca 37), which became the basis for the Remington Model 31. The Model 31 saw some success but was outperformed on the market by the Winchester Model 12. Remington sought to correct the situation and in 1950 introduced a modern, improved, durable, reliable, and relatively affordable shotgun - the Model 870. The Model 870 enjoyed steady sales, reaching 2 million units in 1973 (ten times more than the Model 31). With the introduction of the "Express" model - a more affordable version of the original Wingmaster - sales reached 7 million units. On April 13, 2009, the 10 millionth Model 870 shotgun was sold, setting a new sales record. The Remington 870 is a shotgun with an under-barrel tubular magazine and a sliding fore-end (pump-action). Locking is achieved by a tilting locking lug in the bolt engaging the barrel extension. The receiver is made of steel. Beneath the barrel is an 8-round tubular magazine; in the hunting version, capacity is 3-4 rounds.\n
+			\nThe Remington 870 has been produced in various modifications and is suitable for military and police use, as well as for hunters, sports shooters, and self-defense. Police variants typically feature barrels 355 or 457 mm in length with cylinder or improved cylinder bores, allowing the use of buckshot, slugs, and various special munitions such as gas grenades or rubber less-lethal rounds. In 1966, the shotgun was adopted by the United States Marine Corps; in 1967, by certain categories of U.S. Air Force personnel. It was later procured for the FBI, and in 1987 it was recommended for police service. It remains in service with the U.S. Armed Forces and is used by a number of police departments and private security structures. In 2001, replacement of Remington 870 shotguns in U.S. military police and Marine Corps units began with the M1014.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: pump-action shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USA\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1951-present
+		</text>
+	</string>
+
+	<string id="encyclopedia_weapons_mts255">
+		<text>MTs-255</text>
+	</string>
+	<string id="encyclopedia_weapons_mts255_text">
+		<text>
+			%c[0,153,255,255]MTs-255%c[0,140,140,140] - a Russian single-barrel revolving shotgun developed at the TsKIB SOO enterprise. The leading designer at TsKIB SOO, V. I. Seryogin, as well as B. A. Borzov, V. V. Golovkin, S. V. Zotov, and A. N. Nevizin participated in its creation and refinement. Intended for hunting medium-sized game.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThere is no safety. Firing is possible both with the hammer manually cocked and in double-action mode. During reloading or loading, the cylinder swings out to the left. To prevent gas leakage through the gap between the cylinder and barrel, special chambers on the sides of the barrel and forward movement of the cylinder when the trigger is pulled are used. The trigger mechanism is made as a single unit, which greatly simplifies cleaning during disassembly. The smoothbore MTs-255 is one of the most original civilian firearm projects developed by domestic gunsmiths at the end of the last century. The uniqueness of the idea lies in applying a revolver system to create a smoothbore shotgun.\n
+			\nThe revolving shotgun did not remain in production for long: from 2000 to 2007. There were two reasons why TsKIB SOO management decided to close the project. First, the shotgun did not justify itself commercially. Strong market competition and the inability to reduce the price led to a lack of sufficient interest from hunters in the revolving design. Second, to prevent bankruptcy, the enterprise merged with the related Tula KBP design bureau, after which it focused entirely on defense contracts.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: revolving shotgun\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2000-2007
+		</text>
+	</string>	
+
+	<string id="encyclopedia_weapons_rsh12">
+		<text>RSh-12</text>
+	</string>
+	<string id="encyclopedia_weapons_rsh12_text">
+		<text>
+			%c[0,153,255,255]RSh-12%c[0,140,140,140] - a 12.7 mm assault revolver. It is considered and recognized as the largest-caliber personal close-combat weapon. Developed and designed in 2000 in Tula at the Central Design and Research Bureau of Sporting and Hunting Weapons.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe development and production of revolvers is the last thing usually associated with the domestic arms industry. Nevertheless, such weapons are created in Russia. The most striking and illustrative example in this regard is the RSh-12, a revolver created specifically for special forces.\n
+			\nThe RSh-12 revolver features a solid metal frame. It feeds from a five-round cylinder that swings out to the left. The cartridge is always taken from the lower chamber. Despite its substantial caliber, the recoil impulse of the Russian revolver is significantly lower than that of existing foreign analogues. An interesting detail is the reinforced ventilated barrel shroud. Above the barrel there is a Picatinny rail for mounting tactical accessories.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: revolver\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: Russian Federation\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 2000-present
+		</text>
+	</string>
+
+	<string id="encyclopedia_weapons_rgn">
+		<text>RGN Grenade</text>
+	</string>
+	<string id="encyclopedia_weapons_rgn_text">
+		<text>
+			%c[0,153,255,255]RGN%c[0,140,140,140] (GRAU index - 7G21) - an offensive anti-personnel fragmentation hand grenade with an impact-delay fuze.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe grenade is intended to defeat enemy personnel in offensive combat. The lethal fragmentation radius is 8 meters, with a possible hazard radius of 24 meters. The combat grenade is painted olive-gray.\n
+			\nThe UDZ impact-delay fuze arms only 1.3-1.8 seconds after the safety lever is released. If during this time the fuze experiences noticeable shock, it disengages from the armed state and the grenade does not explode - this prevents accidents if the grenade is accidentally dropped nearby. Afterward, the fuze enters a state in which the grenade detonates upon impact with the target. If the grenade does not detonate on impact (for example, when landing in deep snow or grass), it will explode 3.2-4.2 seconds after the safety lever is released. Before throwing, the safety pin must be removed while pressing the lever against the grenade body.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: hand grenade\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1981-present
+		</text>
+	</string>
+
+	<string id="encyclopedia_weapons_rgo">
+		<text>RGO Grenade</text>
+	</string>
+	<string id="encyclopedia_weapons_rgo_text">
+		<text>
+			%c[0,153,255,255]RGO%c[0,140,140,140] (GRAU index - 7G22) - a defensive anti-personnel impact-delay hand grenade.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe grenade is intended to defeat enemy personnel in defensive combat. It is delivered to the target solely by being thrown by hand. The lethal fragmentation radius is 50 m, with a possible hazard radius of 100 m. In overall specifications it is similar to the F-1 grenade, but differs by using a combined impact-delay fuze. The combat grenade is painted olive-gray.\n
+			\nThe grenade detonates upon impact with a hard surface. The fuze is omnidirectional, functioning regardless of surface angle or grenade position. The fuze arms 1.3-1.8 seconds after the safety lever is released (when thrown), eliminating the possibility of immediate detonation if it encounters an obstacle shortly after being thrown. If detonation does not occur via impact, the grenade self-destructs by explosion 3.2-4.2 seconds after the safety lever is released. In this respect, its operation is fully analogous to the F-1, RG-42, and RGD-5 grenades.\n
+			\n%c[0,0,255,30]Additional Info:%c[0,140,140,140]\n
+			\n%c[0,200,0,255]• %c[0,140,140,140]Type: hand grenade\n%c[0,200,0,255]• %c[0,140,140,140]Country of manufacture: USSR (RF)\n%c[0,200,0,255]• %c[0,140,140,140]Years of production: 1981-present
+		</text>
+	</string>
+
+</string_table>

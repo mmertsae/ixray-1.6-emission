@@ -1,0 +1,418 @@
+-- The texture is a 360 degree scale followed by a repeat of its first 240 degrees.
+-- Both tick marks and points of interest use this projection, including across north.
+local span = 240
+local cfg, spots, discovered, nearby, cycle, nextBatch, nextNear, nextDraw
+local placesRadius, validFlags = 0, { ["true"]=true, ["1"]=true, [true]=true }
+local cursor, nextQuest, target, story, active, meter
+-- Native Tactical Compass textures, marker height, RGB tint.
+local symbols = {
+    main = {"ui_inGame2_PDA_icon_Primary_mission",15,255,255,255},
+    side = {"ui_inGame2_PDA_icon_Secondary_mission",15,255,255,255},
+    trader = {"ui_inGame2_PDA_icon_Stalker_Trader",12,255,255,255},
+    mechanic = {"ui_inGame2_PDA_icon_Stalker_machanik",12,255,255,255},
+    guide = {"ui_inGame2_PDA_icon_Stalker_guide",12,255,255,255},
+    barman = {"ui_inGame2_PDA_icon_Stalker_Barman",12,255,255,255},
+    vip = {"ui_inGame2_PDA_icon_Stalker_VIP",12,255,255,255},
+    medic = {"ui_inGame2_PDA_icon_Stalker_Medic",12,255,255,255},
+    companion = {"ui_inGame2_PDA_icon_Stalker_companion",12,255,255,255},
+    bed = {"ui_inGame2_PDA_icon_Place_to_rest",12,255,255,255},
+    anomaly = {"ui_anomaly",15,255,255,255},
+    rare = {"ui_inGame2_PDA_icon_secret_player",12,255,255,255},
+    reward = {"ui_inGame2_PDA_icon_secret_searched",12,255,255,255},
+    mine = {"ui_inGame2_PDA_icon_Player_Mine",10,255,255,255},
+    own = {"ui_inGame2_PDA_icon_secret_unique",12,255,255,255},
+    box = {"ui_inGame2_PDA_icon_secret",12,255,255,255},
+    fire = {"ui_inGame2_PDA_icon_campfire",12,255,255,255},
+    exit = {"ui_pda2_exit_point",15,10,250,250},
+    fallen = {"ui_dead_body",6,255,165,0},
+    groupn = {"ui_minimap_squad_leader",10,255,240,0},
+    groupf = {"ui_minimap_squad_leader",10,0,255,0},
+}
+symbols.special, symbols.down = symbols.trader, symbols.exit
+
+local definitions = {
+    -- XML map spot, HUD symbol, visibility radius, filter, priority
+    {"ui_pda2_companion_location","companion",60,"people",2},
+    {"ui_pda2_quest_npc_location","vip",60,"people",2},
+    {"ui_pda2_trader_uniq_location","special",60,"people",3},
+    {"ui_pda2_trader_location","trader",60,"people",3},
+    {"ui_pda2_mechanic_location","mechanic",60,"people",3},
+    {"ui_pda2_scout_location","guide",60,"people",3},
+    {"ui_pda2_barman_location","barman",60,"people",3},
+    {"ui_pda2_medic_location","medic",60,"people",3},
+    {"ui_pda2_actor_sleep_location","bed",50,"places",5},
+    {"primary_object","anomaly",100,"places",5},
+    {"treasure_unique","rare",100,"places",3},
+    {"treasure_reward","reward",100,"places",3},
+    {"treasure_player","own",100,"places",3},
+    {"treasure","box",100,"places",4},
+    {"ui_pda2_player_mine_location","mine",100,"places",2},
+    {"campfire","fire",50,"places",5},
+    {"level_changer_under","down",100,"places",2},
+    {"deadbody_location","fallen",45,"bodies",6},
+    {"alife_presentation_squad_neutral","groupn",60,"people",5},
+    {"alife_presentation_squad_friend","groupf",60,"people",5},
+}
+for _,suffix in ipairs({"up","up_right","right","right_down","down","down_left","left","left_up"}) do
+    definitions[#definitions+1] = {"level_changer_"..suffix,"exit",100,"places",2}
+end
+local fallen = {"deadbody_location","fallen",45,"bodies",6}
+
+function reset()
+    discovered, nearby, cycle = {}, {}, {}
+    nextBatch, nextNear, nextDraw, nextQuest, cursor = 0,0,0,0,1
+    target, story, active = nil,false,nil
+end
+
+function configure(options)
+    cfg, spots, placesRadius = options, {}, 0
+    for _, kind in ipairs(definitions) do
+        if cfg[kind[4]] then
+            spots[#spots+1] = kind
+            placesRadius = math.max(placesRadius,kind[3])
+        end
+    end
+    placesRadius = (placesRadius + 10)^2
+    meter = " "..game.translate_string("mmh_metres")
+    reset()
+end
+
+local function usable(id)
+    return type(id) == "number" and id > 0 and id < 65535 and id % 1 == 0
+end
+
+function casualty(id)
+    if cfg and cfg.bodies and usable(id) then
+        discovered[id], nextDraw = fallen, 0
+    end
+end
+
+local function object(id)
+    local row = db.storage and db.storage[id]
+    return (row and row.object) or level.object_by_id(id)
+end
+
+local function where(id,offline)
+    if not usable(id) then return end
+    local obj = object(id)
+    if obj then return obj:position() end
+    local se = alife_object(id)
+    if not se then return end
+    if not se.online and not offline then return end
+    if not se.online then
+        local vertex = se.m_game_vertex_id
+        local gg = game_graph()
+        if not vertex or not gg:valid_vertex_id(vertex) then return end
+        if alife():level_name(gg:vertex(vertex):level_id()) ~= level.name() then return end
+    end
+    if se:clsid() == clsid.online_offline_group_s then
+        local leader = se:commander_id()
+        local npc = usable(leader) and object(leader)
+        if npc then return npc:position() end
+    end
+    return se.position
+end
+
+local function has(id,name)
+    local n = level.map_has_object_spot(id,name)
+    return n == true or (type(n) == "number" and n > 0)
+end
+
+local function dist2(pos,cam)
+    local x,y,z = pos.x-cam.x, pos.y-cam.y, pos.z-cam.z
+    return x*x+y*y+z*z
+end
+
+-- Consult the map only for local objects. No map_add_object_spot_ser or persistent PDA entries.
+local function inspect(id,cam)
+    local pos = where(id,false)
+    local d2 = pos and dist2(pos,cam)
+    if not d2 or d2 > placesRadius then
+        discovered[id] = nil
+        return
+    end
+    local obj = object(id)
+    local npc = obj and IsStalker(obj)
+    if obj and (npc or IsMonster(obj)) then
+        if not obj:alive() then
+            discovered[id] = cfg.bodies and fallen or nil
+            return
+        end
+        if not cfg.people or not npc then
+            discovered[id] = nil
+            return
+        end
+    end
+    for i=1,#spots do
+        local kind = spots[i]
+        if (not npc or kind[4] == "people")
+            and d2 <= (kind[3]+10)^2 and has(id,kind[1]) then
+            discovered[id] = kind
+            return
+        end
+    end
+    discovered[id] = nil
+end
+
+local function scan(now,cam)
+    if #spots == 0 or now < nextBatch then return end
+    nextBatch = now + 32
+    -- Refresh online objects first, slicing their spot queries across frames.
+    if now >= nextNear and #cycle == 0 then
+        nextNear = now + 1250
+        for id,row in pairs(db.storage or {}) do
+            if usable(id) and row.object then cycle[#cycle+1] = id end
+        end
+    end
+    for i=1,math.min(16,#cycle) do
+        local id = cycle[#cycle]
+        cycle[#cycle] = nil
+        inspect(id,cam)
+    end
+    -- Smart terrains, stashes and transitions may have no binder.
+    local budget = 12
+    for i=1,192 do
+        local id = cursor
+        cursor = id == 65534 and 1 or id+1
+        local row = db.storage and db.storage[id]
+        if not (row and row.object) then
+            local se = alife_object(id)
+            if se and se.online then
+                inspect(id,cam)
+                budget = budget - 1
+                if budget <= 0 then break end
+            else
+                discovered[id] = nil
+            end
+        end
+    end
+end
+
+local function task(now)
+    if not cfg.route or now < nextQuest then return end
+    nextQuest = now + 160
+    local manager = task_manager and task_manager.get_task_manager()
+    local tasks = manager and manager.task_info
+    local key, quest
+    if tasks then
+        quest = active and tasks[active]
+        if quest and quest.t and db.actor:is_active_task(quest.t) then
+            key = active
+        else
+            quest = nil
+            for k,v in pairs(tasks) do
+                if v and v.t and db.actor:is_active_task(v.t) then
+                    key, quest = k,v
+                    break
+                end
+            end
+        end
+    end
+    if key ~= active then
+        active = key
+        local ini = task_manager and task_manager.task_ini
+        local flag = ini and key and ini:r_string_ex(tostring(key),"storyline")
+        story = validFlags[flag] == true
+        nextDraw = 0
+    end
+    local id = quest and tonumber(quest.current_target) or nil
+    if not usable(id) then id = nil end
+    if id ~= target then target, nextDraw = id,0 end
+end
+
+local function priority(a,b)
+    if a.rank ~= b.rank then return a.rank < b.rank end
+    if a.d2 ~= b.d2 then return a.d2 < b.d2 end
+    return a.id < b.id
+end
+
+-- A named NPC can retain a service spot after turning hostile.
+-- Recheck visible contacts when rebuilding the list, including between scans.
+local function friendly_contact(id,kind)
+    -- A squad puts the star on its current commander. Drop stale stars
+    -- as soon as the commander changes, even between object scans.
+    if (kind[2] == "groupn" or kind[2] == "groupf") and not has(id,kind[1]) then return false end
+    if has(id,"enemy_location") or has(id,"red_location") then return false end
+    local obj = object(id)
+    if not obj or not IsStalker(obj) then return true end
+    return obj:alive() and obj:relation(db.actor) < game_object.enemy
+end
+
+local function refresh(now,cam)
+    if now < nextDraw then return end
+    nextDraw, nearby = now + 100, {}
+    if target then
+        local pos = where(target,true)
+        local d2 = pos and dist2(pos,cam)
+        if d2 and d2 <= 1500*1500 then
+            nearby[1] = {id=target,x=pos.x,y=pos.y,z=pos.z,kind=story and "main" or "side",
+                radius=1500,rank=0,d2=d2}
+        end
+    end
+    for id,kind in pairs(discovered) do
+        local pos = where(id,false)
+        local d2 = pos and dist2(pos,cam)
+        if not pos or d2 > placesRadius then
+            discovered[id] = nil
+        elseif id ~= target and d2 <= kind[3]*kind[3]
+            and (kind[4] ~= "people" or friendly_contact(id,kind)) then
+            nearby[#nearby+1] = {id=id,x=pos.x,y=pos.y,z=pos.z,kind=kind[2],radius=kind[3],rank=kind[5],d2=d2}
+        end
+    end
+    table.sort(nearby,priority)
+end
+
+-- The UI stretches a 1024x768 canvas. Size the unrotated tape, sight and
+-- markers once in the same coordinates, including on non-16:9 displays.
+local function layout(bar,view)
+    local wide = utils.is_widescreen()
+    local sw,sh = view.width,view.height
+    local ratio = wide and .75 or 1
+    if sw and sh and sw > 0 and sh > 0 then ratio = (4/3)*sh/sw end
+    local width = math.min(600,(wide and 400 or 600)*ratio)
+    local row = wide and 42 or 50
+    local top = wide and 13 or 14
+    local y = top
+    if cfg.edge == 1 then
+        -- Convert ten screen pixels to the vertical units of the HUD canvas.
+        local screenHeight = sh and sh > 0 and sh or 1080
+        y = 768-row-20 + 10*768/screenHeight
+    end
+    -- Fit the two text backgrounds into the remaining bottom margin.
+    local labelH = math.min(17,768-y-row)
+    bar.root:SetWndPos(vector2():set(512-width*.5,y))
+    bar.root:SetWndSize(vector2():set(width,row+labelH))
+    bar.bearing:SetWndSize(vector2():set(38,labelH))
+    bar.range:SetWndSize(vector2():set(50,math.min(16,labelH)))
+    bar.tape:SetWndSize(vector2():set(width,20))
+    bar.sight:SetWndPos(vector2():set(0,wide and 17 or 25))
+    bar.sight:SetWndSize(vector2():set(width,wide and 20 or 23))
+    bar.bearing:SetWndPos(vector2():set(width*.5-19,row))
+    bar.width,bar.ratio,bar.markerY,bar.rangeY = width,ratio,wide and 33 or 41,row
+    bar.screenW,bar.screenH = sw,sh
+    for i=1,#bar.slots do bar.slots[i].kind = nil end
+end
+
+local function build(ui,view)
+    local xml = ui.xml
+    local frame = xml:InitStatic("strip",ui)
+    local tape = xml:InitStatic("tape",frame)
+    tape:InitTexture("ui\\mmertsae\\azimuth")
+    tape:SetStretchTexture(true)
+    local sight = xml:InitStatic("sight",frame)
+    local label = xml:InitStatic("bearing",frame)
+    label:Show(cfg.degrees)
+    local range = xml:InitStatic("distance",frame)
+    range:Show(false)
+    ui.nav = {root=frame,tape=tape,sight=sight,rect=Frect(),bearing=label,range=range,slots={},count=0}
+    layout(ui.nav,view)
+end
+
+local function pin(ui,p,x,y,alpha)
+    local bar = ui.nav
+    local i = bar.count+1
+    local item = bar.slots[i]
+    if not item then
+        item = {shade=ui.xml:InitStatic("pin_shade",bar.root)}
+        item.widget = ui.xml:InitStatic("pin",bar.root)
+        bar.slots[i] = item
+    end
+    bar.count = i
+    local w = y * bar.ratio
+    local widget, shade, style = item.widget, item.shade, symbols[p.kind]
+    if item.kind ~= p.kind then
+        widget:InitTexture(style[1])
+        shade:SetWndSize(vector2():set(w+1,y+2))
+        widget:SetStretchTexture(true)
+        widget:SetWndSize(vector2():set(w,y))
+        item.kind, item.alpha = p.kind, nil
+    end
+    if item.alpha ~= alpha then
+        widget:SetTextureColor(GetARGB(alpha,style[3],style[4],style[5]))
+        shade:SetTextureColor(GetARGB(alpha,255,255,255))
+        item.alpha = alpha
+    end
+    item.x, item.width = x,w
+    shade:SetWndPos(vector2():set(x-w*.5-.5,bar.markerY-y*.5-1))
+    shade:Show(true)
+    widget:SetWndPos(vector2():set(x-w*.5,bar.markerY-y*.5))
+    widget:Show(true)
+end
+
+local function room(bar,x,w)
+    for i=1,bar.count do
+        local slot = bar.slots[i]
+        if math.abs(x-slot.x) < (w+slot.width)*.5+1 then return false end
+    end
+    return true
+end
+
+function draw(ui,now)
+    local view = device()
+    if not ui.nav then build(ui,view) end
+    local bar = ui.nav
+    if bar.screenW ~= view.width or bar.screenH ~= view.height then layout(bar,view) end
+    local width = bar.width
+    local dir, cam = view.cam_dir, view.cam_pos
+    local heading = math.deg(math.atan2(dir.x,dir.z)) % 360
+    local start = heading*10
+    if bar.start ~= start then
+        bar.tape:SetTextureRect(bar.rect:set(start,0,start+span*10,100))
+        bar.start = start
+    end
+    local round = math.floor(heading+.5) % 360
+    if cfg.degrees and bar.last ~= round then
+        bar.bearing:TextControl():SetText(string.format("%03d",round))
+        bar.last = round
+    end
+    task(now)
+    scan(now,cam)
+    refresh(now,cam)
+    local old = bar.count
+    bar.count = 0
+    local rangeVisible, bearingVisible = false, cfg.degrees
+    for j=1,#nearby do
+        local p = nearby[j]
+        local dx,dz = p.x-cam.x, p.z-cam.z
+        local angle = math.deg(math.atan2(dx,dz))
+        local delta = (angle-heading+180)%360-180
+        local x = width*(.5+delta/span)
+        local quest = p.rank == 0
+        local size = symbols[p.kind][2]
+        local w = size*bar.ratio
+        -- Include the one-unit wider shadow and a small inset for pixel rounding.
+        local clearance = math.min(x,width-x) - (w+1)*.5 - 1
+        if clearance >= 0 and room(bar,x,w) then
+            local distance = math.sqrt(dist2(p,cam))
+            if distance <= p.radius then
+                local a = quest and 255 or math.floor(255-158*distance/p.radius)
+                if not quest then a = math.floor(a*math.min(1,clearance/(width*.07))) end
+                pin(ui,p,x,size,a)
+                if quest then
+                    if cfg.degrees and math.abs(x-width/2)<45 then bearingVisible = false end
+                    local rangeX = math.max(1,math.min(width-51,x-25))
+                    bar.range:SetWndPos(vector2():set(rangeX,bar.rangeY))
+                    local metres = math.floor(distance)
+                    if bar.metres ~= metres then
+                        bar.range:TextControl():SetText(tostring(metres)..meter)
+                        bar.metres = metres
+                    end
+                    rangeVisible = true
+                end
+            end
+        end
+        if bar.count >= 24 then break end
+    end
+    if bar.rangeVisible ~= rangeVisible then
+        bar.range:Show(rangeVisible)
+        bar.rangeVisible = rangeVisible
+    end
+    if bar.bearingVisible ~= bearingVisible then
+        bar.bearing:Show(bearingVisible)
+        bar.bearingVisible = bearingVisible
+    end
+    for i=bar.count+1,old do
+        bar.slots[i].widget:Show(false)
+        bar.slots[i].shade:Show(false)
+    end
+end

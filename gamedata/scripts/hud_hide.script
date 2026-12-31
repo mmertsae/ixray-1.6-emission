@@ -1,0 +1,27 @@
+local hud_timer = nil
+local hud_duration = 2500 -- длительность показа HUD в мс
+
+function on_game_start()
+	RegisterScriptCallback("on_key_press", on_key_press)
+	RegisterScriptCallback("actor_on_update", update)
+end
+
+function on_key_press(key)
+	local bind = dik_to_bind(key)
+	if (bind == key_bindings.kCUSTOM2) then
+        toggle_hud()
+    end
+end
+
+function toggle_hud()
+	get_console():execute("hud_draw 1") -- Включить HUD
+    hud_timer = time_global()
+	play_cache_sounds("interface\\hud_hs")
+end
+
+function update()
+    if hud_timer and time_global() - hud_timer > hud_duration then
+		get_console():execute("hud_draw 0") -- Отключить HUD после времени
+        hud_timer = nil
+    end
+end

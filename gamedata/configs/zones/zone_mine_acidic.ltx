@@ -25,10 +25,10 @@ blowout_particles			= zones_mine\zone_acidic_mine_hit
 ;idle_small_particles			= zones_mine\zone_acidic_mine_idle
 ;idle_big_particles			= zones_mine\zone_acidic_mine_idle
 
-idle_sound					= anomaly\buzz_idle; bfuzz_blowout		;постоянный звук
-blowout_sound				= anomaly\buzz_hit; bfuzz_hit		;во время выброса(удара) в центре аномалии
-hit_sound					= anomaly\buzz_hit; bfuzz_hit		;на персонаже, когда тот получает хит
-entrance_sound				= anomaly\buzz_hit; bfuzz_hit		;при попадании объекта в аномалию
+idle_sound                    = anomaly\bulbulik_idle, anomaly\bulbulik_idle1, anomaly\bulbulik_idle2, anomaly\bulbulik_idle3, anomaly\bulbulik_idle4 ;постоянный звук
+blowout_sound                = anomaly\bulbulik_hit, anomaly\bulbulik_hit1, anomaly\bulbulik_hit2         ;во время выброса(удара) в центре аномалии
+hit_sound                    = anomaly\buzz_hit; bfuzz_hit        ;на персонаже, когда тот получает хит
+entrance_sound                = anomaly\bulbulik_entrance, anomaly\bulbulik_entrance1, anomaly\bulbulik_entrance2, anomaly\bulbulik_entrance3, anomaly\bulbulik_entrance4        ;при попадании объекта в аномалию
 
 hit_type					= chemical_burn
 
@@ -49,6 +49,7 @@ light_height				= 0.75			;подъем источника света на высоту
 
 
 idle_light					= off
+idle_light_volumetric		= off
 idle_light_range			= 3.0
 idle_light_anim				= light_green_02
 idle_light_height			= 0.70			;подъем источника света на высоту
@@ -78,14 +79,14 @@ secondary_hit_power = 0.005
 
 [zone_mine_acidic_average]:zone_mine_acidic
 $spawn 						= "zones\mine_acidic_average"
-max_start_power		= 0.2
+max_start_power		= 0.4
 attenuation			= 1
 use_secondary_hit = true
 secondary_hit_power = 0.005
 
 [zone_mine_acidic_strong]:zone_mine_acidic
 $spawn 						= "zones\mine_acidic_strong"
-max_start_power		= 0.2
+max_start_power		= 0.6
 attenuation			= 1
 use_secondary_hit = true
 secondary_hit_power = 0.005

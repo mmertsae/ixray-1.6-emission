@@ -1,10 +1,12 @@
 -- File:        UI_MAIN_MENU.SCRIPT
 -- Description: Load Dialog for STALKER
 -- Created:     28.10.2004
--- Lasd edit:	18.01.2006
+-- Last edit:	10.01.2015
 -- Copyright:   2004 GSC Game World
 -- Author:      Serhiy Vynnychenko (narrator@gsc-game.kiev.ua)
 -- Version:     0.9
+
+local SKIP_FACTION_SELECTION = false -- TRUE to disable faction selection menu and start normally
 
 class "main_menu" (CUIScriptWnd)
 
@@ -20,8 +22,6 @@ function main_menu:__init() super()
     self:InitCallBacks()
 	
 	RegisterScriptCallback("on_localization_change", self)
-	
-    xr_s.on_main_menu_on()     						 --' Distemper 03.2008 --
 end
 
 function main_menu:Update()
@@ -61,9 +61,9 @@ function main_menu:InitControls()
 	self.message_box = CUIMessageBoxEx()
 	self:Register(self.message_box, "msg_box")
 
-	local _ver = self.main_xml:InitStatic("static_version", self)
-	local mm = _G.main_menu.get_main_menu()
-	_ver:TextControl():SetText("ver. " .. mm:GetGSVer())
+	local _ver = self.main_xml:InitStatic("static_version",self)
+	local mm						= _G.main_menu.get_main_menu()
+	_ver:TextControl():SetText("") -- Powered by IX-Ray (default branch) is drawn by CMainMenu
 	
 	-- IX-Ray start
 	if self.main_xml:NodeExist("english_lang", 0) then
@@ -89,7 +89,7 @@ function main_menu:InitControls()
 		gamepad_led(255, 255, 0)
 	end
 	SendScriptCallback("main_menu_on_init_controlls", self)
-	
+
 	action_repeaters():Register(self, key_bindings.kUI_DOWN,0,0)
 	action_repeaters():Register(self, key_bindings.kUI_UP,0,0)
 	action_repeaters():Register(self, key_bindings.kUI_LEFT,0,0)
@@ -103,6 +103,7 @@ end
 
 
 function main_menu:InitCallBacks()
+	self:AddCallback("btn_iwp_character", ui_events.BUTTON_CLICKED, self.OnIwpCharacter, self)
 	-- new game
 	self:AddCallback("btn_novice",		ui_events.BUTTON_CLICKED,				self.OnButton_new_novice_game,		self)
 	self:AddCallback("btn_stalker",		ui_events.BUTTON_CLICKED,				self.OnButton_new_stalker_game,		self)
@@ -111,6 +112,9 @@ function main_menu:InitCallBacks()
 	self:AddCallback("btn_spawn",		ui_events.BUTTON_CLICKED,				self.OnButton_load_spawn,			self)
 	-- options
 	self:AddCallback("btn_options",     ui_events.BUTTON_CLICKED,				self.OnButton_options_clicked,		self)
+    -- AtmosFear options
+	self:AddCallback("btn_af_options",  ui_events.BUTTON_CLICKED,				self.OnButton_af_options_clicked,	self)
+	-- end AtmosFear options
 	-- load
 	self:AddCallback("btn_load",        ui_events.BUTTON_CLICKED,				self.OnButton_load_clicked,			self)
 	-- save
@@ -145,6 +149,10 @@ function main_menu:InitCallBacks()
 	SendScriptCallback("main_menu_on_init_callbacks", self)
 end
 function main_menu:OnMsgOk()
+	if (self.mbox_mode == 2) then
+		local console = get_console()
+		console:execute("quit")
+	end
 	self.mbox_mode = 0
 end
 
@@ -223,33 +231,57 @@ end
 function main_menu:OnButton_return_game()
 	local console = get_console()
 	console:execute("main_menu off")
-	xr_s.on_main_menu_off()      						--' Distemper 03.2008 --
 	SendScriptCallback("main_menu_on_quit", self)
+end
+
+function main_menu:OnIwpCharacter()
+	self:ShowFactionUI()
 end
 
 function main_menu:OnButton_new_novice_game()
 	local console = get_console()
 	console:execute("g_game_difficulty gd_novice")
-	self:StartGame()
+	self:ShowFactionUI("gd_novice")
 end
 
 function main_menu:OnButton_new_stalker_game()
 	local console = get_console()
 	console:execute("g_game_difficulty gd_stalker")
-	self:StartGame()
+	self:ShowFactionUI("gd_stalker")
 end
 
 function main_menu:OnButton_new_veteran_game()
 	local console = get_console()
 	console:execute("g_game_difficulty gd_veteran")
-	self:StartGame()
+	self:ShowFactionUI("gd_veteran")
 end
 
 function main_menu:OnButton_new_master_game()
 	local console = get_console()
 	console:execute("g_game_difficulty gd_master")
-	self:StartGame()
+	self:ShowFactionUI("gd_master")
 end
+
+local faction_ui
+function main_menu:ShowFactionUI(difficulty)
+	if (SKIP_FACTION_SELECTION) then 
+		self:StartGame() 
+		return 
+	end
+	if not (faction_ui) then
+		faction_ui = ui_mm_faction_select and ui_mm_faction_select.faction_ui(self)
+	end
+
+	if (faction_ui) then
+		if difficulty and faction_ui.list_difficulty then
+			faction_ui.selected_difficulty = difficulty
+			faction_ui.list_difficulty:SetText(game.translate_string(difficulty))
+		end
+		faction_ui:ShowDialog(true)
+		self:HideDialog()
+		self:Show(false)
+	end
+end 
 
 function main_menu:StartGame()
 	local console = get_console()
@@ -296,6 +328,20 @@ function main_menu:OnButton_options_clicked()
 	self:HideDialog()
 	self:Show(false)
 end
+
+-- AtmosFear options dialog
+function main_menu:OnButton_af_options_clicked()
+	if self.af_opt_dlg == nil then
+		self.af_opt_dlg = atmosfear_options.af_options_dialog()
+		self.af_opt_dlg.owner = self
+	end
+
+	self.af_opt_dlg:SetCurrentValues()
+	self.af_opt_dlg:ShowDialog(true)
+	self:HideDialog()
+	self:Show(false)
+end
+-- End AtmosFear options dialog
 
 -- IX-Ray start
 function main_menu:OnBtnEnglish()

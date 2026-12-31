@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	
+	<string id="encyclopedia_documents">
+		<text>Documents</text>
+	</string>
+	
+	<string id="encyclopedia_documents_agro">
+		<text>Case from the Agroprom underground</text>
+	</string>
+	<string id="encyclopedia_documents_agro_text">
+		<text>
+			%c[0,153,255,255]Military documents\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nA fireproof briefcase containing military documents and reports on investigations performed near Agroprom. The reports talk in detail about how machinery and equipment has gone missing from the institute, and how the results of the investigations on their whereabouts were apparently falsified.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_documents_x18">
+		<text>Documents from Lab X-18</text>
+	</string>
+	<string id="encyclopedia_documents_x18_text">
+		<text>
+			%c[0,153,255,255]Biology research report\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe report details the study of biological samples sent from Lab X-18. The samples were subjected to informational field effects of varying intensities. The report meticulously describes the mutation of living beings following exposure to emissions.
+		</text>
+	</string>
+
+	<string id="encyclopedia_documents_x16">
+		<text>Documents from Lab X-16</text>
+	</string>
+	<string id="encyclopedia_documents_x16_text">
+		<text>
+			%c[0,153,255,255]Psy research documents\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe documents refer to one of the side discoveries of bio-research, specifically the discovery that living creatures are able to generate directed psy-emissions. A biological field emitter, essentially a giant brain, was grown as part of the research conducted in Lab X-16.
+		</text>
+	</string>
+
+	<string id="encyclopedia_documents_x10">
+		<text>Documents from Lab X-19 (X-10)</text>
+	</string>
+	<string id="encyclopedia_documents_x10_text">
+		<text>
+			%c[0,153,255,255]Rainbow emitter documents\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe documents describe the technical characteristics of an antenna and how they deviate from their planned designs. There is a note on the reverse side which indicates that these documents were prepared in Lab X-19.
+		</text>
+	</string>
+
+	<string id="encyclopedia_documents_x8">
+		<text>Documents from Lab X-8</text>
+	</string>
+	<string id="encyclopedia_documents_x8_text">
+		<text>
+			%c[0,153,255,255]Order of Transfer\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe document refers to the transfer of the research team and all materials to another laboratory far in the north, which will be used to research matters relating to the influence of the noosphere. To enter the lab, %c[ui_orange]use the date of the accident as the code (ddmmyyyy)%c[0,140,140,140].\n \nThe research team comprised: N.A. Lebedev, E.F. Kalancha and V.I. Suslov.
+		</text>
+	</string>
+
+	<string id="encyclopedia_documents_jup">
+		<text>Documents from the "Pripyat-1" underpass</text>
+	</string>
+	<string id="encyclopedia_documents_jup_text">
+		<text>
+			%c[0,153,255,255]Experiment notebook\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nThe notebook contains a detailed description of an experiment assessing a psy-field's effect on an object in another hemisphere. A group of scientists in the Caribbean received the signal, but it was distorted. The signal was altered in a strange way, as though corrected by someone. A possible explanation is that the noosphere theory is correct and the changes were made by the noosphere.
+		</text>
+	</string>	
+	
+	<string id="encyclopedia_documents_mon">
+		<text>Documents from the CNPP Sarcophagus</text>
+	</string>
+	<string id="encyclopedia_documents_mon_text">
+		<text>
+			%c[0,153,255,255]Prototype weapon report\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nDocuments which describe the operating mechanism and main technical characteristics of a more advanced electromagnetic device.\n \nThere is a note inside the documents which reads: "Documents must be returned to X-8, the central laboratory. I will be busy, so deliver them yourself. - N. Lebedev".\n \nThey also come with detailed maps showing the routes to the Generators and the Deserted Hospital, as well as the keys to the CNPP gates.
+		</text>
+	</string>		
+	
+</string_table>

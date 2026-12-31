@@ -1,153 +1,547 @@
 <?xml version="1.0" encoding="windows-1251" ?>
 <string_table>
-	<string id="st_af_baloon_descr">
-		<text>A compound of several hollow organic formations, this artifact emits a gaseous substance that can neutralize radioactive particles inside the body without harming it. Because of its effectiveness, this artifact is in great demand.</text>
+
+	<string id="st_artefact_needed">
+		<text>Requires the Gimlet or Compass artifact</text>
 	</string>
-	<string id="st_af_baloon_name">
-		<text>Bubble</text>
-	</string>
-	<string id="st_af_blood_descr">
-		<text>A reddish formation of compressed and fossilized plants, soil and animal debris. Can partially neutralize chemical poisons. Emits radiation.</text>
-	</string>
-	<string id="st_af_blood_name">
-		<text>Stone Blood</text>
-	</string>
-	<string id="st_af_cristall_descr">
-		<text>This artifact is formed in anomalous zones with intense thermal activity. Actively consumes excessive heat, remaining cool to the touch throughout. Emits radiation.</text>
-	</string>
-	<string id="st_af_cristall_flower_descr">
-		<text>This artifact is made up of a granite-like stone deformed by an extreme gravitational force, resulting in a crystallized formation that has not been explained by science to date. Can provide moderate protection against psy-emissions and is radioactive.</text>
-	</string>
-	<string id="st_af_cristall_flower_name">
-		<text>Stone Flower</text>
-	</string>
-	<string id="st_af_cristall_name">
-		<text>Crystal</text>
-	</string>
-	<string id="st_af_dummy_battery_descr">
-		<text>The composition of this artifact includes electrostatic elements, but scientists have yet to identify the exact physical conditions required for its formation. The artifact is popular in the Zone and valued by its residents and visitors for its energizing properties, although it can tire the body out through prolonged use. Emits radiation.</text>
-	</string>
-	<string id="st_af_dummy_battery_name">
-		<text>Battery</text>
-	</string>
-	<string id="st_af_dummy_dummy_descr">
-		<text>This artifact used to be considered trash, devoid of any useful properties. However, scientists recently discovered that if kept in constant contact with the body, it has an excellent stimulating effect on the nervous system. Emits radiation.</text>
-	</string>
-	<string id="st_af_dummy_dummy_name">
-		<text>Shell</text>
-	</string>
-	<string id="st_af_dummy_glassbeads_descr">
-		<text>Much about this artifact remains a complete mystery to scientists. At the same time, it is known for certain that emissions produced by pulses in its thicker sections force blood in open wounds to clot quicker, forming a protective scab. One of the most noticeable effects of this artifact is the increased speed of wound healing. Emits radiation.</text>
-	</string>
-	<string id="st_af_dummy_glassbeads_name">
-		<text>Mama's Beads</text>
-	</string>
-	<string id="st_af_electra_flash_descr">
-		<text>This electrostatic artifact is a powerful absorbent of electricity, which it later discharges. Flash is capable of protecting its bearer from electric shocks of up to 5,000 volts. Emits radiation.</text>
-	</string>
-	<string id="st_af_electra_flash_name">
-		<text>Flash</text>
-	</string>
-	<string id="st_af_electra_moonlight_descr">
-		<text>This unique electrostatic artifact can resonate under the influence of psy-waves. Stalkers have learned to fine-tune the artifact so that it resonates in opposite phase to the main source of emissions, thus fully or significantly neutralizing their effects. Emits radiation.</text>
-	</string>
-	<string id="st_af_electra_moonlight_name">
-		<text>Moonlight</text>
-	</string>
-	<string id="st_af_electra_sparkler_descr">
-		<text>A bright representative of the electrostatic family of artifacts, this artifact can smooth fluctuations in electric field density. Emits radiation.</text>
-	</string>
-	<string id="st_af_electra_sparkler_name">
-		<text>Sparkler</text>
-	</string>
-	<string id="st_af_eye_descr">
-		<text>This artifact, which resembles the human eye, considerably increases the body's metabolism, helping wounds heal quicker. Experienced stalkers say that the Eye also brings luck. Emits radiation. </text>
-	</string>
-	<string id="st_af_eye_name">
-		<text>Eye</text>
-	</string>
-	<string id="st_af_fire_descr">
-		<text>This artifact forms in areas of high thermal activity. Produces powerful infrared emissions, which intensify metabolic processes, healing wounds before its bearer's very eyes. As this artifact is very rare, it is extremely valuable. Emits radiation.</text>
-	</string>
-	<string id="st_af_fire_name">
-		<text>Flame</text>
-	</string>
-	<string id="st_af_fireball_descr">
-		<text>Even though Fireball is a thermal artifact, it can be handled without fear of being burned. This artifact is valued for its ability to maintain a temperature of 75 degrees Fahrenheit within a small radius, virtually regardless of its surroundings. Emits radiation.</text>
-	</string>
-	<string id="st_af_fireball_name">
-		<text>Fireball</text>
-	</string>
-	<string id="st_af_fuzz_kolobok_descr">
-		<text>A relatively rare artifact which forms in areas contaminated with chemicals, Kolobok is highly valued for its ability to heal wounds of any kind in mere minutes. For unknown reasons, scientists are spreading rumors among stalkers that the artifact interacts with the bearer's genetic code. Emits radiation.</text>
-	</string>
-	<string id="st_af_fuzz_kolobok_name">
-		<text>Kolobok</text>
-	</string>
-	<string id="st_af_glass_name">
-		<text>Firefly</text>
-	</string>
-	<string id="st_af_gold_fish_descr">
-		<text>The result of an interaction between a large number of gravitational fields, Goldfish produces its own powerful internally directed gravitational field, which renders items within its range almost weightless. This artifact is most effective for reducing carried weight, which explains why it is always in great demand. Emits radiation.</text>
-	</string>
-	<string id="st_af_gold_fish_name">
-		<text>Goldfish</text>
-	</string>
-	<string id="st_af_gravi_descr">
-		<text>Gravi is formed from metallic substances exposed to prolonged gravitation. This makes it capable of sustaining an antigravitational field, and many stalkers use it to reduce the weight of their backpacks. Emits radiation.</text>
-	</string>
-	<string id="st_af_gravi_name">
-		<text>Gravi</text>
-	</string>
-	<string id="st_af_ice_descr">
-		<text>At first glance, this artifact resembles Kolobok. Some claim that it actually is Kolobok, its properties reinforced by exposure to a powerful electric field. Thanks to its unique properties, the artifact can significantly increase the bearer's muscle tone. Emits radiation.</text>
-	</string>
-	<string id="st_af_ice_name">
-		<text>Snowflake</text>
-	</string>
-	<string id="st_af_medusa_descr">
-		<text>This gravitational artifact attracts and absorbs radioactive particles, reducing the effects of radiation on the body. Very common in the Zone and is unofficially used outside the Zone for treating acute radiation sickness in exceptional circumstances.</text>
-	</string>
+
+	<string id="st_artefact_broken">
+		<text>The artifact has been discharged</text>
+	</string>	
+		
 	<string id="st_af_medusa_name">
-		<text>Jellyfish</text>
-	</string>
-	<string id="st_af_mincer_meat_descr">
-		<text>This organic artifact consists of deformed, mutated animal tissue. When placed in a chemically contaminated area, Meat Chunk transforms the airborne chemicals into a mucous fluid. Emits radiation.</text>
-	</string>
-	<string id="st_af_mincer_meat_name">
-		<text>Meat Chunk</text>
-	</string>
-	<string id="st_af_night_star_descr">
-		<text>This glowing artifact can generate a local directed low-gravity field. Widely used by stalkers along with Gravi, a similar artifact, to increase maximum load. Emits radiation.</text>
-	</string>
-	<string id="st_af_night_star_name">
-		<text>Night Star</text>
-	</string>
-	<string id="st_af_soul_descr">
-		<text>A unique organic artifact with properties just as unique. Somehow it increases the body's overall recovery rate from damage of any kind, without accelerating the accumulation of toxins. Thanks to its effects and attractive appearance, this artifact is a valuable collector's item. Emits radiation.</text>
-	</string>
-	<string id="st_af_soul_name">
-		<text>Soul</text>
-	</string>
-	<string id="st_af_vyvert_descr">
-		<text>This bizarrely-shaped artifact appears in places with increased gravitational activity. Acting as a kind of sponge that absorbs radioactive elements, this artifact provides protection from outside radiation as well as from radioactive particles that have already made their way into the body.</text>
-	</string>
-	<string id="st_af_vyvert_name">
-		<text>Wrenched</text>
-	</string>
-	<string id="st_compass">
-		<text>Compass</text>
-	</string>
-	<string id="st_compass_descr">
-		<text>A rare artifact - it's been several years since one was found. The artifact can locate gaps in anomaly fields. It is believed that it can help one traverse the most complex anomaly fields completely unharmed. However, very few know how to handle it properly.</text>
-	</string>
-	<string id="st_oasis_heart">
-		<text>Heart of the Oasis</text>
-	</string>
-	<string id="st_oasis_heart_descr">
-		<text>This artifact was found at the center of the legendary Oasis. It appears that the Heart is a crystallized plant, which has acquired the healing properties of the Oasis. Unlike the Oasis itself, however, this artifact is extremely radioactive.</text>
-	</string>
-	<string id="st_af_glass_descr">
-		<text>Firefly interacts with fields unknown to science, considerably speeding up regeneration of tissue and organs in living beings, as well as normalizing metabolic processes. This artifact can literally get a badly wounded stalker back on his feet in seconds. Unfortunately, Firefly is extremely rare. Emits radiation.</text>
-	</string>
+        <text>Jellyfish</text>
+    </string>
+    <string id="st_af_medusa_descr">
+        <text>An artifact of gravitational nature, possessing the ability to actively attract and absorb radioactive particles, thereby reducing the body's exposure. Widespread in the Zone; outside of it, it is unofficially used in the treatment of acute radiation sickness.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="st_af_vyvert_name">
+        <text>Wrenched</text>
+    </string>
+    <string id="st_af_vyvert_descr">
+        <text>A bizarre-shaped artifact arising in areas of high gravitational activity. It is a kind of sponge that absorbs radioactive elements. Equally successfully protects its wearer both from radiation from the outside and from radioactive particles that have already entered the body.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_cristall_flower_name">
+        <text>Stone Flower</text>
+    </string>
+    <string id="st_af_cristall_flower_descr">
+        <text>The artifact is a stone close in its characteristics to granite. Arises when exposed to a gravitational field of immense intensity. Absorbs radioactive elements.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    
+    <string id="st_af_night_star_name">
+        <text>Night Star</text>
+    </string>
+    <string id="st_af_night_star_descr">
+        <text>A glowing artifact capable of generating a gravitational field around itself, which locally reduces the effect of gravity. Widely used by stalkers to reduce the weight of the load carried in a backpack. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="st_af_cocoon_name">
+        <text>Cocoon</text>
+    </string>
+    <string id="st_af_cocoon_descr">
+        <text>A formation of gravitational nature. Noticeably reduces the weight of the carried load, for which it is valued by stalkers.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="st_af_gravi_name">
+        <text>Gravi</text>
+    </string>
+    <string id="st_af_gravi_descr">
+        <text>The artifact is formed under prolonged gravitational impact on metal-containing substances. Capable of maintaining a small anti-gravity field around itself. Many stalkers use it to significantly reduce the weight of their backpacks. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_cell_name">
+        <text>Cell</text>
+    </string>
+    <string id="st_af_cell_descr">
+        <text>The artifact generates a local gravitational field that significantly reduces the effect of gravity. Quite rarely, but still found in places of anomalous gravitational activity.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_af_gold_fish_name">
+        <text>Goldfish</text>
+    </string>
+    <string id="st_af_gold_fish_descr">
+        <text>The artifact is formed in places where multiple gravitational fields interact. Generates a sphere of directed gravitational field around itself. Reduces the weight of the carrier's backpack contents much more effectively than other artifacts of this kind; because of this, it is in huge demand among stalkers. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    
+    <string id="st_af_fountain_name">
+        <text>Fountain</text>
+    </string>
+    <string id="st_af_fountain_descr">
+        <text>Despite the absence of any obvious gravitational effects, the Fountain prevents the movement of objects in a small area around itself. According to one of the scientists' theories, this occurs due to an unknown field generated by the artifact. Interestingly, the effect of the artifact is all the more noticeable the higher the speed of the moving object caught in its area of effect; it was this property that prompted stalkers to use the artifact as a protective element. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_spaika_name">
+        <text>Splice</text>
+    </string>
+    <string id="st_af_spaika_descr">
+        <text>Outwardly resembles a petrified formation. It has properties similar to the Fountain artifact but more pronounced, which is why it is of particular interest to scientists. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_af_signet_name">
+        <text>Signet</text>
+    </string>
+    <string id="st_af_signet_descr">
+        <text>Stalkers also call this artifact Amulet. Its properties lie in the ability to create a powerful, yet unstudied, field in a small radius, which reduces the kinetic energy of any moving objects entering its area of effect. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    
+    <string id="st_af_repei_name">
+        <text>Burdock</text>
+    </string>
+    <string id="st_af_repei_descr">
+        <text>Generated by gravitational type anomalies. It cannot be said that it possesses particularly valuable properties, however, the absence of any harmful effects on the body makes it attractive to many stalkers.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_bat_name">
+        <text>Bat</text>
+    </string>
+    <string id="st_af_bat_descr">
+        <text>An anomalous formation, similar in magnetic properties to ultra-high-density metals. However, it also has a relatively low specific mass. It creates a fairly powerful gravitational field. It is considered rare due to the difficulty of detection. Surprisingly, the artifact is completely non-radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_af_sun_name">
+        <text>Sun</text>
+    </string>
+    <string id="st_af_sun_descr">
+        <text>A very rare formation from a symbiosis of gravitational and thermal anomalies. Presumably, an alloy of the Sandstone and Gravi artifacts. Despite a number of useful characteristics, it is worth remembering that the Sun is an extremely radioactive artifact.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_af_ear_name">
+        <text>Heart</text>
+    </string>
+    <string id="st_af_ear_descr">
+        <text>It is difficult to say why this artifact received such a name: because of its appearance or because of its excellent healing properties. But what is most surprising is that the Heart has properties completely atypical for products of gravitational anomalies, which once again suggests that humanity is still very far from understanding the mechanisms operating in the Zone.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_af_chelust_name">
+        <text>Chain</text>
+    </string>
+    <string id="st_af_chelust_descr">
+        <text>A typical product of gravitational anomalies with typical properties. It does not protect against induced radiation, but it reduces an already received dose quite well.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_af_atom_name">
+        <text>Atom</text>
+    </string>
+    <string id="st_af_atom_descr">
+        <text>An anomalous formation of rare beauty. It looks more like a model of a planet with four satellites located on the same orbit in central symmetry. However, in addition to its unusual appearance, it also has a whole range of highly valuable characteristics. Extremely radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    
+    <string id="st_af_lighthouse_name">
+        <text>Beacon</text>
+    </string>
+    <string id="st_af_lighthouse_descr">
+        <text>An ultra-dense clot of substance. When entering a radioactive environment, it is capable of emitting a cloud of colorless gas that has quite strong neutralizing properties. However, thoughtlessly carrying this artifact can result in severe health consequences and even death.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    
+    <string id="st_af_cristall_name">
+        <text>Crystal</text>
+    </string>
+    <string id="st_af_cristall_descr">
+        <text>The artifact arises in anomalous zones under the influence of high temperatures. It actively absorbs excess heat from the space around it, while remaining cool to the touch. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="st_af_fireball_name">
+        <text>Fireball</text>
+    </string>
+    <string id="st_af_fireball_descr">
+        <text>Despite the name, which fully reflects the nature of this artifact, the Fireball can easily be held in bare hands without fear of burns. It is valued for its ability to maintain a constant temperature of about +24 degrees Celsius in a small radius around itself, regardless of environmental conditions. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_fire_loop_name">
+        <text>Fire Loop</text>
+    </string>
+    <string id="st_af_fire_loop_descr">
+        <text>A prerequisite for the generation of this artifact is the impact and close proximity of a thermal anomaly. Its ability to lower the temperature in a small radius makes it a good thermal protection element.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    
+    <string id="st_af_dummy_glassbeads_name">
+        <text>Mama's Beads</text>
+    </string>
+    <string id="st_af_dummy_glassbeads_descr">
+        <text>Much about this artifact remains a mystery. However, it has been reliably established that the radiation arising from the pulsation of the thickenings of Mama's Beads causes blood in open wounds to clot. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="st_af_eye_name">
+        <text>Eye</text>
+    </string>
+    <string id="st_af_eye_descr">
+        <text>This artifact outwardly really resembles an organ of vision. Upon injury, it accelerates metabolic processes, which contributes to the rapid healing of wounds. In addition, among experienced stalkers there is a belief that the Eye is able to bring luck. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_fire_name">
+        <text>Flame</text>
+    </string>
+    <string id="st_af_fire_descr">
+        <text>Forms in areas of high thermal activity. Characterized by strong infrared radiation, under the influence of which the process of blood clotting in the wearer's open wounds is accelerated. Due to the extreme rarity of this artifact, its cost is extremely high. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    
+    <string id="st_af_zhelch_name">
+        <text>Scar</text>
+    </string>
+    <string id="st_af_zhelch_descr">
+        <text>It has pronounced healing properties. Has a beneficial effect on the entire body as a whole. The mechanism of its effect on the body is unknown. The absence of harmful emissions and the difficulty of detection make this artifact particularly valuable.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    <string id="st_af_sandstone_name">
+        <text>Sandstone</text>
+    </string>
+    <string id="st_af_sandstone_descr">
+        <text>A powerful regenerator of muscle tissues. In combination with the stabilizing effect of the respiratory system, it enhances the biosynthesis of RNA, functional and enzymatic cellular elements, including those making up cell membranes, and also stimulates DNA replication and cell division. The source of such an effect is not fully understood. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    
+    <string id="st_af_blood_name">
+        <text>Stone Blood</text>
+    </string>
+    <string id="st_af_blood_descr">
+        <text>A reddish formation of compressed and fossilized plant remains, soil, and animal remains. It has the ability to partially neutralize chemicals harmful to humans. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="st_af_mincer_meat_name">
+        <text>Meat Chunk</text>
+    </string>
+    <string id="st_af_mincer_meat_descr">
+        <text>An artifact of organic nature. Consists of deformed animal tissues. When entering a zone of chemical contamination, it begins to 'pull' chemicals from the air, converting them into a thick, viscous mass. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_kislushka_name">
+        <text>Sour</text>
+    </string>
+    <string id="st_af_kislushka_descr">
+        <text>A hollow spherical formation resembling transparent parchment. It has a faint emerald inner glow. Popular among stalkers due to its ability to neutralize even the most harmful chemical substances.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    
+    <string id="st_af_soul_name">
+        <text>Soul</text>
+    </string>
+    <string id="st_af_soul_descr">
+        <text>An organic artifact with unique properties. In a yet unknown way, it increases the overall recovery speed of the body from injuries of any nature, without accelerating the accumulation of toxins. Due to its pleasant appearance, it is of particular interest to collectors. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="st_af_fuzz_kolobok_name">
+        <text>Kolobok</text>
+    </string>
+    <string id="st_af_fuzz_kolobok_descr">
+        <text>A rather rare artifact formed in areas of severe chemical contamination. Highly valued for its ability to 'spur' the body so that it recovers from injuries of any severity in a matter of minutes. Scientists spread information about the artifact's effect on the wearer's genetic material; however, there is no confirmation of this yet. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_glass_name">
+        <text>Firefly</text>
+    </string>
+    <string id="st_af_glass_descr">
+        <text>The artifact interacts with fields inaccessible to science, accelerating the regeneration of tissues and organs of living beings, as well as normalizing metabolic processes. It can literally put a severely wounded person back on their feet right before your eyes. Unfortunately, it is extremely rare. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_af_black_angel_name">
+        <text>Black Angel</text>
+    </string>
+    <string id="st_af_black_angel_descr">
+        <text>A root artifact. It vastly accelerates the regeneration of tissues and organs in living beings; however, if used incorrectly, all positive effects can be negated by its strong background radiation.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    
+    <string id="st_af_baloon_name">
+        <text>Bubble</text>
+    </string>
+    <string id="st_af_baloon_descr">
+        <text>The artifact consists of several hollow organic formations connected together. It emits a gaseous substance capable of neutralizing radioactive particles in the human body; no harmful effects of the substance on the human body have been identified. Due to its high efficiency, it is in great demand.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_af_grapes_name">
+        <text>Grapes</text>
+    </string>
+    <string id="st_af_grapes_descr">
+        <text>A melted piece of greenish tree resin. As a result of various anomalous effects and emissions, it acquired powerful radio-absorbing properties. Its uniqueness lies not so much in being a sort of 'black hole' for radionuclides, but in its ability to multiply the decay rate of any isotopes. Simply put, it is a true radiation disposer.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    
+    <string id="st_af_skull_miser_name">
+        <text>Miser's Skull</text>
+    </string>
+    <string id="st_af_skull_miser_descr">
+        <text>An interesting spherical artifact containing a large amount of an unknown substance, the properties of which can have a beneficial effect on the body. According to scientists, it is absolutely harmless, making it attractive both to stalkers and to buyers outside the Zone.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="st_af_star_phantom_name">
+        <text>Phantom Star</text>
+    </string>
+    <string id="st_af_star_phantom_descr">
+        <text>An anomalous formation consisting of a plasma substance in a transparent, pulsating shell. It creates unique healing, regenerative, and radioprotective effects on the human body. Due to its high cost, it is heavily hunted by stalkers.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_af_medallion_name">
+        <text>Medallion</text>
+    </string>
+    <string id="st_af_medallion_descr">
+        <text>A small-diameter hoop with four attached streamlined triangular parts. These parts have two pairs of opposing charges that arbitrarily change their location within the structure. The properties of this artifact can be described as protective. It has two oppositely charged poles that, when interacting, create spatial heterogeneity. The relative hardness of such a 'dome' is ensured by compounds that absorb the energy of all external anomalous impacts. Extremely radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    
+    <string id="st_af_peas_name">
+        <text>Moon</text>
+    </string>
+    <string id="st_af_peas_descr">
+        <text>This artifact has rather strange properties. On one hand, it inexplicably accelerates tissue regeneration manifold; on the other, it prevents blood clotting in open wounds. Among stalkers, there are known cases of death due to hemophilia caused by its effect, earning the artifact a very bad reputation, especially among rookies. However, experienced stalkers quickly realized that the negative effects could be offset by other artifacts with hemostatic properties or by the timely use of necessary medications.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    
+    <string id="st_af_electra_sparkler_name">
+        <text>Sparkler</text>
+    </string>
+    <string id="st_af_electra_sparkler_descr">
+        <text>A member of the electrostatic artifact family, named for its brightness. It has the ability to smooth out fluctuations in electrical field intensity. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="st_af_electra_flash_name">
+        <text>Flash</text>
+    </string>
+    <string id="st_af_electra_flash_descr">
+        <text>An artifact of electrostatic nature. It demonstrates a surprising ability to absorb electrical charges and subsequently dissipate them. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_electra_moonlight_name">
+        <text>Moonlight</text>
+    </string>
+    <string id="st_af_electra_moonlight_descr">
+        <text>An artifact of electrostatic nature. It can protect the human body from the effects of high-current and high-voltage electrical currents. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    
+    <string id="st_af_dummy_battery_name">
+        <text>Battery</text>
+    </string>
+    <string id="st_af_dummy_battery_descr">
+        <text>It is known that the composition of this artifact includes electrostatic elements; however, under what exact conditions it forms is not yet known to science. It is valued among the residents and guests of the Zone for its ability to have a tonic effect on the human body.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="st_af_generator_name">
+        <text>Generator</text>
+    </string>
+    <string id="st_af_generator_descr">
+        <text>The artifact generates weak electrical currents that have a stimulating effect on the muscular system, thereby lowering the threshold of fatigue.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_af_dummy_dummy_name">
+        <text>Shell</text>
+    </string>
+    <string id="st_af_dummy_dummy_descr">
+        <text>Previously, this artifact was considered junk, devoid of any useful properties. However, some time ago it turned out that with constant contact with the human body, this artifact has a positive stimulating effect on the nervous system. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_ice_name">
+        <text>Snowflake</text>
+    </string>
+    <string id="st_af_ice_descr">
+        <text>Outwardly, the artifact resembles a Kolobok; there is an opinion that it is indeed a Kolobok, but only after falling into a powerful electrical field. Capable of sharply increasing the wearer's muscle tone. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+	
+	<string id="st_af_mica_name">
+        <text>Mica</text>
+    </string>
+    <string id="st_af_mica_descr">
+        <text>Found in places of high electrical activity. The nature of its action remains a mystery, namely its property to partially neutralize the effect of psy-emissions on the human body. Radioactive.</text>
+    </string>
+    <string id="st_af_slug_name">
+        <text>Slug</text>
+    </string>
+    <string id="st_af_slug_descr">
+        <text>An artifact of electrical nature. Effectively neutralizes the impact of psy-emissions on the human mind. Radioactive.</text>
+    </string>
+    <string id="st_af_ball_name">
+        <text>Ball</text>
+    </string>
+    <string id="st_af_ball_descr">
+        <text>There is no precise data on the conditions under which this spherical artifact-which gives it its name-is formed. However, practice shows that it can most often be found in places of increased electrical activity. It has the property of neutralizing the negative effects of psy-emissions, even with very prolonged exposure to humans. Radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    
+    <string id="st_af_fonar_name">
+        <text>Lantern</text>
+    </string>
+    <string id="st_af_fonar_descr">
+        <text>An artifact that, as a result of an energy collapse, has lost almost all of its properties. It is of some interest to science, as it emits light and electromagnetic energy.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="st_af_tapeworm_name">
+        <text>Tapeworm</text>
+    </string>
+    <string id="st_af_tapeworm_descr">
+        <text>Essentially, this is pure silicon dioxide, if taking into account exclusively the atomic mass of the substance. Nevertheless, it differs from natural crystal not only by its rich vitriol hue, but also by its mechanical characteristics. Formed in clusters of 'Electro' type anomalies, this quartz fragment has a complex system of internal currents, despite external dielectric properties.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_moh_name">
+        <text>Moss</text>
+    </string>
+    <string id="st_af_moh_descr">
+        <text>The artifact strangely combines properties characteristic of the products of both gravitational and electrical anomalies, although it is reliably known that it is generated exclusively in electrical-type anomalies.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_af_serofim_name">
+        <text>Seraphim</text>
+    </string>
+    <string id="st_af_serofim_descr">
+        <text>A rare artifact. It improves overall health, as well as cellular and tissue metabolism. By its main characteristics, it is a dual-action metabolic corrector that promotes rapid body recovery. By stimulating the metabolism of various chemical groups, it accelerates muscle mass growth.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    <string id="st_af_elektron_name">
+        <text>Electron</text>
+    </string>
+    <string id="st_af_elektron_descr">
+        <text>Compared to many other artifacts, Electron has no useful properties. Rather the opposite; its transportation is quite difficult due to its anomalously large mass. But it is precisely this quality and the difficulty in finding it that make the artifact especially valuable. Scientific laboratories pay good money for such specimens.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    
+    <string id="st_af_kogot_name">
+        <text>Claw</text>
+    </string>
+    <string id="st_af_kogot_descr">
+        <text>A beautiful glass-like formation from electrostatic anomalies. Behind its outward attractiveness lies considerable danger: the artifact can cause significant harm to health, although it possesses excellent hemostatic properties.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    
+    <string id="st_af_vaselisk_name">
+        <text>Basilisk</text>
+    </string>
+    <string id="st_af_vaselisk_descr">
+        <text>One of the few artifacts in the Zone that copes well with all types of physical impacts on its owner.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    <string id="st_af_geliy_name">
+        <text>Helium</text>
+    </string>
+    <string id="st_af_geliy_descr">
+        <text>A bright (in the literal sense of the word) representative of the electrostatic artifact family. It emits a gaseous substance that has a beneficial effect on the body. Due to its high efficiency, it is in great demand.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    <string id="st_af_gimlet_name">
+        <text>Gimlet</text>
+    </string>
+    <string id="st_af_gimlet_descr">
+        <text>The most mystical and unstudied artifact-device. The main value lies in its movement properties, thanks to which you can easily and simply teleport anywhere. Rumor has it that the legendary Guide had exactly this artifact.\n \n%c[255,255,255,0]Each movement between locations reduces the charge, and when completely discharged, the artifact completely loses all its properties. \n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    <string id="st_compass">
+        <text>Compass</text>
+    </string>
+    <string id="st_compass_descr">
+        <text>An extremely rare artifact - the last time it was found was many months ago. It possesses the ability to show gaps in anomalous fields. They say with its help you can pass by the most complex anomalies without the slightest risk or teleport anywhere, but very few people know how to handle it.\n \n%c[255,255,255,0]Each movement between locations reduces the charge, and when completely discharged, the artifact completely loses all its properties. \n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    <string id="st_oasis_heart">
+        <text>Heart of the Oasis</text>
+    </string>
+    <string id="st_oasis_heart_descr">
+        <text>An artifact from the center of the legendary Oasis. Apparently, it is a crystallized plant that has acquired the property inherent to the Oasis of having a beneficial effect on the body as a whole.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    <string id="st_af_dragon_eye_name">
+        <text>Dragon's Eye</text>
+    </string>
+    <string id="st_af_dragon_eye_descr">
+        <text>Very significantly reduces the weight of the backpack, and also has good restorative characteristics. Due to its extreme rarity and high efficiency, it is in great demand.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    <string id="st_af_monolith_name">
+        <text>Monolith</text>
+    </string>
+    <string id="st_af_monolith_descr">
+        <text>The artifact multiplies the overall speed of the body's tissue regeneration after injuries of any nature. It generates a powerful gravitational field around itself, which locally reduces the impact of gravity. Extremely radioactive. The origin of the artifact is shrouded in mystery.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    
+    <string id="af_drops">
+        <text>Droplets</text>
+    </string>
+    <string id="st_af_drops_descr">
+        <text>Formed by the 'Burner' anomaly at high temperatures. Outwardly it looks like a blackened teardrop-shaped formation with a glossy surface, covered with cracks.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="af_ameba_slime">
+        <text>Slime</text>
+    </string>
+    <string id="st_af_ameba_slime_descr">
+        <text>It is known for certain that this artifact is generated by the 'Fruit Punch' anomaly. When worn on the belt, wounds bleed less, although the owner's body becomes more vulnerable to various burns.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="af_ameba_slug">
+        <text>Slug</text>
+    </string>
+    <string id="st_af_ameba_slug_descr">
+        <text>Formed by the 'Fruit Punch' anomaly. The negative properties of this artifact are compensated by the fact that it increases blood clotting. Such an artifact is not found often, and it fetches a good price.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="af_ameba_mica">
+        <text>Mica</text>
+    </string>
+    <string id="st_af_ameba_mica_descr">
+        <text>The 'Fruit Punch' anomaly can spawn this artifact under a rare, extreme set of physical conditions. The result is a translucent solid object. The artifact is expensive and rare.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="af_dummy_spring">
+        <text>Spring</text>
+    </string>
+    <string id="st_af_dummy_spring_descr">
+        <text>According to some theoretical researchers, this artifact is a hybrid of the Battery and the Shell.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="af_dummy_pellicle">
+        <text>Pellicle</text>
+    </string>
+    <string id="st_af_dummy_pellicle_descr">
+        <text>This artifact is so rare that many researchers don't even suspect that such a substance can exist under natural conditions. Rejects caustic chemical components.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    <string id="af_rusty_thorn">
+        <text>Thorn</text>
+    </string>
+    <string id="st_af_rusty_thorn_descr">
+        <text>The result of interaction between the 'Burnt Fuzz' anomaly and the body of an inattentive stalker. The spiky artifact pricks the owner's body, no matter how it is attached. But it also helps to cleanse the body of radionuclides. Quite common and cheap.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string>
+    <string id="af_rusty_kristall">
+        <text>Crystal Thorn</text>
+    </string>
+    <string id="st_af_rusty_kristall_descr">
+        <text>Crystallizes in the 'Burnt Fuzz' anomaly. Removes radiation from the body naturally. That is, through the ears along with a certain amount of blood. Blood loss is also possible through other openings. It is found infrequently and is quite effective, which has earned it a stable price on the artifact market.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+        <string id="af_rusty_sea_urchin">
+        <text>Urchin</text>
+    </string>
+    <string id="st_af_rusty_sea_urchin_descr">
+        <text>The 'Burnt Fuzz' anomaly very rarely spawns such an artifact. Blood pressure increases, and the body gets rid of a large amount of red blood cells. But along with them, accumulated radiation leaves the body. Sakharov, in his fundamental work "Ionization and Polarization of the Components of Rare Artifacts," noted that the composition of this formation possesses critical stability, and achieving the creation of such an artifact under laboratory conditions is unrealistic in the coming decades.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_af_gauss_name">
+        <text>Gauss</text>
+    </string>
+    <string id="st_af_gauss_descr">
+        <text>According to rumors, these are the exact particles Monolith members use to charge their eponymous weapons. The artifact was found quite recently by a stalker nicknamed Lun. It contains a charge of energy. Many minds are puzzling over the mystery of this thing.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_amk_yoyo_name">
+        <text>Twins</text>
+    </string>
+    <string id="st_amk_yoyo_descr">
+        <text>In appearance, it resembles two mushroom caps that look absolutely identical, which is probably why it was nicknamed so.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_amk_snezhok_name">
+        <text>Snowball</text>
+    </string>
+    <string id="st_amk_snezhok_descr">
+        <text>A small-looking artifact, not radioactive, slightly accelerates wound healing.\n \n%c[0,1,255,255]•%c[default] Rank: 1</text>
+    </string> 
+    <string id="st_af_setka_name">
+        <text>Heart of Danko</text>
+    </string>
+    <string id="st_af_setka_descr">
+        <text>The origin of the artifact is not completely known. It heals wounds perfectly. No harmful effects of the artifact on the human body have been identified.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_amk_ice_s_name">
+        <text>Icicle</text>
+    </string>
+    <string id="st_amk_ice_s_descr">
+        <text>The artifact is usually generated by gravitational anomalies. Protects against psy attacks.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_af_plenka_name">
+        <text>Ribbon</text>
+    </string>
+    <string id="st_af_plenka_descr">
+        <text>This artifact outwardly looks like a pacifier. Well valued due to its properties.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_wish_name">
+       <text>Dream</text>
+    </string>
+    <string id="st_af_wish_descr">
+        <text>Valued by buyers from the Mainland. A good way to replenish your capital.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string> 
+    <string id="st_af_cristal_drops_name">
+        <text>Crystal Droplets</text>
+    </string>
+    <string id="st_af_cristal_drops_descr">
+        <text>This teardrop-shaped artifact, consisting of a highly compressed lump of ice and snow, inconceivably forms in thermal anomalies. Increases resistance to radiation.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_black_name">
+        <text>Black Stone</text>
+    </string>
+    <string id="st_af_black_descr">
+        <text>Indeed, an amazing thing. The Black Stone protects the owner from many hardships, but at the same time slowly kills them. Some stalkers suspect that the artifact is a shard of the Monolith.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    <string id="st_af_kashtan_name">
+        <text>Chestnut</text>
+    </string>
+    <string id="st_af_kashtan_descr">
+        <text>The artifact is formed under prolonged gravitational impact on metal-containing substances. It possesses the property of neutralizing the negative effects of psy-emissions.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_izumrud_name">
+        <text>Emerald</text>
+    </string>
+    <string id="st_af_izumrud_descr">
+        <text>A very rare and expensive artifact in the Zone. It looks like a crystal, but only greenish in color. A barely noticeable green coating forms around its owner. No, this is not a disease. It will add space to the backpack. There are only a few people who have found this artifact.\n \n%c[0,1,255,255]•%c[default] Rank: 4</text>
+    </string>
+    <string id="st_mincer_izumrud_name">
+        <text>Emerald Shard</text>
+    </string>
+    <string id="st_mincer_izumrud_descr">
+        <text>This artifact can only be found in anomalies deep within the Zone. It provides protection against thermal and chemical burns. The downside is that it is radioactive.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_af_zelonka_name">
+        <text>Zelyonka</text>
+    </string>
+    <string id="st_af_zelonka_descr">
+        <text>A light, spherical artifact with a skeletal structure. It absorbs radiation and accelerates tissue regeneration and blood clotting. Due to the absence of negative properties, Zelyonka is highly valuable.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
+    <string id="st_amk_bud_bright_name">
+        <text>Red Lily</text>
+    </string>
+    <string id="st_amk_bud_bright_descr">
+        <text>This unusual flower grows in some electrical anomalies. A few stalkers were lucky enough to find this artifact. Highly valuable, but emits radiation.\n \n%c[0,1,255,255]•%c[default] Rank: 3</text>
+    </string>
+    <string id="st_amk_grib_sapfir_name">
+        <text>Toadstool</text>
+    </string>
+    <string id="st_amk_grib_sapfir_descr">
+        <text>This artifact releases spores that embed themselves into the host's body. The spores feed on the stalker's blood, slightly weakening the body. Nevertheless, this is a peculiar form of symbiosis-the artifact consistently removes radionuclides from the body and increases resistance to harmful chemicals. The long-term effects of such exposure remain unknown.\n \n%c[0,1,255,255]•%c[default] Rank: 2</text>
+    </string>
 </string_table>

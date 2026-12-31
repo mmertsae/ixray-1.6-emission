@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<!-- ASSASSINATE DUTY OR MILITARY FOR BANDIT LEADER TASK -->
+	<string id="zat_b7_bandit_boss_sultan_task_1_name">
+		<text>Убрать легавого</text>
+	</string>
+	<string id="zat_b7_bandit_boss_sultan_task_1_text">
+		<text>Султан поручил найти и порешить зарвавшегося сталкера.</text>
+	</string>
+	<string id="zat_b7_bandit_boss_sultan_task_1_about">
+		<text>%c[ui_8]Тут ещё не все поняли кто в Зоне хозяин! И кое-кто всё ещё считает, что может безнаказанно мне угрожать, или ещё как-либо выражать неуважение... Нужно преподать им урок хороших манер, если ты понимаешь, о чём я. Но учти, дело это не простое. Если берёшься, я отмечу цель на твоем КПК.</text>
+	</string>
+	<string id="zat_b7_bandit_boss_sultan_task_1_finish">
+		<text>Неплохо сработал, неплохо! Держи, как обещал.</text>
+	</string>
+
+	<!-- ASSASSINATE STALKER FOR BANDIT LEADER TASK -->
+	<string id="zat_b7_bandit_boss_sultan_task_2_name">
+		<text>Замочить фраера</text>
+	</string>
+	<string id="zat_b7_bandit_boss_sultan_task_2_text">
+		<text>Султан просил найти и устранить задолжавшего браткам денег сталкера.</text>
+	</string>
+	<string id="zat_b7_bandit_boss_sultan_task_2_about">
+		<text>%c[ui_8]Есть пара долбаков, которые влетели на бабки и теперь кидануть меня решили. За такое я из под земли достану! Все они не более чем крысы, которых нужно просто растоптать. Если отправишь одного фуфлыжного на тот свет, то получишь полтос от той суммы, что он мне торчит. Ну то как, берёшься?</text>
+	</string>
+	<string id="zat_b7_bandit_boss_sultan_task_2_finish">
+		<text>Замочил этого долбака? Малаца! Держи твою долю.</text>
+	</string>
+
+
+	<!-- DEFEND TERRITORY FOR BANDIT TRADER TASK -->
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_1_name">
+		<text>Прикрыть хату</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_1_text">
+		<text>Необходимо уничтожить скопление противника в указанной точке.</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_1_about">
+		<text>%c[ui_8]Окапались не подалёку от нашей блатхаты местные мусора. Чую, на нас облаву готовят. Ищу нормальных пацанов, чтоб приструнить этих пидрил. Вот я о тебе сразу и вспомнил, ты ж их всех на раз-два завалишь, ёптыть. Ну, чё скажешь? Не зассышь?</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_1_finish">
+		<text>Мля-а, да ты реально крутой! Ну теперь-то ты точно авторитетом тут будешь, ёпт.</text>
+	</string>
+
+	<!-- ASSAULT TERRITORY FOR BANDIT TRADER TASK -->
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_2_name">
+		<text>Навести шороху</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_2_text">
+		<text>Необходимо уничтожить лагерь сталкеров в указанной точке.</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_2_about">
+		<text>%c[ui_8]Слушай, кент, маза есть. Тут местная сталкерня совсем от рук отбилась. Отказываются долю за найденные артефакты отстёгивать! Думаю, не нужно объяснять, что с ними следует сделать. И оформи всё так, что бы другим потом уроком было! Завалишь этих чушканов - с пустыми руками не уйдёшь. Чё б там кто не ботал, а Зуб за базар отвечает!</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_2_finish">
+		<text>Мля-а, да ты реально крутой! Ну теперь-то ты точно авторитетом тут будешь, ёпт.</text>
+	</string>
+
+	<!-- ESCORT RAIDERS FOR BANDIT TRADER TASK -->
+	<!--<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_3_name">
+		<text>Чики-брики и в дамки!</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_3_text">
+		<text>Нужно устроить новичкам сафари. Поводить их по окрестностям и прикрывать их, пока они не настреляются.</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_3_about">
+		<text>Короче такая тема, пара фраеров авторитетных с Большой Земли решили тута «сафари» устроить, ёпта. Ну и надо шоб кто-то их поводил по окрестностям. Да проследил, шоб им бошки не поотгрызали, пока те мутантов шмаляют. Они, вроде, нехеровые бабки за это дело предлагают, так шо работа того стоит. Берёшься?</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_3_finish">
+		<text>Клёво. Вот твоя доляна.</text>
+	</string>-->
+
+	<!-- HUNT MUTANTS FOR BANDIT TRADER TASK -->
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_3_name">
+		<text>Пошмалять мутантов</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_3_text">
+		<text>Необходимо зачистить логово мутантов.</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_3_about">
+		<text>%c[ui_8]Короче, дело такое: к нам тут на днях со Свалки зверье местное заползло. Пацанов захавали, шо проход держали, а сами логово захерачили у дороги, суки. Ну и сталкерня туда теперь не суётся - боятся, петушары. Такими темпами сюда ваще никто лезть не будет, и с кого нам тогда бабло трясти? Не с мутантов же, ёпта. Короче, место я тебе в КПК обозначил. Пошмаляешь мутантов - получишь награду.</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_trader_stalker_task_3_finish">
+		<text>Малаца, ёптыть! Держи бабки. Слушай, я смотрю ты реальный пацан, так шо я пахану за тебя слово в натуре замолвлю.</text>
+	</string>
+
+
+	<!-- FIND LEVEL 1 TOOLKIT FOR BANDIT MECHANIC -->
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_1_name">
+		<text>Припереть Прозрачному %s</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_1_text">
+		<text>Необходимо принести Прозрачному %s, чтобы он мог проводить модернизацию снаряжения 1-го уровня.</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_1_about">
+		<text>Короче, сам понимаешь, пацанам нужно волыны чинить, а у меня ваще голяк: из инструментов тока напильник с молотком. Я с паханом базарил, тот мне какой-то набор определил, а там, сука, одно говно ржавое, да ссань какая-то вместо масел. Короче, если сможешь достать мне чё-то получше, баблом не обижу.</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_1_fetch_about">
+		<text>%c[ui_8]Короче, сам понимаешь, пацанам нужно волыны чинить, а у меня ваще голяк: из инструментов тока напильник с молотком. Я с паханом базарил, тот мне какой-то набор определил, а там, сука, одно говно ржавое, да ссань какая-то вместо масел. Короче, если сможешь достать мне чё-то получше, баблом не обижу. Давай, найдешь %c[ui_orange]%s%c[ui_8] - заноси.</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_1_fetch_finish">
+		<text>Молоток, брателла! Мля, ну теперь я хоть что-то замутить смогу. Надо будет снарягу починить - заходи, завсегда сделаем!</text>
+	</string>
+
+	<!-- FIND LEVEL 2 TOOLKIT FOR BANDIT MECHANIC -->
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_2_name">
+		<text>Припереть Прозрачному %s</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_2_text">
+		<text>Необходимо принести Прозрачному %s, чтобы он мог проводить модернизацию снаряжения 2-го уровня.</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_2_about">
+		<text>Братан, ты принес охеренные инструменты, я теперь могу всё шо хошь починить, да только ты ж знаешь, у нас же тут все типа модные, ёпта, им апгрейды подавай. А я с этим набором могу разве шо прицел прикрутить или ещё какое фуфло по мелочам. Короче, мне нужен набор покруче. Подсобишь?</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_2_fetch_about">
+		<text>%c[ui_8]Братан, ты принес охеренные инструменты, я теперь могу всё шо хошь починить, да только ты ж знаешь, у нас же тут все типа модные, ёпта, им апгрейды подавай. А я с этим набором могу разве шо прицел прикрутить или ещё какое фуфло по мелочам. Короче, мне нужны %c[ui_orange]%s%c[ui_8]. Подсобишь? Тащи %s. Хрен знает где их тут искать, но если найдешь - неси.</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_2_fetch_finish">
+		<text>Мля, ну ни хрена себе! Братан, да ты реально всё шо угодно достать можешь. Ты заваливай давай, я теперь такую херню намутить смогу!</text>
+	</string>
+
+	<!-- FIND LEVEL 3 TOOLKIT FOR BANDIT MECHANIC -->
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_3_name">
+		<text>Припереть Прозрачному %s</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_3_text">
+		<text>Необходимо принести Прозрачному %s, чтобы он мог проводить модернизацию снаряжения 3-го уровня.</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_3_about">
+		<text>Братан, ты принес охеренные инструменты, я теперь могу всё шо хошь починить, да только ты ж знаешь, у нас же тут все типа крутые. Короче, мне нужен набор покруче - эта, как его , мля...- инструменты для калибровки типа! Сечёшь?</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_3_fetch_about">
+		<text>%c[ui_8]Братан, ты принес охеренные инструменты, я теперь могу всё шо хошь починить, да только ты ж знаешь, у нас же тут все типа крутые. Короче, мне нужен набор покруче - эта, как его , мля...- %c[ui_orange]%s%c[ui_8] типа! Сечёшь? Тащи %s. Хрен знает где его тут искать, но если найдешь - неси.</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_3_fetch_finish">
+		<text>Ёпта! Да ты в натуре реальный пацан! Ну, с меня простава!</text>
+	</string>
+
+	<!-- FIND WEAPON FOR BANDIT MECHANIC TASK -->
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_4_name">
+		<text>Припереть Прозрачному %s</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_4_text">
+		<text>Прозрачный попросил достать ему %s. Оружие должно быть в хорошем состоянии.</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_4_about">
+		<text>Я пацанам шпалеры делаю, что бы реальными были. И мне для этого кое-какое стволы нужны, на запчасти разобрать. Если интересует, могу рассказать подробности. Ну, чё скажешь?</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_4_fetch_about">
+		<text>%c[ui_8]Я пацанам шпалеры делаю, чтобы реальными были. Мне для этого кое-какие стволы нужны, приблуды поснимать. Сейчас %c[ui_orange]%s%c[ui_8] ищу и что бы без косяков был. Если нароешь такой - неси сюда. А что бы волыну подшаманить, используй %c[ui_orange]Ремнабор%c[ui_8]. Ну или я подсобить могу, но не за спасибо, хе-хе.</text>
+	</string>
+	<string id="val_smart_terrain_7_3_bandit_mechanic_stalker_task_4_fetch_finish">
+		<text>Отлично братан! Ну реальный пацан! Держи, как обещал.</text>
+	</string>
+
+
+	<!-- FIND ALCOHOL FOR BANDIT MEDIC TASK -->
+	<string id="val_smart_terrain_7_4_bandit_medic_stalker_task_1_name">
+		<text>Припереть спиртоносное средство Скальпелю</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_medic_stalker_task_1_text">
+		<text>%s найти и принести Скальпелю, чтобы он мог использовать его для дезинфекции.</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_medic_stalker_task_1_about">
+		<text>Пацаны выжрали почти весь мой спиртзапас. Теперь, если кто маслину поймает, и нечем будет рану обработать. Если тебе что-нибудь спиртоносное попадётся, тащи сюда - баблом не обижу.</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_medic_stalker_task_1_fetch_about">
+		<text>%c[ui_8]Слышь, братела, тут ребята юбилей у одного хорошего человека гоняли - знатно так оттянулись. Но хрень вышла: они выжрали весь мой спиртзапас. Теперь, если кто маслину поймает, и нечем будет рану обработать. Если тебе что-нибудь спиртоносное попадётся - тащи сюда. %c[ui_orange]%s%c[ui_8] - самое то будет, баблом не обижу.</text>
+	</string>
+	<string id="val_smart_terrain_7_4_bandit_medic_stalker_task_1_fetch_finish">
+		<text>Братан, ты реально помог! Держи, как обещал.</text>
+	</string>
+
+
+	<!-- RAID COMPANION DIALOGUES -->
+	<!-- <string id="bandit_companion_task_1_start_dialog_1"> -->
+		<!-- <text>Ну, чё стоишь? Давай веди, ёпта, меня в натуре уже заманало тут сидеть. Тока ты, главное, води там, где зверья побольше и на шухере стой, пока мы трофеи собираем. Долю свою после дела получишь.</text> -->
+	<!-- </string> -->
+	<!-- <string id="bandit_companion_task_1_start_dialog_2"> -->
+		<!-- <text>Ну, какого мы тут телимся? У меня уже кулаки чешутся, веди давай!</text> -->
+	<!-- </string> -->
+	<!-- <string id="bandit_companion_task_1_complete"> -->
+		<!-- <text>Ладно, маладца, нормалёк сработал. Вот твоя доля.</text> -->
+	<!-- </string> -->
+	<!-- <string id="bandit_companion_task_1_actor_reply"> -->
+		<!-- <text>Ага, бывай.</text> -->
+	<!-- </string> -->
+
+</string_table>

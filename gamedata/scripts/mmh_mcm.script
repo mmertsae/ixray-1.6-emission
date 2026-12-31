@@ -1,0 +1,68 @@
+-- mmertsae / Improved HUD. A single schema also supplies the standalone defaults.
+local page = "mmh"
+local specs = {
+    -- id, default, choices, optional hint
+    {"bars", 0, {"left", "right"}, true},
+    {"map", 0, {"left", "right"}, true},
+    {"edge", 0, {"top", "bottom"}},
+    {"compass", true, nil, true},
+    {"degrees", false},
+    {"route", true},
+    {"places", true},
+    {"people", true},
+    {"bodies", true, nil, true},
+}
+local section = {bars = "layout", compass = "navigation"}
+local serial = 0
+
+function on_mcm_load()
+    local sections, group = {}
+    for _, s in ipairs(specs) do
+        local key = s[1]
+        if section[key] then
+            group = {title = "mmh_" .. section[key], controls = {}}
+            sections[#sections + 1] = group
+        end
+        local native = key == "bars" or key == "map"
+        if not native or (iwp_ext and iwp_ext.hud_files) then
+            local c = {id = key, title = "mmh_" .. key, default = s[2]}
+            if type(s[3]) == "table" then
+                c.type, c.list = "dropdown_idx", {}
+                for i, label in ipairs(s[3]) do
+                    c.list[i] = game.translate_string("mmh_" .. label)
+                end
+            else
+                c.type = "check"
+            end
+            if s[4] then c.hint = c.title .. "_hint" end
+            group.controls[#group.controls + 1] = c
+        end
+    end
+    return {id = page, title = "mmh_title", sections = sections}
+end
+
+function options()
+    local values = {}
+    local api = mcm
+    for _, s in ipairs(specs) do
+        local key, value = s[1], s[2]
+        if api and api.get then value = api.get(page .. "/" .. key, value) end
+        if type(s[2]) == "boolean" then
+            if type(value) ~= "boolean" then value = s[2] end
+        else
+            local n = tonumber(value) or s[2]
+            value = n == n and s[3][n + 1] and n or s[2]
+        end
+        values[key] = value
+    end
+    return values
+end
+
+-- MCM 1.8 dispatches this when a page is saved. Rebuild only outside the menu.
+function on_option_change()
+    serial = serial + 1
+end
+
+function version()
+    return serial
+end

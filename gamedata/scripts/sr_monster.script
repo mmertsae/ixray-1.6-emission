@@ -8,7 +8,7 @@ function fake_monster:__init( obj , storage)
 end
 
 function fake_monster:reset_scheme()
-	printf("_bp: sr_idle: fake_monster:reset_scheme: self.object:name()='%s'", self.object:name())
+	--printf("_bp: sr_idle: fake_monster:reset_scheme: self.object:name()='%s'", self.object:name())
 	self.st.idle_end = 0
 	self.st.signals = {}
 	self.is_actor_inside = false
@@ -33,7 +33,7 @@ function fake_monster:update( delta )
 		return
 	end
 
-	-- Ð•ÑÐ»Ð¸ Ð½Ðµ ÑƒÐºÐ°Ð·Ð°Ð½Ð° ÑÐµÐºÑ†Ð¸Ñ Ð¼Ð¾Ð½ÑÑ‚Ñ€Ð°, Ñ‚Ð¾ ÑÑ‡Ð¸Ñ‚Ð°ÐµÐ¼ Ñ‡Ñ‚Ð¾ Ð·Ð¾Ð½ÐºÐ° Ð´Ð¾Ð»Ð¶Ð½Ð° ÑÑ€Ð°Ð±Ð¾Ñ‚Ð°Ñ‚ÑŒ Ð½Ð° Ð²Ñ…Ð¾Ð´ ÐÐŸÐ¡ Ð¸ Ð¾Ñ‚Ñ‹Ð³Ñ€Ð°Ñ‚ÑŒ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð·Ð²ÑƒÐº.
+	-- Åñëè íå óêàçàíà ñåêöèÿ ìîíñòðà, òî ñ÷èòàåì ÷òî çîíêà äîëæíà ñðàáîòàòü íà âõîä ÍÏÑ è îòûãðàòü òîëüêî çâóê.
 --	if self.st.monster == nil and xr_motivator.bloodsucker_zone_enter[self.object:id()] ~= nil and self.is_actor_inside == false then
 --       		self.is_actor_inside = true
 --       		self:on_enter()
@@ -150,11 +150,11 @@ end
 
 ---------------------------------------------------------------------------------------------------------------------
 function add_to_binder( npc, ini, scheme, section, storage )
-	printf("DEBUG: add_to_binder: scheme='%s', section='%s'", scheme, section)
+	--printf("DEBUG: add_to_binder: scheme='%s', section='%s'", scheme, section)
 
 	local new_action = fake_monster(npc, storage)
 
-	-- Ð—Ð°Ñ€ÐµÐ³Ð¸ÑÑ‚Ñ€Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ Ð²ÑÐµ actions, Ð² ÐºÐ¾Ñ‚Ð¾Ñ€Ñ‹Ñ… Ð´Ð¾Ð»Ð¶ÐµÐ½ Ð±Ñ‹Ñ‚ÑŒ Ð²Ñ‹Ð·Ð²Ð°Ð½ Ð¼ÐµÑ‚Ð¾Ð´ reset_scheme Ð¿Ñ€Ð¸ Ð¸Ð·Ð¼ÐµÐ½ÐµÐ½Ð¸Ð¸ Ð½Ð°ÑÑ‚Ñ€Ð¾ÐµÐº ÑÑ…ÐµÐ¼Ñ‹:
+	-- Çàðåãèñòðèðîâàòü âñå actions, â êîòîðûõ äîëæåí áûòü âûçâàí ìåòîä reset_scheme ïðè èçìåíåíèè íàñòðîåê ñõåìû:
 	xr_logic.subscribe_action_for_events( npc, storage, new_action )
 end
 
@@ -162,13 +162,13 @@ function set_scheme( obj, ini, scheme, section, gulag_name )
 	local st        = xr_logic.assign_storage_and_bind( obj, ini, scheme, section )
 	st.logic        = xr_logic.cfg_get_switch_conditions( ini, section, obj )
 	
-    st.snd_obj      = utils.cfg_get_string( ini, section, "snd", obj, false, "", nil )
-	st.delay        = utils.cfg_get_number( ini, section, "delay",    obj, false, 0 )
-	st.idle         = utils.cfg_get_number( ini, section, "idle",     obj, false, 30 ) * 10000 -- ÑÐµÐºÑƒÐ½Ð´Ñ‹->Ð¼Ñ
-	local path      = utils.cfg_get_string( ini, section, "sound_path", obj, false, "", nil )
+    st.snd_obj      = ini:r_string_ex(section,"snd")
+	st.delay        = ini:r_float_ex(section,"delay") or 0
+	st.idle         = (ini:r_float_ex(section,"idle") or 30) * 10000 -- ñåêóíäû->ìñ
+	local path      = ini:r_string_ex(section,"sound_path") or ""
 	st.path_table   = parse_names(path)
-    st.monster      = utils.cfg_get_string( ini, section, "monster_section", obj, false, "", nil) 
-	st.sound_slide_vel	= utils.cfg_get_number(ini, section, "slide_velocity",	obj, false, 7)
+    st.monster      = ini:r_string_ex(section,"monster_section")
+	st.sound_slide_vel	= ini:r_float_ex(section,"slide_velocity") or 7
 	
 end
 

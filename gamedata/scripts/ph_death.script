@@ -1,7 +1,7 @@
 ----------------------------------------------------------------------------------------------------
 -- Physics death checker
 ----------------------------------------------------------------------------------------------------
--- Ð Ð°Ð·Ñ€Ð°Ð±Ð¾Ñ‚Ñ‡Ð¸Ðº: Tunduk Vladimir aka Sidorovich
+-- Ðàçðàáîò÷èê: Tunduk Vladimir aka Sidorovich
 ----------------------------------------------------------------------------------------------------
 
 class "ph_on_death"
@@ -27,7 +27,7 @@ end
 
 ---------------------------------------------------------------------------------------------------------------------
 function add_to_binder(npc, ini, scheme, section, storage)
-	printf("DEBUG: add_to_binder: npc:name()='%s', scheme='%s', section='%s'", npc:name(), scheme, section)
+	--printf("DEBUG: add_to_binder: npc:name()='%s', scheme='%s', section='%s'", npc:name(), scheme, section)
 
  	local action = ph_on_death(npc, storage)
 	storage.action = action

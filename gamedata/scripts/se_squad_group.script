@@ -3,15 +3,15 @@ function se_squad:__init (section) super (section)
 end
 function se_squad:on_register()
 	cse_alife_online_offline_group.on_register( self )
-	-- РџСЂРѕРІРµСЂСЏРµРј РєР°СЃС‚РѕРјРґР°С‚Сѓ РѕР±СЊРµРєС‚Р° РЅР° РЅР°Р»РёС‡РёРµ СЃС‚РѕСЂРё Р°Р№РґРё.
+	-- Проверяем кастомдату обьекта на наличие стори айди.
 	story_objects.check_spawn_ini_for_story_id(self)
 	simulation_objects.get_sim_obj_registry():register(self)
 end
 function se_squad:on_unregister()
-	--' РћС‚СЂРµРіРёСЃС‚СЂР°С†РёСЏ РІ С‚Р°СЃРєРјРµРЅРµРґР¶РµСЂРµ
+	--' Отрегистрация в таскменеджере
 	unregister_story_object_by_id(self.id)
-	cse_alife_online_offline_group.on_unregister( self )
 	simulation_objects.get_sim_obj_registry():unregister(self)
+	cse_alife_online_offline_group.on_unregister( self )
 end
 function se_squad:can_switch_offline()
 	return cse_alife_online_offline_group.can_switch_offline(self)

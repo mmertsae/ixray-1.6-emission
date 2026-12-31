@@ -1,0 +1,273 @@
+;--------------------------------------------------------------------------------------------------
+; ASSAULT TERRITORY 1 FOR MONOLITH LEADER TASK-
+
+[pri_monolith_monolith_trader_stalker_task_1]
+icon = ui_iconsTotal_new_capture_smart
+prior = 2
+storyline = false
+title = pri_monolith_monolith_trader_stalker_task_1_name
+descr = pri_monolith_monolith_trader_stalker_task_1_text
+job_descr = pri_monolith_monolith_trader_stalker_task_1_about
+task_complete_descr = pri_monolith_monolith_trader_stalker_task_1_finish
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = csky, ecolog, freedom, stalker
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=find_smart_under_faction_control_ex_new(pri_monolith_monolith_trader_stalker_task_1_id:csky:ecolog:freedom:stalker)%
+on_complete = %=complete_task_inc_goodwill(50:monolith) =reward_random_money(9000:12000) =reward_stash_ammo(true) =inc_task_stage(pri_monolith_monolith_trader_stalker_task_1) =pstor_reset(pri_monolith_monolith_trader_stalker_task_1_id) =pstor_reset(pri_monolith_monolith_trader_stalker_task_1_target_id)%
+on_fail = %=pstor_reset(pri_monolith_monolith_trader_stalker_task_1_id) =pstor_reset(pri_monolith_monolith_trader_stalker_task_1_target_id)%
+on_cancel = %=pstor_reset(pri_monolith_monolith_trader_stalker_task_1_id) =pstor_reset(pri_monolith_monolith_trader_stalker_task_1_target_id)%
+precondition = {=all_avail_smart_stayed_squad_count_ge_by_faction_ex(1:nil:false:csky:ecolog:freedom:stalker)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; ASSAULT TERRITORY 2 FOR MONOLITH LEADER TASK-
+
+[pri_monolith_monolith_trader_stalker_task_2]
+icon = ui_iconsTotal_new_capture_smart
+prior = 2
+storyline = false
+title = pri_monolith_monolith_trader_stalker_task_2_name
+descr = pri_monolith_monolith_trader_stalker_task_2_text
+job_descr = pri_monolith_monolith_trader_stalker_task_2_about
+task_complete_descr = pri_monolith_monolith_trader_stalker_task_2_finish
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = bandit, dolg, killer, army
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=find_smart_under_faction_control_ex(pri_monolith_monolith_trader_stalker_task_2_id:bandit:dolg:killer:army)%
+on_complete = %=complete_task_inc_goodwill(50:monolith) =reward_random_money(9000:12000) =reward_stash_outfits(true) =inc_task_stage(pri_monolith_monolith_trader_stalker_task_2) =pstor_reset(pri_monolith_monolith_trader_stalker_task_2_id) =pstor_reset(pri_monolith_monolith_trader_stalker_task_2_target_id)%
+on_fail = %=pstor_reset(pri_monolith_monolith_trader_stalker_task_2_id) =pstor_reset(pri_monolith_monolith_trader_stalker_task_2_target_id)%
+on_cancel = %=pstor_reset(pri_monolith_monolith_trader_stalker_task_2_id) =pstor_reset(pri_monolith_monolith_trader_stalker_task_2_target_id)%
+precondition = {=all_avail_smart_stayed_squad_count_ge_by_faction_ex(1:nil:false:bandit:dolg:killer:army)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; ASSASSINATION FOR MONOLITH LEADER TASK-
+
+[pri_monolith_monolith_trader_stalker_task_3]
+icon = ui_inGame2_Odin_vistrel
+prior = 40
+storyline = false
+title = pri_monolith_monolith_trader_stalker_task_3_name
+descr = pri_monolith_monolith_trader_stalker_task_3_text
+job_descr = pri_monolith_monolith_trader_stalker_task_3_about
+task_complete_descr = pri_monolith_monolith_trader_stalker_task_3_finish
+target_functor = general_bounty_task
+status_functor = bounty_task
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=on_init_bounty_hunt(pri_monolith_monolith_trader_stalker_task_3:csky:dolg:freedom:killer:stalker)%
+on_complete = %=complete_task_inc_goodwill(50:monolith) =reward_random_money(9000:11000) =reward_stash_items(true) =inc_task_stage(pri_monolith_monolith_trader_stalker_task_3) =complete_task_inc_goodwill(50:monolith)%
+precondition = {=on_init_bounty_hunt_precondition(pri_monolith_monolith_trader_stalker_task_3:csky:dolg:freedom:killer:stalker)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; HEAD HUNTING FOR MONOLITH LEADER TASK-
+
+[pri_monolith_monolith_trader_stalker_task_4]
+icon = ui_iconsTotal_new_eliminate_squad
+prior = 60
+storyline = false
+title = pri_monolith_monolith_trader_stalker_task_4_name
+title_functor = general_fetch_task
+descr = pri_monolith_monolith_trader_stalker_task_4_text
+descr_functor = general_fetch_task
+job_descr = pri_monolith_monolith_trader_stalker_task_4_about
+task_complete_descr = pri_monolith_monolith_trader_stalker_task_4_fetch_finish
+fetch_descr = pri_monolith_monolith_trader_stalker_task_4_fetch_about
+fetch_func = %=setup_generic_fetch_task_random(pri_monolith_monolith_trader_stalker_task_4_fetch:10:12:csky_patch:duty_patch:freedom_patch:merc_patch:stalker_patch)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:monolith) =reward_stash(true) =reward_and_remove(pri_monolith_monolith_trader_stalker_task_4_fetch:2.5) =inc_task_stage(pri_monolith_monolith_trader_stalker_task_4) =reward_random_item(ammo_5.7x28_fmj:ammo_11.43x23_hydro:ammo_5.45x39_ap:ammo_5.56x45_ap:ammo_9x39_ap:ammo_7.62x54_7h1) =reward_random_item(ammo_9x21:ammo_11.43x23_hydro:ammo_5.45x39_ap:ammo_5.56x45_ap:ammo_9x39_ap:ammo_7.62x51_ap)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND MUTANT MEAT FOR MONOLITH TASK-
+
+[pri_monolith_monolith_trader_stalker_task_5]
+icon = ui_iconsTotal_new_artefacts
+prior = 60
+storyline = false
+title = pri_monolith_monolith_trader_stalker_task_5_name
+title_functor = general_fetch_task
+descr = pri_monolith_monolith_trader_stalker_task_5_text
+descr_functor = general_fetch_task
+job_descr = pri_monolith_monolith_trader_stalker_task_5_about
+task_complete_descr = pri_monolith_monolith_trader_stalker_task_5_fetch_finish
+fetch_descr = pri_monolith_monolith_trader_stalker_task_5_fetch_about
+fetch_func = %=setup_generic_fetch_task_random(pri_monolith_monolith_trader_stalker_task_5_fetch:2:4:mutant_part_boar_chop:mutant_part_dog_meat:mutant_part_flesh_meat:mutant_part_psevdodog_meat:mutant_part_krovosos_meat:mutant_part_chimera_meat:mutant_part_boar_chop_cook:mutant_part_dog_meat_cook:mutant_part_flesh_meat_cook:mutant_part_psevdodog_meat_cook:mutant_part_krovosos_meat_cook:mutant_part_chimera_meat_cook)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:monolith) =reward_stash(true) =reward_and_remove(pri_monolith_monolith_trader_stalker_task_5_fetch:1.5) =inc_task_stage(pri_monolith_monolith_trader_stalker_task_5)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND ARTEFACT FOR MONOLITH LEADER TASK-
+
+[pri_monolith_monolith_trader_stalker_task_6]
+icon = ui_inGame2_Kontrakt_s_uchenimi
+prior = 90
+storyline = false
+title = pri_monolith_monolith_trader_stalker_task_6_name
+title_functor = general_fetch_task
+descr = pri_monolith_monolith_trader_stalker_task_6_text
+descr_functor = general_fetch_task
+job_descr = pri_monolith_monolith_trader_stalker_task_6_about
+task_complete_descr = pri_monolith_monolith_trader_stalker_task_6_fetch_finish
+fetch_descr = pri_monolith_monolith_trader_stalker_task_6_fetch_about
+fetch_func = %=setup_artefact2_fetch_task(pri_monolith_monolith_trader_stalker_task_6_fetch)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:monolith) =reward_stash_heavy_outfits(true) =reward_item_cost_mult_and_remove(pri_monolith_monolith_trader_stalker_task_6_fetch:1.25) =inc_task_stage(pri_monolith_monolith_trader_stalker_task_6)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 1 TOOLKIT FOR MONOLITH MECHANIC TASK-
+
+[pri_monolith_monolith_mechanic_stalker_task_1]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = pri_monolith_monolith_mechanic_stalker_task_1_name
+title_functor = general_fetch_task
+descr = pri_monolith_monolith_mechanic_stalker_task_1_text
+descr_functor = general_fetch_task
+job_descr = pri_monolith_monolith_mechanic_stalker_task_1_about
+fetch_descr = pri_monolith_monolith_mechanic_stalker_task_1_fetch_about
+fetch_func = %=setup_generic_fetch_task(pri_monolith_monolith_mechanic_stalker_task_1_fetch:1:itm_repairkit_tier_1)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = pri_monolith_monolith_mechanic_stalker_task_1_fetch_finish
+on_complete = %+pri_monolith_monolith_mechanic_stalker_upgrade_tier_1 =complete_task_inc_goodwill(25:monolith) =reward_item_cost_mult_and_remove(pri_monolith_monolith_mechanic_stalker_task_1_fetch:0.7) =inc_task_stage(pri_monolith_monolith_mechanic_stalker_task_1)%
+precondition = {-pri_monolith_monolith_mechanic_stalker_upgrade_tier_1} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 2 TOOLKIT FOR MONOLITH MECHANIC TASK-
+
+[pri_monolith_monolith_mechanic_stalker_task_2]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = pri_monolith_monolith_mechanic_stalker_task_2_name
+title_functor = general_fetch_task
+descr = pri_monolith_monolith_mechanic_stalker_task_2_text
+descr_functor = general_fetch_task
+job_descr = pri_monolith_monolith_mechanic_stalker_task_2_about
+fetch_descr = pri_monolith_monolith_mechanic_stalker_task_2_fetch_about
+fetch_func = %=setup_generic_fetch_task(pri_monolith_monolith_mechanic_stalker_task_2_fetch:1:itm_repairkit_tier_2)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = pri_monolith_monolith_mechanic_stalker_task_2_fetch_finish
+on_complete = %+pri_monolith_monolith_mechanic_stalker_upgrade_tier_2 =complete_task_inc_goodwill(50:monolith) =reward_item_cost_mult_and_remove(pri_monolith_monolith_mechanic_stalker_task_2_fetch:0.7) =inc_task_stage(pri_monolith_monolith_mechanic_stalker_task_2)%
+precondition = {+pri_monolith_monolith_mechanic_stalker_upgrade_tier_1 -pri_monolith_monolith_mechanic_stalker_upgrade_tier_2} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 3 TOOLKIT FOR MONOLITH MECHANIC TASK-
+
+[pri_monolith_monolith_mechanic_stalker_task_3]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = pri_monolith_monolith_mechanic_stalker_task_3_name
+title_functor = general_fetch_task
+descr = pri_monolith_monolith_mechanic_stalker_task_3_text
+descr_functor = general_fetch_task
+job_descr = pri_monolith_monolith_mechanic_stalker_task_3_about
+fetch_descr = pri_monolith_monolith_mechanic_stalker_task_3_fetch_about
+fetch_func = %=setup_generic_fetch_task(pri_monolith_monolith_mechanic_stalker_task_3_fetch:1:itm_repairkit_tier_3)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = pri_monolith_monolith_mechanic_stalker_task_3_fetch_finish
+on_complete = %+pri_monolith_monolith_mechanic_stalker_upgrade_tier_3 =complete_task_inc_goodwill(75:monolith) =reward_item_cost_mult_and_remove(pri_monolith_monolith_mechanic_stalker_task_3_fetch:0.7) =inc_task_stage(pri_monolith_monolith_mechanic_stalker_task_3)%
+precondition = {+pri_monolith_monolith_mechanic_stalker_upgrade_tier_2 -pri_monolith_monolith_mechanic_stalker_upgrade_tier_3} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND WEAPON FOR MONOLITH MECHANIC TASK-
+
+[pri_monolith_monolith_mechanic_stalker_task_4]
+icon = ui_inGame2_Neizvestnoe_oruzhie
+prior = 35
+storyline = false
+title = pri_monolith_monolith_mechanic_stalker_task_4_name
+title_functor = general_fetch_task
+descr = pri_monolith_monolith_mechanic_stalker_task_4_text
+descr_functor = general_fetch_task
+job_descr = pri_monolith_monolith_mechanic_stalker_task_4_about
+fetch_descr = pri_monolith_monolith_mechanic_stalker_task_4_fetch_about
+task_complete_descr = pri_monolith_monolith_mechanic_stalker_task_4_fetch_finish
+fetch_func = %=setup_weapon2_fetch_task(pri_monolith_monolith_mechanic_stalker_task_4_fetch)%
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:monolith) =reward_stash_addons(true) =reward_weapon_cost_mult_and_remove(pri_monolith_monolith_mechanic_stalker_task_4_fetch:1) =inc_task_stage(pri_monolith_monolith_mechanic_stalker_task_4)%
+
+;--------------------------------------------------------------------------------------------------
+; GET ITEM FROM STASH FOR MONOLITH MECHANIC TASK-
+
+[pri_monolith_monolith_mechanic_stalker_task_5]
+icon = ui_inGame2_Poslednie_razrabotki
+storyline = false
+prior = 60
+repeat_timeout = 172800
+title = pri_monolith_monolith_mechanic_stalker_task_5_name
+descr = pri_monolith_monolith_mechanic_stalker_task_5_text
+job_descr = pri_monolith_monolith_mechanic_stalker_task_5_about
+task_complete_descr = pri_monolith_monolith_mechanic_stalker_task_5_finish
+descr_functor = drx_ql_quest_stash_task_target
+stage_complete = 1
+target_functor = drx_ql_quest_stash_task_target
+target_functor_params = quest_item_1
+status_functor = drx_ql_quest_stash_task_status
+status_functor_params = quest_item_1
+on_init = %=drx_ql_create_quest_stash(quest_item_1)%
+on_complete = %=complete_task_inc_goodwill(50:monolith) =reward_random_money(5500:7500) =remove_item(quest_item_1) =inc_task_stage(pri_monolith_monolith_mechanic_stalker_task_5) =pstor_reset(quest_item_1_stash_id)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND ALCOHOL FOR MONOLITH MEDIC TASK-
+
+[pri_monolith_monolith_medic_stalker_task_1]
+icon = ui_inGame2_Find_alcogol
+prior = 90
+storyline = false
+title = pri_monolith_monolith_medic_stalker_task_1_name
+title_functor = general_fetch_task
+descr = pri_monolith_monolith_medic_stalker_task_1_text
+descr_functor = general_fetch_task
+job_descr = pri_monolith_monolith_medic_stalker_task_1_about
+task_complete_descr = pri_monolith_monolith_medic_stalker_task_1_fetch_finish
+fetch_descr = pri_monolith_monolith_medic_stalker_task_1_fetch_about
+fetch_func = %=setup_generic_fetch_task_random(pri_monolith_monolith_medic_stalker_task_1_fetch:2:4:vodka:flyaga1)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:monolith) =reward_stash_medic(true) =reward_and_remove(pri_monolith_monolith_medic_stalker_task_1_fetch:2) =inc_task_stage(pri_monolith_monolith_medic_stalker_task_1) =reward_random_item(antirad:bandage:medkit) =reward_random_item(antirad:bandage:medkit)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND RARE ARTEFACT FOR MONOLITH MEDIC TASK-
+
+[pri_monolith_monolith_medic_stalker_task_2]
+icon = ui_inGame2_D_gonets_pravosudiya
+prior = 5
+storyline = false
+title = pri_monolith_monolith_medic_stalker_task_2_name
+title_functor = general_fetch_task
+descr = pri_monolith_monolith_medic_stalker_task_2_text
+descr_functor = general_fetch_task
+job_descr = pri_monolith_monolith_medic_stalker_task_2_about
+fetch_descr = pri_monolith_monolith_medic_stalker_task_2_fetch_about
+task_complete_descr = pri_monolith_monolith_medic_stalker_task_2_fetch_finish
+fetch_func = %=setup_artefact_health_fetch_task(pri_monolith_monolith_medic_stalker_task_2_fetch)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 172800
+on_complete = %=complete_task_inc_goodwill(50:monolith) =reward_stash_items(true) =reward_item_cost_mult_and_remove(pri_monolith_monolith_medic_stalker_task_2_fetch:1.5) =inc_task_stage(pri_monolith_monolith_medic_stalker_task_2)%
+precondition = {=geologist_functor} true, false

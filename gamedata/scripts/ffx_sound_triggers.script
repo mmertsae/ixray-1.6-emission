@@ -1,0 +1,163 @@
+
+-- ###################################
+-- Created by FFx0001, special for IWP
+-- ###################################
+
+-- ############################
+-- 		SYSTEM VARS
+-- ############################
+local options = {}
+
+-- ############################
+-- 		CALLBACKS
+-- ############################
+function on_game_start()
+    options = {}
+	RegisterScriptCallback("actor_on_item_take",actor_on_item_take)
+	RegisterScriptCallback("actor_on_item_drop",actor_on_item_drop)
+end
+
+-- ############################
+-- 		PUBLIC METHODS
+-- ############################
+
+function reset_sound_options()
+    options = {}
+end
+
+function RegisterTakeDropSound(trigger_sections, ignore_sections, trigger_classes, ignore_classes, take_sounds, drop_sounds)
+	table.insert(options, 
+		{
+			trigger_sections = UnWrapTable(trigger_sections),
+			ignore_sections = UnWrapTable(ignore_sections),
+			trigger_classes = UnWrapTable(trigger_classes),
+			ignore_classes = UnWrapTable(ignore_classes),
+			take_sounds = UnWrapTable(take_sounds),
+			drop_sounds = UnWrapTable(drop_sounds),
+		}
+	)
+end
+
+function UnWrapRandomStrings(prefix, max_val)
+	local result = {}
+	for i = 1, max_val do
+		table.insert(result, tostring(prefix) .. tostring(i))
+	end
+	
+	return result
+end
+
+-- ############################
+-- 			EVENTS
+-- ############################
+
+function actor_on_item_take(g_obj)
+	if not g_obj then
+		return 
+	end
+	
+	PlaySoundIsAllow(g_obj, "on_take")
+end
+
+function actor_on_item_drop(g_obj)
+	if not g_obj then
+		return 
+	end
+	
+	PlaySoundIsAllow(g_obj, "on_drop")
+end
+
+-- ############################
+-- 			UTILS
+-- ############################
+
+function UnWrapTable(val)
+	if val == nil then
+		return {}
+	end
+	
+	if type(val) ~= "table" then
+		return {val}
+	end
+	
+	return val
+end
+
+function IsInTable(tbl, val)
+	for k, v in pairs(tbl) do
+		if v == val then
+			return true
+		end
+	end
+	
+	return false
+end
+
+function GetIntersectOption(g_obj)
+	local result = false
+	local class = g_obj:clsid()
+	local section = g_obj:section()
+	
+	for key, option in pairs(options) do
+		local allow = true
+		local exists = false
+		if #option.trigger_sections > 0 then
+			if IsInTable(option.trigger_sections, section) then
+				exists = true
+			end
+		end
+		
+		if #option.trigger_classes > 0 then
+			if IsInTable(option.trigger_classes, class) then
+				exists = true
+			end
+		end
+		
+		if #option.ignore_sections > 0 then
+			if IsInTable(option.ignore_sections, section) then
+				allow = false
+			end
+		end
+		
+		if #option.ignore_classes > 0 then
+			if IsInTable(option.ignore_classes, section) then
+				allow = false
+			end
+		end
+		
+		if exists and allow then
+			return option
+		end
+	end
+	
+	return false
+end
+
+function PlaySoundIsAllow(g_obj, snd_event_type)
+	local option = GetIntersectOption(g_obj)
+	if option then
+		local sounds = {}
+		if snd_event_type == "on_take" then
+			sounds = option.take_sounds
+		end
+		
+		if snd_event_type == "on_drop" then
+			sounds = option.drop_sounds
+			if db.actor:is_hud_animator_active() then
+				sounds = {}
+			end
+		end
+		
+		if #sounds > 0 then
+			play_cache_sounds(sounds[math.random(#sounds)])
+		end
+	else
+		if snd_event_type == "on_take" then
+			play_cache_sounds("interface\\items\\item_pickup_", 1, 3)
+		end
+		
+		if snd_event_type == "on_drop" and not db.actor:is_hud_animator_active() then
+			play_cache_sounds("interface\\items\\item_out_backpack_", 1, 3)
+		end
+	end
+end

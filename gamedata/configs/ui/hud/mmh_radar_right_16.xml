@@ -1,0 +1,22 @@
+<window>
+    <minimap>
+        <level_frame x="1.23567708" y="0.12369792" width="0.19270833" height="0.19270833" stretch="1" alignment="c" />
+        <background x="0" y="0" width="0.29166667" height="0.29166667" stretch="1" alignment="c">
+            <texture>mmh_ring</texture>
+        </background>
+        <clock_wnd x="0.432" y="0.893" width="39" height="16" alignment="c">
+            <text x="0" y="0" font="letterica16" r="232" g="231" b="223" align="c" vert_align="c" />
+        </clock_wnd>
+        <compass x="0.5" y="0.5" width="224" height="224" stretch="1" alignment="c" heading="1">
+            <texture>mmh_north</texture>
+        </compass>
+        <center width="9" height="14" alignment="c" stretch="1">
+            <texture>mmh_pointer</texture>
+        </center>
+        <static_counter x="0.62" y="0.893" width="20" height="16" alignment="c">
+            <text_static width="20" height="16">
+                <text align="c" font="letterica16" r="222" g="222" b="213" vert_align="c" />
+            </text_static>
+        </static_counter>
+    </minimap>
+</window>

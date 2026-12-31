@@ -1,0 +1,70 @@
+[harvest_knife]
+modify_sect_lua_callback				 = animator_callbacks.modify_harvest_knife_sect
+
+[harvest_knife_base]:animator_base
+next_lua_callback = itms_manager.harvest_next
+item_attached 					 		 = true
+;item_visual                      		 = dynamics\weapons\wpn_knife\wpn_knife_hud.ogf
+
+hands_orientation	 					 = 0.000000,0.000000,0.000000
+hands_orientation_16x9 					 = 0.000000,0.000000,0.000000
+hands_position	                         = -0.0055,-0.075, 0.16325
+hands_position_16x9                      = -0.0055,-0.075, 0.16325
+
+item_position							 = -0.001083,0.000650,-0.035424
+item_orientation						 = -85.031990,-2.179161,181.196793
+
+sound_1   								 = interface\item_usage\harvest_use
+sound_11   								 = interface\item_usage\harvest_use1
+sound_12   								 = interface\item_usage\harvest_use2
+sound_13   								 = interface\item_usage\harvest_use3
+sound_14   								 = interface\item_usage\harvest_use4
+
+anm_show                   	 			 = harvest_hands_eat_invtrans
+
+dof                                      = 0.0, 0.5, 5, 2.5
+
+start_lua_callback 					     = animator_callbacks.harvest_cam_down
+modify_sect_lua_callback                 = null
+
+disable_input							 = true
+disable_key_input						 = true
+
+[harvest_knife_wpn_knife]:harvest_knife_base
+item_visual                      		 = dynamics\weapons\wpn_knife\wpn_knife_hud.ogf
+
+[harvest_knife_wpn_knife_ots04]:harvest_knife_base
+item_visual                      		 = dynamics\weapons\wpn_knife\wpn_knife_ots04_hud.ogf
+
+[harvest_knife_wpn_knife_m9]:harvest_knife_base
+item_visual                      		 = dynamics\weapons\wpn_knife\wpn_knife_m9_hud.ogf
+
+[harvest_knife_wpn_knife_extreme]:harvest_knife_base
+item_visual                      		 = dynamics\weapons\wpn_knife\wpn_knife_extreme_hud.ogf
+
+[harvest_knife_wpn_knife_km2000]:harvest_knife_base
+item_visual                      		 = dynamics\weapons\wpn_knife\wpn_knife_km2000_hud.ogf
+
+[harvest_pickup]:animator_base
+next_lua_callback = itms_manager.harvest_next
+disable_input = true
+disable_key_input = true
+item_attached 							 = true
+item_visual                 			 = dynamics\weapons\wpn_eat\harvest\meat_1\wpn_harvest_meat_1_hud.ogf
+
+hands_orientation	 					 = 0.000000,0.000000,0.000000
+hands_orientation_16x9 					 = 0.000000,0.000000,0.000000
+hands_position 	                         = -0.0055,-0.075, 0.16325
+hands_position_16x9                      = -0.0055,-0.075, 0.16325
+
+sound_1 								 = interface\item_usage\harvest_use_success
+sound_11   								 = interface\item_usage\harvest_use_success1
+sound_12   								 = interface\item_usage\harvest_use_success2
+sound_13   								 = interface\item_usage\harvest_use_success3
+sound_14   								 = interface\item_usage\harvest_use_success4
+
+anm_show                    			 = harvest_success_hands_eat, harvest_success_wpn_eat
+
+;dof                                      = 0.0, 0.5, 5, 1.03
+
+disable_ui_input						 = true

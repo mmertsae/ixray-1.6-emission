@@ -1,0 +1,183 @@
+	    <cap_defaults x="317" y="418" width="20" height="20" heading="1" stretch="1" hint="ui_st_defaults" light_anim="ui_too_slow_blinking" la_cyclic="1" la_texture="1" la_text="0" la_alpha="1">
+			<texture>ui_inv_move_items</texture>
+		</cap_defaults>
+		
+		<cap_particle_mod x="45" y="3" width="108" height="24" hint="ui_mm_cryray_particle_mod_hint">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_particle_mod</text>
+		</cap_particle_mod>
+		<track_particle_mod x="173" y="6" width="188" height="16" step="0.1" invert="1">
+			<options_item entry="particle_update_mod" group="mm_opt_video_adv"/>
+		</track_particle_mod>
+		<cap_particle_mod_value x="365" y="13">
+			<text r="170" g="170" b="170" font="letterica16" align="l" vert_align="c"></text>
+		</cap_particle_mod_value>
+
+		<cap_optimize_static x="45" y="3" width="108" height="24" hint="ui_mm_cryray_static_geom_hint">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_static_geom</text>
+		</cap_optimize_static>
+		<track_optimize_static x="173" y="6" width="188" height="16" step="1" is_integer="1" invert="1">
+			<options_item entry="r__optimize_static_geom" group="mm_opt_video_adv"/>
+		</track_optimize_static>
+		<cap_optimize_static_value x="365" y="13">
+			<text r="170" g="170" b="170" font="letterica16" align="l" vert_align="c"></text>
+		</cap_optimize_static_value>
+		
+		<cap_optimize_dynamic x="45" y="3" width="108" height="24" hint="ui_mm_cryray_dynamic_geom_hint">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_dynamic_geom</text>
+		</cap_optimize_dynamic>
+		<track_optimize_dynamic x="173" y="6" width="188" height="16" step="1" is_integer="1" invert="1">
+			<options_item entry="r__optimize_dynamic_geom" group="mm_opt_video_adv"/>
+		</track_optimize_dynamic>
+		<cap_optimize_dynamic_value x="365" y="13">
+			<text r="170" g="170" b="170" font="letterica16" align="l" vert_align="c"></text>
+		</cap_optimize_dynamic_value>		
+
+		<cap_lod_radius x="45" y="3" width="108" height="24" hint="ui_mm_cryray_graphics_opt_3_hint">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_graphics_opt_3</text>
+		</cap_lod_radius>
+		<track_lod_radius x="173" y="6" width="188" height="16" step="0.012">
+			<options_item entry="r__geometry_lod" group="mm_opt_video_adv"/>
+		</track_lod_radius>
+		<cap_lod_radius_value x="365" y="13">
+			<text r="170" g="170" b="170" font="letterica16" align="l" vert_align="c"></text>
+		</cap_lod_radius_value>
+		
+		<cap_mipbias x="45" y="3" width="108" height="24" hint="ui_mm_cryray_mipbias_hint">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_mipbias</text>
+		</cap_mipbias>
+		<track_mipbias x="173" y="7" width="188" height="16" step="0.02" invert="1">
+			<options_item entry="r__tf_mipbias" group="mm_opt_video_adv"/>
+		</track_mipbias>
+		<cap_mipbias_value x="365" y="13">
+			<text r="170" g="170" b="170" font="letterica16" align="l" vert_align="c"></text>
+		</cap_mipbias_value>
+
+		<cap_aniso_quality x="45" y="3" width="108" height="24" hint="ui_mm_cryray_graphics_opt_5_hint">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_graphics_opt_5</text>
+		</cap_aniso_quality>
+		<track_aniso_quality x="173" y="7" width="188" height="16" step="1" is_integer="1">
+			<options_item entry="r__tf_aniso" group="mm_opt_video_adv"/>
+		</track_aniso_quality>
+		<cap_aniso_quality_value x="365" y="13">
+			<text r="170" g="170" b="170" font="letterica16" align="l" vert_align="c"></text>
+		</cap_aniso_quality_value>
+
+		<cap_sunshafts_type x="45" y="3" width="108" height="24" hint="ui_mm_cryray_graphics_opt_20_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_graphics_opt_20</text>
+        </cap_sunshafts_type>
+        <combo_sunshafts_type x="173" y="5" width="188" height="24" list_length="4" always_show_scroll="1">
+            <options_item entry="r2_sunshafts_mode" group="mm_opt_video_adv"/>
+            <list_font r="170" g="170" b="170" font="letterica16"/>
+            <text_color>
+	            <e r="170" g="170" b="170"/>
+	            <d r="70" g="70" b="70"/>
+            </text_color>
+        </combo_sunshafts_type>
+		
+		<cap_aa_type x="45" y="3" width="108" height="24" hint="ui_mm_cryray_graphics_opt_9_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_graphics_opt_9</text>
+        </cap_aa_type>
+        <combo_aa_type x="173" y="5" width="188" height="24" list_length="3" always_show_scroll="1">
+            <options_item entry="r2_type_aa" group="mm_opt_video_adv"/>
+            <list_font r="170" g="170" b="170" font="letterica16"/>
+            <text_color>
+	            <e r="170" g="170" b="170"/>
+	            <d r="70" g="70" b="70"/>
+            </text_color>
+        </combo_aa_type>
+		
+		<cap_optimize_shadow x="45" y="3" width="108" height="24" hint="ui_mm_cryray_optimize_shadow_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_optimize_shadow</text>
+        </cap_optimize_shadow>
+        <check_optimize_shadow x="162" y="0" width="35" height="29" stretch="1">
+			<texture>ui_inGame2_checkbox</texture>
+            <options_item entry="r__optimize_shadow_geom" group="mm_opt_video_adv"/>
+        </check_optimize_shadow>
+		
+		<cap_font_shadow x="45" y="3" width="108" height="24" hint="ui_mm_cryray_font_shadow_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_font_shadow</text>
+        </cap_font_shadow>
+        <check_font_shadow x="162" y="0" width="35" height="29" stretch="1">
+			<texture>ui_inGame2_checkbox</texture>
+            <options_item entry="font_shadows" group="mm_opt_video_adv"/>
+        </check_font_shadow>
+		
+		<cap_3d_scopes x="45" y="3" width="108" height="24" hint="ui_mm_cryray_3d_scopes_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_3d_scopes</text>
+        </cap_3d_scopes>
+        <check_3d_scopes x="162" y="0" width="35" height="29" stretch="1">
+			<texture>ui_inGame2_checkbox</texture>
+            <options_item entry="xrGame_3d_scopes" group="mm_opt_video_adv"/>
+        </check_3d_scopes>
+		
+		<cap_mask_hud x="45" y="3" width="108" height="24" hint="ui_mm_cryray_mask_hud_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_mask_hud</text>
+        </cap_mask_hud>
+        <check_mask_hud x="162" y="0" width="35" height="29" stretch="1">
+			<texture>ui_inGame2_checkbox</texture>
+            <options_item entry="mask_hud" group="mm_opt_video_adv"/>
+        </check_mask_hud>
+
+		<cap_stats x="45" y="3" width="108" height="24" hint="ui_mm_cryray_graphics_opt_24_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_graphics_opt_24</text>
+        </cap_stats>
+        <check_stats x="162" y="0" width="35" height="29" stretch="1">
+			<texture>ui_inGame2_checkbox</texture>
+            <options_item entry="render_info" group="mm_opt_video_adv"/>
+        </check_stats>
+		
+		<cap_dof_weather x="45" y="3" width="108" height="24" hint="ui_mm_cryray_graphics_opt_103_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_graphics_opt_103</text>
+        </cap_dof_weather>
+        <check_dof_weather x="162" y="0" width="35" height="29" stretch="1">
+			<texture>ui_inGame2_checkbox</texture>
+            <options_item entry="xrEngine_weather_dof" group="mm_opt_video_adv"/>
+        </check_dof_weather>
+		
+		<cap_dof_wpn_reload x="45" y="3" width="108" height="24" hint="ui_mm_cryray_graphics_opt_102_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_graphics_opt_102</text>
+        </cap_dof_wpn_reload>
+        <check_dof_wpn_reload x="162" y="0" width="35" height="29" stretch="1">
+			<texture>ui_inGame2_checkbox</texture>
+            <options_item entry="xrEngine_reload_dof_wpn" group="mm_opt_video_adv"/>
+        </check_dof_wpn_reload>
+		
+		<cap_dof_wpn_zoom x="45" y="3" width="108" height="24" hint="ui_mm_cryray_graphics_opt_101_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_graphics_opt_101</text>
+        </cap_dof_wpn_zoom>
+        <check_dof_wpn_zoom x="162" y="0" width="35" height="29" stretch="1">
+			<texture>ui_inGame2_checkbox</texture>
+            <options_item entry="xrEngine_zoom_dof_wpn" group="mm_opt_video_adv"/>
+        </check_dof_wpn_zoom>
+		
+		<cap_dof_animator x="45" y="3" width="108" height="24" hint="ui_mm_cryray_dof_animator_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_dof_animator</text>
+        </cap_dof_animator>
+        <check_dof_animator x="162" y="0" width="35" height="29" stretch="1">
+			<texture>ui_inGame2_checkbox</texture>
+            <options_item entry="xrEngine_hud_animator_dof_wpn" group="mm_opt_video_adv"/>
+        </check_dof_animator>
+		
+		<cap_r__actor_shadow x="45" y="3" width="108" height="24" hint="ui_mm_cryray_graphics_opt_33_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_graphics_opt_33</text>
+        </cap_r__actor_shadow>
+        <check_r__actor_shadow x="162" y="0" width="35" height="29" stretch="1">
+			<texture>ui_inGame2_checkbox</texture>
+            <options_item entry="r__actor_shadow" group="mm_opt_video_adv"/>
+        </check_r__actor_shadow>
+		
+		<cap_details_shadow x="45" y="3" width="108" height="24" hint="ui_mm_cryray_graphics_opt_34_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_graphics_opt_34</text>
+        </cap_details_shadow>
+        <check_details_shadow x="162" y="0" width="35" height="29" stretch="1">
+			<texture>ui_inGame2_checkbox</texture>
+            <options_item entry="r2_sun_details" group="mm_opt_video_adv"/>
+        </check_details_shadow>
+		
+		<cap_vsync x="45" y="3" width="108" height="24" hint="ui_mm_cryray_graphics_opt_104_hint">
+            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_cryray_graphics_opt_104</text>
+        </cap_vsync>
+        <check_vsync x="162" y="0" width="35" height="29" stretch="1">
+			<texture>ui_inGame2_checkbox</texture>
+            <options_item entry="device_vsync" group="mm_opt_video_adv"/>
+        </check_vsync>

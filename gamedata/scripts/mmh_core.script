@@ -1,0 +1,193 @@
+-- mmertsae / Improved HUD for IWP. Native panels belong to HUD preset 9.
+local panels = "hud\\mmh_vitals_right.xml"
+local radar = "hud\\mmh_radar_right.xml"
+local opts, revision, scene, belt, live
+local running, hot, retry, attempts, checkAt = false, true, 0, 0, 0
+local native, checkedVersion = true, nil
+
+class "MMHOverlay" (CUIScriptWnd)
+
+function MMHOverlay:__init()
+    super()
+    self:SetAutoDelete(true)
+    self.xml = CScriptXmlInit()
+    self.xml:ParseFile("mmh_overlay.xml")
+end
+
+local function detach()
+    if not scene then return end
+    local hud = get_hud()
+    if hud then hud:RemoveDialogToRender(scene) end
+    scene = nil
+end
+
+local function console_hud()
+    return get_console():get_bool("hud_draw")
+end
+
+local function visible()
+    if main_hud_shown and not main_hud_shown() then return false end
+    local cfg = axr_main and axr_main.config
+    if cfg and cfg:r_value("mm_options", "enable_hud_draw", 1, true) == false then return false end
+    local ok, flag = pcall(console_hud)
+    return not ok or flag ~= false
+end
+
+-- Cache no window handles. The engine may destroy a static on any frame.
+local notices, defaultY, saveY = {"game_saved","autosave"}, {}, 198
+local function position_notices(right)
+    if not right and not next(defaultY) then return end
+    local hud = get_hud()
+    if not hud then return end
+    for _,id in ipairs(notices) do
+        local entry = hud:GetCustomStatic(id)
+        local window = entry and entry:wnd()
+        if window then
+            local pos = window:GetWndPos()
+            if right then
+                if pos.y ~= saveY then
+                    defaultY[id] = pos.y
+                    window:SetWndPos(vector2():set(pos.x,saveY))
+                end
+            elseif defaultY[id] and pos.y == saveY then
+                window:SetWndPos(vector2():set(pos.x,defaultY[id]))
+            end
+        end
+        if not right or not window then defaultY[id] = nil end
+    end
+end
+
+local function position_belt()
+    local window = slot_hud and slot_hud.HUD
+    if not window then belt = nil return end
+    if window == belt or not window.static_back or not window.slot then return end
+    for i = 1, 5 do if not window.slot[i] then return end end
+    local w = utils.is_widescreen() and 18 or 24
+    local total = w * 5 + 16
+    local left = live.bars == 0
+    window.static_back:SetWndSize(vector2():set(total,24))
+    window.static_back:SetWndPos(vector2():set(left and 17 or 1007 - total,650))
+    for i = 1, 5 do
+        local j = left and i - 1 or 5 - i
+        local icon = window.slot[i]
+        icon:SetWndPos(vector2():set(j * (w + 4),0))
+        icon:SetWndSize(vector2():set(w,24))
+        icon:SetStretchTexture(true)
+    end
+    belt = window
+end
+
+local function active_preset()
+    if not (iwp_ext and iwp_ext.hud_style) then return true end
+    -- No parameters: read the engine's current preset without selecting one.
+    local ok, status, current = pcall(iwp_ext.hud_style)
+    return not ok or status ~= 1 or type(current) ~= "number" or current == 9
+end
+
+local function apply(now)
+    local again = retry ~= 0
+    retry = 0
+    if not again and live and live.bars == opts.bars and live.map == opts.map then return end
+    local bars, map = 0, 0
+    if iwp_ext and iwp_ext.hud_files then
+        local mainFile = opts.bars == 1 and panels or nil
+        local mapFile = opts.map == 1 and radar or nil
+        -- A HUD rebuild may destroy its render queue. Release owned dialogs first.
+        detach()
+        belt = nil
+        local ok, code, reason = pcall(iwp_ext.hud_files,mainFile,mapFile)
+        if ok and (code == 1 or code == 2) then
+            bars, map = opts.bars, opts.map
+        elseif ok and (code == 3 or code == 8) and attempts < 3 then
+            attempts = attempts + 1
+            retry = now + 500
+            if not live then live = {bars=0,map=0} end
+            return
+        else
+            printf("[mmertsae HUD] hud_files failed (%s) %s", tostring(code), tostring(reason or ""))
+            if live then return end
+        end
+    end
+    live = {bars=bars,map=map}
+    belt = nil
+end
+
+local function refresh(now)
+    opts = mmh_mcm.options()
+    revision = mmh_mcm.version()
+    attempts = 0
+    if not opts.compass then hot = true end
+    mmh_navigation.configure(opts)
+    detach()
+    apply(now)
+end
+
+local function draw()
+    if not running or not db.actor then return end
+    local now = time_global()
+    local change = mmh_mcm.version()
+    if now >= checkAt or checkedVersion ~= change then
+        checkedVersion, checkAt = change, now + 1000
+        local selected = active_preset()
+        if native ~= selected then
+            if not selected then position_notices(false) end
+            native = selected
+            detach()
+            belt, live, revision = nil, nil, nil
+            mmh_navigation.reset()
+        end
+    end
+    if not native then return end
+    if not opts or revision ~= change then refresh(now)
+    elseif retry > 0 and now >= retry then apply(now) end
+    position_belt()
+    position_notices(live.map == 1)
+    if not opts.compass or not hot or not visible() then
+        detach()
+        return
+    end
+    if not scene then
+        scene = MMHOverlay()
+        get_hud():AddDialogToRender(scene)
+    end
+    mmh_navigation.draw(scene,now)
+end
+
+local function key_down(dik)
+    if not running or not native or not opts or not opts.compass then return end
+    if key_bindings and key_bindings.kCUSTOM1 and dik_to_bind(dik) == key_bindings.kCUSTOM1 then
+        hot = not hot
+        detach()
+    end
+end
+
+local function first()
+    running, hot, checkAt, retry = true, true, 0, 0
+    opts, live, revision, belt = nil, nil, nil, nil
+    mmh_navigation.reset()
+end
+
+local function stop()
+    running = false
+    position_notices(false)
+    defaultY = {}
+    detach()
+    opts, belt, live, revision = nil, nil, nil, nil
+    mmh_navigation.reset()
+end
+
+local function casualty(obj)
+    if running and native and opts and opts.compass and opts.bodies and obj then
+        mmh_navigation.casualty(obj:id())
+    end
+end
+
+function on_game_start()
+    if mcm and mcm.collect then mcm.collect() end
+    RegisterScriptCallback("actor_on_first_update",first)
+    RegisterScriptCallback("actor_on_update",draw)
+    RegisterScriptCallback("actor_on_net_destroy",stop)
+    RegisterScriptCallback("on_key_press",key_down)
+    RegisterScriptCallback("npc_on_death_callback",casualty)
+    RegisterScriptCallback("monster_on_death_callback",casualty)
+end

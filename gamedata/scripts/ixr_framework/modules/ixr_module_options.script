@@ -2895,7 +2895,7 @@ function AddonItem:__init(wnd_size, icon_path, script_name, color_option_title, 
 	end
 	self.script_name = add_line(has_title and detail_style or title_style, "script: " .. self.addon_script_name, has_title and color_platform or color_option_title)
 	self.addon_status = add_line(detail_style, "Addon: " .. self.options_addon_name, color_status)
-	self.addon_version = add_line(detail_style, "Version: " .. self.options_script_version, color_version)
+	self.addon_version = add_line(detail_style, self.options_script_version == "Powered by IX-Ray (default branch)" and self.options_script_version or ("Version: " .. self.options_script_version), color_version)
 	self.addon_authors = add_line(detail_style, "Authors: " .. tostring(self.options_authors_text), color_platform)
 
 	-- AddExistingItem applies the list's current item height on insertion.

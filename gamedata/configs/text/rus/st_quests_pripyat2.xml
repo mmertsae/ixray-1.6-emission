@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<!-- ASSAULT TERRITORY 1 FOR MONOLITH LEADER TASK -->
+	<string id="pri_monolith_monolith_trader_stalker_task_1_name">
+		<text>Устранить угрозу обители слуг Монолита</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_1_text">
+		<text>Устранить территориальную угрозу обители слуг Монолита и доложить о выполнении.</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_1_about">
+		<text>%c[ui_8]У меня есть миссия для тебя, брат. Враги приблизились к обители слуг Монолита. Отправляйся и уничтожь их. Иди.</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_1_finish">
+		<text>Задача выполнена? Хорошо. Монолит ценит верность своих слуг.</text>
+	</string>
+
+	<!-- ASSAULT TERRITORY 2 FOR MONOLITH LEADER TASK -->
+	<string id="pri_monolith_monolith_trader_stalker_task_2_name">
+		<text>Уничтожить лагерь врагов Монолита</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_2_text">
+		<text>Уничтожить врагов, осмелившихся приблизиться к обиталищу Монолита.</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_2_about">
+		<text>%c[ui_8]Брат, Монолит призывает тебя. Отправляйся и уничтожь лагерь врагов Монолита, чтобы наши братья могли там утвердиться. Ступай.</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_2_finish">
+		<text>Хорошо. Монолит ценит верность и доблесть своих слуг.</text>
+	</string>
+
+	<!-- ASSASSINATION FOR MONOLITH LEADER TASK -->
+	<string id="pri_monolith_monolith_trader_stalker_task_3_name">
+		<text>Убить врага Монолита</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_3_text">
+		<text>Найти и убить врага, который хочет коснутся Монолита.</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_3_about">
+		<text>%c[ui_8]Голос указал мне на врага, который разведал дорогу к Монолиту. Твоя миссия - уничтожить этого червя, осмелившегося желать коснуться Монолита! Ступай.</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_3_finish">
+		<text>Ты всё хорошо сделал. Братья гордятся тобой.</text>
+	</string>
+
+    <!-- HEAD HUNTING FOR MONOLITH LEADER TASK -->
+    <string id="pri_monolith_monolith_trader_stalker_task_4_name">
+        <text>Возмездие еретикам!</text>
+    </string>
+    <string id="pri_monolith_monolith_trader_stalker_task_4_text">
+        <text>%s c убитых врагов Монолита для Проповедника.</text>
+    </string>
+    <string id="pri_monolith_monolith_trader_stalker_task_4_about">
+        <text>Расправится с врагам Монолита и принести их нашивки в качестве доказательства.</text>
+    </string>
+    <string id="pri_monolith_monolith_trader_stalker_task_4_fetch_about">
+        <text>%c[ui_8]Враги Монолита осмелились приблизиться к обители и атаковать нас. Несколько братьев пали во имя Монолита. Ступай и воздай им - уничтожь их соратников. %c[ui_orange]%s%c[ui_8] с их тел будет доказательством, что воля Монолита исполнена.</text>
+    </string>
+    <string id="pri_monolith_monolith_trader_stalker_task_4_fetch_finish">
+        <text>Ты преуспел, брат. Монолит ценит верность и доблесть своих слуг.</text>
+    </string> 
+
+	<!-- FIND MUTANT MEAT FOR MONOLITH LEADER TASK -->
+	<string id="pri_monolith_monolith_trader_stalker_task_5_name">
+		<text>Добыть мясо для братьев</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_5_text">
+		<text>%s. Надо добыть на охоте и отдать мясо Проповеднику - он сможет приготовить его.</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_5_about">
+		<text>Наши запасы иссякают. Ты должен выйти в Зону и поохотиться.</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_5_fetch_about">
+		<text>%c[ui_8]Наши запасы иссякают. Ты должен выйти в Зону, поохотиться и принести добычу. %c[ui_orange]%s%c[ui_8] - то, что нам нужно. Помни, что эти существа - подарок Зоны. Убей их стремительно и с благодарностью.</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_5_fetch_finish">
+		<text>Ты преуспел. Хорошо.</text>
+	</string>
+
+	<!-- FIND ARTEFACT FOR MONOLITH TASK -->
+	<string id="pri_monolith_monolith_trader_stalker_task_6_name">
+		<text>Найти артефакт %s для ритуала</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_6_text">
+		<text>Найти артефакт %s и принести Проповеднику, чтобы он мог подготовить его для ритуала.</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_6_about">
+		<text>Нам нужен артефакт, чтобы принести в жертву Монолиту. Готов ли ты стать тем, кто отправится на поиски, найдёт и принесёт его?</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_6_fetch_about">
+		<text>%c[ui_8]Нам нужен артефакт, чтобы принести в жертву Монолиту. Ты принесёшь его? Мне необходим артефакт %c[ui_orange]%s%c[ui_8], и мы сможем провести церемонию.</text>
+	</string>
+	<string id="pri_monolith_monolith_trader_stalker_task_6_fetch_finish">
+		<text>Ты хорошо служишь Монолиту. Присоединяйся к нам сегодня в церемониальном помещении.</text>
+	</string>
+
+
+	<!-- FIND LEVEL 1 TOOLKIT FOR MONOLITH MECHANIC TASK -->
+	<string id="pri_monolith_monolith_mechanic_stalker_task_1_name">
+		<text>Найти Отцу Диодору %s</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_1_text">
+		<text>Необходимо принести Отцу Диодору %s, чтобы он мог проводить модернизацию снаряжения 1-го уровня.</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_1_about">
+		<text>Мне нужна твоя помощь, брат. Мне кое-что необходимо для улучшения нашего снаряжения.</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_1_fetch_about">
+		<text>%c[ui_8]Мне нужна твоя помощь, брат. Мне кое-что необходимо для улучшения нашего снаряжения. Принеси мне - %c[ui_orange]%s%c[ui_8]. Ступай.</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_1_fetch_finish">
+		<text>Ты хорошо справился.</text>
+	</string>
+
+	<!-- FIND LEVEL 2 TOOLKIT FOR MONOLITH MECHANIC TASK -->
+	<string id="pri_monolith_monolith_mechanic_stalker_task_2_name">
+		<text>Найти Отцу Диодору %s</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_2_text">
+		<text>Необходимо принести Отцу Диодору %s, чтобы он мог проводить модернизацию снаряжения 2-го уровня.</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_2_about">
+		<text>Мне ещё нужны инструменты, получше. Выполнишь мою просьбу ещё раз?</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_2_fetch_about">
+		<text>%c[ui_8]Мне ещё нужны инструменты, получше. Выполнишь мою просьбу ещё раз? Хорошо, мне нужны %c[ui_orange]%s%c[ui_8]. С ними я смогу улучшить качество модернизации снаряжения.</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_2_fetch_finish">
+		<text>Хорошо. Ты принёс их.</text>
+	</string>
+
+	<!-- FIND LEVEL 3 TOOLKIT FOR MONOLITH MECHANIC TASK -->
+	<string id="pri_monolith_monolith_mechanic_stalker_task_3_name">
+		<text>Найти Отцу Диодору %s</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_3_text">
+		<text>Необходимо принести Отцу Диодору %s, чтобы он мог проводить модернизацию снаряжения 3-го уровня.</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_3_about">
+		<text>Мне нужны ещё инструменты, самые лучшие. Выполнишь мою просьбу ещё раз?</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_3_fetch_about">
+		<text>%c[ui_8]Мне нужны %c[ui_orange]%s%c[ui_8], самые лучшие. Найди их, брат. Тогда я смогу сделать так, что твоё оружие будет разить врагов Монолита без промаха.</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_3_fetch_finish">
+		<text>Хорошо. Ты принёс то, что я просил. Монолит помог тебе.</text>
+	</string>
+
+	<!-- FIND WEAPON FOR MONOLITH MECHANIC TASK -->
+	<string id="pri_monolith_monolith_mechanic_stalker_task_4_name">
+		<text>Найти Отцу Диодору %s</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_4_text">
+		<text>Отец Диодор попросил достать ему определенное оружие. Оно должно быть в хорошем состоянии.</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_4_about">
+		<text>Я необходимо оружие, брат. Принеси мне его.</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_4_fetch_about">
+		<text>%c[ui_8]Мне необходимо оружие, брат. Я ищу %c[ui_orange]%s%c[ui_8]. Состояние оружия должно быть достойно Монолита. %c[ui_orange]Ремнабор%c[ui_8] позволит улучшить состояние оружия. Или я помогу, но за помощь приму пожертвования в честь Монолита...</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_4_fetch_finish">
+		<text>Ты справился. Вот благодарность.</text>
+	</string>
+
+	<!-- GET ITEM FROM STASH FOR MONOLITH LEADER TASK -->
+	<string id="pri_monolith_monolith_mechanic_stalker_task_5_name">
+		<text>Забрать документы из тайника и отнести Отцу Диодору</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_5_text">
+		<text>Отправиться в указанное место, забрать папку с документами из тайника и принести Отцу Диодору.</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_5_about">
+		<text>%c[ui_8]Враги Монолита совершили вероломство и вынесли не принадлежащее им. Братья заставили их говорить и узнали место, где спрятано украденное у Монолита. Ступай и верни.</text>
+	</string>
+	<string id="pri_monolith_monolith_mechanic_stalker_task_5_finish">
+		<text>Ты справился. Монолит направлял тебя.</text>
+	</string>
+
+
+	<!-- FIND ALCOHOL FOR MONOLITH MEDIC TASK -->
+	<string id="pri_monolith_monolith_medic_stalker_task_1_name">
+		<text>Найти алкоголь для Лекаря</text>
+	</string>
+	<string id="pri_monolith_monolith_medic_stalker_task_1_text">
+		<text>%s найти и принести Лекарю, чтобы он мог обрабатывать раны.</text>
+	</string>
+	<string id="pri_monolith_monolith_medic_stalker_task_1_about">
+		<text>Нужен алкоголь для обработки ран. Принеси.</text>
+	</string>
+	<string id="pri_monolith_monolith_medic_stalker_task_1_fetch_about">
+		<text>%c[ui_8]Нужен алкоголь для обработки ран. %c[ui_orange]%s%c[ui_8] подойдёт. Принеси.</text>
+	</string>
+	<string id="pri_monolith_monolith_medic_stalker_task_1_fetch_finish">
+		<text>Хорошо, это помжет. Спасибо.</text>
+	</string>
+
+	<!-- FIND RARE ARTEFACT FOR MONOLITH MEDIC TASK -->
+	<string id="pri_monolith_monolith_medic_stalker_task_2_name">
+		<text>Найти артефакт %s для Лекаря</text>
+	</string>
+	<string id="pri_monolith_monolith_medic_stalker_task_2_text">
+		<text>Лекарь поручил принести редкий артефакт %s.</text>
+	</string>
+	<string id="pri_monolith_monolith_medic_stalker_task_2_about">
+		<text>Нужен артефакт, исцеляющий раны. Найдёшь его?</text>
+	</string>
+	<string id="pri_monolith_monolith_medic_stalker_task_2_fetch_about">
+		<text>%c[ui_8]Нужен артефакт, исцеляющий раны. Имя ему - %c[ui_orange]%s%c[ui_8]. Ты сможешь найти - Зона благосклонна к тебе. Ступай.</text>
+	</string>
+	<string id="pri_monolith_monolith_medic_stalker_task_2_fetch_finish">
+		<text>Ты нашёл его? Монолит благосклонен к нам.</text>
+	</string>
+
+</string_table>

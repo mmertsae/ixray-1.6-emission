@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	
+	<string id="encyclopedia_features">
+		<text>Game Features</text>
+	</string>
+	
+	<string id="encyclopedia_features_companions">
+		<text>Companions</text>
+	</string>
+	<string id="encyclopedia_features_companions_text">
+		<text>
+			%c[0,153,255,255]Companions%c[0,140,140,140] are stalkers you choose to be your travel partners and squad members.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nTraveling through the Zone alone is dangerous, so most stalkers form small groups of three to four people.\n
+			\nThis game feature allows you to assemble your own team. By talking to the leaders of other squads, you can persuade them to explore the Zone with you.\n
+			\nThe only requirement is that the squad leader must be on friendly terms with you. Their rank must not exceed yours by more than one level. The number of people in your squad must not exceed the maximum limit.\n
+			\nIn special cases, some important characters, like Fanatic, can become your companions, aiding in the completion of certain tasks.\n
+			\nInformation about companions can be viewed in the corresponding tab in the PDA. There, you can also give them orders (both to the whole group and to individual members) and influence their behavior.\n
+            \nThe same can be done using the "special menu", whose key is customizable under "Controls" in the game's options menu.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_features_guide">
+		<text>Guide</text>
+	</string>
+	<string id="encyclopedia_features_guide_text">
+		<text>
+			The %c[0,153,255,255]Guide%c[0,140,140,140] is a comprehensive manual for the game.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nIt was created to explain the features and mechanics of the game.\n
+			\nArticles are sorted by categories, and all tutorials are available from the start of the game.\n
+			\nOther articles need to be unlocked as you progress through the game.\n
+			\nUnlocking articles slightly increases your rank.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_features_map_spots">
+		<text>Map</text>
+	</string>
+	<string id="encyclopedia_features_map_spots_text">
+		<text>
+			%c[0,153,255,255]The Map%c[0,140,140,140] of the Zone displays not only the terrain but also points of special interest.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nMany places and objects have their own markers, making the map easier to read and freeing you from having to remember a lot of information.\n
+			\nYou can create your own custom markers. Double-click on the selected spot on the map and enter the name that will be displayed when hovering over it. These markers can be renamed or deleted later by right-clicking on them and selecting the appropriate context option.\n
+			\n%c[0,0,255,30]Controls:%c[0,140,140,140]
+			\nDisplaying anomalous areas and important objects (traders, technicians, sleeping places, etc.) can be toggled on or off using the buttons at the top of the map.\n
+			\nRegardless of the specified settings, markers for stalkers and other moving objects are always visible on the mini-map.
+		</text>
+	</string>
+	
+	<string id="encyclopedia_features_rank">
+		<text>Rank</text>
+	</string>
+	<string id="encyclopedia_features_rank_text">
+		<text>
+			%c[0,153,255,255]Rank%c[0,140,140,140] is a rating system based on your activity in the Zone.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nActions you perform throughout the game are recorded, each adding a different number of points.\n
+            \nAs points accumulate, your rank will gradually change. To reach the next level, you will need 1,000 more points than the previous one.\n
+			\nMost actions are recorded on the statistics page of the PDA, which also tracks the current top 100 leading stalkers.\n
+			\n%c[0,0,255,30]There are eight rank levels:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]"Rookie": 0\n%c[0,200,0,255]• %c[0,140,140,140]"Trainee": 1,000\n%c[0,200,0,255]• %c[0,140,140,140]"Experienced": 3,000\n%c[0,200,0,255]• %c[0,140,140,140]"Professional": 6,000\n%c[0,200,0,255]• %c[0,140,140,140]"Veteran": 10,000\n%c[0,200,0,255]• %c[0,140,140,140]"Expert": 15,000\n%c[0,200,0,255]• %c[0,140,140,140]"Master": 21,000\n%c[0,200,0,255]• %c[0,140,140,140]"Legend": 28,000
+		</text>
+	</string>	
+	
+	<string id="encyclopedia_features_reputation">
+		<text>Reputation</text>
+	</string>
+	<string id="encyclopedia_features_reputation_text">
+		<text>
+            %c[0,153,255,255]Reputation%c[0,140,140,140] gives an idea of how you interact with other stalkers.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nReputation is similar to rank but differs in that it is non-linear - it can both increase and decrease - and is tied to your relationships with other stalkers rather than your activity in the game.\n
+            \nThe simplest ways to increase your reputation are completing tasks, providing first aid to the wounded, and eliminating enemies of your faction. The simplest ways to lose it are failing or refusing tasks, and killing neutral or friendly stalkers.\n
+            \nKeep in mind that reputation is an individual characteristic. It should not be confused with faction relations.\n
+			\n%c[0,0,255,30]There are nine reputation categories:%c[0,140,140,140]
+			\n%c[0,200,0,255]• %c[0,140,140,140]"Terrible": -2,000\n%c[0,200,0,255]• %c[0,140,140,140]"Dreary": -1,500\n%c[0,200,0,255]• %c[0,140,140,140]"Awful": -1,000\n%c[0,200,0,255]• %c[0,140,140,140]"Bad": -500\n%c[0,200,0,255]• %c[0,140,140,140]"Neutral": 0\n%c[0,200,0,255]• %c[0,140,140,140]"Good": 500\n%c[0,200,0,255]• %c[0,140,140,140]"Great": 1,000\n%c[0,200,0,255]• %c[0,140,140,140]"Brilliant": 1,500\n%c[0,200,0,255]• %c[0,140,140,140]"Excellent": 2,000
+		</text>
+	</string>
+	
+	<string id="encyclopedia_features_stashes">
+		<text>Stashes</text>
+	</string>
+	<string id="encyclopedia_features_stashes_text">
+		<text>
+			%c[0,153,255,255]Stashes%c[0,140,140,140] are personal supplies belonging to stalkers that are stored in hidden places.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nMany stalkers store spare ammunition, food, and medicine in well-hidden boxes, backpacks, and other suitable objects.\n
+            \nOften, information about a stash's location dies with its owner, meaning there are always hidden stashes in the Zone waiting to be discovered.\n
+            \nTraders frequently give stash coordinates as payment for good work. Captives may give up their personal stashes in hopes of buying their own lives.\n
+			\nThe stashes you create will never be looted by other stalkers - your items will always be safe.\n
+            \nThe type and status of a stash can be easily determined by looking at its icon on the map or by hovering your cursor over it.\n
+            \n%c[0,0,223,8]• %c[0,140,140,140]Green: A regular stash\n%c[0,181,0,231]• %c[0,140,140,140]Purple: Stash for the task\n%c[0,222,27,3]• %c[0,140,140,140]Red: Player stash\n%c[0,222,173,3]• %c[0,140,140,140]Yellow: Unique stash
+		</text>
+	</string>
+	
+	<string id="encyclopedia_features_controls">
+		<text>Controls</text>
+	</string>
+	<string id="encyclopedia_features_controls_text">
+		<text>
+			%c[0,153,255,255]The control settings%c[0,140,140,140] now include the following %c[0,0,255,30]new features:\n%c[0,140,140,140]
+			\n%c[0,200,0,255]• %c[0,140,140,140]quick knife strike;
+			\n%c[0,200,0,255]• %c[0,140,140,140]quick grenade throw;
+			\n%c[0,200,0,255]• %c[0,140,140,140]quick bolt throw;
+			\n%c[0,200,0,255]• %c[0,140,140,140]alternative aiming (if an optical sight is installed);
+			\n%c[0,200,0,255]• %c[0,140,140,140]wiping the helmet mask (gas mask);
+			\n%c[0,200,0,255]• %c[0,140,140,140]unloading all weapons in the inventory (excluding equipped weapons);
+			\n%c[0,200,0,255]• %c[0,140,140,140]radial menu for selecting hand grenades;			
+			\n%c[0,200,0,255]• %c[0,140,140,140]companion menu (for quickly issuing commands);
+			\n%c[0,200,0,255]• %c[0,140,140,140]campfire cooking menu;
+			\n%c[0,200,0,255]• %c[0,140,140,140]enable/disable the minimap and interface;
+			\n%c[0,200,0,255]• %c[0,140,140,140]enable/disable the compass (appears when the compass add-on is enabled);
+			\n%c[0,200,0,255]• %c[0,140,140,140]enable/disable the helmet visor;
+			\n%c[0,200,0,255]• %c[0,140,140,140]temporary display of the interface;
+			\n%c[0,200,0,255]• %c[0,140,140,140]holding breath while aiming (the default additional key is LSHIFT; it cannot be changed);
+			\n%c[0,200,0,255]• %c[0,140,140,140]mutant kick (the default additional key is F; it cannot be changed);
+			\n%c[0,200,0,255]• %c[0,140,140,140]ability to drop the backpack (RBS);
+			\n%c[0,200,0,255]• %c[0,140,140,140]ability to change the minimap zoom level;
+			\n%c[0,200,0,255]• %c[0,140,140,140]ability to clear a specific key binding in the control options (hover over the desired key and press RMB);
+			\n%c[0,200,0,255]• %c[0,140,140,140]ability to change how the sprint key works (like in the original-press once-or like in modern games-hold);
+			\n%c[0,200,0,255]• %c[0,140,140,140]ability to combine consumable items with different usage counts (via the context menu and by dragging and dropping items);
+			\n%c[0,200,0,255]• %c[0,140,140,140]ability to transfer multiple items at once (hold Left ALT key and hover over the desired item).										
+		</text>
+	</string>
+	
+	<string id="encyclopedia_features_travels">
+		<text>Fast travel</text>
+	</string>
+	<string id="encyclopedia_features_travels_text">
+		<text>
+			%c[0,153,255,255]Fast travel%c[0,140,140,140] is the ability to travel instantly to designated points.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nThis type of movement exists for the player's convenience when exploring the game world.\n
+            \nFast travel is initiated through the global map in the PDA by clicking on special icons (green houses), which are unlocked by exploring certain territories.\n
+			\n%c[0,0,255,30]How it works:%c[0,140,140,140]
+			\nTraveling between locations requires a "special" artifact (it does not need to be equipped on your belt to work). The artifact's charge will decrease when traveling; if it drops below 5%, fast travel between locations becomes unavailable. However, no artifact is required to fast travel within your current location.\n
+            \nInformation on the approximate locations of "special" artifacts can be found in this guidebook.\n
+			\n%c[0,0,255,30]Additional information:%c[0,140,140,140]
+            \nYou can also travel by speaking with merchants. The cost is calculated automatically, and you can only travel to other locations that have merchants.            
+		</text>
+	</string>
+
+	<string id="encyclopedia_features_repair">
+		<text>Equipment repair</text>
+	</string>
+	<string id="encyclopedia_features_repair_text">
+		<text>
+            %c[0,153,255,255]Equipment repair%c[0,140,140,140] is the ability to restore the durability of your gear in several ways.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nIn addition to traditional mechanic repairs, you now have the option to use repair kits (for weapons) and sewing kits (for equipment).\n
+            \nTo repair an item yourself, you simply drag and drop the repair kit or sewing kit onto the item you want to repair.\n
+			\n%c[0,0,255,30]Features:%c[0,140,140,140]
+			\nTechnicians can restore an item's durability up to 100%, whereas repair kits can only restore it to 75% (or 90% if you have the "Mechanized Warfare" achievement). Repair kits have a maximum of two uses. If an item's durability drops to 5% or lower, it cannot be repaired by any means.\n
+            \nTechnicians also offer tasks to find tools. For each completed task, you receive a cash reward and a discount on future repairs and upgrades. Tools can be found in normal stashes (random chance), in stashes for tasks (35% chance), on the bodies of technicians (the further north you go, the better the tools and the higher the chance of finding them), and for sale at Forester's (the higher your rank, the more likely they appear in his stock, but prices are very steep).
+		</text>
+	</string>	
+	
+	<string id="encyclopedia_features_trade">
+		<text>Trade</text>
+	</string>
+	<string id="encyclopedia_features_trade_text">
+		<text>
+            %c[0,153,255,255]Trade%c[0,140,140,140] is the ability to buy, sell, or donate almost anything.\n
+			\n%c[0,0,255,30]Information:%c[0,140,140,140]
+			\nYou can sell items if their condition is at least 50% (though some traders make exceptions), and you can buy items without any restrictions on condition or quantity. Rarely, special unique items may appear for sale.\n
+			\n%c[0,0,255,30]Features:%c[0,140,140,140]
+            \nThe assortment of goods from regular traders improves as your rank increases (a notification will appear on-screen). A unique assortment will only appear after you earn the "Heavy Pockets" achievement, reach "Expert" rank and establish good relations with the trader's faction (1,500 relation points, or 1,000 for the Monolith faction). The "Legend" rank does not affect trade.\n
+            \n%c[0,153,255,255]Unique assortments%c[0,140,140,140] are available from the following traders: Nimble, Forester, Sultan, Kuznetsov, Noah, and Rabbit. These assortments also improve alongside your rank (notified on-screen), with the single exception of Noah.\n        
+            \nDiscounts from traders improve as your relationship with their faction increases (maximum discounts are achieved at 1,500 relation points, or 1,000 for Monolith). Keep in mind that the unique traders do not offer discounts.\n
+			\n%c[0,0,255,30]Additional information:%c[0,140,140,140]
+            \nYou also have the option to gift most items to NPCs. Each gifted item increases your rank slightly. The exact amount gained depends on the item's condition (for weapons and outfits). If the item's condition is less than 10% (and it isn't a weapon or outfit), the rank gained is only one point.
+		</text>
+	</string>
+
+	<string id="encyclopedia_features_quests">
+        <text>Tasks</text>
+    </string>
+    <string id="encyclopedia_features_quests_text">
+        <text>
+            %c[0,153,255,255]Tasks%c[0,140,140,140] are a way to increase your wealth and raise your reputation in the Zone.\n
+            \n%c[0,0,255,30]Information:%c[0,140,140,140]
+            \nTraders, high-ranking faction representatives, and even regular stalkers can hand out various types of tasks. For completing them, you will receive a monetary reward and/or valuable items (ammo, medical supplies), as well as an increase in rank and reputation, and improved relations with the task giver's faction.\n
+            \n%c[0,0,255,30]Features:%c[0,140,140,140]
+            \nSome tasks require a specific achievement, player rank, or relation to a certain faction. For example, if you are playing as a faction that is neutral towards mercenaries, you will not receive tasks to eliminate their members or capture their camps. However, if you play as a different faction, the situation can change drastically. Tasks to clear an area require hostile stalkers or mutants to actually be present in that location, meaning these tasks may not always be available. Also, when playing in story mode, some tasks may require disabling the Brain Scorcher before you can receive them.\n    
+            \n%c[0,0,255,30]Task Types:%c[0,140,140,140]
+            \nTasks are divided into %c[0,153,255,255]basic%c[0,140,140,140] - repeatable tasks that become available again after a certain amount of time, and %c[0,153,255,255]unique%c[0,140,140,140] - tasks given out only once per playthrough (such as finding tools for technicians or destroying a helicopter).\n
+            \n%c[0,0,255,30]Varieties of basic (repeatable) tasks:%c[0,140,140,140]
+            \n%c[0,200,0,255]• %c[0,140,140,140]Eliminating a single target;
+            \n%c[0,200,0,255]• %c[0,140,140,140]Clearing a territory;
+            \n%c[0,200,0,255]• %c[0,140,140,140]Clearing a mutant lair;
+            \n%c[0,200,0,255]• %c[0,140,140,140]Acquiring a hunting trophy (body part of a rare mutant);
+            \n%c[0,200,0,255]• %c[0,140,140,140]Acquiring several mutant parts or meat;
+            \n%c[0,200,0,255]• %c[0,140,140,140]Acquiring several specific items (weapons, medical supplies, faction patches);
+            \n%c[0,200,0,255]• %c[0,140,140,140]Finding a weapon in good condition;
+            \n%c[0,200,0,255]• %c[0,140,140,140]Retrieving an item from a stash;
+            \n%c[0,200,0,255]• %c[0,140,140,140]Finding an artifact;
+            \n%c[0,200,0,255]• %c[0,140,140,140]Finding a rare artifact;
+            \n%c[0,200,0,255]• %c[0,140,140,140]Escorting scientists on field research;
+            \n%c[0,200,0,255]• %c[0,140,140,140]Freeing a hostage.        
+        </text>
+    </string>	
+	
+</string_table>

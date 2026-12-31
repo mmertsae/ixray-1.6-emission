@@ -1,177 +1,499 @@
-[stalker] ;Указывается вероятность заспаунить или нет
+[base] ;Указывается вероятность заспаунить или нет
 ;Артефакты
-af_cristall				= 0
-af_fireball				= 0
-af_dummy_glassbeads		= 0
-af_eye					= 0
-af_fire					= 0
-af_medusa				= 0
-af_cristall_flower		= 0
-af_night_star			= 0
-af_vyvert				= 0
-af_gravi				= 0
-af_gold_fish			= 0
-af_blood				= 0
-af_mincer_meat			= 0
-af_soul					= 0
-af_fuzz_kolobok			= 0
-af_baloon				= 0
-af_glass				= 0
-af_electra_sparkler		= 0
-af_electra_flash		= 0
-af_electra_moonlight	= 0
-af_dummy_battery		= 0
-af_dummy_dummy			= 0
-af_ice					= 0
+af_ameba_slime			= 0.001
+af_blood				= 0.001
+af_cristall				= 0.001
+af_cristall_flower		= 0.001
+af_drops				= 0.001
+af_dummy_battery		= 0.001
+af_dummy_glassbeads		= 0.001
+af_electra_sparkler		= 0.001
+af_medusa				= 0.001
+af_night_star			= 0.001
+af_rusty_thorn			= 0.001
+af_soul					= 0.001
+af_cocoon				= 0.001
+af_fonar				= 0.001
+af_skull_miser			= 0.001
+amk_snezhok				= 0.001
+
+af_ameba_slug			= 0.001
+af_dummy_dummy			= 0.001
+af_dummy_spring			= 0.001
+af_electra_flash		= 0.001
+af_electra_moonlight	= 0.001
+af_eye					= 0.001
+af_fireball				= 0.001
+af_fuzz_kolobok			= 0.001
+af_gravi				= 0.001
+af_mincer_meat			= 0.001
+af_rusty_kristall		= 0.001
+af_vyvert				= 0.001
+af_ball					= 0.001
+amk_cristal_drops		= 0.001
+af_elektron				= 0.001
+af_fountain				= 0.001
+amk_grib_sapfir			= 0.001
+af_kashtan				= 0.001
+af_mincer_izumrud		= 0.001
+af_peas					= 0.001
+af_plenka				= 0.001
+af_repei				= 0.001
+af_tapeworm				= 0.001
+af_zelonka				= 0.001
+		
+af_ameba_mica			= 0.001
+af_baloon				= 0.001
+af_fire					= 0.001
+af_glass				= 0.001
+af_gold_fish			= 0.001
+af_ice					= 0.001
+af_rusty_sea			= 0.001
+af_bat					= 0.001
+amk_bud_bright			= 0.001
+af_cell					= 0.001
+af_chelust				= 0.001
+af_ear					= 0.001
+af_fire_loop			= 0.001
+af_gauss				= 0.001
+af_generator			= 0.001
+amk_ice_s				= 0.001
+af_kislushka			= 0.001
+af_kogot				= 0.001
+af_moh					= 0.001
+af_setka				= 0.001
+af_spaika				= 0.001
+af_star_phantom			= 0.001
+af_sun					= 0.001
+amk_yoyo				= 0.001
 
 ;Аммуниция
-ammo_9x18_fmj			= 1
-ammo_9x18_pmm			= 1
-ammo_9x19_pbp			= 1
-ammo_9x19_fmj			= 1
-ammo_11.43x23_hydro		= 1
-ammo_11.43x23_fmj		= 1
-ammo_12x70_buck			= 1
-ammo_12x76_zhekan		= 1
-ammo_5.45x39_ap			= 1
-ammo_5.45x39_fmj		= 1
-ammo_9x39_ap			= 1
-ammo_9x39_pab9			= 1
-ammo_5.56x45_ss190		= 1
-ammo_5.56x45_ap			= 1
-ammo_7.62x54_7h14		= 1
-ammo_7.62x54_7h1		= 1
-ammo_gauss				= 1
-ammo_og-7b				= 1
-ammo_vog-25				= 1
-grenade_f1				= 0.0
-grenade_rgd5			= 0.0
-ammo_m209				= 1
+;Ammo no longer needs to be here. But ammo sections in death_generic is still used for spawn amount.
 
 ;Медикаменты
-bandage					= 0.25
-medkit					= 0.15
+bandage					= 0.15
+bandage_army			= 0
+medkit					= 0.07
 medkit_army				= 0
-medkit_scientic			= 0.01
-antirad					= 0.08
+medkit_scientic			= 0
+antirad					= 0.01
 
 ;Бустеры
-drug_booster			= 0.0
-drug_coagulant			= 0.0
-drug_psy_blockade		= 0.0
-drug_antidot			= 0.0
-drug_radioprotector		= 0.0
-drug_anabiotic			= 0.0
+drug_booster			= 0.02
+drug_coagulant			= 0.02
+drug_psy_blockade		= 0.02
+drug_antidot			= 0.02
+drug_radioprotector		= 0.02
+drug_anabiotic			= 0.02
 
 ;Еда
-bread					= 0.1
-kolbasa					= 0.1
-conserva				= 0.1
-vodka					= 0.1
-energy_drink			= 0.1
+bread					= 0.08
+kolbasa					= 0.07
+conserva				= 0.02
+vodka					= 0.02
+energy_drink			= 0.025
+energy_drink1			= 0.015
+mineral_water			= 0.04
+flyaga					= 0.025
+flyaga1					= 0.015
+snickers				= 0.025
 
-[bandit]:stalker
+;misc
+itm_backpack				= 0.015
+itm_sleepbag				= 0.015
+itm_gunsmith_toolkit		= 0.0065
+itm_outfit_toolkit   		= 0.0065
+itm_pda_common				= 0.15
+itm_pda_uncommon			= 0.075
+itm_pda_rare				= 0.045
+wpn_mine					= 0.015
+equ_small_pack				= 0.01
+equ_backpack				= 0.005
+;equ_military_pack			= 0.002
+;itm_repairkit_tier_1		= 0.015
+;itm_repairkit_tier_2		= 0.0075
+;itm_repairkit_tier_3		= 0.005
 
-[killer]:stalker
+[stalker]:base
+stalker_patch 				= 1
+drug_booster				= 0.01
+drug_coagulant				= 0.005
+drug_psy_blockade			= 0.01
+drug_antidot				= 0.01
+drug_radioprotector			= 0.01
+drug_anabiotic				= 0.005
+
+[bandit]:base
+;Артефакты
+af_ameba_slime			= 0.001
+af_blood				= 0.001
+af_cristall				= 0.001
+af_cristall_flower		= 0.001
+af_drops				= 0.001
+af_dummy_battery		= 0.001
+af_dummy_glassbeads		= 0.001
+af_electra_sparkler		= 0.001
+af_medusa				= 0.001
+af_night_star			= 0.001
+af_rusty_thorn			= 0.001
+af_soul					= 0.001
+af_cocoon				= 0.001
+af_fonar				= 0.001
+af_skull_miser			= 0.001
+amk_snezhok				= 0.001
+
+af_ameba_slug			= 0.001
+af_dummy_dummy			= 0.001
+af_dummy_spring			= 0.001
+af_electra_flash		= 0.001
+af_electra_moonlight	= 0.001
+af_eye					= 0.001
+af_fireball				= 0.001
+af_fuzz_kolobok			= 0.001
+af_gravi				= 0.001
+af_mincer_meat			= 0.001
+af_rusty_kristall		= 0.001
+af_vyvert				= 0.001
+af_ball					= 0.001
+amk_cristal_drops		= 0.001
+af_elektron				= 0.001
+af_fountain				= 0.001
+amk_grib_sapfir			= 0.001
+af_kashtan				= 0.001
+af_mincer_izumrud		= 0.001
+af_peas					= 0.001
+af_plenka				= 0.001
+af_repei				= 0.001
+af_tapeworm				= 0.001
+af_zelonka				= 0.001
+		
+af_ameba_mica			= 0
+af_baloon				= 0
+af_fire					= 0
+af_glass				= 0
+af_gold_fish			= 0
+af_ice					= 0
+af_rusty_sea			= 0
+af_bat					= 0
+amk_bud_bright			= 0
+af_cell					= 0
+af_chelust				= 0
+af_ear					= 0
+af_fire_loop			= 0
+af_gauss				= 0
+af_generator			= 0
+amk_ice_s				= 0
+af_kislushka			= 0
+af_kogot				= 0
+af_moh					= 0
+af_setka				= 0
+af_spaika				= 0
+af_star_phantom			= 0
+af_sun					= 0
+amk_yoyo				= 0
+
+bandit_patch				= 1
+drug_booster				= 0.01
+drug_coagulant				= 0.005
+drug_psy_blockade			= 0.01
+drug_antidot				= 0.01
+drug_radioprotector			= 0.01
+drug_anabiotic				= 0
+
+mutant_part_tushkano_meat	= 0.06
+mutant_part_dog_meat		= 0.05
+mutant_part_flesh_meat		= 0.04
+mutant_part_boar_chop		= 0.03
+
+mutant_part_tushkano_meat_cook	= 0.05
+mutant_part_dog_meat_cook		= 0.04
+mutant_part_flesh_meat_cook		= 0.03
+mutant_part_boar_chop_cook		= 0.02
+
+[csky]:base
+csky_patch				= 1
+
+[killer]:base
+;Артефакты
+af_ameba_slime			= 0
+af_blood				= 0
+af_cristall				= 0
+af_cristall_flower		= 0
+af_drops				= 0
+af_dummy_battery		= 0
+af_dummy_glassbeads		= 0
+af_electra_sparkler		= 0
+af_medusa				= 0
+af_night_star			= 0
+af_rusty_thorn			= 0
+af_soul					= 0
+af_cocoon				= 0
+af_fonar				= 0
+af_skull_miser			= 0
+amk_snezhok				= 0
+
+af_ameba_slug			= 0
+af_dummy_dummy			= 0
+af_dummy_spring			= 0
+af_electra_flash		= 0
+af_electra_moonlight	= 0
+af_eye					= 0
+af_fireball				= 0
+af_fuzz_kolobok			= 0
+af_gravi				= 0
+af_mincer_meat			= 0
+af_rusty_kristall		= 0
+af_vyvert				= 0
+af_ball					= 0
+amk_cristal_drops		= 0
+af_elektron				= 0
+af_fountain				= 0
+amk_grib_sapfir			= 0
+af_kashtan				= 0
+af_mincer_izumrud		= 0
+af_peas					= 0
+af_plenka				= 0
+af_repei				= 0
+af_tapeworm				= 0
+af_zelonka				= 0
+		
+af_ameba_mica			= 0
+af_baloon				= 0
+af_fire					= 0
+af_glass				= 0
+af_gold_fish			= 0
+af_ice					= 0
+af_rusty_sea			= 0
+af_bat					= 0
+amk_bud_bright			= 0
+af_cell					= 0
+af_chelust				= 0
+af_ear					= 0
+af_fire_loop			= 0
+af_gauss				= 0
+af_generator			= 0
+amk_ice_s				= 0
+af_kislushka			= 0
+af_kogot				= 0
+af_moh					= 0
+af_setka				= 0
+af_spaika				= 0
+af_star_phantom			= 0
+af_sun					= 0
+amk_yoyo				= 0
+
 ;Еда
 bread					= 0
 kolbasa					= 0
 vodka					= 0
-;energy_drink			= 0.3
+mineral_water			= 0
+energy_drink1			= 0
+flyaga					= 0
+flyaga1					= 0
+snickers				= 0
+merc_patch				= 1
 
-[ecolog]:stalker
+[ecolog]:base
+;detector_simple = 0.01
+;detector_advanced = 0.01
+;detector_elite = 0.001
+;detector_scientific = 0.001
 ;Еда
 bread					= 0
 kolbasa					= 0
 conserva				= 0
 vodka					= 0
-;energy_drink			= 0
+mineral_water			= 0
+energy_drink1			= 0
+flyaga					= 0
+flyaga1					= 0
+snickers				= 0
+ecolog_patch			= 1
 
 medkit					= 0
-medkit_scientic			= 0.2
-antirad					= 0.3
+medkit_scientic			= 0.1
+antirad					= 0.1
 
-[army]:stalker
+[army]:base
 ;Артефакты
-af_cristall				= 0
-af_fireball				= 0
-af_dummy_glassbeads		= 0
-af_eye					= 0
-af_fire					= 0
-af_medusa				= 0
-af_cristall_flower		= 0
-af_night_star			= 0
-af_vyvert				= 0
-af_gravi				= 0
-af_gold_fish			= 0
+af_ameba_slime			= 0
 af_blood				= 0
-af_mincer_meat			= 0
-af_soul					= 0
-af_fuzz_kolobok			= 0
-af_baloon				= 0
-af_glass				= 0
+af_cristall				= 0
+af_cristall_flower		= 0
+af_drops				= 0
+af_dummy_battery		= 0
+af_dummy_glassbeads		= 0
 af_electra_sparkler		= 0
+af_medusa				= 0
+af_night_star			= 0
+af_rusty_thorn			= 0
+af_soul					= 0
+af_cocoon				= 0
+af_fonar				= 0
+af_skull_miser			= 0
+amk_snezhok				= 0
+
+af_ameba_slug			= 0
+af_dummy_dummy			= 0
+af_dummy_spring			= 0
 af_electra_flash		= 0
 af_electra_moonlight	= 0
-af_dummy_battery		= 0
-af_dummy_dummy			= 0
+af_eye					= 0
+af_fireball				= 0
+af_fuzz_kolobok			= 0
+af_gravi				= 0
+af_mincer_meat			= 0
+af_rusty_kristall		= 0
+af_vyvert				= 0
+af_ball					= 0
+amk_cristal_drops		= 0
+af_elektron				= 0
+af_fountain				= 0
+amk_grib_sapfir			= 0
+af_kashtan				= 0
+af_mincer_izumrud		= 0
+af_peas					= 0
+af_plenka				= 0
+af_repei				= 0
+af_tapeworm				= 0
+af_zelonka				= 0
+		
+af_ameba_mica			= 0
+af_baloon				= 0
+af_fire					= 0
+af_glass				= 0
+af_gold_fish			= 0
 af_ice					= 0
+af_rusty_sea			= 0
+af_bat					= 0
+amk_bud_bright			= 0
+af_cell					= 0
+af_chelust				= 0
+af_ear					= 0
+af_fire_loop			= 0
+af_gauss				= 0
+af_generator			= 0
+amk_ice_s				= 0
+af_kislushka			= 0
+af_kogot				= 0
+af_moh					= 0
+af_setka				= 0
+af_spaika				= 0
+af_star_phantom			= 0
+af_sun					= 0
+amk_yoyo				= 0
 
 ;Медикаменты
-bandage					= 0.4
-antirad					= 0.3
+bandage					= 0.2
+bandage_army			= 0.1
+antirad					= 0.1
 medkit					= 0
 medkit_scientic			= 0
-medkit_army				= 0.3
+medkit_army				= 0.1
 
 ;Еда
 bread					= 0
 kolbasa					= 0
 conserva				= 0
 vodka					= 0
+mineral_water			= 0
+flyaga					= 0
+flyaga1					= 0
+snickers				= 0
 ;energy_drink			= 0
+army_patch				= 1
 
-
-[dolg]:stalker
+[dolg]:base
 ;Медикаменты
 medkit					= 0.1
-medkit_army				= 0.1
-medkit_scientic			= 0.01
-
-[freedom]:stalker
-;Медикаменты
-medkit					= 0.2
 medkit_army				= 0.05
-antirad					= 0.2
+medkit_scientic			= 0.02
+duty_patch				= 1
+flyaga					= 0.05
+flyaga1					= 0.035
+
+[freedom]:base
+;Медикаменты
+medkit					= 0.1
+medkit_army				= 0.05
+medkit_scientic			= 0.02
+antirad					= 0.1
 ;Еда
 vodka					= 0.3
-energy_drink			= 0.3
+energy_drink			= 0.22
+energy_drink1			= 0.15
+freedom_patch			= 1
+flyaga					= 0.04
+flyaga1					= 0.03
 
-[zombied]:stalker
+[zombied]:base
 ;Артефакты
-af_cristall				= 0
-af_fireball				= 0
-af_dummy_glassbeads		= 0
-af_eye					= 0
-af_fire					= 0
-af_medusa				= 0
-af_cristall_flower		= 0
-af_night_star			= 0
-af_vyvert				= 0
-af_gravi				= 0
-af_gold_fish			= 0
+af_ameba_slime			= 0
 af_blood				= 0
-af_mincer_meat			= 0
-af_soul					= 0
-af_fuzz_kolobok			= 0
-af_baloon				= 0
-af_glass				= 0
+af_cristall				= 0
+af_cristall_flower		= 0
+af_drops				= 0
+af_dummy_battery		= 0
+af_dummy_glassbeads		= 0
 af_electra_sparkler		= 0
+af_medusa				= 0
+af_night_star			= 0
+af_rusty_thorn			= 0
+af_soul					= 0
+af_cocoon				= 0
+af_fonar				= 0
+af_skull_miser			= 0
+amk_snezhok				= 0
+
+af_ameba_slug			= 0
+af_dummy_dummy			= 0
+af_dummy_spring			= 0
 af_electra_flash		= 0
 af_electra_moonlight	= 0
-af_dummy_battery		= 0
-af_dummy_dummy			= 0
+af_eye					= 0
+af_fireball				= 0
+af_fuzz_kolobok			= 0
+af_gravi				= 0
+af_mincer_meat			= 0
+af_rusty_kristall		= 0
+af_vyvert				= 0
+af_ball					= 0
+amk_cristal_drops		= 0
+af_elektron				= 0
+af_fountain				= 0
+amk_grib_sapfir			= 0
+af_kashtan				= 0
+af_mincer_izumrud		= 0
+af_peas					= 0
+af_plenka				= 0
+af_repei				= 0
+af_tapeworm				= 0
+af_zelonka				= 0
+		
+af_ameba_mica			= 0
+af_baloon				= 0
+af_fire					= 0
+af_glass				= 0
+af_gold_fish			= 0
 af_ice					= 0
+af_rusty_sea			= 0
+af_bat					= 0
+amk_bud_bright			= 0
+af_cell					= 0
+af_chelust				= 0
+af_ear					= 0
+af_fire_loop			= 0
+af_gauss				= 0
+af_generator			= 0
+amk_ice_s				= 0
+af_kislushka			= 0
+af_kogot				= 0
+af_moh					= 0
+af_setka				= 0
+af_spaika				= 0
+af_star_phantom			= 0
+af_sun					= 0
+amk_yoyo				= 0
 
 ;Еда
 bread					= 0
@@ -179,35 +501,92 @@ kolbasa					= 0
 conserva				= 0
 vodka					= 0
 energy_drink			= 0
+energy_drink1			= 0
+flyaga					= 0
+mineral_water			= 0
+snickers				= 0
+equ_military_pack		= 0
+;itm_repairkit_tier_1	= 0
+;itm_repairkit_tier_2	= 0
+;itm_repairkit_tier_3	= 0
 
-[monolith]:stalker
+[monolith]:base
 ;Артефакты
-af_cristall				= 0
-af_fireball				= 0
-af_dummy_glassbeads		= 0
-af_eye					= 0
-af_fire					= 0
-af_medusa				= 0
-af_cristall_flower		= 0
-af_night_star			= 0
-af_vyvert				= 0
-af_gravi				= 0
-af_gold_fish			= 0
+af_ameba_slime			= 0
 af_blood				= 0
-af_mincer_meat			= 0
-af_soul					= 0
-af_fuzz_kolobok			= 0
-af_baloon				= 0
-af_glass				= 0
+af_cristall				= 0
+af_cristall_flower		= 0
+af_drops				= 0
+af_dummy_battery		= 0
+af_dummy_glassbeads		= 0
 af_electra_sparkler		= 0
+af_medusa				= 0
+af_night_star			= 0
+af_rusty_thorn			= 0
+af_soul					= 0
+af_cocoon				= 0
+af_fonar				= 0
+af_skull_miser			= 0
+amk_snezhok				= 0
+
+af_ameba_slug			= 0
+af_dummy_dummy			= 0
+af_dummy_spring			= 0
 af_electra_flash		= 0
 af_electra_moonlight	= 0
-af_dummy_battery		= 0
-af_dummy_dummy			= 0
+af_eye					= 0
+af_fireball				= 0
+af_fuzz_kolobok			= 0
+af_gravi				= 0
+af_mincer_meat			= 0
+af_rusty_kristall		= 0
+af_vyvert				= 0
+af_ball					= 0
+amk_cristal_drops		= 0
+af_elektron				= 0
+af_fountain				= 0
+amk_grib_sapfir			= 0
+af_kashtan				= 0
+af_mincer_izumrud		= 0
+af_peas					= 0
+af_plenka				= 0
+af_repei				= 0
+af_tapeworm				= 0
+af_zelonka				= 0
+		
+af_ameba_mica			= 0
+af_baloon				= 0
+af_fire					= 0
+af_glass				= 0
+af_gold_fish			= 0
 af_ice					= 0
+af_rusty_sea			= 0
+af_bat					= 0
+amk_bud_bright			= 0
+af_cell					= 0
+af_chelust				= 0
+af_ear					= 0
+af_fire_loop			= 0
+af_gauss				= 0
+af_generator			= 0
+amk_ice_s				= 0
+af_kislushka			= 0
+af_kogot				= 0
+af_moh					= 0
+af_setka				= 0
+af_spaika				= 0
+af_star_phantom			= 0
+af_sun					= 0
+amk_yoyo				= 0
 
 ;Еда
 vodka					= 0
 energy_drink			= 0
+energy_drink1			= 0
+monolith_patch			= 1
+
+bandage_army			= 0.1
+medkit_army				= 0.05
+medkit_scientic			= 0.05
 
 [trader]

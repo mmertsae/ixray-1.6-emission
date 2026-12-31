@@ -1,11 +1,80 @@
+------ CoC Jup A6 Ashot and Yar 
+function dm_ashot_and_yar_generate_dialog(a,b)
+	local npc = dialogs.who_is_npc(a,b)
+	local sid = story_objects.get_story_objects_registry():get_story_id(npc:id())
+	local text = {}
+	local target_name = ""
+	
+	if (sid == "jup_b19_freedom_yar") then 
+		for i=1,5 do 
+			table.insert(text,"st_jup_yar_reply_"..i)
+		end
+		target_name = game.translate_string("jup_a6_freedom_trader_ashot_name")
+		
+		local tsk = task_manager.get_task_manager().task_info["jup_b19_freedom_yar_task_1"]
+		if (tsk) then 
+			tsk.stage = 0
+		end
+	elseif (sid == "jup_a6_freedom_trader_ashot") then 
+		for i=1,5 do 
+			table.insert(text,"st_jup_ashot_reply_"..i)
+		end
+		target_name = game.translate_string("jup_b19_freedom_yar_name")
+		
+		local tsk = task_manager.get_task_manager().task_info["jup_b19_freedom_yar_task_1"]
+		if (tsk) then 
+			tsk.stage = 1
+		end
+	end
+	
+	-- returns random text. Replaces %s in the string with message target's character name
+	return strformat (game.translate_string(text[math.random(#text)]),target_name)
+end
+
+function is_message_receiver(a,b)
+	local npc = dialogs.who_is_npc(a,b)
+	
+	local tsk = task_manager.get_task_manager().task_info["jup_b19_freedom_yar_task_1"]
+	if not (tsk) then 
+		return false 
+	end 
+	
+	local sid = story_objects.get_story_objects_registry():get_story_id(npc:id())
+		
+	return sid == "jup_a6_freedom_trader_ashot" and tsk.stage == 0 or sid == "jup_b19_freedom_yar" and tsk.stage == 1 or false
+end
+
+------ ecolog_companion_task_2
+
+function ecolog_companion_task_2_complete(a,b)
+	return xr_conditions.has_task_target_anomaly() ~= true and xr_conditions.check_nearest_smart_dist_le(nil,nil,{40,"jup_b41"}) or false
+end
+
+function ecolog_companion_task_2_not_complete(a,b)
+	return not ecolog_companion_task_2_complete(a,b)
+end 
+
+function ecolog_companion_task_2_complete_task(a,b)
+	task_manager.get_task_manager():set_task_completed("jup_b6_scientist_tech_task_1")
+	a:stop_talk()
+	b:stop_talk()
+end
+
+function ecolog_companion_task_2_give_reward(a,b)
+	dialogs.relocate_money(db.actor,math.random(4500,8500),"in")
+	if ((math.random(1,100)/100) <= 0.5) then
+		coc_treasure_manager.create_random_stash()
+	end
+	xr_effects.inc_faction_goodwill_to_actor(db.actor, nil, {"ecolog", 50})
+	xr_effects.inc_faction_goodwill_to_actor(db.actor, nil, {"csky", 25})
+	xr_effects.inc_faction_goodwill_to_actor(db.actor, nil, {"killer", 25})
+end
+
 -- b208
 
 function jup_b208_give_reward(first_speaker, second_speaker)
 	local amount = 5000
 	dialogs.relocate_money_to_actor(first_speaker, second_speaker, amount)
-	treasure_manager.get_treasure_manager():give_treasure("jup_hiding_place_18")
-	treasure_manager.get_treasure_manager():give_treasure("jup_hiding_place_35")
-	treasure_manager.get_treasure_manager():give_treasure("jup_hiding_place_45")
 end
 
 -- a9
@@ -442,15 +511,11 @@ end
 
 function jup_a12_transfer_5000_money_to_actor(first_speaker, second_speaker)
 	dialogs.relocate_money_to_actor(first_speaker, second_speaker, 5000)
-	treasure_manager.get_treasure_manager():give_treasure("jup_hiding_place_40")
-	treasure_manager.get_treasure_manager():give_treasure("jup_hiding_place_34")
 end
 
 function jup_a12_transfer_artefact_to_actor(first_speaker, second_speaker)
 	dialogs.relocate_item_section_to_actor(first_speaker, second_speaker, "af_gold_fish")
 	if has_alife_info("jup_a12_stalker_prisoner_free_dialog_done") then
-		treasure_manager.get_treasure_manager():give_treasure("jup_hiding_place_40")
-		treasure_manager.get_treasure_manager():give_treasure("jup_hiding_place_34")
 	end
 end
 
@@ -693,7 +758,32 @@ function if_actor_has_jup_b1_art(first_speaker, second_speaker)
 end
 
 function jup_b1_actor_have_good_suit(first_speaker, second_speaker)
-	return (db.actor:get_total_telepatic_protection() * 1000) >= 50.0
+	local actor_true = false
+	local suits_tbl = {
+						["scientific_outfit"] = true,
+						["military_outfit"] = true,
+						["dolg_heavy_outfit"] = true,
+						["exo_outfit"] = true,
+						["svoboda_light_outfit"] = true,
+						["svoboda_heavy_outfit"] = true,
+						["cs_heavy_outfit"] = true,
+						}
+
+	local helmets_tbl = {
+						["helm_battle"] = true,
+						["helm_tactic"] = true,
+						["helm_protective"] = true,
+						}
+
+	if db.actor:item_in_slot(7) ~= nil and suits_tbl[db.actor:item_in_slot(7):section()] then
+		actor_true = true
+	end
+
+	if db.actor:item_in_slot(12) ~= nil and helmets_tbl[db.actor:item_in_slot(12):section()] then
+		actor_true = true
+	end
+
+	return actor_true
 end
 
 function jup_b1_actor_do_not_have_good_suit(first_speaker, second_speaker)
@@ -758,18 +848,18 @@ function jup_b6_actor_can_not_start(first_speaker, second_speaker)
 end
 
 function jup_b6_stalker_dialog_precond(first_speaker, second_speaker)
-	local npc = dialogs.who_is_npc(first_speaker, second_speaker)
+	--local npc = dialogs.who_is_npc(first_speaker, second_speaker)
 
-	npc = alife():object(npc:id())
+	se_npc = alife_object(npc:id())
 
-	if not(npc) then
+	if not(se_npc) then
 		return false
 	end
-	if alife():object(npc.group_id) == nil then
+	if alife_object(se_npc.group_id) == nil then
 		return false
 	end
 
-	local squad_name = alife():object(npc.group_id):section_name()
+	local squad_name = alife_object(se_npc.group_id):section_name()
 
 	if squad_name ~= nil and squad_name ~= "" then
 		if not has_alife_info("jup_b1_squad_is_dead") and squad_name == "jup_b1_stalker_squad" then
@@ -857,7 +947,22 @@ end
 ----------------------	b202 ----------------------
 
 function jup_b202_transfer_medkit(first_speaker, second_speaker)
-	dialogs.use_quest_medkit(first_speaker, second_speaker)
+--	local npc = dialogs.who_is_npc(first_speaker, second_speaker)
+--	local actor = dialogs.who_is_actor(first_speaker, second_speaker)
+--	if db.actor:object("medkit") ~= nil then
+--		dialogs.relocate_item_section(npc,"medkit","out")
+--	elseif db.actor:object("medkit_army") ~= nil then
+--		dialogs.relocate_item_section(npc,"medkit_army","out")
+--	elseif db.actor:object("medkit_scientic") ~= nil then
+--		dialogs.relocate_item_section(npc,"medkit_scientic","out")
+--	end
+	if db.actor:object("medkit") ~= nil then
+		dialogs.relocate_item_section_from_actor(first_speaker, second_speaker, "medkit")
+	elseif db.actor:object("medkit_army") ~= nil then
+		dialogs.relocate_item_section_from_actor(first_speaker, second_speaker, "medkit_army")
+	elseif db.actor:object("medkit_scientic") ~= nil then
+		dialogs.relocate_item_section_from_actor(first_speaker, second_speaker, "medkit_scientic")
+	end
 end
 
 function jup_b202_actor_has_medkit(first_speaker, second_speaker)
@@ -967,11 +1072,11 @@ function if_actor_has_jup_b9_blackbox(first_speaker, second_speaker)
 	return db.actor:object("jup_b9_blackbox") ~= nil
 end
 
---  Ð·Ð°Ð¿Ñ€Ð¾Ñ ÐµÑÑ‚ÑŒ Ð»Ð¸ Ñƒ Ð°ÐºÑ‚Ñ‘Ñ€Ð° jup_b9_blackbox
+--  çàïðîñ åñòü ëè ó àêò¸ðà jup_b9_blackbox
 
 ----------------------	b43 ----------------------
 
--- Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð°Ñ€Ñ‚ÐµÑ„Ð°ÐºÑ‚Ð¾Ð²
+-- ïðîâåðêà àðòåôàêòîâ
 
 function if_actor_has_af_mincer_meat(first_speaker, second_speaker)
 	return first_speaker:object("af_mincer_meat") ~= nil
@@ -985,7 +1090,7 @@ function actor_has_first_or_second_artefact(first_speaker, second_speaker)
 	return first_speaker:object("af_mincer_meat") ~= nil or first_speaker:object("af_fuzz_kolobok") ~= nil
 end
 
--- Ð¿ÐµÑ€ÐµÐ´Ð°Ñ‡Ð° Ð°Ñ€Ñ‚ÐµÑ„Ð°ÐºÑ‚Ð¾Ð² Ð½Ð° Ð®Ð¿Ð¸Ñ‚ÐµÑ€Ðµ Ð¿Ð¾ Ð·Ð°Ð´Ð°Ð½Ð¸ÑŽ
+-- ïåðåäà÷à àðòåôàêòîâ íà Þïèòåðå ïî çàäàíèþ
 
 function transfer_af_mincer_meat(first_speaker, second_speaker)
 		dialogs.relocate_item_section_from_actor(first_speaker, second_speaker, "af_mincer_meat")
@@ -995,13 +1100,13 @@ function transfer_af_fuzz_kolobok(first_speaker, second_speaker)
 		dialogs.relocate_item_section_from_actor(first_speaker, second_speaker, "af_fuzz_kolobok")
 end
 
--- Ð¿Ð»Ð°Ñ‚Ð° Ð·Ð° Ñ‚ÐµÐ»ÐµÐ¿Ð¾Ñ€Ñ‚ Ð¸Ð³Ñ€Ð¾ÐºÐ° Ð½Ð° ÐŸÑ€Ð¸Ð¿ÑÑ‚ÑŒ
+-- ïëàòà çà òåëåïîðò èãðîêà íà Ïðèïÿòü
 
 function pay_cost_to_guide_to_pripyat(first_speaker, second_speaker)
 	dialogs.relocate_money_from_actor(first_speaker, second_speaker, 5000)
 end
 
--- Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ°, Ð¿Ð»Ð°Ñ‚ÐµÐ¶ÐµÑÐ¿Ð¾ÑÐ¾Ð±Ð½Ð¾ÑÑ‚Ð¸ Ð¸Ð³Ñ€Ð¾ÐºÐ° Ð·Ð° Ñ‚ÐµÐ»ÐµÐ¿Ð¾Ñ€Ñ‚ Ð½Ð° ÐŸÑ€Ð¸Ð¿ÑÑ‚ÑŒ
+-- ïðîâåðêà, ïëàòåæåñïîñîáíîñòè èãðîêà çà òåëåïîðò íà Ïðèïÿòü
 
 function jup_b43_actor_has_5000_money(first_speaker, second_speaker)
 	return db.actor:money() >= 5000
@@ -1011,7 +1116,7 @@ function jup_b43_actor_do_not_has_5000_money(first_speaker, second_speaker)
 	return db.actor:money() < 5000
 end
 
--- Ð½Ð°Ð³Ñ€Ð°Ð´Ð° Ð·Ð° Ð°Ñ€Ñ‚ÐµÑ„Ð°ÐºÑ‚Ñ‹
+-- íàãðàäà çà àðòåôàêòû
 
 function jup_b43_reward_for_first_artefact(first_speaker, second_speaker)
 	dialogs.relocate_money_to_actor(first_speaker, second_speaker, 2500)
@@ -1321,5 +1426,5 @@ function jup_b15_no_actor_sci_outfit(first_speaker, second_speaker)
 end
 
 function jup_b19_reward(first_speaker, second_speaker)
-	treasure_manager.get_treasure_manager():give_treasure("jup_hiding_place_38")
+
 end

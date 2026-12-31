@@ -1,3 +1,4 @@
+----------------------------------------------------------------------------------------------------
 function zat_b30_owl_stalker_trader_actor_has_item_to_sell(first_speaker, second_speaker)
 	local items_table = {
 						"zat_b20_noah_pda",
@@ -236,7 +237,6 @@ end
 function zat_b7_give_bandit_reward_to_actor(first_speaker, second_speaker)
 	local amount = math.random(15, 30)*100
 	dialogs.relocate_money_to_actor(first_speaker, second_speaker, amount)
-	treasure_manager.get_treasure_manager():give_treasure("zat_hiding_place_30")
 end
 
 function zat_b7_give_stalker_reward_to_actor(first_speaker, second_speaker)
@@ -253,7 +253,6 @@ function zat_b7_give_stalker_reward_to_actor(first_speaker, second_speaker)
 		dialogs.relocate_item_section_to_actor(first_speaker, second_speaker, "antirad",3)
 		dialogs.relocate_item_section_to_actor(first_speaker, second_speaker, "vodka", 4)
 	end
-	treasure_manager.get_treasure_manager():give_treasure("zat_hiding_place_29")
 end
 
 function zat_b7_give_stalker_reward_2_to_actor(first_speaker, second_speaker)
@@ -324,7 +323,7 @@ function zat_b103_transfer_mechanic_toolkit_2(first_speaker, second_speaker)
 	dialogs.relocate_item_section_from_actor(first_speaker, second_speaker, "toolkit_2")
 end
 
--- Ð¿Ð¾ Ð¼ÐµÑ€Ðµ Ð¿Ð¾ÑÐ²Ð»ÐµÐ½Ð¸Ñ Ð½Ð¾Ð²Ñ‹Ñ… Ð¼ÐµÑ…Ð°Ð½Ð¸ÐºÐ¾Ð², Ð² ÑÑ‚Ñƒ Ñ„ÑƒÐ½ÐºÑ†Ð¸ÑŽ ÑÐ»ÐµÐ´ÑƒÐµÑ‚ Ð¿Ñ€Ð¾Ð¿Ð¸ÑÑ‹Ð²Ð°Ñ‚ÑŒ Ð¸Ñ… Ð¸Ð¼ÐµÐ½Ð°! Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð½Ð° ÑŽÐ·Ð°Ð±ÐµÐ»ÑŒÐ½Ð¾ÑÑ‚ÑŒ stalker_toolkit_dialog.(redstain)
+-- ïî ìåðå ïîÿâëåíèÿ íîâûõ ìåõàíèêîâ, â ýòó ôóíêöèþ ñëåäóåò ïðîïèñûâàòü èõ èìåíà! ïðîâåðêà íà þçàáåëüíîñòü stalker_toolkit_dialog.(redstain)
 function check_npc_name_mechanics (first_speaker, second_speaker)
 	return (not xr_conditions.check_npc_name(first_speaker, second_speaker, {"mechanic"})
 			and not xr_conditions.check_npc_name(first_speaker, second_speaker, {"zat_b103_lost_merc"})
@@ -817,28 +816,26 @@ function zat_b30_transfer_af_from_actor(first_speaker, second_speaker)
 	local amount = 10000
 	dialogs.relocate_item_section_from_actor(first_speaker, second_speaker, "af_compass")
 	dialogs.relocate_money_to_actor(first_speaker, second_speaker, amount)
-	treasure_manager.get_treasure_manager():give_treasure("zat_hiding_place_49")
-	treasure_manager.get_treasure_manager():give_treasure("zat_hiding_place_15")
 end
 
 function zat_b30_barmen_has_percent(first_speaker, second_speaker)
 	local actor = dialogs.who_is_actor(first_speaker, second_speaker)
-	local cnt = xr_logic.pstor_retrieve(actor, "zat_b30_days_cnt", 0)
+	local cnt = utils.load_var(actor, "zat_b30_days_cnt", 0)
 	return cnt > 0
 end
 
 function zat_b30_barmen_do_not_has_percent(first_speaker, second_speaker)
 	local actor = dialogs.who_is_actor(first_speaker, second_speaker)
-	local cnt = xr_logic.pstor_retrieve(actor, "zat_b30_days_cnt", 0)
+	local cnt = utils.load_var(actor, "zat_b30_days_cnt", 0)
 	return cnt < 1
 end
 
 function zat_b30_transfer_percent(first_speaker, second_speaker)
 	local amount = math.random(5,25)*100
-	local days = xr_logic.pstor_retrieve(db.actor, "zat_b30_days_cnt", 0)
+	local days = utils.load_var(db.actor, "zat_b30_days_cnt", 0)
 	amount = amount * days
 	dialogs.relocate_money_to_actor(first_speaker, second_speaker, amount)
-	xr_logic.pstor_store(db.actor, "zat_b30_days_cnt", 0)
+	utils.save_var(db.actor, "zat_b30_days_cnt", 0)
 end
 
 function zat_b30_npc_has_detector(first_speaker, second_speaker)
@@ -1268,22 +1265,26 @@ end
 
 
 function actor_has_more_then_need_money_to_buy_battery(first_speaker, second_speaker)
-	return db.actor:money() >= 2000
+	return db.actor:money() >= 3000
 end
 
 function actor_has_less_then_need_money_to_buy_battery(first_speaker, second_speaker)
-	return db.actor:money() < 2000
+	return db.actor:money() < 3000
 end
 
 function relocate_need_money_to_buy_battery(first_speaker, second_speaker)
-	local money_to_buy_battery = 2000
-	dialogs.relocate_money_from_actor(first_speaker, second_speaker, money_to_buy_battery)
-end
-
-
-function give_actor_battery(first_speaker, second_speaker)
+	-- local money_to_buy_battery = 3000
+	-- dialogs.relocate_money_from_actor(first_speaker, second_speaker, money_to_buy_battery)
+	if not safe_take_money(first_speaker, second_speaker, 3000) then
+		return
+	end	
 	dialogs.relocate_item_section_to_actor(first_speaker, second_speaker, "ammo_gauss_cardan")
 end
+
+
+-- function give_actor_battery(first_speaker, second_speaker)
+	-- dialogs.relocate_item_section_to_actor(first_speaker, second_speaker, "ammo_gauss_cardan")
+-- end
 
 function give_actor_zat_a23_access_card(first_speaker, second_speaker)
 	dialogs.relocate_item_section_to_actor(first_speaker, second_speaker, "zat_a23_access_card")
@@ -1492,9 +1493,20 @@ function zat_b53_transfer_medkit_to_actor(first_speaker, second_speaker)
 end
 
 function zat_b53_transfer_medkit_to_npc(first_speaker, second_speaker)
-	if dialogs.use_quest_medkit(first_speaker, second_speaker) then
-		db.actor:change_character_reputation(10)
+	local section
+	if db.actor:object("medkit") ~= nil then
+		section = "medkit"
+	elseif db.actor:object("medkit_army") ~= nil then
+		section = "medkit_army"
+	elseif db.actor:object("medkit_scientic") ~= nil then
+		section = "medkit_scientic"
 	end
+
+	alife():release(alife_object(db.actor:object(section):id()), true)
+
+	news_manager.relocate_item(db.actor, "out", section, 1)
+
+	db.actor:change_character_reputation(10)
 end
 
 -------------------------- a23 -----------------------------
@@ -1511,7 +1523,6 @@ end
 
 function zat_b57_stalker_reward_to_actor_detector(first_speaker, second_speaker)
 	dialogs.relocate_item_section_to_actor(first_speaker, second_speaker, "detector_elite")
-	treasure_manager.get_treasure_manager():give_treasure("zat_hiding_place_54")
 end
 
 function actor_has_gas(first_speaker, second_speaker)
@@ -1613,7 +1624,6 @@ end
 
 function zat_b5_stalker_transfer_money(first_speaker, second_speaker)
 	dialogs.relocate_money_to_actor(first_speaker, second_speaker, 2500)
-	treasure_manager.get_treasure_manager():give_treasure("zat_hiding_place_7")
 end
 
 function zat_b5_dealer_full_revard(first_speaker, second_speaker)
@@ -1626,11 +1636,10 @@ end
 
 function zat_b5_bandits_revard(first_speaker, second_speaker)
 	dialogs.relocate_money_to_actor(first_speaker, second_speaker, 5000)
-	treasure_manager.get_treasure_manager():give_treasure("zat_hiding_place_20")
 end
 
 function zat_b106_give_reward(first_speaker, second_speaker)
-	treasure_manager.get_treasure_manager():give_treasure("zat_hiding_place_50")
+
 end
 
 function zat_b3_tech_drinks_precond(first_speaker, second_speaker)

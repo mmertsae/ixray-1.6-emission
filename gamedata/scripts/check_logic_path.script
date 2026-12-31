@@ -66,21 +66,21 @@ function check_ini(ini, section, smart, prefix_name)
 				prefix = smart:name()
 			end
 					
-			local path_walk = utils.cfg_get_string(ini, sect, path_field, smart, false, prefix)
+			local path_walk = utils.prefix_r_string(ini,sect,path_field,prefix_name)
 
 			--printf("        check path %s", path_walk)
 			
 			local patrol_walk = patrol(path_walk)
 
-			-- РџСЂРѕРІРµСЂРєР° РЅР°Р»РёС‡РёСЏ РїСѓС‚Рё		
+			-- Проверка наличия пути		
 			if not patrol_walk then
 				printf("path_walk [%s] doesnt exist in the game", path_walk)
 			end
 
-			-- Р•СЃР»Рё СЌС‚Рѕ РІР°Р»Рє РїСѓС‚СЊ, РїСЂРѕРІРµСЂСЏРµРј РµСЃС‚СЊ Р»Рё Р»СѓРє.
+			-- Если это валк путь, проверяем есть ли лук.
 			local patrol_look = nil 
 			if path_field == "path_walk" then
-				local path_look_name = utils.cfg_get_string(ini, sect, "path_look", smart, false, prefix)
+				local path_look_name = utils.prefix_r_string(ini,sect,"path_look",prefix_name)
 				if path_look_name ~= nil then
 					--printf("		checking path look %s", tostring(path_look_name))
 					patrol_look = patrol(path_look_name)				
@@ -90,12 +90,12 @@ function check_ini(ini, section, smart, prefix_name)
 				end
 			end
 
-			-- РС‚РµСЂРёСЂСѓРµРјСЃСЏ РїРѕ С‚РѕС‡РєР°Рј РїР°С‚СЂСѓР»СЊРЅРѕРіРѕ РїСѓС‚Рё
+			-- Итерируемся по точкам патрульного пути
 			local cnt = patrol_walk:count()
 			for pt = 0, cnt - 1 do
 				local point = patrol_walk:point(pt)
 
-				-- РџСЂРѕРІРµСЂРєР° С‡С‚Рѕ С‚РѕС‡РєР° РЅР° РђР РєР°СЂС‚Рµ
+				-- Проверка что точка на АИ карте
 				local level_vertex_id = patrol_walk:level_vertex_id(pt)
 				
 				if level_vertex_id == nil then
@@ -106,7 +106,7 @@ function check_ini(ini, section, smart, prefix_name)
 			--		printf("path_walk [%s] point [%s] is not on the AI map (by_distance)", path_walk, pt)
 			--	end
 				
-				-- РџСЂРѕРІРµСЂРєР° С‡С‚Рѕ РµСЃС‚СЊ СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓСЋС‰РёР№ Р»СѓРє РїСѓС‚СЊ.
+				-- Проверка что есть соответствующий лук путь.
 				if patrol_look ~= nil then
 					local flags = patrol_walk:flags(pt)
 				
@@ -124,7 +124,7 @@ function check_ini(ini, section, smart, prefix_name)
 						printf("path_walk [%s] is one-point walk path without corresponding look points", path_walk)
 					end
 				else				
-					-- РЎРїРµС€Р» РєРµР№СЃ РЅР° СЃР»СѓС‡Р°Р№ РєРѕРіРґР° РѕРґРЅРѕС‚РѕС‡РµС‡РЅС‹Рј РїСѓС‚СЊ РІРѕР»РєР°
+					-- Спешл кейс на случай когда одноточечным путь волка
 					if cnt == 1 then
 						printf("path_walk [%s] is one-point walk path without path_look", path_walk)
 					end

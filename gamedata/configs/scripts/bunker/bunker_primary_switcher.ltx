@@ -1,0 +1,21 @@
+[logic]
+active = ph_button@init
+
+[ph_button@init]
+on_info 	= {+bar_deactivate_radar_done} ph_button@nil, ph_button@rad_on
+anim 		= lab_primary_switcher_idle_off
+
+[ph_button@rad_on]
+;anim_blend  = true
+anim        = lab_primary_switcher_idle
+tooltip     = tips_rad_switcher_press
+on_press    = ph_button@rad_off %+bar_deactivate_radar_done%
+
+[ph_button@rad_off]
+;anim_blend  = true
+anim        = lab_primary_switcher_off
+on_timer = 9000 | ph_button@nil %=disable_lamps() =play_sound(brain_scorcher_switch)%
+
+[ph_button@nil]
+on_timer = 1 | %=disable_lamps()%
+anim 		= lab_primary_switcher_idle_off

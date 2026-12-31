@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='windows-1251'?>
+<xml>
+	<!-- MAJOR KUZNETSOV -->
+	<specific_character id="agr_smart_terrain_1_6_near_2_military_colonel_kovalski" team_default="1">
+		<name>agr_kuznetsov_name</name>
+		<icon>ui_inGame2_Kuznetsov</icon>
+		<map_icon x="1" y="0"/>
+		<bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+		<class>agr_smart_terrain_1_6_near_2_military_colonel_kovalski</class>
+		<community>army</community>
+		<terrain_sect>stalker_terrain</terrain_sect>
+		<money min="1000000" max="1000000" infinitive="1"/>
+		<rank>25982</rank>
+		<reputation>249</reputation>
+		<visual>actors\stalker_soldier\stalker_soldier_3_beret</visual>
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<supplies>
+			[spawn] \n
+			wpn_sr1m = 1 \n
+			wpn_val_nimble = 1, scope \n
+			ammo_9x21 = 1 \n
+			ammo_9x39_ap = 1 \n
+#include "gameplay\character_food_army.xml"
+#include "gameplay\character_drugs_2.xml"
+#include "gameplay\character_drugs_mil.xml"
+		</supplies>
+#include "gameplay\character_criticals_4.xml"
+		<start_dialog>hello_dialog</start_dialog>
+		<actor_dialog>dm_ordered_task_dialog</actor_dialog>
+		<actor_dialog>dm_ordered_task_completed_dialog</actor_dialog>
+		<actor_dialog>dm_ordered_task_cancel_dialog</actor_dialog>
+		<actor_dialog>dm_quest_documents</actor_dialog>			
+		<actor_dialog>actor_break_dialog</actor_dialog>
+	</specific_character>
+
+	<!-- ARMY TRADER -->
+	<specific_character id="agr_smart_terrain_1_6_army_trader_stalker" team_default="1">
+		<name>agr_smart_terrain_1_6_army_trader_stalker_name</name>
+		<icon>ui_inGame2_Spooner</icon>
+		<map_icon x="1" y="0"/>
+		<bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+		<class>agr_smart_terrain_1_6_army_trader_stalker</class>
+		<community>army</community>
+		<terrain_sect>stalker_terrain</terrain_sect>
+		<money min="1000000" max="1000000" infinitive="1"/>
+		<rank>19180</rank>
+		<reputation>1172</reputation>
+		<visual>actors\stalker_soldier\stalker_soldier4a</visual>
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<supplies>
+			[spawn] \n
+		</supplies>
+#include "gameplay\character_criticals_4.xml"
+		<actor_dialog>dm_ordered_task_dialog</actor_dialog>
+		<actor_dialog>dm_ordered_task_completed_dialog</actor_dialog>
+		<actor_dialog>dm_ordered_task_cancel_dialog</actor_dialog>
+		<actor_dialog>dm_broker_dialog</actor_dialog>
+		<actor_dialog>ka_travel_dialog</actor_dialog>
+		<actor_dialog>barman_eat_and_drink</actor_dialog>		
+		<actor_dialog>radio_trader_on</actor_dialog>
+		<actor_dialog>radio_trader_off</actor_dialog>		
+		<actor_dialog>actor_break_dialog</actor_dialog>
+	</specific_character>
+
+	<!-- ARMY MECHANIC -->
+	<specific_character id="agr_smart_terrain_1_6_army_mechanic_stalker" team_default="1">
+		<name>agr_smart_terrain_1_6_army_mechanic_stalker_name</name>
+		<icon>ui_inGame2_Kirilov</icon>
+		<map_icon x="1" y="0"/>
+		<bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+		<class>agr_smart_terrain_1_6_army_mechanic_stalker</class>
+		<community>army</community>
+		<terrain_sect>stalker_terrain</terrain_sect>
+		<rank>11974</rank>
+		<reputation>573</reputation>
+		<visual>actors\stalker_soldier\stalker_soldier_2</visual>
+		<snd_config>characters_voice\human_02\military\</snd_config>
+		<mechanic_mode>1</mechanic_mode>
+		<supplies>
+			[spawn] \n
+			itm_repairkit_tier_1 = 1, prob=0.8 \n
+#include "gameplay\character_items_nd.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+#include "gameplay\character_criticals_4.xml"
+		<actor_dialog>dm_ordered_task_dialog</actor_dialog>
+		<actor_dialog>dm_ordered_task_completed_dialog</actor_dialog>
+		<actor_dialog>dm_ordered_task_cancel_dialog</actor_dialog>
+		<actor_dialog>dm_tech_repair</actor_dialog>
+		<actor_dialog>agr_technic_dialogs</actor_dialog>		
+		<actor_dialog>actor_break_dialog</actor_dialog>
+	</specific_character>
+
+	<!-- ARMY MEDIC -->
+	<specific_character id="agr_smart_terrain_1_6_army_medic_stalker" team_default="1">
+		<name>pri_a25_army_medic_name</name>
+		<icon>ui_inGame2_Rogovets</icon>
+		<map_icon x="1" y="0"/>
+		<bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+		<class>agr_smart_terrain_1_6_army_medic_stalker</class>
+		<community>army</community>
+		<terrain_sect>stalker_terrain</terrain_sect>
+		<money min="1000000" max="1000000" infinitive="1"/>
+		<rank>9686</rank>
+		<reputation>270</reputation>
+		<visual>actors\stalker_soldier\stalker_soldier_2_face_1</visual>
+		<snd_config>characters_voice\human_02\military\</snd_config>
+		<supplies>
+#include "gameplay\loadouts\army_tier_3.ltx"
+			[spawn] \n
+#include "gameplay\character_items_nd.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs_4.xml"
+		</supplies>
+		<actor_dialog>dm_medic_general</actor_dialog>
+		<actor_dialog>dm_ordered_task_dialog</actor_dialog>
+		<actor_dialog>dm_ordered_task_completed_dialog</actor_dialog>
+		<actor_dialog>dm_ordered_task_cancel_dialog</actor_dialog>
+		<actor_dialog>actor_break_dialog</actor_dialog>
+#include "gameplay\character_criticals_4.xml"	
+    </specific_character>
+
+	<!-- GARBAGE TRADER -->
+    <specific_character id="garbage_trader" team_default="1">
+		<name>garbage_trader_name</name>
+		<icon>ui_npc_u_bandit_3</icon>
+		<bio>Опытный сталкер. Детальная информация отсутствует.</bio>
+		<class>garbage_trader</class>
+		<community>trader</community>
+		<map_icon x="1" y="0"/>
+		<terrain_sect>stalker_terrain</terrain_sect>
+		<rank>14502</rank>
+		<reputation>1225</reputation>
+		<money min="1000000" max="1000000" infinitive="1" />
+		<visual>actors\stalker_bandit\stalker_bandit_3</visual>
+		<snd_config>characters_voice\human_01\bandit\</snd_config>
+		<supplies>
+			[spawn] \n
+		</supplies>
+#include "gameplay\character_criticals_4.xml"
+		<actor_dialog>dm_ordered_task_dialog</actor_dialog>
+		<actor_dialog>dm_ordered_task_completed_dialog</actor_dialog>
+		<actor_dialog>dm_ordered_task_cancel_dialog</actor_dialog>
+		<actor_dialog>dm_broker_dialog</actor_dialog>
+		<actor_dialog>barman_eat_and_drink</actor_dialog>		
+		<actor_dialog>radio_trader_on</actor_dialog>
+		<actor_dialog>radio_trader_off</actor_dialog>		
+		<actor_dialog>actor_break_dialog</actor_dialog>
+    </specific_character>
+
+</xml>

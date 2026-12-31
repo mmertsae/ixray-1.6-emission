@@ -1,0 +1,95 @@
+;----------------------------------------
+[up_sect_firsta_helm_respirator_s10]
+cost                                     = 600
+value                                    = +10
+
+burn_protection                          = 0.0100 ; +5%
+
+;----------------------------------------
+[up_sect_firstc_helm_respirator_s10]
+cost                                     = 1200
+value                                    = +20
+
+chemical_burn_protection                 = 0.0100 ; +5%
+radiation_protection                     = 0.0015 ; +5%
+
+;----------------------------------------
+[up_sect_firstd_helm_respirator_s10]
+cost                                     = 1200
+value                                    = +20
+
+telepatic_protection                     = 0.0100 ; +10%
+
+;========================================
+
+
+[up_firsta_helm_respirator_s10]
+scheme_index            = 0, 0
+known                   = 1
+effects                 = up_gr_firstcd_helm_respirator_s10
+section                 = up_sect_firsta_helm_respirator_s10
+property                = prop_thermo
+
+precondition_functor    = inventory_upgrades.precondition_functor_a
+precondition_parameter  = a & b
+
+effect_functor          = inventory_upgrades.effect_functor_a
+effect_parameter        = something_here
+
+prereq_functor          = inventory_upgrades.prereq_functor_a
+prereq_tooltip_functor  = inventory_upgrades.prereq_tooltip_functor_a
+prereq_params           = 
+name                    = st_up_resp_a3_name
+description             = st_up_res_a3_descr
+icon                    = ui_inGame2_upgrade_helm_respirator_s10_1
+
+;----------------------------------------
+[up_firstc_helm_respirator_s10]
+scheme_index            = 1, 0
+known                   = 1
+effects                 = 
+section                 = up_sect_firstc_helm_respirator_s10
+property                = prop_chem, prop_radio
+
+precondition_functor    = inventory_upgrades.precondition_functor_a
+precondition_parameter  = a & b
+
+effect_functor          = inventory_upgrades.effect_functor_a
+effect_parameter        = something_here
+
+prereq_functor          = inventory_upgrades.prereq_functor_a
+prereq_tooltip_functor  = inventory_upgrades.prereq_tooltip_functor_a
+prereq_params           = 
+name                    = st_up_res_c7_name
+description             = st_up_res_c7_descr
+icon                    = ui_inGame2_upgrade_helm_respirator_s10_2
+
+;----------------------------------------
+[up_firstd_helm_respirator_s10]
+scheme_index            = 1, 1
+known                   = 1
+effects                 = 
+section                 = up_sect_firstd_helm_respirator_s10
+property                = prop_psy
+
+precondition_functor    = inventory_upgrades.precondition_functor_a
+precondition_parameter  = a & b
+
+effect_functor          = inventory_upgrades.effect_functor_a
+effect_parameter        = something_here
+
+prereq_functor          = inventory_upgrades.prereq_functor_a
+prereq_tooltip_functor  = inventory_upgrades.prereq_tooltip_functor_a
+prereq_params           = 
+name                    = st_up_res_a2_name
+description             = st_up_res_a2_descr
+icon                    = ui_inGame2_upgrade_helm_respirator_s10_3
+
+;========================================
+
+
+[up_gr_firstab_helm_respirator_s10]
+elements                = up_firsta_helm_respirator_s10
+
+[up_gr_firstcd_helm_respirator_s10]
+elements                = up_firstc_helm_respirator_s10, up_firstd_helm_respirator_s10

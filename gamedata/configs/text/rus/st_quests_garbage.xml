@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<!-- HUNT MUTANTS FOR TRADER TASK -->
+	<string id="garbage_trader_task_1_name">
+		<text>Завалить мутантов для Калывана</text>
+	</string>
+	<string id="garbage_trader_task_1_text">
+		<text>Нужно зачистить логово местных мутантов.</text>
+	</string>
+	<string id="garbage_trader_task_1_about">
+		<text>%c[ui_8]Зверья в округе развелось, заманали, весь день воют! Голова скоро квадратной станет от их воплей! В общем если проведешь зачистку местных выродков, то наградой не обижу. Заодно и трофеев насобираешь, может мне что-то из этого и приглянётся.</text>
+	</string>
+	<string id="garbage_trader_task_1_finish">
+		<text>Уже провёл «сафари»? Отлично, забирай награду.</text>
+	</string>
+
+	<!-- FIND MUTANT PART FOR TRADER TASK -->
+	<string id="garbage_trader_task_2_name">
+		<text>%s - достать части мутантов для Калывана</text>
+	</string>
+	<string id="garbage_trader_task_2_text">
+		<text>%s. Добыть части мутантов.</text>
+	</string>
+	<string id="garbage_trader_task_2_about">
+		<text>Есть заказ на небольшую партию обычных частей мутантов. Дело плёвое. Интересует?</text>
+	</string>
+	<string id="garbage_trader_task_2_fetch_about">
+		<text>%c[ui_8]Есть заказ на небольшую партию обычных частей мутантов, а именно... %c[ui_orange]%s%c[ui_8]. Как только соберёшь всё нужное - неси сюда.</text>
+	</string>
+	<string id="garbage_trader_task_2_fetch_finish">
+		<text>Хорошо сработано. Держи бабки.</text>
+	</string>
+
+	<!-- FIND RARE MUTANT PART FOR TRADER TASK -->
+	<string id="garbage_trader_task_3_name">
+		<text>%s - достать редкую часть мутанта для Калывана</text>
+	</string>
+	<string id="garbage_trader_task_3_text">
+		<text>%s. Добыть редкую часть мутанта.</text>
+	</string>
+	<string id="garbage_trader_task_3_about">
+		<text>Появился заказ на редкую часть мутанта. Награда соответственная. Что скажешь?</text>
+	</string>
+	<string id="garbage_trader_task_3_fetch_about">
+		<text>%c[ui_8]Появился заказ на редкую часть мутанта, а именно... %c[ui_orange]%s%c[ui_8]. Для этого придётся немного поднапрячься, но я думаю ты справишься. Если найдёшь - жду.</text>
+	</string>
+	<string id="garbage_trader_task_3_fetch_finish">
+		<text>А я уже думал отменять заказ. Держи бабки.</text>
+	</string>
+
+	<!-- FIND WEAPON FOR TRADER TASK -->
+	<string id="garbage_trader_task_4_name">
+		<text>Найти Калывану %s</text>
+	</string>
+	<string id="garbage_trader_task_4_text">
+		<text>Калыван попросил достать ему %s. Оружие должно быть как минимум в рабочем состоянии.</text>
+	</string>
+	<string id="garbage_trader_task_4_about">
+		<text>Есть заказ на небольшую партию ходового огнестрела. Не важно кому и зачем это нужно. Главное чтобы стволы были в рабочем состоянии, это если хочешь хоть какую-то награду, а остальное меня не волнует. Берёшься?</text>
+	</string>
+	<string id="garbage_trader_task_4_fetch_about">
+		<text>%c[ui_8]Есть заказ на небольшую партию ходового огнестрела. Не важно кому и зачем это нужно. Сейчас нужны %c[ui_orange]%s%c[ui_8] в рабочем состоянии, это если хочешь хоть какую-то награду, а остальное меня не волнует. Если нароешь - тащи мне.</text>
+	</string>
+	<string id="garbage_trader_task_4_fetch_finish">
+		<text>Во, то что нужно. Держи свою долю.</text>
+	</string>
+
+</string_table>

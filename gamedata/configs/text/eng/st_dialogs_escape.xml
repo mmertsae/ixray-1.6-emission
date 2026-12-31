@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="agr_technic_dialogs_0">
+        <text>Greetings! I was out in the far territories recently and found this. Interested?</text>
+    </string>
+    <string id="agr_technic_dialogs_1">
+        <text>Hm, what even is this?</text>
+    </string>
+    <string id="agr_technic_dialogs_2">
+        <text>From what I've managed to figure out through trial and error, it's an EW station. Some sect was using it, operating up north in the Zone.</text>
+    </string>
+    <string id="agr_technic_dialogs_3">
+        <text>EW? Interesting, interesting... What experiments did you run? How'd you find out?</text>
+    </string>
+    <string id="agr_technic_dialogs_4">
+        <text>Wanted to listen to the radio, but it just wouldn't work no matter what. Swapped parts and all that... Then I figured maybe some pre-war installations survived somewhere. Did some recon by fire, found this thing, shut it off, and it started working.</text>
+    </string>
+    <string id="agr_technic_dialogs_5">
+        <text>Heh-heh, a regular radio geek! Alright, hand over your rig, let's see what's inside it.</text>
+    </string>
+    <string id="agr_technic_dialogs_6">
+        <text>So what's it worth?</text>
+    </string>
+    <string id="agr_technic_dialogs_7">
+        <text>Well, I can offer you two options, take your pick.\nFirst option - I give you a decent discount on maintaining your gear, plus an assault rifle I fixed up recently for a soldier.\nSecond option - I give you money, and not a little. I could also write off a body armor for you.</text>
+    </string>
+    <string id="agr_technic_dialogs_71">
+        <text>I'll take the discount and the rifle. What's the story with the gun though? The soldier's not gonna show up looking for me later, is he?</text>
+    </string>
+    <string id="agr_technic_dialogs_711">
+        <text>Don't worry about that, he's KIA. Guts, teeth, bones scattered in pieces... You can go kick his remains around behind the fence if you want. Well, unless he comes to you in your dreams, heh-heh.</text>
+    </string>
+    <string id="agr_technic_dialogs_712">
+        <text>Yeah, huh... An anomaly got him like that?</text>
+    </string>
+    <string id="agr_technic_dialogs_713">
+        <text>Nah, he was messing around with grenades, pulled the pin and dropped it at his own feet... And he was a grenadier by trade, on top of it, so his ammo went off real nicely too. Anyway, screw it. Just keep an eye out, if you find more of these things, bring them in, maybe we'll figure something out.</text>
+    </string>
+    <string id="agr_technic_dialogs_72">
+        <text>Well, money... Money's a slippery thing in the Zone. Here today, gone tomorrow. But body armor... now that's a solid thing.</text>
+    </string>
+    <string id="agr_technic_dialogs_721">
+        <text>So what, you don't want the money then?</text>
+    </string>
+    <string id="agr_technic_dialogs_722">
+        <text>What do you mean I don't want it? Of course I want it! Give me everything you offered.</text>
+    </string>
+    <string id="agr_technic_dialogs_723">
+        <text>Tsk, and here I was hoping... Here, take it. Stitched up again in two spots, but the ceramic plates are intact, BR-5. Will hold up against 7.62 rifle rounds, and it'll save you from some creatures' claws too. Not new, but tried and tested. And here, take the bonus too.</text>
+    </string>
+    <string id="agr_technic_dialogs_724">
+        <text>Tried and tested is good. Alright, I'll be on my way then. See you around.</text>
+    </string>
+    <string id="agr_technic_dialogs_725">
+        <text>Just don't go spreading rumors around the base, or there'll be a whole fuss with "what's this" and "how come" and blah blah blah. Well, you probably understand that yourself. Safe travels, soldier.</text>
+    </string>
+    <string id="agr_technic_dialogs_73">
+        <text>Well, a discount's nice, weapons, ammo, but that's not what I need right now, I need information. This station... It wasn't just jamming radio. I've got a feeling something deeper's buried in it. Maybe it was catching some strange frequencies, or something else...</text>
+    </string>
+    <string id="agr_technic_dialogs_731">
+        <text>I'm no expert on this stuff, but I've seen my share. If it's a station belonging to those fighters in white camo, then it's not just EW gear, it's been repurposed for their rituals. They weren't keeping it for communication, I can tell you that for sure. Maybe they were catching signals somehow, or the opposite, keeping others from hearing something they shouldn't.</text>
+    </string>
+    <string id="agr_technic_dialogs_732">
+        <text>That's exactly what I'm getting at. Something's off about it, I've got a gut feeling, trust me.</text>
+    </string>
+    <string id="agr_technic_dialogs_733">
+        <text>Hm... I don't like this. They're not doing their business up north for no reason. If they were running some special frequencies through there, it could attract an anomaly. Are you sure you shut it off completely?</text>
+    </string>
+    <string id="agr_technic_dialogs_734">
+        <text>I'm sure. Went through the whole circuit, cut the power, even discharged the capacitors.</text>
+    </string>
+    <string id="agr_technic_dialogs_735">
+        <text>Alright, here's the deal. I'll give you the money like I promised, and write off the body armor, want a helmet added too? Sure, why not. But in exchange, don't go touching stuff like that anymore, to hell with it. God forbid we "activate" something else, everyone's in for some serious trouble then.</text>
+    </string>
+    <string id="agr_technic_dialogs_736">
+        <text>Makes sense... Alright, deal. Thanks for not brushing me off. Not many soldiers actually listen seriously.</text>
+    </string>
+    <string id="agr_technic_dialogs_737">
+        <text>Happens, I agree. Around here, every other guy's either lying or fooling himself. But you at least tell it straight. Means you're worth doing business with.\nAnd one last thing... No heroics, you hear me? Don't go poking around where there's no assignment for it. If something does kick off, our command will raise the whole garrison, and there won't be anything left of this building either.</text>
+    </string>
+<!--------------------------- esc_2_12_stalker_trader ----------->
+	<string id="esc_2_12_stalker_trader_start_dialog_1">
+		<text>A fresh face.. Or have I seen you around before, stalker? I'm the guy around here to see if you need to buy or sell equipment. If you are seeking a source of income, I'm always in need of someone willing to do dirty work.\nI look over this camp; all stalkers are welcome here to rest as long as they stay out of trouble. I warn you, do not mess with the military, I pay good money to keep them away from this place. Stalkers should be relatively safe as long as they don't leave camp.</text>
+	</string>
+	<string id="esc_2_12_stalker_trader_start_dialog_2">
+		<text>Hey, stalker! What do you need?</text>
+	</string>
+	<string id="esc_2_12_stalker_trader_start_dialog_esc_m_trader_task_1_complete">
+		<text>Business is taken care of? Good work, here is your payment.</text>
+	</string>
+	<string id="esc_2_12_stalker_trader_start_dialog_esc_m_trader_task_2_complete">
+		<text>You have a real talent, you know that? Here is your payment. This will be good for business.</text>
+	</string>
+<!--------------------------- esc_2_12_stalker_wolf_start ------>
+	<string id="esc_2_12_stalker_wolf_start_dialog_1">
+		<text>Hello, stalker. What brings you to the village, today?</text>
+	</string>
+<!--------------------------- esc_2_12_stalker_fanat ----------->
+	<string id="esc_2_12_stalker_fanat_start_dialog_1">
+		<text>Hello, stalker. How are you today?</text>
+	</string>
+	<string id="esc_2_12_stalker_fanat_start_dialog_esc_m_trader_task_2">
+		<text>Do you need something, stalker?</text>
+	</string>
+	<string id="esc_2_12_stalker_fanat_about_esc_m_trader_task_2_0">
+		<text>The bandits have completely run wild - they won't leave the stalkers alone. Sidorovich said you may want to assist me.</text>
+	</string>
+	<string id="esc_2_12_stalker_fanat_about_esc_m_trader_task_2_1">
+		<text>Yes, I'll help you. I don't want any more harm to come to any of the rookies.</text>
+	</string>
+<!--------------------------- esc_2_12_stalker_nimble ----------->
+	<!-- esc_2_12_stalker_trader_mar_base_owl_stalker_trader_task_1 -->
+	<string id="esc_2_12_stalker_nimble_mar_base_owl_stalker_trader_task_1">
+		<text>Something for me? I've been waiting for this. Spore helps me keep my contacts on the outside safe and anonymous through high-level encryption - heh, hacker shit. Believe it or not I used to be a Clear Sky member way back, a lot of bad shit happened but it seems that somehow they managed to pull together. Most either died or went their separate ways. I saw no point in sticking around but I still retain contact with Spore. Oh, sorry, I forgot. Here's your payment:</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_mar_base_owl_stalker_trader_task_1_about">
+		<text>I have something for you.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_no">
+		<text>I'm not sure you have the right person.</text>
+	</string>
+	
+	<string id="esc_2_12_stalker_nimble_about_0">
+		<text>Can you answer a couple of questions?</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_about_1">
+		<text>Sure.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_about_1111">
+		<text>How long till my order's ready?</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_about_11111">
+		<text>It depends on how complex it is. It usually takes me a day, sometimes less.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_about_1114">
+		<text>Tell me about yourself.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_about_11141">
+		<text>Nothing much to tell. I've had it good and I've had it bad, like most people. Stepped into a few anomalies, been a hostage to bandits... I came to the Zone a young lad, a long time ago. I was a gopher at first - anti-rads, armor-piercing ammo, that sort of thing. Then I worked for Sidorovich... paying him back for saving my ass. As I pulled chestnuts out of the fire for him, I made some useful connections and branched out on my own as soon as I could to start delivering exclusive orders. So far I've been able to dodge everything life has thrown at me, but I've a feeling my luck is running out. At the same time, I've no desire to bust my ass for pennies any-more.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_about_1116">
+		<text>Thanks, I see.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_about_11161">
+		<text>Glad to help.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_0">
+		<text>I'm here to collect my order.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_111">
+		<text>Here's your Steppe Eagle. It turned out trickier than I thought. Some kind of pistol buff showed a lot of interest, but I barely snatched it in time. See for yourself - a hand-crafted gun, components are all adjusted with unmatched precision. Ever wonder what a perfect sniper pistol would look like? Well, this is it. You owe me 2,800 extra.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_1111">
+		<text>Okay, here you go.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_11111">
+		<text>There you go. Nice doing business with you.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_1112">
+		<text>I don't have that much on me.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_11121">
+		<text>Okay, I'll hold the gun for you a while. I hope you find the money soon.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_1113">
+		<text>I don't want to buy this.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_11131">
+		<text>If you refuse to collect the order, I won't be able to rely on you next time around. I'll have to include the risk estimate in the price and ask for a larger advance.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_111311">
+		<text>Still, I will not be collecting this order.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_1113111">
+		<text>All right, suit yourself.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_1114">
+		<text>I'll think about it.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_11141">
+		<text>Sure, that's up to you. I'll hold the gun for you a while.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_112">
+		<text>Here's your ultra-high-accuracy Steppe Eagle. You owe me 2,800 extra.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_121">
+    	<text>Look, this is the "SIG-Sauer P220". The only remaining model in serial production of the popular pistol worldwide. This weapon is characterized by excellent ergonomics and outstanding combat accuracy. The low magazine capacity is compensated by a powerful cartridge and the reliability of Swiss watches. It's no wonder that this pistol is always in demand among experienced stalkers and mercenaries. The remaining 2800 - and it's yours.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_122">
+    	<text>Here's the "SIG-Sauer P220" - a pistol with excellent ergonomics and outstanding combat accuracy. The remaining 2800 - and it's yours.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_131">
+    	<text>Take a look - this is the "FN FNX-45". The FNX family of pistols is produced in the USA by FNH USA, a local division of the well-known Belgian company FN Herstal. The FN FNX pistols were developed in 2007-2009 to meet the requirements of the US Joint Combat Pistol Program for a new pistol for the US Armed Forces. The program was not successful, but the pistols created to meet its requirements were put into production for sale on the police and civilian firearms markets in the USA and abroad. In general, it's 2800 from you.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_132">
+    	<text>Here, the "FN FNX-45" pistol with a built-in silencer and holographic sight. It's another 2800 from you.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_211">
+    	<text>Look: the "UMP-45" submachine gun. An experimental submachine gun developed based on the "HK MP5". Its creators aimed to create a new generation close combat weapon: large caliber, rapid fire, yet precise. It's another 8000 from you.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_212">
+    	<text>Yeah, the large caliber "UMP-45" submachine gun. It's another 8000 from you.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_221">
+    	<text>A magnificent specimen - the "Saiga-12K"! A semi-automatic shotgun developed at the Izhevsk Machine-Building Plant based on the Kalashnikov assault rifle, intended for industrial and amateur hunting for small, medium-sized game, and birds in areas with any climate conditions. The remaining 8000 from you.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_222">
+    	<text>Here: the semi-automatic shotgun "Saiga-12K". The remaining 8000 from you.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_231">
+    	<text>I suppose this is exactly what you need. The "MP-153", one of the latest developments! The MP-153 semi-automatic carbine of Russian production. It was the first semi-automatic shotgun developed at the Izhevsk Mechanical Plant. It is one of the most popular Russian semi-automatic rifles and is widely used by hunters throughout Russia. It is also effective for hunting mutants. 8000 and it's yours.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_232">
+    	<text>Of course. The semi-automatic carbine "MP-153" of Russian production. For 8000.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_311">
+		<text>Sure. Behold Storm, a submachine and grenade launcher in one. This prototype is a modified version of a conventional weapon designed for special units operating in the Zone. Technical innovation at its best from our Slavic brothers... Add 16,000 and it's yours.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_312">
+		<text>Sure. Here's Storm, a submachine and grenade launcher with an extended magazine, for an extra 16,000.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_321">
+    	<text>Here it is, the AK-74M, equipped with a side-folding plastic stock and a universal mount (dovetail) for mounting sights, both optical and night, on the left side of the barrel box. It's yours for 16000.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_322">
+    	<text>Here it is, the AK-74M, the modernized AK-74. It's 16000 from you.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_331">
+    	<text>Wait a second! Here: the FN SCAR-L (Special Operations Forces Combat Assault Rifle) - a weapon system developed by the American division of the Belgian company FN Herstal for the competition to create a new rifle for USSOCOM fighters in 2004. It's another 16000 from you.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_332">
+    	<text>Here: the FN SCAR-L Special Operations Forces Combat Assault Rifle. It's another 16000 from you.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_411">
+		<text>Here's Tide. Based on a silent sniper rifle, it was specifically designed for military units to fight zombies. Tide yields rate of fire in favor of stopping power, allowing the sniper to pick off zombies one by one without disclosing his location. However, it then became clear that stalkers alone will be enough to stop zombies at the Barrier, so the rifle never reached mass production. This baby's yours for an extra 16,000.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_412">
+		<text>Here's Tide, a silent sniper rifle with increased stopping power. Add an extra 16,000 and enjoy.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_421">
+		<text>Here. This is an SVU2-A, a short sniper rifle with an increased rate of fire. I bought it off Mac, the legendary Freedom guard. He swore there are no others like it in the whole Zone. It's an exclusive item, at least in these parts. It'll be 16,000 extra.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_422">
+		<text>Yeah. SVU2-A, a short sniper rifle with an increased rate of fire. It'll be 16,000 extra.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_431">
+		<text>Certainly. Here, take a look - the "SKS." The 7.62mm Simonov self-loading carbine (SKS, GRAU index - 56-A-231, also known abroad as the SKS-45) - is a Soviet self-loading carbine designed by Sergey Simonov, adopted in 1949. The remaining 16000 and it's yours.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_432">
+		<text>Yes, the "SKS" - 7.62mm Simonov self-loading carbine. The remaining 16000 from you.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_441">
+		<text>Of course. Here, take a look - the "SVD-M." A modernized version of the sniper rifle, which as a result not only received a Picatinny rail, but also increased its technical characteristics compared to the SVD.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_442">
+		<text>Yes, the "SVD-M." The remaining 16000 from you.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_511">
+		<text>Look here. I managed to get everything off my list - a CS-3a with a helmet. The helmet is nothing special on its own, but it allows for installing a mobile tactical complex, which includes a high-quality night vision system and an active infrared sensor. Now, the CS-3a armor is a real beauty. Excellent protection from bullets and anomalies is a rare feature indeed in a suit as light and mobile as this one. The whole thing will cost you 32,000.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_512">
+		<text>Yeah. A set of CS-3a armor with a tactical helmet. 32,000 in all.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_611">
+		<text>Specially for you, a SEVA suit. Everything just like you ordered - a closed-cycle respiratory module, thermal resistant, protective electrical circuit, and outer-surface anti corrosion materials. Plus several built-in artifact containers as a bonus. A must-have suit for any stalker. Toss in 24,000 like we agreed and it's yours.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_612">
+		<text>Here. A SEVA suit. The price is 24,000, like we agreed.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_711">
+		<text>There it is, a combat exoskeleton as large as life. The best protection you can get in the Zone from bullets, claws or grenade fragments, with the exception of armored vehicles. But it also takes after armored vehicles in that it relieves your weight burden - within reason, of course. 48,000 and it's yours, warts and all... err... by that I mean batteries and servomotors.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_get_order_712">
+		<text>There it is, a combat exoskeleton as large as life. 48,000 and it's yours.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_0">
+		<text>I want to place an order.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_1">
+		<text>No problem. What do you need?</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_11">
+		<text>A pistol.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_111">
+		<text>Of course. It'll be 3,500, of which I will require an advance payment of 700.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_1111">
+		<text>Okay, here you go.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_11111">
+		<text>I'll get in touch with you as soon as the order is ready.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_1112">
+		<text>I don't have the money on me.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_11121">
+		<text>Well, please come back when you've got the cash.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_1113">
+		<text>You know, I've changed my mind.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_11131">
+		<text>Fine. If you finally decide to make an order, I'm always here.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_112">
+		<text>You're not a very reliable customer, so the pistol will cost you 4,200. And I will require an advance payment of 1,400.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_113">
+		<text>I'm afraid the best pistols have already sold out. If you want the regular stuff, Owl's the man to see.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_12">
+		<text>A close-range weapon.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_121">
+		<text>Sure thing. The price is 10,000, and I'll need 2,000 of that in advance.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_122">
+		<text>You refused to pick up your last order... So this one will cost you 12,000, and I'll need 4,000 of that in advance.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_123">
+		<text>Hrm... You know, I probably can't help you there. The demand is too high.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_13">
+		<text>An assault weapon.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_131">
+		<text>Something high-caliber and with rapid fire capability, okay... The regular price is 20,000, with a 4,000 advance payment. What do you say?</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_132">
+		<text>You're a tough customer. I'll have to charge you 24,000 and I need 8,000 paid in advance. Deal?</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_133">
+		<text>Right now is a bad time... the military are making things hot at the Cordon. Someone attacked their outpost the other day, which made them even more difficult to deal with.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_14">
+		<text>A sniper weapon.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_141">
+		<text>For you I can get the best for only 20,000, but you'll have to pay me 4,000 in advance.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_142">
+		<text>Working with you entails a certain amount of risk... I can try to arrange your order for 24,000, but you'll need to make a 8,000 down payment.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_143">
+		<text>Sorry, this type of weapon is hard to come by right now. My contact for sniper stuff is... let's say he's indisposed.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_15">
+		<text>An armored suit.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_151">
+		<text>Yeah, I can think of something... suitable. It'll cost you 40,000, but you'll have to pay me 8,000 in advance.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_152">
+		<text>Yeah, I can think of something... suitable. You refused to collect your last order, so the price will be 48,000 and you'll have to pay me 16,000 in advance.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_153">
+		<text>I won't be able to do any better than the last suit I got for you. That one was both unique and top of the line.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_16">
+		<text>A suit with a closed-cycle respiratory module.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_161">
+		<text>That's a tall order... Won't be easy to obtain, not by a long shot. I can try to get one of these babies for 30,000, but I have to ask for a down payment of 6,000.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_162">
+		<text>You let me down on the last order, so I have to think twice this time. I can try to get one of these babies for 36,000, but I have to ask for a down payment of 12,000.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_163">
+		<text>I bent over backwards to get the last one. Don't think I'll be able to repeat that.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_17">
+		<text>An exoskeleton.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_171">
+		<text>You must have given this choice a lot of thought. I can get my hands on a combat version, but it'll cost you 60,000. Expensive, I know, but well worth it. Keep in mind I'll need 12,000 of that paid right now.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_172">
+		<text>You didn't treat me very nicely on the last order, so this one'll set you back 72,000. Keep in mind I'll need 24,000 of that paid right now.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_173">
+		<text>No way. Since they closed the manufacturing plant, vacant exoskeletons are typically found only on corpses... That's just not my method.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_18">
+		<text>Nothing right now.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_place_order_2">
+		<text>Sorry, my shop is closed at the moment. Temporary difficulties with order shipments...</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_start_11">
+		<text>Hello. I'm Nimble. People come to me for unique weapons. Rare models, prototypes, unique shooters - stuff like that. Plus elite equipment, the latest modifications of protective and combat suits. I check every item personally, so quality is guaranteed.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_start_12">
+		<text>Hello. Would you like to place an order?</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_start_13">
+		<text>Hello.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_start_14">
+		<text>Your order will be delivered very soon.</text>
+	</string>
+	<string id="esc_2_12_stalker_nimble_start_15">
+		<text>The order is finished. Please come to collect it.</text>
+	</string>
+	
+    <string id="esc_2_12_trader_find_fuel_finish_0">
+        <text>I'm here about the canisters...</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_finish_1">
+        <text>Well, did you bring them?</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_finish_11">
+        <text>Did you bring them?</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_finish_12">
+        <text>Not yet, wanted to double-check where to look.</text>
+    </string>
+	<string id="esc_2_12_trader_find_fuel_finish_13">
+        <text>Man, you're really forgetful. I'll say it again: in Darkscape, east of Cordon, at the old bus station. That's where the fuel is and nowhere else. Get a move on, don't drag your feet.</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_finish_2">
+        <text>Yeah, here, take it. Good diesel, not watered down. Just a pain to haul, that's all.</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_finish_3">
+        <text>Pain or no pain, you got the job done. I'll throw in a bonus for you, for your trouble, heh-heh.</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_finish_4">
+        <text>Well, that's even fair of you, thanks. Let's talk full payment then.</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_finish_5">
+        <text>Here's your payment, you earned it. The client will be very happy.</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_start_0">
+        <text>Sidorovich, you got any special assignments going?</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_start_1">
+        <text>Special assignments? Well, there's one thing. Haven't you heard the news from the Mainland? There's a fuel crisis going on there, gasoline's impossible to come by, and I've got a serious client lined up who's offering a good sum.</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_start_2">
+        <text>So what am I supposed to do now, scrape it out of abandoned vehicles a teaspoon at a time?</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_start_3">
+        <text>Like hell you'll scrape any out, it's all been drained already before you got there. Anyway, a buddy of mine was carrying a couple of canisters for me. Carried them and carried them, but never quite made it; his gut gave out halfway there, dropped them off somewhere along the way, someplace out of sight, so to speak.</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_start_4">
+        <text>Oh man, why'd you send a weakling like that then?</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_start_5">
+        <text>He ain't weak at all, big fella, damn, packs away 5 cans of stewed meat for breakfast. You know what they say, don't bite off more than you can chew, or you'll end up soiling yourself along the way! His own greed did him in, he was hauling all sorts of junk on top of it.\nAnyway, the fuel's still sitting at the old bus station, in Darkscape, east of here. He'd stashed it in a few spots - one right at the station itself, the other two in the parking lot behind the building.\nHow you carry it all back, I honestly don't care, just... don't go loading yourself down with extra junk, or you'll end up being useless too, some real piece of work. If you want to make some good money - pack your bag and head to Darkscape.</text>
+	</string>
+    <string id="esc_2_12_trader_find_fuel_start_6">
+        <text>Alright, fine, I'll go. Wait for me, you oil baron, jeez.</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_start_66">
+        <text>%c[ui_8]Great, that's %c[ui_orange]3 %c[ui_8]canisters from you then. And don't hang around there too long, move quick.</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_start_7">
+        <text>Nah, forget it, not trekking to Darkscape. Handle it yourself somehow.</text>
+    </string>
+    <string id="esc_2_12_trader_find_fuel_start_8">
+        <text>Heh, you don't say, shame you're passing it up, shame... Well, fine then.</text>
+    </string>
+	<string id="esc_2_12_mechanic_find_based_instrument_0">
+        <text>You're the one who does repairs around here, right?</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_1">
+        <text>That's right, heard about it at the campfire, I bet.</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_2">
+        <text>Yeah, bits and pieces from here and there. Could you fix something for me?</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_3">
+        <text>I won't even ask what, since I don't have my tools right now anyway. Just moved here to the village recently. Used to be set up at the farm past the embankment, but it's been too restless there lately, decided to move somewhere quieter.</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_4">
+        <text>Damn it. So when will you be able to?</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_5">
+        <text>Hell if I know, not a priority right now, got other things going on.</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_6">
+        <text>The farm, you say... How about I bring them to you, eh?</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_66">
+        <text>Ah, well, alright then, I'll wait, I guess.</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_67">
+        <text>Yeah... You wait.</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_7">
+        <text>Hm, sure, go ahead, saves me some running back and forth. They should still be on the work table. Don't grab everything, just the essentials. There should be a little case-kit lying there, unless someone's already swiped it. It's in the building on the right as you enter the area. You'll figure it out, I think.</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_finish_0">
+        <text>Xenotech, I'm here about the tools...</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_finish_1">
+        <text>What's up? Did you bring them?</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_finish_2">
+        <text>Yeah, here, take them. It's all together now, can you help me with the repair?</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_finish_22">
+        <text>Still working on it. Remind me actually, where were they supposed to be?</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_finish_23">
+        <text>I told you, on the work table, in the building on the right. Don't drag your feet on it now that you've taken it on.</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_finish_3">
+        <text>Sure thing, no problem. I don't have much to offer you as a reward, but I've got something. Here, take this. I swiped quite a few artifacts at the Garbage wearing this gas mask, now it's your turn. Thanks for helping out.</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_finish_4">
+        <text>No need to thank me, wasn't really necessary, it's not like I brought you the moon or anything.</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_finish_5">
+        <text>Alright, quit playing modest. So what did you need help with? A gun? A jacket?</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_go_maybe_0">
+        <text>Listen, I've been thinking. How about I bring you those tools you need?</text>
+    </string>
+    <string id="esc_2_12_mechanic_find_based_instrument_go_maybe_1">
+        <text>Hm, sure, go ahead, saves me some running back and forth. They should still be on the work table. Don't grab everything, just the essentials. There should be a little case-kit lying there, unless someone's already swiped it. It's in the building on the right as you enter the area. You'll figure it out, I think.</text>
+    </string>	
+</string_table>

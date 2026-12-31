@@ -1,0 +1,7 @@
+<w>
+<file name="ui\ui_cooking_menu">
+	<!-- <texture id="ui_cooking_action_menu" x="515" y="42" width="485" height="280" /> -->
+	<texture id="ui_cooking_action_menu" x="15" y="12" width="485" height="280" />
+</file>
+
+</w>

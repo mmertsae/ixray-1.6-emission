@@ -1,0 +1,8 @@
+<w>
+   <file name="ui\ui_actor_upgr_zero">
+<texture id="ui_gunsl_up_binoc_upg_weight" x="112" y="61" width="90" height="44" />
+<texture id="ui_gunsl_up_binoc_upg_10x" x="22" y="17" width="90" height="44" />
+<texture id="ui_gunsl_up_binoc_upg_night" x="112" y="17" width="90" height="44" />
+<texture id="ui_gunsl_up_binoc_upg_detect" x="22" y="61" width="90" height="44" />
+	</file>
+</w>

@@ -1,0 +1,60 @@
+<w>
+	<main x="293" y="164" width="440" height="440">
+		<auto_static x="0" y="0" width="440" height="440" heading="1" stretch="1">
+			<texture>ui_hud2_wheel_grenade</texture>
+		</auto_static>
+		
+		<grenade_item_1 x="116" y="116" width="50" height="50" heading="1" stretch="1" grenade_name="grenade_rgd5">
+			<text font="letterica16" x="0" y="43" align="r" vert_align="r"/>
+			<btn x="121" y="100" width="50" height="90" check_mode="0" stretch="1">
+				<texture>ui_button_wheel_light</texture>
+				<text font="letterica16" x="74" y="90" align="c" vert_align="c">st_grenade_rgd5</text>
+				<text_color>
+					<e r="0" g="0" b="0" a="0"/>
+					<h r="240" g="240" b="240" a="255"/>
+					<t r="240" g="240" b="240" a="255"/>
+					<d r="0" g="0" b="0" a="0"/>
+				</text_color>				
+			</btn>			
+		</grenade_item_1>
+		<grenade_item_2 x="273" y="116" width="50" height="50" heading="1" stretch="1" grenade_name="grenade_f1">
+			<text font="letterica16" x="-40" y="43" align="r" vert_align="r"/>
+			<btn x="278" y="100" width="50" height="90" check_mode="0" stretch="1">
+				<texture>ui_button_wheel_light</texture>
+				<text font="letterica16" x="-84" y="90" align="c" vert_align="c">st_grenade_f1</text>
+				<text_color>
+					<e r="0" g="0" b="0" a="0"/>
+					<h r="240" g="240" b="240" a="255"/>
+					<t r="240" g="240" b="240" a="255"/>
+					<d r="0" g="0" b="0" a="0"/>
+				</text_color>					
+			</btn>				
+		</grenade_item_2>
+		<grenade_item_3 x="116" y="280" width="50" height="50" heading="1" stretch="1" grenade_name="grenade_rgn">
+			<text font="letterica16" x="0" y="43" align="r" vert_align="r"/>
+			<btn x="121" y="264" width="50" height="90" check_mode="0" stretch="1">
+				<texture>ui_button_wheel_light</texture>
+				<text font="letterica16" x="74" y="-74" align="c" vert_align="c">st_grenade_rgn</text>
+				<text_color>
+					<e r="0" g="0" b="0" a="0"/>
+					<h r="240" g="240" b="240" a="255"/>
+					<t r="240" g="240" b="240" a="255"/>
+					<d r="0" g="0" b="0" a="0"/>
+				</text_color>					
+			</btn>				
+		</grenade_item_3>
+		<grenade_item_4 x="273" y="280" width="50" height="50" heading="1" stretch="1" grenade_name="grenade_rgo">
+			<text font="letterica16" x="-40" y="43" align="r" vert_align="r"/>
+			<btn x="278" y="264" width="50" height="90" check_mode="0" stretch="1">
+				<texture>ui_button_wheel_light</texture>
+				<text font="letterica16" x="-84" y="-74" align="c" vert_align="c">st_grenade_rgo</text>
+				<text_color>
+					<e r="0" g="0" b="0" a="0"/>
+					<h r="240" g="240" b="240" a="255"/>
+					<t r="240" g="240" b="240" a="255"/>
+					<d r="0" g="0" b="0" a="0"/>
+				</text_color>					
+			</btn>				
+		</grenade_item_4>
+	</main>
+</w>

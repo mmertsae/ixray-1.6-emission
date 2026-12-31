@@ -1,0 +1,71 @@
+local window,pdaoff_blowpsi
+local under_locations = { 
+	["jupiter_underground"] = true,
+	["labx8"] = true,
+	["l03u_agr_underground"] = true,
+	["l04u_labx18"] = true,
+	["l08u_brainlab"] = true,
+	["l10u_bunker"] = true,
+	["l12u_control_monolith"] = true,
+	["l12u_sarcofag"] = true,
+	["l13u_warlab"] = true
+}
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_info_callback",process_pda_infoportion)
+	RegisterScriptCallback("opt_menu_on_init",opt_menu_on_init)
+	RegisterScriptCallback("on_game_load",on_game_load)
+	-- RegisterScriptCallback("actor_on_update",actor_on_update)
+end
+
+function opt_menu_on_init(menu)
+	menu.gameplay_ui_options["pdaoff"]	= {hint="ui_hint_pdaoff", default=true, 	debug_only=false, 	typ="check", on_accept=function(handler,optMgr,ctrl)
+	pdaoff_blowpsi = ctrl:GetCheck()
+	end}
+end
+
+function on_game_load()
+	pdaoff_blowpsi = axr_main.config:r_bool_ex("mm_options","enable_pdaoff", true)
+end	
+
+class "PdaNoiseWnd" (CUIScriptWnd)
+function PdaNoiseWnd:__init() super()
+	local xml = CScriptXmlInit() 
+	self:SetWndRect(Frect():set(0,0,1024,768))
+	xml:ParseFile("pdaoff.xml")
+	self.Element1 = xml:InitStatic("background_static", self)
+end
+
+-- function actor_on_update()
+	-- local lname = level.name()
+	-- local is_under = under_locations[lname]
+
+	-- if is_under then
+		-- game.set_electronic_problems(0, 0.5)
+	-- else
+		-- game.set_electronic_problems(0, 0)
+	-- end
+-- end
+
+function process_pda_infoportion(npc,info_id)
+	local lname = level.name()
+	local actor = db.actor
+	local pda_menu = ActorMenu.get_pda_menu()
+	local is_surge = xr_conditions.surge_started()
+	local is_under = under_locations[lname]
+	local hud = get_hud()
+	
+	if (pdaoff_blowpsi) then
+		if actor then
+			if window == nil and info_id == "ui_pda" and (is_surge or is_under) then
+				window = PdaNoiseWnd()
+				hud:AddDialogToRender(window)
+				pda_menu:SetActiveSubdialog("eptContacts")
+			elseif window and info_id == "ui_pda_hide" then
+				pda_menu:SetActiveSubdialog("eptTasks")
+				hud:RemoveDialogToRender(window)
+				window = nil
+			end
+		end
+	end
+end

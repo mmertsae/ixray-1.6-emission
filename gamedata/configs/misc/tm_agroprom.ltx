@@ -1,0 +1,399 @@
+;--------------------------------------------------------------------------------------------------
+; ASSAULT CLEAR SKY OR STALKER TERRITORY FOR MILITARY LEADER TASK-
+
+[agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1]
+icon = ui_iconsTotal_new_capture_smart
+prior = 2
+storyline = false
+title = agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_name
+descr = agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_text
+job_descr = agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_about
+task_complete_descr = agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_finish
+
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = csky, stalker
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=find_smart_under_faction_control_ex_new(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_id:csky:stalker)%
+on_complete = %=complete_task_inc_goodwill(50:army) =reward_random_money(3750:4250) =reward_stash_ammo(true) =inc_task_stage(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1) =pstor_reset(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_id) =pstor_reset(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_target_id)%
+on_fail = %=pstor_reset(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_id) =pstor_reset(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_target_id)%
+on_cancel = %=pstor_reset(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_id) =pstor_reset(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_1_target_id)%
+precondition = {=is_faction_enemy_to_actor(csky) =all_avail_smart_stayed_squad_count_ge_by_faction_ex(1:nil:false:csky:stalker)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; ASSAULT FREEDOM OR MERC TERRITORY FOR MILITARY LEADER TASK-
+
+[agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2]
+icon = ui_iconsTotal_new_capture_smart
+prior = 2
+storyline = false
+title = agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_name
+descr = agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_text
+job_descr = agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_about
+task_complete_descr = agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_finish
+
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = bandit, freedom, killer
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=find_smart_under_faction_control_ex_new(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_id:bandit:freedom:killer)%
+on_complete = %=complete_task_inc_goodwill(50:army) =reward_random_money(4250:4750) =reward_stash_heavy_outfits(true) =inc_task_stage(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2) =pstor_reset(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_id) =pstor_reset(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_target_id)%
+on_fail = %=pstor_reset(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_id) =pstor_reset(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_target_id)%
+on_cancel = %=pstor_reset(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_id) =pstor_reset(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_2_target_id)%
+precondition = {=is_faction_enemy_to_actor(freedom) =all_avail_smart_stayed_squad_count_ge_by_faction_ex(1:nil:false:bandit:freedom:killer)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; GET ITEM FROM STASH FOR MILITARY LEADER TASK-
+
+[agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_3]
+icon = ui_inGame2_PD_Torgovets_informatsiey
+storyline = false
+prior = 60
+repeat_timeout = 172800
+
+title = agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_3_name
+descr = agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_3_text
+job_descr = agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_3_about
+task_complete_descr = agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_3_finish
+descr_functor = drx_ql_quest_stash_task_target
+
+stage_complete = 1
+target_functor = drx_ql_quest_stash_task_target
+target_functor_params = quest_item_2
+status_functor = drx_ql_quest_stash_task_status
+status_functor_params = quest_item_2
+
+on_init = %=drx_ql_create_quest_stash(quest_item_2)%
+on_complete = %=complete_task_inc_goodwill(50:army) =reward_random_money(2750:3750) =remove_item(quest_item_2) =inc_task_stage(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_3) =pstor_reset(quest_item_2_stash_id)%
+
+;--------------------------------------------------------------------------------------------------
+; ASSASSINATION FOR MILITARY TRADER TASK-
+
+[agr_smart_terrain_1_6_army_trader_stalker_task_1]
+icon = ui_inGame2_Odin_vistrel
+prior = 35
+storyline = false
+title = agr_smart_terrain_1_6_army_trader_stalker_task_1_name
+descr = agr_smart_terrain_1_6_army_trader_stalker_task_1_text
+job_descr = agr_smart_terrain_1_6_army_trader_stalker_task_1_about
+task_complete_descr = agr_smart_terrain_1_6_army_trader_stalker_task_1_finish
+target_functor = general_bounty_task
+status_functor = bounty_task
+stage_complete = 1
+repeat_timeout = 86400
+on_job_descr = %=on_init_bounty_hunt(agr_smart_terrain_1_6_army_trader_stalker_task_1:bandit:freedom:killer)%
+on_complete = %=complete_task_inc_goodwill(50:army) =reward_random_money(4500:5500) =reward_stash_items(true) =inc_task_stage(agr_smart_terrain_1_6_army_trader_stalker_task_1)%
+precondition = {=is_faction_enemy_to_actor(killer) =on_init_bounty_hunt_precondition(agr_smart_terrain_1_6_army_trader_stalker_task_1:bandit:freedom:killer)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; HUNT MUTANTS FOR MILITARY TRADER TASK-
+
+[agr_smart_terrain_1_6_army_trader_stalker_task_2]
+icon = ui_iconsTotal_new_gar_kill_boars
+prior = 35
+storyline = false
+title = agr_smart_terrain_1_6_army_trader_stalker_task_2_name
+descr = agr_smart_terrain_1_6_army_trader_stalker_task_2_text
+job_descr = agr_smart_terrain_1_6_army_trader_stalker_task_2_about
+task_complete_descr = agr_smart_terrain_1_6_army_trader_stalker_task_2_finish
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = monster
+stage_complete = 1
+repeat_timeout = 86400
+on_init = %=find_smart_under_faction_control_new(agr_smart_terrain_1_6_army_trader_stalker_task_2_id:monster)%
+on_complete = %=complete_task_inc_goodwill(50:army) =reward_random_money(1500:1750) =reward_stash_medic(true) =inc_task_stage(agr_smart_terrain_1_6_army_trader_stalker_task_2) =pstor_reset(agr_smart_terrain_1_6_army_trader_stalker_task_2_id) =pstor_reset(agr_smart_terrain_1_6_army_trader_stalker_task_2_target_id) =reward_random_item(ammo_12x70_buck:ammo_12x76_zhekan) =reward_random_item(bandage:medkit)%
+on_fail = %=pstor_reset(agr_smart_terrain_1_6_army_trader_stalker_task_2_id) =pstor_reset(agr_smart_terrain_1_6_army_trader_stalker_task_2_target_id)%
+on_cancel = %=pstor_reset(agr_smart_terrain_1_6_army_trader_stalker_task_2_id) =pstor_reset(agr_smart_terrain_1_6_army_trader_stalker_task_2_target_id)%
+precondition = {=all_avail_smart_stayed_squad_count_ge_by_faction(1:nil:false:monster)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; HEAD HUNTING FOR MILITARY TRADER TASK-
+
+[agr_smart_terrain_1_6_army_trader_stalker_task_3]
+icon = ui_iconsTotal_new_eliminate_squad
+prior = 105
+storyline = false
+title = agr_smart_terrain_1_6_army_trader_stalker_task_3_name
+title_functor = general_fetch_task
+descr = agr_smart_terrain_1_6_army_trader_stalker_task_3_text
+descr_functor = general_fetch_task
+job_descr = agr_smart_terrain_1_6_army_trader_stalker_task_3_about
+task_complete_descr = agr_smart_terrain_1_6_army_trader_stalker_task_3_fetch_finish
+fetch_descr = agr_smart_terrain_1_6_army_trader_stalker_task_3_fetch_about
+fetch_func = %=setup_generic_fetch_task_random(agr_smart_terrain_1_6_army_trader_stalker_task_3_fetch:10:12:bandit_patch:csky_patch:freedom_patch:merc_patch:stalker_patch)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:army) =reward_stash(true) =reward_and_remove(agr_smart_terrain_1_6_army_trader_stalker_task_3_fetch:2.0) =inc_task_stage(agr_smart_terrain_1_6_army_trader_stalker_task_3) =reward_random_item(ammo_5.45x39_ap:ammo_7.62x39_ap:ammo_7.62x54_7h1) =reward_random_item(ammo_5.45x39_ap:ammo_7.62x39_ap:ammo_9x39_ap)%
+precondition = {=is_faction_enemy_to_actor(stalker)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 1 TOOLKIT FOR MILITARY MECHANIC TASK-
+
+[agr_smart_terrain_1_6_army_mechanic_stalker_task_1]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = agr_smart_terrain_1_6_army_mechanic_stalker_task_1_name
+title_functor = general_fetch_task
+descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_1_text
+descr_functor = general_fetch_task
+job_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_1_about
+fetch_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_1_fetch_about
+fetch_func = %=setup_generic_fetch_task(agr_smart_terrain_1_6_army_mechanic_stalker_task_1_fetch:1:itm_repairkit_tier_1)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_1_fetch_finish
+on_complete = %+agr_smart_terrain_1_6_army_mechanic_stalker_upgrade_tier_1 =complete_task_inc_goodwill(25:army) =reward_item_cost_mult_and_remove(agr_smart_terrain_1_6_army_mechanic_stalker_task_1_fetch:0.7) =inc_task_stage(agr_smart_terrain_1_6_army_mechanic_stalker_task_1)%
+precondition = {-agr_smart_terrain_1_6_army_mechanic_stalker_upgrade_tier_1} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 2 TOOLKIT FOR MILITARY MECHANIC TASK-
+
+[agr_smart_terrain_1_6_army_mechanic_stalker_task_2]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = agr_smart_terrain_1_6_army_mechanic_stalker_task_2_name
+title_functor = general_fetch_task
+descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_2_text
+descr_functor = general_fetch_task
+job_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_2_about
+fetch_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_2_fetch_about
+fetch_func = %=setup_generic_fetch_task(agr_smart_terrain_1_6_army_mechanic_stalker_task_2_fetch:1:itm_repairkit_tier_2)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_2_fetch_finish
+on_complete = %+agr_smart_terrain_1_6_army_mechanic_stalker_upgrade_tier_2 =complete_task_inc_goodwill(50:army) =reward_item_cost_mult_and_remove(agr_smart_terrain_1_6_army_mechanic_stalker_task_2_fetch:0.7) =inc_task_stage(agr_smart_terrain_1_6_army_mechanic_stalker_task_2)%
+precondition = {+agr_smart_terrain_1_6_army_mechanic_stalker_upgrade_tier_1 -agr_smart_terrain_1_6_army_mechanic_stalker_upgrade_tier_2} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND LEVEL 3 TOOLKIT FOR MILITARY MECHANIC TASK-
+
+[agr_smart_terrain_1_6_army_mechanic_stalker_task_3]
+icon = ui_inGame2_Instrumenti
+prior = 10
+storyline = false
+title = agr_smart_terrain_1_6_army_mechanic_stalker_task_3_name
+title_functor = general_fetch_task
+descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_3_text
+descr_functor = general_fetch_task
+job_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_3_about
+fetch_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_3_fetch_about
+fetch_func = %=setup_generic_fetch_task(agr_smart_terrain_1_6_army_mechanic_stalker_task_3_fetch:1:itm_repairkit_tier_3)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_3_fetch_finish
+on_complete = %+agr_smart_terrain_1_6_army_mechanic_stalker_upgrade_tier_3 =complete_task_inc_goodwill(75:army) =reward_item_cost_mult_and_remove(agr_smart_terrain_1_6_army_mechanic_stalker_task_3_fetch:0.7) =inc_task_stage(agr_smart_terrain_1_6_army_mechanic_stalker_task_3)%
+precondition = {+agr_smart_terrain_1_6_army_mechanic_stalker_upgrade_tier_2 -agr_smart_terrain_1_6_army_mechanic_stalker_upgrade_tier_3} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND WEAPON FOR MILITARY MECHANIC TASK-
+
+[agr_smart_terrain_1_6_army_mechanic_stalker_task_4]
+icon = ui_inGame2_Neizvestnoe_oruzhie
+prior = 35
+storyline = false
+title = agr_smart_terrain_1_6_army_mechanic_stalker_task_4_name
+title_functor = general_fetch_task
+descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_4_text
+descr_functor = general_fetch_task
+job_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_4_about
+fetch_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_4_fetch_about
+fetch_func = %=setup_weapon2_fetch_task(agr_smart_terrain_1_6_army_mechanic_stalker_task_4_fetch)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_4_fetch_finish
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:army) =reward_stash_addons(true) =reward_weapon_cost_mult_and_remove(agr_smart_terrain_1_6_army_mechanic_stalker_task_4_fetch:0.9) =inc_task_stage(agr_smart_terrain_1_6_army_mechanic_stalker_task_4)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND GAUSS RIFLE FOR MILITARY MECHANIC TASK-
+
+[agr_smart_terrain_1_6_army_mechanic_stalker_task_5]
+icon = ui_inGame2_Izdelie_N62
+prior = 60
+storyline = false
+title = agr_smart_terrain_1_6_army_mechanic_stalker_task_5_name
+title_functor = general_fetch_task
+descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_5_text
+descr_functor = general_fetch_task
+job_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_5_about
+fetch_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_5_fetch_about
+fetch_func = %=setup_generic_fetch_task(agr_smart_terrain_1_6_army_mechanic_stalker_task_5_fetch:1:wpn_gauss)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = agr_smart_terrain_1_6_army_mechanic_stalker_task_5_fetch_finish
+precondition = {-agr_smart_terrain_1_6_army_mechanic_stalker_task_5_complete +bar_deactivate_radar_done =bar_actor_rank_expert} true, false
+on_complete = %+agr_smart_terrain_1_6_army_mechanic_stalker_task_5_complete =complete_task_inc_goodwill(50:army) =remove_fetch_item(agr_smart_terrain_1_6_army_mechanic_stalker_task_5_fetch) =inc_task_stage(agr_smart_terrain_1_6_army_mechanic_stalker_task_5)%
+reward_item = military_exo_outfit
+
+;--------------------------------------------------------------------------------------------------
+; FIND ALCOHOL FOR MILITARY MEDIC TASK-
+
+[agr_smart_terrain_1_6_army_medic_stalker_task_1]
+icon = ui_inGame2_Find_alcogol
+prior = 90
+storyline = false
+title = agr_smart_terrain_1_6_army_medic_stalker_task_1_name
+title_functor = general_fetch_task
+descr = agr_smart_terrain_1_6_army_medic_stalker_task_1_text
+descr_functor = general_fetch_task
+job_descr = agr_smart_terrain_1_6_army_medic_stalker_task_1_about
+task_complete_descr = agr_smart_terrain_1_6_army_medic_stalker_task_1_fetch_finish
+fetch_descr = agr_smart_terrain_1_6_army_medic_stalker_task_1_fetch_about
+fetch_func = %=setup_generic_fetch_task_random(agr_smart_terrain_1_6_army_medic_stalker_task_1_fetch:2:4:vodka:flyaga1)%
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+repeat_timeout = 86400
+on_complete = %=complete_task_inc_goodwill(50:army) =reward_stash_medic(true) =reward_and_remove(agr_smart_terrain_1_6_army_medic_stalker_task_1_fetch:1.5) =inc_task_stage(agr_smart_terrain_1_6_army_medic_stalker_task_1) =reward_random_item(antirad:bandage:medkit) =reward_random_item(antirad:bandage:medkit)%
+
+;--------------------------------------------------------------------------------------------------
+; HUNT MUTANTS FOR KALYVAN TASK-
+
+[garbage_trader_task_1]
+icon = ui_iconsTotal_new_gar_kill_boars
+prior = 35
+storyline = false
+title = garbage_trader_task_1_name
+descr = garbage_trader_task_1_text
+job_descr = garbage_trader_task_1_about
+task_complete_descr = garbage_trader_task_1_finish
+target_functor = general_under_faction_control
+status_functor = check_smart_under_faction_control_staged
+status_functor_params = monster
+stage_complete = 1
+repeat_timeout = 86400
+on_init = %=find_smart_under_faction_control_new(garbage_trader_task_1_id:monster)%
+on_complete = %=reward_random_money(1250:1500) =reward_stash_ammo(true) =inc_task_stage(garbage_trader_task_1) =pstor_reset(garbage_trader_task_1_id) =pstor_reset(garbage_trader_task_1_target_id) =reward_random_item(ammo_12x70_buck:bandage:medkit)%
+on_fail = %=pstor_reset(garbage_trader_task_1_id) =pstor_reset(garbage_trader_task_1_target_id)%
+on_cancel = %=pstor_reset(garbage_trader_task_1_id) =pstor_reset(garbage_trader_task_1_target_id)%
+precondition = {=is_faction_enemy_to_actor(monolith) =all_avail_smart_stayed_squad_count_ge_by_faction(1:nil:false:monster)} true, false
+
+;--------------------------------------------------------------------------------------------------
+; FIND MUTANT PARTS FOR KALYVAN TASK-
+
+[garbage_trader_task_2]
+icon = ui_iconsTotal_new_artefact
+prior = 50
+storyline = false
+title = garbage_trader_task_2_name
+title_functor = general_fetch_task
+descr = garbage_trader_task_2_text
+descr_functor = general_fetch_task
+job_descr = garbage_trader_task_2_about
+fetch_descr = garbage_trader_task_2_fetch_about
+fetch_func = %=setup_mutant_fetch_task(garbage_trader_task_2_fetch:2:5)%
+task_complete_descr = garbage_trader_task_2_fetch_finish
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+precondition = {=is_faction_enemy_to_actor(monolith)} true, false
+repeat_timeout = 86400
+on_complete = %=reward_stash_ammo(true) =reward_and_remove(garbage_trader_task_2_fetch:2.2) =inc_task_stage(garbage_trader_task_2)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND RARE MUTANT PARTS FOR KALYVAN TASK-
+
+[garbage_trader_task_3]
+icon = ui_iconsTotal_new_tutorial_find_artefact
+prior = 75
+storyline = false
+title = garbage_trader_task_3_name
+title_functor = general_fetch_task
+descr = garbage_trader_task_3_text
+descr_functor = general_fetch_task
+job_descr = garbage_trader_task_3_about
+fetch_descr = garbage_trader_task_3_fetch_about
+fetch_func = %=setup_rare_mutant_fetch_task(garbage_trader_task_3_fetch)%
+task_complete_descr = garbage_trader_task_3_fetch_finish
+target_functor = general_fetch_task
+status_functor = actor_has_fetch_item
+stage_complete = 1
+precondition = {=is_faction_enemy_to_actor(monolith)} true, false
+repeat_timeout = 172800
+on_complete = %=reward_stash_heavy_outfits(true) =reward_item_cost_mult_and_remove(garbage_trader_task_3_fetch:2.2) =inc_task_stage(garbage_trader_task_3)%
+
+;--------------------------------------------------------------------------------------------------
+; FIND WEAPON FOR KALYVAN TASK-
+
+[garbage_trader_task_4]
+icon = ui_inGame2_Osobiy_zakaz
+prior = 60
+storyline = false
+title = garbage_trader_task_4_name
+title_functor = general_fetch_task
+descr = garbage_trader_task_4_text
+descr_functor = general_fetch_task
+job_descr = garbage_trader_task_4_about
+fetch_descr = garbage_trader_task_4_fetch_about
+fetch_func = %=setup_supplies_weapon_task(garbage_trader_task_4_fetch:2:5)%
+stage_complete = 1
+status_functor = actor_has_fetch_item
+target_functor = general_fetch_task
+task_complete_descr = garbage_trader_task_4_fetch_finish
+precondition = {=is_faction_enemy_to_actor(monolith)} true, false
+repeat_timeout = 86400
+on_complete = %=reward_stash_outfits(true) =reward_supplies_weapon_cost_mult_and_remove(garbage_trader_task_4_fetch:0.75) =inc_task_stage(garbage_trader_task_4)%
+
+;--------------------------------------------------------------------------------------------------
+; FORESTER TASKS-
+
+[m_lesnik_task_radio_details]
+icon = ui_inGame2_Radiotechnika
+prior = 1
+storyline = false
+title = m_lesnik_task_radio_details_name
+descr = m_lesnik_task_radio_details_text
+target = nil
+
+[m_lesnik_task_radio_details_wait]
+icon = ui_inGame2_Radiotechnika
+prior = 1
+storyline = false
+title = m_lesnik_task_radio_details_wait_name
+descr = m_lesnik_task_radio_details_wait_text
+target = nil
+
+[m_lesnik_task_search_rew_lim]
+icon = ui_inGame2_Neizvestniy
+prior = 1
+storyline = false
+title = m_lesnik_task_search_rew_lim_name
+descr = m_lesnik_task_search_rew_lim_text
+target = nil
+
+[m_lesnik_task_search_rew_rad]
+icon = ui_inGame2_Neizvestniy
+prior = 1
+storyline = false
+title = m_lesnik_task_search_rew_rad_name
+descr = m_lesnik_task_search_rew_rad_text
+target = nil
+
+[m_lesnik_task_radio_rew_search_dealers]
+icon = ui_inGame2_Gipoteza
+prior = 1
+storyline = false
+title = m_lesnik_task_radio_rew_search_dealers_name
+descr = m_lesnik_task_radio_rew_search_dealers_text
+target = nil
+condlist_0 = {!actor_has_item(tech_rew)} complete
+
+[m_lesnik_task_radio_rew_wait]
+icon = ui_inGame2_Gipoteza
+prior = 1
+storyline = false
+title = m_lesnik_task_radio_rew_wait_name
+descr = m_lesnik_task_radio_rew_wait_text
+target = nil

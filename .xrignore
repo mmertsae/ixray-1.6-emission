@@ -16,3 +16,8 @@ Thumbs.db
 .7z
 .rar
 .zip
+
+# P01a - duplicate CoC scripts, keep the first registered path
+gamedata/scripts/ixr_framework/system_components/ixr_callback_binder.script
+gamedata/scripts/ixr_framework/system_components/ixr_npc_info.script
+gamedata/scripts/ixr_framework/ixray_options/ixray_global_options.script

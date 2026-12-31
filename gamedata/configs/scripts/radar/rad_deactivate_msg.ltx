@@ -1,0 +1,10 @@
+[logic]
+active = sr_idle@check_story
+
+[sr_idle@check_story]
+on_info = {+story_mode_disabled} sr_idle@nil, sr_idle@msg
+ 
+[sr_idle@msg]
+on_actor_inside = {+bar_deactivate_radar_done} sr_idle@nil %=radar_deactivate_msg%
+
+[sr_idle@nil]
