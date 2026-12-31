@@ -1,8 +1,8 @@
 diff --git a/Start_IWP.cmd b/Start_IWP.cmd
-index 8ead71b9e941f820278f4f97acd67eeaf7deefde..dc685c7d927f1ca8ced747bae41ccd14bccd083e 100644
+index 8ead71b9e941f820278f4f97acd67eeaf7deefde..b1f6ee419a962158998430e40d92efbfd6d1e39d 100644
 --- a/Start_IWP.cmd
 +++ b/Start_IWP.cmd
-@@ -11,12 +11,82 @@ if not exist "gamedata\scripts\iwp_actor_vitals.script" goto :broken
+@@ -11,12 +11,90 @@ if not exist "gamedata\scripts\iwp_actor_vitals.script" goto :broken
  if exist "Resources.incomplete" goto :unfinished
  if not exist "Resources.ready" goto :unfinished
  if not exist "database\" if not exist "gamedata\spawns\all.spawn" goto :unfinished
@@ -49,30 +49,38 @@ index 8ead71b9e941f820278f4f97acd67eeaf7deefde..dc685c7d927f1ca8ced747bae41ccd14
 +findstr /i /l /c:"btn_iwp_character" "gamedata\configs\ui\ui_mm_main.xml" >nul || goto :incompletepatch
 +findstr /i /l /c:"btn_iwp_character" "gamedata\configs\ui\ui_mm_main_16.xml" >nul || goto :incompletepatch
 +findstr /i /l /c:"OnIwpCharacter" "gamedata\scripts\ui_main_menu.script" >nul || goto :incompletepatch
-+findstr /i /l /c:"iwp_opt_ads_hud_fov" "gamedata\scripts\ui_mm_opt_gameplay.script" >nul || goto :incompletepatch
++findstr /i /l /c:"iwp_opt_ads_fov" "gamedata\scripts\ui_mm_opt_gameplay.script" >nul || goto :incompletepatch
 +findstr /i /l /c:"configurable_aim_fov = true" "gamedata\configs\mod_system_ixray.ltx" >nul || goto :incompletepatch
 +findstr /i /l /c:"ammo_in_chamber = true" "gamedata\configs\mod_system_ixray.ltx" >nul || goto :incompletepatch
 +findstr /i /l /c:"rawequal(db.storage[" "gamedata\scripts\xr_motivator.script" >nul || goto :incompletepatch
 +findstr /i /l /c:"rawequal(db.storage[" "gamedata\scripts\bind_trader.script" >nul || goto :incompletepatch
 +findstr /i /l /c:"rawequal(db.storage[" "gamedata\scripts\bind_monster.script" >nul || goto :incompletepatch
 +findstr /i /l /c:"rawequal(db.storage[" "gamedata\scripts\alife_storage_manager.script" >nul || goto :incompletepatch
++if not exist "gamedata\textures\ui\quest_item.svg" goto :incompletepatch
++findstr /i /l /c:"EnableBlockSprintInReload = true" "gamedata\configs\engine_external.ltx" >nul || goto :incompletepatch
++findstr /i /l /c:"disable_bore = false" "gamedata\configs\mod_system_iwp_bore.ltx" >nul || goto :incompletepatch
++findstr /i /l /c:"g_use_tracers" "gamedata\scripts\ui_mm_opt_gameplay.script" >nul || goto :incompletepatch
++findstr /i /l /c:"UpdateIwpHint" "gamedata\scripts\ui_mm_opt_main.script" >nul || goto :incompletepatch
++findstr /i /l /c:"migrate_2601_keys" "gamedata\scripts\bind_stalker_ext.script" >nul || goto :incompletepatch
++findstr /i /l /c:"bind quick_grenade kH" "gamedata\configs\ixray_settings\default_controls.ltx" >nul || goto :incompletepatch
++findstr /i /l /c:"kb_cam_3" "gamedata\configs\ui\ui_keybinding.xml" >nul || goto :incompletepatch
 +if not exist "%SystemRoot%\System32\certutil.exe" goto :nohash
-+"%SystemRoot%\System32\certutil.exe" -hashfile "bin\xrGame.dll" SHA256 | "%SystemRoot%\System32\findstr.exe" /i /l /c:"7e7ad511d8db937b49f681e3d5a4dcc52cba6749b1059eb6b5edbbdddc906dd9" >nul || goto :wrongbin
-+"%SystemRoot%\System32\certutil.exe" -hashfile "bin\xrEngineCore.dll" SHA256 | "%SystemRoot%\System32\findstr.exe" /i /l /c:"9cc30be8cd754645407b28d8e5f5de6d51b5c5334bb6ae999c616f169ff20116" >nul || goto :wrongbin
-+"%SystemRoot%\System32\certutil.exe" -hashfile "bin\xrEngine.exe" SHA256 | "%SystemRoot%\System32\findstr.exe" /i /l /c:"7cef715d9bca890d63c03756754e9d055605dba3077f17b1ba7411c0a01b471b" >nul || goto :wrongbin
-+"%SystemRoot%\System32\certutil.exe" -hashfile "bin\xrUI.dll" SHA256 | "%SystemRoot%\System32\findstr.exe" /i /l /c:"e6d6ed8274e52eacd8edc3f7288bc6d2a9520d46d1c9290dbc67bc24deb46526" >nul || goto :wrongbin
-+"%SystemRoot%\System32\certutil.exe" -hashfile "bin\xrScripts.dll" SHA256 | "%SystemRoot%\System32\findstr.exe" /i /l /c:"80865a47ecd541e6f887c8bd4d0d3abc1dedbfe1b5d75bc0a769ccdecaf99e78" >nul || goto :wrongbin
-+"%SystemRoot%\System32\certutil.exe" -hashfile "bin\xrRender_R4.dll" SHA256 | "%SystemRoot%\System32\findstr.exe" /i /l /c:"9618044df97e08adf5fb77a8a7226d5924f5ac633cf3b8cf3ac7eaf1bcdb90eb" >nul || goto :wrongbin
++"%SystemRoot%\System32\certutil.exe" -hashfile "bin\xrGame.dll" SHA256 | "%SystemRoot%\System32\findstr.exe" /i /l /c:"01645318665dc8900bdbc3fb1215e28728a1c394c0d9716752e33a7f864ed936" >nul || goto :wrongbin
++"%SystemRoot%\System32\certutil.exe" -hashfile "bin\xrEngineCore.dll" SHA256 | "%SystemRoot%\System32\findstr.exe" /i /l /c:"98a9c5a5938e5e7fac5a8c2f61fb49f59a21df16adf9a794576ff1c7167b2886" >nul || goto :wrongbin
++"%SystemRoot%\System32\certutil.exe" -hashfile "bin\xrEngine.exe" SHA256 | "%SystemRoot%\System32\findstr.exe" /i /l /c:"8c9def8653567d7165b85f2d1a266605715d7c8f7b12d82cfd08b3d507b1d360" >nul || goto :wrongbin
++"%SystemRoot%\System32\certutil.exe" -hashfile "bin\xrUI.dll" SHA256 | "%SystemRoot%\System32\findstr.exe" /i /l /c:"de7f183aa266a9ec6a917f561547e2f65d30eac1546e7ba9ea0406adbf74031c" >nul || goto :wrongbin
++"%SystemRoot%\System32\certutil.exe" -hashfile "bin\xrScripts.dll" SHA256 | "%SystemRoot%\System32\findstr.exe" /i /l /c:"42f61bc8926c9730828505f575d6a74301d2c0adac9778aa79c081e5a857fd2f" >nul || goto :wrongbin
++"%SystemRoot%\System32\certutil.exe" -hashfile "bin\xrRender_R4.dll" SHA256 | "%SystemRoot%\System32\findstr.exe" /i /l /c:"e4cb0a4c77ba60791abacc22b232696b8a8c25ea7892f87311f08fa904b58a5b" >nul || goto :wrongbin
 +goto :ready
 +:nohash
 +echo Cannot check runtime files with certutil on this system. Check SHA256SUMS.txt if needed.
 +goto :ready
 +:wrongbin
-+echo Runtime verification failed. Extract the P01g bin folder and check SHA256SUMS.txt.
++echo Runtime verification failed. Extract the 2601 bin folder and check SHA256SUMS.txt.
 +goto :finish
 +:ready
 +echo Powered by IX-Ray ^(default branch^)
-+echo IWP P01g / DirectX 11. Start a new game.
++echo IWP 2601 / DirectX 11. Start a new game.
 +".\bin\xrEngine.exe" -r4
  set "rc=%errorlevel%"
  echo IX-Ray exit code %rc%
@@ -82,7 +90,7 @@ index 8ead71b9e941f820278f4f97acd67eeaf7deefde..dc685c7d927f1ca8ced747bae41ccd14
 +echo Missing IX-Ray R4 DLL or shader files. Restore the P01 bin and gamedata\shaders folders.
 +goto :finish
 +:incompletepatch
-+echo P01g is incomplete. Extract the whole patch over P01, including gamedata.
++echo 2601 is incomplete. Extract the whole patch over P01, including gamedata.
 +goto :finish
  :unfinished
  echo Game data not ready. Read README_RU.txt and run 01_Prepare.cmd.

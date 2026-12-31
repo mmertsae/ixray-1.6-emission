@@ -1,0 +1,2271 @@
+diff --git a/gamedata/configs/engine_external.ltx b/gamedata/configs/engine_external.ltx
+index 4acc0bae5868ec20f4d80333a4cb04ef1dd43ebc..fd99e1ff46c8acc76786de547c5e5895bfbe87e4 100644
+--- a/gamedata/configs/engine_external.ltx
++++ b/gamedata/configs/engine_external.ltx
+@@ -78,7 +78,7 @@ EnableTorchOnlyInOutfit = false			; Gunslinger Mod Style
+ EnableBurerShieldPenetrationWithGauss = false ; Option to make damage to burer even when he is under shield if using Gauss
+ EnableWeaponAlternateRPMSystem = false ; Call of Chernobyl like RPM
+ EnableInventoryVolume = false			; Inventory volume system
+-EnableRealBulletPos	= false				; Use real bullet pos for first person mode instead of camera center
++EnableRealBulletPos	= true				; Use real bullet pos for first person mode instead of camera center
+ EnableWeaponAffectsOnMouseSensitivity = true; Changing sensitivity depending on the selected weapon. Configured via the `control_inertion_factor` parameter.
+ EnableMainMenuForDisabledControls = false; Enable switch to main menu if game controls are disabled (in cutscene for example)
+ NewDemoRecordInputSchema = false; Enable demorecord movement like g_no_clip.
+@@ -91,7 +91,7 @@ DialogFovScale = 0.75 ; Increasing fov during dialogue
+ TalkDof = 0.0, 0.5, 5.0, 0.0 ; Degree of background blurring in dialogue
+ 
+ ; Sprint
+-EnableBlockSprintInReload = false        ; Enable block sprint in reload
++EnableBlockSprintInReload = true        ; Enable block sprint in reload
+ DisableSprintWhileOverweight = false    ; Disable Sprint while overweight
+ SprintFovFactor = 3.0                   ; FOV magnification power while running
+ 
+diff --git a/gamedata/configs/ixray_settings/default_controls.ltx b/gamedata/configs/ixray_settings/default_controls.ltx
+index 7af49cbe8c1045c1483715df272752096444b5fd..4346acc851195052040c1cf47d5976c99f34dce2 100644
+--- a/gamedata/configs/ixray_settings/default_controls.ltx
++++ b/gamedata/configs/ixray_settings/default_controls.ltx
+@@ -1,4 +1,4 @@
+-bind accel kLSHIFT
++bind accel kX
+ bind active_jobs kP
+ bind artefact k7
+ bind back kS
+@@ -7,7 +7,7 @@ bind cam_zoom_in kADD
+ bind cam_zoom_out kSUBTRACT
+ bind chat kCOMMA
+ bind chat_team kPERIOD
+-bind clear_gasmask kH
++bind clear_gasmask kT
+ bind console kGRAVE
+ bind crouch kLCONTROL
+ bind down kDOWN
+@@ -19,7 +19,7 @@ bind left kLEFT
+ bind llookout kQ
+ bind lstrafe kA
+ bind pause kPAUSE
+-bind quick_grenade kT
++bind quick_grenade kH
+ bind quick_bolt kB
+ bind quick_kick kZ
+ bind quick_load kF9
+@@ -40,7 +40,7 @@ bind screenshot kF12
+ bind skin_menu kO
+ bind speech_menu_0 kF9
+ bind speech_menu_1 kZ
+-bind sprint_toggle kX
++bind sprint_toggle kLSHIFT
+ bind team_menu kU
+ bind torch kL
+ bind show_detector kO
+@@ -76,7 +76,6 @@ slot_0 medkit
+ slot_1 bandage
+ slot_2 antirad
+ slot_3 conserva
+-bind cam_2 kF10
+ bind brake kSPACE
+ bind transmission_up kLSHIFT
+ bind transmission_down kLCONTROL
+@@ -93,7 +92,6 @@ bind_gamepad wpn_reload cX
+ bind_gamepad crouch cB
+ bind_gamepad wpn_fire cRTRIGGER
+ bind_gamepad wpn_zoom cLTRIGGER
+-bind_gamepad cam_2 cTOUCHPAD
+ bind_gamepad turn_engine cLS
+ bind_gamepad brake cA
+ bind_gamepad transmission_up cDPAD_RIGHT
+diff --git a/gamedata/configs/misc/items/anim_items/anm_harvest.ltx b/gamedata/configs/misc/items/anim_items/anm_harvest.ltx
+index 403749aba8445f45cf1645ae63bdf363553ba31a..a06748d9a884e843c90966504af495eab5d8b077 100644
+--- a/gamedata/configs/misc/items/anim_items/anm_harvest.ltx
++++ b/gamedata/configs/misc/items/anim_items/anm_harvest.ltx
+@@ -2,6 +2,7 @@
+ modify_sect_lua_callback				 = animator_callbacks.modify_harvest_knife_sect
+ 
+ [harvest_knife_base]:animator_base
++next_lua_callback = itms_manager.harvest_next
+ item_attached 					 		 = true
+ ;item_visual                      		 = dynamics\weapons\wpn_knife\wpn_knife_hud.ogf
+ 
+@@ -45,6 +46,9 @@ item_visual                      		 = dynamics\weapons\wpn_knife\wpn_knife_extre
+ item_visual                      		 = dynamics\weapons\wpn_knife\wpn_knife_km2000_hud.ogf
+ 
+ [harvest_pickup]:animator_base
++next_lua_callback = itms_manager.harvest_next
++disable_input = true
++disable_key_input = true
+ item_attached 							 = true
+ item_visual                 			 = dynamics\weapons\wpn_eat\harvest\meat_1\wpn_harvest_meat_1_hud.ogf
+ 
+diff --git a/gamedata/configs/mod_system_iwp_bore.ltx b/gamedata/configs/mod_system_iwp_bore.ltx
+new file mode 100644
+index 0000000000000000000000000000000000000000..f1d4671ae92b31386a23e53f2b943267159e06bc
+--- /dev/null
++++ b/gamedata/configs/mod_system_iwp_bore.ltx
+@@ -0,0 +1,18 @@
++; Only real inspection clips. Leave dummy idle aliases disabled.
++![bolt_hud]
++disable_bore = false
++
++![wpn_knife_extreme_hud]
++disable_bore = false
++
++![wpn_knife_hud]
++disable_bore = false
++
++![wpn_knife_km2000_hud]
++disable_bore = false
++
++![wpn_knife_m9_hud]
++disable_bore = false
++
++![wpn_knife_ots04_hud]
++disable_bore = false
+diff --git a/gamedata/configs/mod_system_ixray.ltx b/gamedata/configs/mod_system_ixray.ltx
+index f16a34cc7a5a62ea986ffd1b6e8c1bd8798e7689..341ec6176248b8b83b649af09884edea6b1c76e0 100644
+--- a/gamedata/configs/mod_system_ixray.ltx
++++ b/gamedata/configs/mod_system_ixray.ltx
+@@ -280,18 +280,18 @@ hud_move_slow_crouch_factor = 0.3	;пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅ
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
+-hud_move_left_offset_pos = -0.02, 0, 0
++hud_move_left_offset_pos = -0.02, -0.014, 0
+ hud_move_left_offset_rot = 0, 0, -3.5
+ 
+-hud_move_left_offset_pos_16x9 = -0.02, 0, 0
++hud_move_left_offset_pos_16x9 = -0.02, -0.014, 0
+ hud_move_left_offset_rot_16x9 = 0, 0, -3.5
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+-hud_move_right_offset_pos = 0.02, 0, 0
+-hud_move_right_offset_rot = 0, 0, 3.5
++hud_move_right_offset_pos = 0.03, -0.007, 0
++hud_move_right_offset_rot = 0, 0, 5
+ 
+-hud_move_right_offset_pos_16x9 = 0.02, 0, 0
+-hud_move_right_offset_rot_16x9 = 0, 0, 3.5
++hud_move_right_offset_pos_16x9 = 0.03, -0.007, 0
++hud_move_right_offset_rot_16x9 = 0, 0, 5
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+ hud_move_forward_offset_pos = 0, 0.003, 0.017
+@@ -390,17 +390,17 @@ hud_move_from_rlookout_offset_rot_16x9 = 0, 0, 1
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
+ hud_move_llookout_offset_speed_factor = 1.5
+-hud_move_llookout_offset_pos = -0.025, 0, 0
+-hud_move_llookout_offset_pos_16x9 = -0.025, 0, 0
+-hud_move_llookout_offset_rot = 0, 0, -5
+-hud_move_llookout_offset_rot_16x9 = 0, 0, -5
++hud_move_llookout_offset_pos = -0.05, -0.03, 0
++hud_move_llookout_offset_pos_16x9 = -0.05, -0.03, 0
++hud_move_llookout_offset_rot = 0, 0, -7
++hud_move_llookout_offset_rot_16x9 = 0, 0, -7
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
+ hud_move_rlookout_offset_speed_factor = 1.5
+-hud_move_rlookout_offset_pos = 0.025, 0, 0
+-hud_move_rlookout_offset_pos_16x9 = 0.025, 0, 0
+-hud_move_rlookout_offset_rot = 0, 0, 5
+-hud_move_rlookout_offset_rot_16x9 = 0, 0, 5
++hud_move_rlookout_offset_pos = 0.03, -0.01, 0
++hud_move_rlookout_offset_pos_16x9 = 0.03, -0.01, 0
++hud_move_rlookout_offset_rot = 0, 0, 8.5
++hud_move_rlookout_offset_rot_16x9 = 0, 0, 8.5
+ 
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+@@ -433,29 +433,29 @@ hud_aim_move_from_slow_crouch_offset_pos_16x9 = 0, 0.00015, 0
+ hud_aim_move_from_slow_crouch_offset_rot_16x9 = -0.24, 0, 0.21
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
+-hud_aim_move_to_llookout_offset_pos = 0.0012, 0, 0
+-hud_aim_move_to_llookout_offset_rot = 0, 0, 0.3
+-hud_aim_move_to_llookout_offset_pos_16x9 = 0.0012, 0, 0
+-hud_aim_move_to_llookout_offset_rot_16x9 = 0, 0, 0.3
++hud_aim_move_to_llookout_offset_pos = 0, 0, 0
++hud_aim_move_to_llookout_offset_rot = 0, 0, 0
++hud_aim_move_to_llookout_offset_pos_16x9 = 0, 0, 0
++hud_aim_move_to_llookout_offset_rot_16x9 = 0, 0, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+-hud_aim_move_from_llookout_offset_pos = -0.0012, 0, 0
+-hud_aim_move_from_llookout_offset_rot = 0, 0, -0.3
+-hud_aim_move_from_llookout_offset_pos_16x9 = -0.0012, 0, 0
+-hud_aim_move_from_llookout_offset_rot_16x9 = 0, 0, -0.3
++hud_aim_move_from_llookout_offset_pos = 0, 0, 0
++hud_aim_move_from_llookout_offset_rot = 0, 0, 0
++hud_aim_move_from_llookout_offset_pos_16x9 = 0, 0, 0
++hud_aim_move_from_llookout_offset_rot_16x9 = 0, 0, 0
+ 
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+-hud_aim_move_to_rlookout_offset_pos = -0.0012, 0, 0
+-hud_aim_move_to_rlookout_offset_rot = 0, 0, -0.3
+-hud_aim_move_to_rlookout_offset_pos_16x9 = -0.0012, 0, 0
+-hud_aim_move_to_rlookout_offset_rot_16x9 = 0, 0, -0.3
++hud_aim_move_to_rlookout_offset_pos = 0, 0, 0
++hud_aim_move_to_rlookout_offset_rot = 0, 0, 0
++hud_aim_move_to_rlookout_offset_pos_16x9 = 0, 0, 0
++hud_aim_move_to_rlookout_offset_rot_16x9 = 0, 0, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+-hud_aim_move_from_rlookout_offset_pos = 0.0012, 0, 0
+-hud_aim_move_from_rlookout_offset_rot = 0, 0, 0.3
+-hud_aim_move_from_rlookout_offset_pos_16x9 = 0.0012, 0, 0
+-hud_aim_move_from_rlookout_offset_rot_16x9 = 0, 0, 0.3
++hud_aim_move_from_rlookout_offset_pos = 0, 0, 0
++hud_aim_move_from_rlookout_offset_rot = 0, 0, 0
++hud_aim_move_from_rlookout_offset_pos_16x9 = 0, 0, 0
++hud_aim_move_from_rlookout_offset_rot_16x9 = 0, 0, 0
+ 
+ ;пїЅпїЅпїЅпїЅпїЅпїЅ
+ hud_aim_move_jump_offset_pos = 0, 0.0024, 0
+@@ -484,11 +484,21 @@ hud_aim_move_landing2_offset_rot = 0, -1.2, 0
+ 
+ hud_aim_move_landing2_offset_pos_16x9 = 0, -0.015, 0
+ hud_aim_move_landing2_offset_rot_16x9 = 0, -1.2, 0
+-hud_collision_enabled							= true
+-hud_collision_offset_pos						= 0,-0.5,0
+-hud_collision_offset_pos_16x9					= 0,-0.5,0
+-hud_collision_offset_rot						= -0.8,0,0
+-hud_collision_offset_rot_16x9					= -0.8,0,0
++iwp_hud_motion = true
++iwp_turn_scale = 0.4
++inertion_pitch_offset_r = 0.001
++inertion_pitch_offset_n = 0.006
++inertion_pitch_offset_d = 0.005
++collision_box_pos = 0, 0, 0.35
++collision_box_scale = 0.11, 0.11, 0.35
++collision_dist_min = 0.30
++collision_dist_max = 0.65
++collision_stifness = 400
++collision_damping = 41
++collision_hud_offset_pos = 0.01, -0.035, 0
++collision_hud_offset_rot = -0.174532925, 0, 0
++collision_hud_offset_pos_16x9 = 0.01, -0.035, 0
++collision_hud_offset_rot_16x9 = -0.174532925, 0, 0
+ 
+ ;effectors.ltx
+ disable_bore = true
+@@ -501,18 +511,18 @@ hud_move_landing_offset_pos = 0, -0.035, 0
+ hud_move_landing_offset_rot = 0, -3, 0
+ hud_move_landing2_offset_pos = 0, -0.05, 0
+ hud_move_landing2_offset_rot = 0, -4, 0
+-hud_aim_move_llookout_offset_pos = -0.0075, 0, 0
+-hud_aim_move_llookout_offset_rot = 0, 0, -1.5
+-hud_aim_move_llookout_offset_pos_16x9 = -0.0075, 0, 0
+-hud_aim_move_llookout_offset_rot_16x9 = 0, 0, -1.5
++hud_aim_move_llookout_offset_pos = 0, 0, 0
++hud_aim_move_llookout_offset_rot = 0, 0, 0
++hud_aim_move_llookout_offset_pos_16x9 = 0, 0, 0
++hud_aim_move_llookout_offset_rot_16x9 = 0, 0, 0
+ hud_aim_move_left_offset_pos = -0.006, 0, 0
+ hud_aim_move_left_offset_rot = 0, 0, -1.05
+ hud_aim_move_left_offset_pos_16x9 = -0.006, 0, 0
+ hud_aim_move_left_offset_rot_16x9 = 0, 0, -1.05
+-hud_aim_move_rlookout_offset_pos = 0.0075, 0, 0
+-hud_aim_move_rlookout_offset_rot = 0, 0, 1.5
+-hud_aim_move_rlookout_offset_pos_16x9 = 0.0075, 0, 0
+-hud_aim_move_rlookout_offset_rot_16x9 = 0, 0, 1.5
++hud_aim_move_rlookout_offset_pos = 0, 0, 0
++hud_aim_move_rlookout_offset_rot = 0, 0, 0
++hud_aim_move_rlookout_offset_pos_16x9 = 0, 0, 0
++hud_aim_move_rlookout_offset_rot_16x9 = 0, 0, 0
+ hud_aim_move_right_offset_pos = 0.006, 0, 0
+ hud_aim_move_right_offset_rot = 0, 0, 1.05
+ hud_aim_move_right_offset_pos_16x9 = 0.006, 0, 0
+@@ -5327,7 +5337,22 @@ hud_move_landing_offset_pos = 0, -0.035, 0
+ hud_move_landing_offset_rot = 0, -3, 0
+ hud_move_landing2_offset_pos = 0, -0.05, 0
+ hud_move_landing2_offset_rot = 0, -4, 0
+-
++hud_move_llookout_offset_pos = -0.04, 0.01, 0
++hud_move_left_offset_pos = -0.03, -0.007, 0
++hud_move_llookout_offset_rot = 0, 0, -8.5
++hud_move_left_offset_rot = 0, 0, -3.5
++hud_move_llookout_offset_pos_16x9 = -0.04, 0.01, 0
++hud_move_left_offset_pos_16x9 = -0.03, -0.007, 0
++hud_move_llookout_offset_rot_16x9 = 0, 0, -8.5
++hud_move_left_offset_rot_16x9 = 0, 0, -3.5
++hud_move_rlookout_offset_pos = 0.02, -0.03, 0
++hud_move_right_offset_pos = 0.02, -0.014, 0
++hud_move_rlookout_offset_rot = 0, 0, 5
++hud_move_right_offset_rot = 0, 0, 5
++hud_move_rlookout_offset_pos_16x9 = 0.02, -0.03, 0
++hud_move_right_offset_pos_16x9 = 0.02, -0.014, 0
++hud_move_rlookout_offset_rot_16x9 = 0, 0, 5
++hud_move_right_offset_rot_16x9 = 0, 0, 5
+ 
+ ![mp_wpn_abakan]
+ 
+diff --git a/gamedata/configs/text/eng/ui_st_ixray.xml b/gamedata/configs/text/eng/ui_st_ixray.xml
+index c915c839db1f325f03cf7bdb53721a58b0ddef4b..6222909d43a416738f1132362b5799a75a22ef25 100644
+--- a/gamedata/configs/text/eng/ui_st_ixray.xml
++++ b/gamedata/configs/text/eng/ui_st_ixray.xml
+@@ -955,7 +955,7 @@
+ 		<text>Pistol</text>
+ 	</string>
+ 	<string id="kb_cam_2">
+-		<text>Change camera</text>
++		<text>Second-person view</text>
+ 	</string>
+ 	<string id="ui_mm_bloom_amount">
+ 		<text>Bloom intensity</text>
+@@ -1005,5 +1005,43 @@
+ 	<string id="iwp_opt_fov"><text>Field of view</text></string>
+ 	<string id="iwp_opt_hud_fov"><text>Weapon FOV</text></string>
+ 	<string id="iwp_opt_ads_fov"><text>Aim FOV</text></string>
+-	<string id="iwp_opt_ads_hud_fov"><text>Aim HUD FOV</text></string>
++	<string id="iwp_body_default"><text>Engine default</text></string>
++	<string id="iwp_body_none"><text>Off</text></string>
++	<string id="iwp_body_all"><text>On</text></string>
++	<string id="iwp_hint_g_dead_body_collision"><text>Character collision with corpses. Applies to new ragdolls. Engine default follows DeadBodyRagdoll.</text></string>
++	<string id="iwp_hint_g_breath_toggle"><text>Hold left Shift or the assigned key while aiming to reduce scope sway. Uses stamina.</text></string>
++	<string id="iwp_hint_mode_crosshair"><text>Standard stays centered. Collision checks obstacles in front of the muzzle. Inertia tracks barrel direction.</text></string>
++	<string id="iwp_hint_type_crosshair"><text>Choose a cross, a dot or either compact reticle.</text></string>
++	<string id="iwp_hint_language"><text>Language of game text and menus.</text></string>
++	<string id="iwp_hint_fov"><text>Camera field of view in degrees. An equal aim FOV follows this setting.</text></string>
++	<string id="iwp_hint_hud_fov"><text>Field of view of the hands and weapon, also used while aiming.</text></string>
++	<string id="iwp_hint_ads_fov"><text>Field of view for aiming without magnification. Set equal to the normal FOV to follow it.</text></string>
++	<string id="iwp_hint_g_bobbing_factor"><text>Camera bob while moving.</text></string>
++	<string id="iwp_hint_g_hit_slowmo"><text>Slows movement when hit.</text></string>
++	<string id="iwp_hint_wpn_aim_toggle"><text>Press once to aim, again to stop aiming.</text></string>
++	<string id="iwp_hint_g_crouch_toggle"><text>Press once to crouch, again to stand.</text></string>
++	<string id="iwp_hint_rs_fps_show"><text>Show the frame rate.</text></string>
++	<string id="iwp_hint_hud_minimap"><text>Show the minimap on the HUD.</text></string>
++	<string id="iwp_hint_hud_hide_quick_slots"><text>Hide quick-use slots on the HUD.</text></string>
++	<string id="iwp_hint_g_3d_scopes"><text>Render a separate view in compatible scope lenses. Increases GPU load.</text></string>
++	<string id="iwp_hint_snd_volume_eff"><text>Volume of environmental sounds and effects.</text></string>
++	<string id="iwp_hint_snd_volume_shooting"><text>Volume of gunfire.</text></string>
++	<string id="iwp_hint_snd_volume_music"><text>Music volume.</text></string>
++	<string id="iwp_hint_snd_device"><text>Audio output device.</text></string>
++	<string id="iwp_hint_g_dynamic_music"><text>Adapt music to in-game events.</text></string>
++	<string id="iwp_hint_snd_efx"><text>Enable environmental audio effects in supported areas.</text></string>
++	<string id="iwp_hint_renderer"><text>Graphics renderer. Affects which advanced options are available.</text></string>
++	<string id="iwp_hint__preset"><text>Apply a graphics quality preset.</text></string>
++	<string id="iwp_hint_vid_mode"><text>Game resolution in pixels.</text></string>
++	<string id="iwp_hint_rs_v_sync"><text>Synchronize frame presentation to the display refresh rate.</text></string>
++	<string id="iwp_hint_rs_c_brightness"><text>Overall picture brightness.</text></string>
++	<string id="iwp_hint_rs_c_contrast"><text>Contrast between light and dark regions.</text></string>
++	<string id="iwp_hint_rs_c_gamma"><text>Midtone brightness.</text></string>
++	<string id="iwp_hint_rs_fullscreen"><text>Switch between fullscreen and windowed display.</text></string>
++	<string id="iwp_hint_r__detail_radius"><text>Grass draw distance.</text></string>
++	<string id="iwp_hint_rs_vis_distance"><text>Object draw distance.</text></string>
++	<string id="iwp_hint_r__geometry_lod"><text>Detail level of distant objects.</text></string>
++	<string id="iwp_hint_r_aa"><text>Method of smoothing object edges.</text></string>
++	<string id="iwp_hint_r4_hud_shadows"><text>Shadows on hands and weapons.</text></string>
++	<string id="iwp_hint_mouse_sens"><text>Camera sensitivity to mouse movement.</text></string>
+ </string_table>
+diff --git a/gamedata/configs/text/eng/ui_st_keybinding.xml b/gamedata/configs/text/eng/ui_st_keybinding.xml
+index 16f375c6a56cbe3b1cefbace9de309c319cb7378..e66131ec9646e3256a402b674607298c2d6af0d1 100644
+--- a/gamedata/configs/text/eng/ui_st_keybinding.xml
++++ b/gamedata/configs/text/eng/ui_st_keybinding.xml
+@@ -244,7 +244,7 @@
+ 		<text>First-person view</text>
+ 	</string>
+ 	<string id="kb_cam_3">
+-		<text>Third-person view (2)</text>
++		<text>Third-person view</text>
+ 	</string>
+ 	<string id="kb_cam_autoaim">
+ 		<text>Third-person auto aim</text>
+diff --git a/gamedata/configs/text/rus/ui_cryray_options.xml b/gamedata/configs/text/rus/ui_cryray_options.xml
+index e7edb37829dc9a9cf9d9359ed64ae14044d50f76..0a8e2e505a9e743bb0faf50f6be75f8eff63f739 100644
+--- a/gamedata/configs/text/rus/ui_cryray_options.xml
++++ b/gamedata/configs/text/rus/ui_cryray_options.xml
+@@ -322,7 +322,7 @@
+ 	</string>
+ 	
+ 	<string id="inertion_crosshair">
+-		<text>иннерция</text>
++		<text>инерция</text>
+ 	</string>
+ 	
+ 	<string id="ui_mm_type_crosshair">
+diff --git a/gamedata/configs/text/rus/ui_st_ixray.xml b/gamedata/configs/text/rus/ui_st_ixray.xml
+index bf99a233f12160f0d791f324f13e0a4500f2be49..0f41b84ab1af9a03a7ee955f59b33ead42a2d11b 100644
+--- a/gamedata/configs/text/rus/ui_st_ixray.xml
++++ b/gamedata/configs/text/rus/ui_st_ixray.xml
+@@ -955,7 +955,7 @@
+ 		<text>Пистолет</text>
+ 	</string>
+ 	<string id="kb_cam_2">
+-		<text>Смена перспективы</text>
++		<text>Вид от 2-го лица</text>
+ 	</string>
+ 	<string id="ui_mm_bloom_amount">
+ 		<text>Интенсивность Bloom</text>
+@@ -1004,6 +1004,44 @@
+ 	</string>
+ 	<string id="iwp_opt_fov"><text>Поле зрения</text></string>
+ 	<string id="iwp_opt_hud_fov"><text>HUD FOV</text></string>
+-	<string id="iwp_opt_ads_fov"><text>Прицел FOV</text></string>
+-	<string id="iwp_opt_ads_hud_fov"><text>Прицел HUD</text></string>
++	<string id="iwp_opt_ads_fov"><text>FOV в прицеле</text></string>
++	<string id="iwp_body_default"><text>Из конфигурации</text></string>
++	<string id="iwp_body_none"><text>Выключена</text></string>
++	<string id="iwp_body_all"><text>Включена</text></string>
++	<string id="iwp_hint_g_dead_body_collision"><text>Столкновения персонажей с телами. Настройка применяется к новым физическим телам. По умолчанию действует параметр DeadBodyRagdoll.</text></string>
++	<string id="iwp_hint_g_breath_toggle"><text>Удерживайте левый Shift или назначенную клавишу в прицеле, чтобы уменьшить покачивание. Расходуется выносливость.</text></string>
++	<string id="iwp_hint_mode_crosshair"><text>Стандартный прицел остаётся в центре. Коллизия учитывает препятствия перед стволом. Инерция следует за направлением ствола.</text></string>
++	<string id="iwp_hint_type_crosshair"><text>Выберите обычное перекрестие, точку или один из двух компактных вариантов.</text></string>
++	<string id="iwp_hint_language"><text>Язык текста и интерфейса игры.</text></string>
++	<string id="iwp_hint_fov"><text>Угол обзора камеры в градусах. При равных значениях угол прицеливания меняется вместе с ним.</text></string>
++	<string id="iwp_hint_hud_fov"><text>Угол обзора рук и оружия. Действует и при прицеливании.</text></string>
++	<string id="iwp_hint_ads_fov"><text>Угол обзора при прицеливании без оптического увеличения. Для синхронизации выставьте значение обычного FOV.</text></string>
++	<string id="iwp_hint_g_bobbing_factor"><text>Сила покачивания камеры при движении.</text></string>
++	<string id="iwp_hint_g_hit_slowmo"><text>Замедление движения при попадании по персонажу.</text></string>
++	<string id="iwp_hint_wpn_aim_toggle"><text>Прицеливание переключается нажатием кнопки вместо удержания.</text></string>
++	<string id="iwp_hint_g_crouch_toggle"><text>Приседание переключается нажатием кнопки вместо удержания.</text></string>
++	<string id="iwp_hint_rs_fps_show"><text>Показывает частоту кадров.</text></string>
++	<string id="iwp_hint_hud_minimap"><text>Показывает мини-карту в игровом интерфейсе.</text></string>
++	<string id="iwp_hint_hud_hide_quick_slots"><text>Скрывает панели быстрого доступа на экране.</text></string>
++	<string id="iwp_hint_g_3d_scopes"><text>Отдельное изображение в линзе поддерживаемых прицелов. Увеличивает нагрузку на видеокарту.</text></string>
++	<string id="iwp_hint_snd_volume_eff"><text>Громкость звуков окружения и эффектов.</text></string>
++	<string id="iwp_hint_snd_volume_shooting"><text>Громкость выстрелов.</text></string>
++	<string id="iwp_hint_snd_volume_music"><text>Громкость музыки.</text></string>
++	<string id="iwp_hint_snd_device"><text>Устройство вывода звука.</text></string>
++	<string id="iwp_hint_g_dynamic_music"><text>Меняет музыку в зависимости от происходящего в игре.</text></string>
++	<string id="iwp_hint_snd_efx"><text>Включает пространственные эффекты звука в поддерживаемых локациях.</text></string>
++	<string id="iwp_hint_renderer"><text>Режим отрисовки мира. От него зависит доступность расширенных параметров графики.</text></string>
++	<string id="iwp_hint__preset"><text>Применяет набор настроек качества графики.</text></string>
++	<string id="iwp_hint_vid_mode"><text>Разрешение изображения игры в пикселях.</text></string>
++	<string id="iwp_hint_rs_v_sync"><text>Синхронизирует вывод кадров с частотой обновления монитора.</text></string>
++	<string id="iwp_hint_rs_c_brightness"><text>Общая яркость изображения.</text></string>
++	<string id="iwp_hint_rs_c_contrast"><text>Разница между светлыми и тёмными участками.</text></string>
++	<string id="iwp_hint_rs_c_gamma"><text>Яркость полутонов изображения.</text></string>
++	<string id="iwp_hint_rs_fullscreen"><text>Переключает полноэкранный и оконный режимы.</text></string>
++	<string id="iwp_hint_r__detail_radius"><text>Дальность отображения травы.</text></string>
++	<string id="iwp_hint_rs_vis_distance"><text>Дальность видимости объектов.</text></string>
++	<string id="iwp_hint_r__geometry_lod"><text>Детализация удалённых объектов.</text></string>
++	<string id="iwp_hint_r_aa"><text>Метод сглаживания краёв объектов.</text></string>
++	<string id="iwp_hint_r4_hud_shadows"><text>Тени на оружии и руках персонажа.</text></string>
++	<string id="iwp_hint_mouse_sens"><text>Чувствительность камеры к движению мыши.</text></string>
+ </string_table>
+diff --git a/gamedata/configs/text/rus/ui_st_keybinding.xml b/gamedata/configs/text/rus/ui_st_keybinding.xml
+index cee0f8c690535e84667d5c877b8d269dc9dbeafd..89bdc44f6ac8616e754b7a59b030beb492861b2a 100644
+--- a/gamedata/configs/text/rus/ui_st_keybinding.xml
++++ b/gamedata/configs/text/rus/ui_st_keybinding.xml
+@@ -244,7 +244,7 @@
+ 		<text>Вид от 1-го лица</text>
+ 	</string>
+ 	<string id="kb_cam_3">
+-		<text>Вид от 3-го лица(2)</text>
++		<text>Вид от 3-го лица</text>
+ 	</string>
+ 	<string id="kb_cam_autoaim">
+ 		<text>Автоприцел от 3-го лица</text>
+diff --git a/gamedata/configs/ui/ui_keybinding.xml b/gamedata/configs/ui/ui_keybinding.xml
+index 6a1ba6d4e4e2a27e5e172923acaeaad0595b0c2f..252e461684b3e58a376228ca1557381319c502e8 100644
+--- a/gamedata/configs/ui/ui_keybinding.xml
++++ b/gamedata/configs/ui/ui_keybinding.xml
+@@ -63,7 +63,10 @@
+ 	</group>
+ 	<group name="kb_grp_common">
+ 		<command id="kb_cam_autoaim"					exe="cam_autoaim"/>
+-		<command id="kb_cam_2"						exe="cam_2"/>
++		<command id="kb_cam_1" exe="cam_1"/>
++		<command id="kb_cam_2" exe="cam_2"/>
++		<command id="kb_cam_3" exe="cam_3"/>
++		<command id="kb_breath_hold" exe="breath_hold"/>
+ 		<command id="kb_pause"						exe="pause"/>
+ 		<command id="kb_use"						  exe="use"/>			
+ 		<command id="kb_screenshot"				exe="screenshot"/>
+diff --git a/gamedata/configs/ui/ui_mm_atmosfear_options.xml b/gamedata/configs/ui/ui_mm_atmosfear_options.xml
+index dbd3bc71e889605a2910e81ea7be67907c140f29..46cded2a7e2c56251ab2159dda036650e5d58dc6 100644
+--- a/gamedata/configs/ui/ui_mm_atmosfear_options.xml
++++ b/gamedata/configs/ui/ui_mm_atmosfear_options.xml
+@@ -13,42 +13,42 @@
+             <text align="c" font="letterica16">ui_mm_apply</text>
+             <texture>ui_inGame2_button</texture>
+ 			<text_color>
+-				<e r="210" g="210" b="210"/>
++				<e r="255" g="255" b="255"/>
+ 			</text_color>
+         </btn_accept>
+ 		<btn_cancel x="324" y="500" width="108" height="24">
+             <text align="c" font="letterica16">ui_mm_cancel</text>
+             <texture>ui_inGame2_button</texture>
+ 			<text_color>
+-				<e r="210" g="210" b="210"/>
++				<e r="255" g="255" b="255"/>
+ 			</text_color>
+         </btn_cancel>
+ 		<btn_weather_options x="30" y="38" width="135" height="26">
+ 			<text font="letterica18" align="c">st_cap_af_weather_options</text>
+ 			<texture>ui_inGame2_Mp_bigbuttone</texture>
+             <text_color>
+-                <e r="170" g="170" b="170"/>
++                <e r="255" g="255" b="255"/>
+             </text_color>
+ 		</btn_weather_options>
+ 		<btn_event_options x="176" y="38" width="135" height="26">
+ 			<text font="letterica18" align="c">st_cap_af_event_options</text>
+ 			<texture>ui_inGame2_Mp_bigbuttone</texture>
+             <text_color>
+-                <e r="170" g="170" b="170"/>
++                <e r="255" g="255" b="255"/>
+             </text_color>
+ 		</btn_event_options>
+ 		<btn_moon_options x="322" y="38" width="135" height="26">
+ 			<text font="letterica18" align="c">st_cap_af_moon_options</text>
+ 			<texture>ui_inGame2_Mp_bigbuttone</texture>
+             <text_color>
+-                <e r="170" g="170" b="170"/>
++                <e r="255" g="255" b="255"/>
+             </text_color>
+ 		</btn_moon_options>
+ 		<btn_default_options x="468" y="38" width="135" height="26">
+ 			<text font="letterica18" align="c">st_cap_af_default_options</text>
+ 			<texture>ui_inGame2_Mp_bigbuttone</texture>
+             <text_color>
+-                <e r="170" g="170" b="170"/>
++                <e r="255" g="255" b="255"/>
+             </text_color>
+ 		</btn_default_options>
+ 	</main_dialog>
+@@ -115,7 +115,7 @@
+             <options_item entry="opt_blowout_freq" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_blowout_freq>
+@@ -127,7 +127,7 @@
+             <options_item entry="opt_blowout_fate" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_blowout_fate>
+@@ -139,7 +139,7 @@
+             <options_item entry="opt_blowout_warning" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_blowout_warning>
+@@ -151,7 +151,7 @@
+             <options_item entry="opt_blowout_task" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_blowout_task>
+@@ -166,7 +166,7 @@
+             <options_item entry="opt_fallout_freq" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_fallout_freq>
+@@ -181,7 +181,7 @@
+             <options_item entry="opt_fallout_fate" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_fallout_fate>
+@@ -197,7 +197,7 @@
+             <options_item entry="opt_fallout_warning" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_fallout_warning>
+@@ -212,7 +212,7 @@
+             <options_item entry="opt_fallout_task" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_fallout_task>
+@@ -227,7 +227,7 @@
+             <options_item entry="opt_psi_storm_freq" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_psi_storm_freq>
+@@ -242,7 +242,7 @@
+             <options_item entry="opt_psi_storm_fate" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_psi_storm_fate>
+@@ -257,7 +257,7 @@
+             <options_item entry="opt_psi_storm_warning" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_psi_storm_warning>
+@@ -272,7 +272,7 @@
+             <options_item entry="opt_psi_storm_task" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_psi_storm_task>
+@@ -302,70 +302,70 @@
+ 			<button x="-4" y="0" width="20" height="12" id="3" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="20" height="20" >st_period_length_3h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="16" y="0" width="20" height="12" id="4" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="20" height="20" >st_period_length_4h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="36" y="0" width="20" height="12" id="5" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="20" height="20" >st_period_length_5h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="56" y="0" width="20" height="12" id="6" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="20" height="20" >st_period_length_6h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="76" y="0" width="20" height="12" id="7" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="20" height="20" >st_period_length_7h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="96" y="0" width="20" height="12" id="8" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="20" height="20" >st_period_length_8h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="116" y="0" width="20" height="12" id="9" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="20" height="20" >st_period_length_9h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="136" y="0" width="20" height="12" id="10" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="20" height="20" >st_period_length_10h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="156" y="0" width="20" height="12" id="11" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="20" height="20" >st_period_length_11h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="176" y="0" width="20" height="12" id="12" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="20" height="20" >st_period_length_12h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -376,7 +376,7 @@
+ 			<button x="0" y="0" width="20" height="12" id="1" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="40" height="20" >st_occurrence_zero</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -384,7 +384,7 @@
+ 			<button x="60" y="0" width="20" height="12" id="2" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="40" height="20" >st_occurrence_rare</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -392,7 +392,7 @@
+ 			<button x="120" y="0" width="20" height="12" id="3" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="40" height="20" >st_occurrence_regular</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -442,70 +442,70 @@
+ 			<button x="0" y="30" width="47" height="28" id="8days" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="40" y="3" width="150" height="20" align="l" >st_cap_moon_cycle_length_8</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="0" y="60" width="47" height="28" id="28days" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="40" y="3" width="150" height="20" align="l" >st_cap_moon_cycle_length_28</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="400" y="0" width="47" height="28" id="moon0" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="40" y="3" width="150" height="20" align="l" >st_cap_moon_phase_0</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="400" y="30" width="47" height="28" id="moon1" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="40" y="3" width="150" height="20" align="l" >st_cap_moon_phase_1</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="400" y="60" width="47" height="28" id="moon2" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="40" y="3" width="150" height="20" align="l" >st_cap_moon_phase_2</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="400" y="90" width="47" height="28" id="moon3" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="40" y="3" width="150" height="20" align="l" >st_cap_moon_phase_3</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="400" y="120" width="47" height="28" id="moon4" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="40" y="3" width="150" height="20" align="l" >st_cap_moon_phase_4</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="400" y="150" width="47" height="28" id="moon5" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="40" y="3" width="150" height="20" align="l" >st_cap_moon_phase_5</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="400" y="180" width="47" height="28" id="moon6" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="40" y="3" width="150" height="20" align="l" >st_cap_moon_phase_6</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="400" y="210" width="47" height="28" id="moon7" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="40" y="3" width="150" height="20" align="l" >st_cap_moon_phase_7</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -518,7 +518,7 @@
+             <options_item entry="opt_night_brightness" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_night_brightness>
+@@ -529,14 +529,14 @@
+ 			<text font="graffiti22" align="c">st_btn_load_color_balance</text>
+ 			<texture>ui_inGame2_big_inventory_button</texture>
+             <text_color>
+-                <e r="170" g="170" b="170"/>
++                <e r="255" g="255" b="255"/>
+             </text_color>
+ 		</btn_load_color_balance>
+ 		<btn_load_default_settings x="60" y="240" width="514" height="24">
+ 			<text font="graffiti22" align="c">st_btn_load_default_settings</text>
+ 			<texture>ui_inGame2_big_inventory_button</texture>
+             <text_color>
+-                <e r="170" g="170" b="170"/>
++                <e r="255" g="255" b="255"/>
+             </text_color>
+ 		</btn_load_default_settings>
+ 	</defaults_dialog>
+diff --git a/gamedata/configs/ui/ui_mm_atmosfear_options_16.xml b/gamedata/configs/ui/ui_mm_atmosfear_options_16.xml
+index 252c1b767afad1abc859fc2e36590be3a59524e2..3d4a868d720c3478df9f73b9499277bc4eb97060 100644
+--- a/gamedata/configs/ui/ui_mm_atmosfear_options_16.xml
++++ b/gamedata/configs/ui/ui_mm_atmosfear_options_16.xml
+@@ -21,21 +21,21 @@
+ 			<text font="letterica18" align="c">st_cap_af_weather_options</text>
+ 			<texture>ui_inGame2_Mp_bigbuttone</texture>
+             <text_color>
+-                <e r="170" g="170" b="170"/>
++                <e r="255" g="255" b="255"/>
+             </text_color>
+ 		</btn_weather_options>
+ 		<btn_event_options x="141" y="38" width="108" height="26" stretch="1">
+ 			<text font="letterica18" align="c">st_cap_af_event_options</text>
+ 			<texture>ui_inGame2_Mp_bigbuttone</texture>
+             <text_color>
+-                <e r="170" g="170" b="170"/>
++                <e r="255" g="255" b="255"/>
+             </text_color>
+ 		</btn_event_options>
+ 		<btn_moon_options x="258" y="38" width="108" height="26" stretch="1">
+ 			<text font="letterica18" align="c">st_cap_af_moon_options</text>
+ 			<texture>ui_inGame2_Mp_bigbuttone</texture>
+             <text_color>
+-                <e r="170" g="170" b="170"/>
++                <e r="255" g="255" b="255"/>
+             </text_color>
+ 		</btn_moon_options>
+ 		<btn_default_options x="374" y="38" width="108" height="26" stretch="1">
+@@ -43,7 +43,7 @@
+ 			<texture>ui_inGame2_Mp_bigbuttone</texture>
+             <text_color>
+ 
+-                <e r="170" g="170" b="170"/>
++                <e r="255" g="255" b="255"/>
+             </text_color>
+ 		</btn_default_options>
+ 	</main_dialog>
+@@ -111,7 +111,7 @@
+             <options_item entry="opt_blowout_freq" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_blowout_freq>
+@@ -123,7 +123,7 @@
+             <options_item entry="opt_blowout_fate" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+ 
+             </text_color>
+@@ -136,7 +136,7 @@
+             <options_item entry="opt_blowout_warning" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_blowout_warning>
+@@ -149,7 +149,7 @@
+             <options_item entry="opt_blowout_task" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_blowout_task>
+@@ -164,7 +164,7 @@
+             <options_item entry="opt_fallout_freq" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_fallout_freq>
+@@ -179,7 +179,7 @@
+             <options_item entry="opt_fallout_fate" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+@@ -195,7 +195,7 @@
+             <options_item entry="opt_fallout_warning" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_fallout_warning>
+@@ -210,7 +210,7 @@
+             <options_item entry="opt_fallout_task" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_fallout_task>
+@@ -225,7 +225,7 @@
+             <options_item entry="opt_psi_storm_freq" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_psi_storm_freq>
+@@ -240,7 +240,7 @@
+             <options_item entry="opt_psi_storm_fate" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_psi_storm_fate>
+@@ -255,7 +255,7 @@
+             <options_item entry="opt_psi_storm_warning" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_psi_storm_warning>
+@@ -270,7 +270,7 @@
+             <options_item entry="opt_psi_storm_task" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_psi_storm_task>
+@@ -300,70 +300,70 @@
+ 			<button x="-3" y="0" width="16" height="12" id="3" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="16" height="20" >st_period_length_3h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="13" y="0" width="16" height="12" id="4" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="16" height="20" >st_period_length_4h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="29" y="0" width="16" height="12" id="5" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="16" height="20" >st_period_length_5h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="45" y="0" width="16" height="12" id="6" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="16" height="20" >st_period_length_6h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="61" y="0" width="16" height="12" id="7" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="16" height="20" >st_period_length_7h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="77" y="0" width="16" height="12" id="8" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="16" height="20" >st_period_length_8h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="93" y="0" width="16" height="12" id="9" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="16" height="20" >st_period_length_9h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="109" y="0" width="16" height="12" id="10" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="16" height="20" >st_period_length_10h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="125" y="0" width="16" height="12" id="11" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="16" height="20" >st_period_length_11h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="141" y="0" width="16" height="12" id="12" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="16" height="20" >st_period_length_12h</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -374,7 +374,7 @@
+ 			<button x="0" y="0" width="16" height="12" id="1" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="40" height="20" >st_occurrence_zero</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -382,7 +382,7 @@
+ 			<button x="48" y="0" width="16" height="12" id="2" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="40" height="20" >st_occurrence_rare</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -390,7 +390,7 @@
+ 			<button x="96" y="0" width="16" height="12" id="3" stretch="1">
+ 				<text font="arial_14" vert_align="c" x="0" y="10" align="c" width="40" height="20" >st_occurrence_regular</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -442,7 +442,7 @@
+ 			<button x="0" y="30" width="38" height="28" id="8days" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="32" y="3" width="120" height="20" align="l" >st_cap_moon_cycle_length_8</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 
+@@ -450,7 +450,7 @@
+ 			<button x="0" y="60" width="38" height="28" id="28days" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="32" y="3" width="120" height="20" align="l" >st_cap_moon_cycle_length_28</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -458,7 +458,7 @@
+ 			<button x="320" y="0" width="38" height="28" id="moon0" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="32" y="3" width="120" height="20" align="l" >st_cap_moon_phase_0</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -466,7 +466,7 @@
+ 
+ 				<text font="letterica16" vert_align="c" x="32" y="3" width="120" height="20" align="l" >st_cap_moon_phase_1</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -474,7 +474,7 @@
+ 				<text font="letterica16" vert_align="c" x="32" y="3" width="120" height="20" align="l" >st_cap_moon_phase_2</text>
+ 
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -482,14 +482,14 @@
+ 				<text font="letterica16" vert_align="c" x="32" y="3" width="120" height="20" align="l" >st_cap_moon_phase_3</text>
+ 	            <text_color>
+ 
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+ 			<button x="320" y="120" width="38" height="28" id="moon4" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="32" y="3" width="120" height="20" align="l" >st_cap_moon_phase_4</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+@@ -497,7 +497,7 @@
+ 			<button x="320" y="150" width="38" height="28" id="moon5" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="32" y="3" width="120" height="20" align="l" >st_cap_moon_phase_5</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 
+ 	            </text_color>
+@@ -505,7 +505,7 @@
+ 			<button x="320" y="180" width="38" height="28" id="moon6" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="32" y="3" width="120" height="20" align="l" >st_cap_moon_phase_6</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 
+@@ -513,7 +513,7 @@
+ 			<button x="320" y="210" width="38" height="28" id="moon7" stretch="1">
+ 				<text font="letterica16" vert_align="c" x="32" y="3" width="120" height="20" align="l" >st_cap_moon_phase_7</text>
+ 	            <text_color>
+-	                <e r="170" g="170" b="170"/>
++	                <e r="255" g="255" b="255"/>
+ 	                <d r="70" g="70" b="70"/>
+ 	            </text_color>
+ 			</button>
+@@ -527,7 +527,7 @@
+             <options_item entry="opt_night_brightness" group="mm_opt_atmosfear"/>
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_night_brightness>
+@@ -537,7 +537,7 @@
+ 			<text font="graffiti22" align="c">st_btn_load_color_balance</text>
+ 			<texture>ui_inGame2_big_inventory_button</texture>
+             <text_color>
+-                <e r="170" g="170" b="170"/>
++                <e r="255" g="255" b="255"/>
+ 
+             </text_color>
+ 		</btn_load_color_balance>
+@@ -545,7 +545,7 @@
+ 			<text font="graffiti22" align="c">st_btn_load_default_settings</text>
+ 			<texture>ui_inGame2_big_inventory_button</texture>
+             <text_color>
+-                <e r="170" g="170" b="170"/>
++                <e r="255" g="255" b="255"/>
+             </text_color>
+ 
+ 		</btn_load_default_settings>
+diff --git a/gamedata/configs/ui/ui_mm_faction_select.xml b/gamedata/configs/ui/ui_mm_faction_select.xml
+index 564dfee5fa99a90bcfadc98a177ab4f48f090622..1e1605ab122bcf146f08a505d6ad207f32fb1550 100644
+--- a/gamedata/configs/ui/ui_mm_faction_select.xml
++++ b/gamedata/configs/ui/ui_mm_faction_select.xml
+@@ -81,7 +81,7 @@
+ 		<list_map x="184" y="346" width="254" height="21">
+             <list_font r="190" g="190" b="190" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_map>
+@@ -100,27 +100,27 @@
+ 		
+ 		<!-- Main buttons -->
+ 		<btn_faction x="4" y="346" width="86" height="21" stretch="1">
+-			<text r="150" g="150" b="150" font="letterica16" align="c">st_mm_btn_new_game_faction</text>
++			<text r="255" g="255" b="255" font="letterica16" align="c">st_mm_btn_new_game_faction</text>
+ 			<texture>ui_inGame2_button</texture>
+ 		</btn_faction>
+ 		
+ 		<btn_icon x="94" y="346" width="86" height="21" stretch="1">
+-			<text r="150" g="150" b="150" font="letterica16" align="c">st_mm_btn_new_game_icon</text>
++			<text r="255" g="255" b="255" font="letterica16" align="c">st_mm_btn_new_game_icon</text>
+ 			<texture>ui_inGame2_button</texture>
+ 		</btn_icon>
+ 		
+ 		<btn_back x="237" y="591" width="136" height="27" stretch="1">
+-			<text r="150" g="150" b="150" font="letterica18" align="c">st_mm_btn_new_game_back</text>
++			<text r="255" g="255" b="255" font="letterica18" align="c">st_mm_btn_new_game_back</text>
+ 			<texture>ui_inGame2_button</texture>
+ 		</btn_back>
+ 		
+ 		<btn_random x="381" y="591" width="136" height="27" stretch="1">
+-			<text r="150" g="150" b="150" font="letterica18" align="c">st_mm_btn_new_game_rand</text>
++			<text r="255" g="255" b="255" font="letterica18" align="c">st_mm_btn_new_game_rand</text>
+ 			<texture>ui_inGame2_button</texture>
+ 		</btn_random>
+ 
+ 		<btn_start x="525" y="591" width="136" height="27" stretch="1">
+-			<text r="150" g="150" b="150" font="letterica18" align="c">st_mm_btn_new_game_submit</text>
++			<text r="255" g="255" b="255" font="letterica18" align="c">st_mm_btn_new_game_submit</text>
+ 			<texture>ui_inGame2_button</texture>
+ 		</btn_start>
+ 		
+@@ -147,7 +147,7 @@
+ 		<list_difficulty x="227" y="403" width="110" height="27">
+ 			<list_font r="245" g="245" b="245" font="letterica16"/>
+ 			<text_color>
+-				<e r="245" g="245" b="245"/>
++				<e r="255" g="255" b="255"/>
+ 				<d r="70" g="70" b="70"/>
+ 			</text_color>
+ 		</list_difficulty>
+@@ -158,7 +158,7 @@
+ 		<!-- <list_economy x="567" y="403" width="110" height="27"> -->
+ 			<!-- <list_font r="245" g="245" b="245" font="letterica16"/> -->
+ 			<!-- <text_color> -->
+-				<!-- <e r="245" g="245" b="245"/> -->
++				<!-- <e r="255" g="255" b="255"/> -->
+ 				<!-- <d r="70" g="70" b="70"/> -->
+ 			<!-- </text_color> -->
+ 		<!-- </list_economy> -->
+@@ -197,7 +197,7 @@
+ 			<list_hardcore_lives x="341" y="69" width="75" height="29">
+ 				<list_font r="190" g="190" b="190" font="letterica16"/>
+ 				<text_color>
+-					<e r="170" g="170" b="170"/>
++					<e r="255" g="255" b="255"/>
+ 					<d r="70" g="70" b="70"/>
+ 				</text_color>
+ 			</list_hardcore_lives>
+@@ -208,7 +208,7 @@
+ 			<list_hardcore_regen x="341" y="109" width="75" height="29">
+ 				<list_font r="190" g="190" b="190" font="letterica16"/>
+ 				<text_color>
+-					<e r="170" g="170" b="170"/>
++					<e r="255" g="255" b="255"/>
+ 					<d r="70" g="70" b="70"/>
+ 				</text_color>
+ 			</list_hardcore_regen>
+@@ -233,7 +233,7 @@
+ 			<list_timer x="635" y="109" width="75" height="29">
+ 				<list_font r="190" g="190" b="190" font="letterica16"/>
+ 				<text_color>
+-					<e r="170" g="170" b="170"/>
++					<e r="255" g="255" b="255"/>
+ 					<d r="70" g="70" b="70"/>
+ 				</text_color>
+ 			</list_timer>
+diff --git a/gamedata/configs/ui/ui_mm_faction_select_16.xml b/gamedata/configs/ui/ui_mm_faction_select_16.xml
+index 94ed7c7c505a17e5b2f3e076821857e0547e0122..55a599a2e16b58bd0938b3474b3759244ccc9361 100644
+--- a/gamedata/configs/ui/ui_mm_faction_select_16.xml
++++ b/gamedata/configs/ui/ui_mm_faction_select_16.xml
+@@ -81,7 +81,7 @@
+ 		<list_map x="147" y="346" width="203" height="21">
+             <list_font r="190" g="190" b="190" font="letterica16"/>
+             <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+             </text_color>
+         </list_map>
+@@ -100,27 +100,27 @@
+ 		
+ 		<!-- Main buttons -->
+ 		<btn_faction x="3" y="346" width="69" height="21" stretch="1">
+-			<text r="150" g="150" b="150" font="letterica16" align="c">st_mm_btn_new_game_faction</text>
++			<text r="255" g="255" b="255" font="letterica16" align="c">st_mm_btn_new_game_faction</text>
+ 			<texture>ui_inGame2_button</texture>
+ 		</btn_faction>
+ 		
+ 		<btn_icon x="75" y="346" width="69" height="21" stretch="1">
+-			<text r="150" g="150" b="150" font="letterica16" align="c">st_mm_btn_new_game_icon</text>
++			<text r="255" g="255" b="255" font="letterica16" align="c">st_mm_btn_new_game_icon</text>
+ 			<texture>ui_inGame2_button</texture>
+ 		</btn_icon>
+ 		
+ 		<btn_back x="190" y="591" width="109" height="27" stretch="1">
+-			<text r="150" g="150" b="150" font="letterica18" align="c">st_mm_btn_new_game_back</text>
++			<text r="255" g="255" b="255" font="letterica18" align="c">st_mm_btn_new_game_back</text>
+ 			<texture>ui_inGame2_button</texture>
+ 		</btn_back>
+ 		
+ 		<btn_random x="305" y="591" width="109" height="27" stretch="1">
+-			<text r="150" g="150" b="150" font="letterica18" align="c">st_mm_btn_new_game_rand</text>
++			<text r="255" g="255" b="255" font="letterica18" align="c">st_mm_btn_new_game_rand</text>
+ 			<texture>ui_inGame2_button</texture>
+ 		</btn_random>
+ 
+ 		<btn_start x="420" y="591" width="109" height="27" stretch="1">
+-			<text r="150" g="150" b="150" font="letterica18" align="c">st_mm_btn_new_game_submit</text>
++			<text r="255" g="255" b="255" font="letterica18" align="c">st_mm_btn_new_game_submit</text>
+ 			<texture>ui_inGame2_button</texture>
+ 		</btn_start>
+ 		
+@@ -147,7 +147,7 @@
+ 		<list_difficulty x="182" y="403" width="88" height="27">
+ 			<list_font r="245" g="245" b="245" font="letterica16"/>
+ 			<text_color>
+-				<e r="245" g="245" b="245"/>
++				<e r="255" g="255" b="255"/>
+ 				<d r="70" g="70" b="70"/>
+ 			</text_color>
+ 		</list_difficulty>
+@@ -158,7 +158,7 @@
+ 		<!-- <list_economy x="453" y="403" width="88" height="27"> -->
+ 			<!-- <list_font r="245" g="245" b="245" font="letterica16"/> -->
+ 			<!-- <text_color> -->
+-				<!-- <e r="245" g="245" b="245"/> -->
++				<!-- <e r="255" g="255" b="255"/> -->
+ 				<!-- <d r="70" g="70" b="70"/> -->
+ 			<!-- </text_color> -->
+ 		<!-- </list_economy> -->
+@@ -197,7 +197,7 @@
+ 			<list_hardcore_lives x="273" y="69" width="66" height="29">
+ 				<list_font r="190" g="190" b="190" font="letterica16"/>
+ 				<text_color>
+-					<e r="170" g="170" b="170"/>
++					<e r="255" g="255" b="255"/>
+ 					<d r="70" g="70" b="70"/>
+ 				</text_color>
+ 			</list_hardcore_lives>
+@@ -208,7 +208,7 @@
+ 			<list_hardcore_regen x="273" y="109" width="66" height="29">
+ 				<list_font r="190" g="190" b="190" font="letterica16"/>
+ 				<text_color>
+-					<e r="170" g="170" b="170"/>
++					<e r="255" g="255" b="255"/>
+ 					<d r="70" g="70" b="70"/>
+ 				</text_color>
+ 			</list_hardcore_regen>
+@@ -233,7 +233,7 @@
+ 			<list_timer x="508" y="109" width="66" height="29">
+ 				<list_font r="190" g="190" b="190" font="letterica16"/>
+ 				<text_color>
+-					<e r="170" g="170" b="170"/>
++					<e r="255" g="255" b="255"/>
+ 					<d r="70" g="70" b="70"/>
+ 				</text_color>
+ 			</list_timer>
+diff --git a/gamedata/configs/ui/ui_mm_opt.xml b/gamedata/configs/ui/ui_mm_opt.xml
+index 343ba91bd71c962d318341ab0cb12692a0925604..da1758874f1f97e573006a4f40b4313827a986fd 100644
+--- a/gamedata/configs/ui/ui_mm_opt.xml
++++ b/gamedata/configs/ui/ui_mm_opt.xml
+@@ -1,4 +1,7 @@
+ <w>
++	<iwp_hint x="197" y="622" width="630" height="88">
++		<text font="letterica18" align="c" vert_align="t" complex_mode="1" r="255" g="255" b="255"/>
++	</iwp_hint>
+ 	<background width="1024" height="768">
+ 		<auto_static x="0" y="0" width="1024" height="768" stretch="1">
+ 			<texture x="0" y="0" width="1920" height="1080">ui\ui_background_new</texture>
+@@ -46,7 +49,7 @@
+ 				<texture>ui_inGame2_Mp_bigbuttone</texture>
+ 				<text font="letterica18" align="c">ui_mm_video</text>
+ 				<text_color>
+-					<e r="200" g="200" b="200"/>
++					<e r="255" g="255" b="255"/>
+ 				</text_color>
+ 			</button>
+ 
+@@ -54,7 +57,7 @@
+ 				<texture>ui_inGame2_Mp_bigbuttone</texture>
+ 				<text font="letterica18" align="c">ui_mm_sound</text>
+ 				<text_color>
+-					<e r="200" g="200" b="200"/>
++					<e r="255" g="255" b="255"/>
+ 				</text_color>
+ 			</button>
+ 
+@@ -62,7 +65,7 @@
+ 				<texture>ui_inGame2_Mp_bigbuttone</texture>
+ 	            <text font="letterica18" align="c">ui_mm_gameplay</text>
+ 				<text_color>
+-					<e r="200" g="200" b="200"/>
++					<e r="255" g="255" b="255"/>
+ 				</text_color>
+ 			</button>
+ 
+@@ -70,7 +73,7 @@
+ 				<texture>ui_inGame2_Mp_bigbuttone</texture>
+ 	            <text font="letterica18" align="c">ui_mm_controls</text>
+ 				<text_color>
+-					<e r="200" g="200" b="200"/>
++					<e r="255" g="255" b="255"/>
+ 				</text_color>
+ 			</button>
+ 		</tab>
+@@ -81,7 +84,7 @@
+ 				<texture>ui_inGame2_button</texture>
+                 <text font="letterica16" align="c">ui_keyboard_mouse</text>
+                 <text_color>
+-                    <e r="200" g="200" b="200"/>
++                    <e r="255" g="255" b="255"/>
+                 </text_color>
+             </button>
+ 
+@@ -89,7 +92,7 @@
+ 				<texture>ui_inGame2_button</texture>
+                 <text font="letterica16" align="c">ui_gamepad</text>
+                 <text_color>
+-                    <e r="200" g="200" b="200"/>
++                    <e r="255" g="255" b="255"/>
+                 </text_color>
+             </button>
+         </tab_input_type>
+@@ -97,7 +100,7 @@
+         <templ_item width="460" height="30"/>
+ 
+         <cap_template x="15" y="3" width="108" height="24">
+-            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c"/>
++            <text r="255" g="255" b="255" font="letterica16" align="r" vert_align="c"/>
+         </cap_template>
+         <selection_color r="255" g="255" b="255"/>
+         <track_template_float x="147" y="6" width="188" height="16" show_value="1">
+@@ -110,7 +113,7 @@
+         <list_template x="147" y="5" width="188" height="20">
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+ 		    <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+ 		    </text_color>
+         </list_template>
+@@ -126,7 +129,7 @@
+             <text align="c" font="letterica16">Template</text>
+             <texture>ui_inGame2_button</texture>
+ 			<text_color>
+-				<e r="210" g="210" b="210"/>
++				<e r="255" g="255" b="255"/>
+ 			</text_color>
+         </btn_template>
+     </main_dialog>
+@@ -193,7 +196,7 @@
+     <btn_cancel_download x="624" y="732" width="88" height="29" stretch="1">
+         <text align="c" font="letterica16">mm_mp_cancel</text>
+         <text_color>
+-            <e r="170" g="170" b="170"/>
++            <e r="255" g="255" b="255"/>
+         </text_color>
+         <texture>ui_button_ordinary</texture>
+     </btn_cancel_download>
+diff --git a/gamedata/configs/ui/ui_mm_opt_16.xml b/gamedata/configs/ui/ui_mm_opt_16.xml
+index 343ba91bd71c962d318341ab0cb12692a0925604..da1758874f1f97e573006a4f40b4313827a986fd 100644
+--- a/gamedata/configs/ui/ui_mm_opt_16.xml
++++ b/gamedata/configs/ui/ui_mm_opt_16.xml
+@@ -1,4 +1,7 @@
+ <w>
++	<iwp_hint x="197" y="622" width="630" height="88">
++		<text font="letterica18" align="c" vert_align="t" complex_mode="1" r="255" g="255" b="255"/>
++	</iwp_hint>
+ 	<background width="1024" height="768">
+ 		<auto_static x="0" y="0" width="1024" height="768" stretch="1">
+ 			<texture x="0" y="0" width="1920" height="1080">ui\ui_background_new</texture>
+@@ -46,7 +49,7 @@
+ 				<texture>ui_inGame2_Mp_bigbuttone</texture>
+ 				<text font="letterica18" align="c">ui_mm_video</text>
+ 				<text_color>
+-					<e r="200" g="200" b="200"/>
++					<e r="255" g="255" b="255"/>
+ 				</text_color>
+ 			</button>
+ 
+@@ -54,7 +57,7 @@
+ 				<texture>ui_inGame2_Mp_bigbuttone</texture>
+ 				<text font="letterica18" align="c">ui_mm_sound</text>
+ 				<text_color>
+-					<e r="200" g="200" b="200"/>
++					<e r="255" g="255" b="255"/>
+ 				</text_color>
+ 			</button>
+ 
+@@ -62,7 +65,7 @@
+ 				<texture>ui_inGame2_Mp_bigbuttone</texture>
+ 	            <text font="letterica18" align="c">ui_mm_gameplay</text>
+ 				<text_color>
+-					<e r="200" g="200" b="200"/>
++					<e r="255" g="255" b="255"/>
+ 				</text_color>
+ 			</button>
+ 
+@@ -70,7 +73,7 @@
+ 				<texture>ui_inGame2_Mp_bigbuttone</texture>
+ 	            <text font="letterica18" align="c">ui_mm_controls</text>
+ 				<text_color>
+-					<e r="200" g="200" b="200"/>
++					<e r="255" g="255" b="255"/>
+ 				</text_color>
+ 			</button>
+ 		</tab>
+@@ -81,7 +84,7 @@
+ 				<texture>ui_inGame2_button</texture>
+                 <text font="letterica16" align="c">ui_keyboard_mouse</text>
+                 <text_color>
+-                    <e r="200" g="200" b="200"/>
++                    <e r="255" g="255" b="255"/>
+                 </text_color>
+             </button>
+ 
+@@ -89,7 +92,7 @@
+ 				<texture>ui_inGame2_button</texture>
+                 <text font="letterica16" align="c">ui_gamepad</text>
+                 <text_color>
+-                    <e r="200" g="200" b="200"/>
++                    <e r="255" g="255" b="255"/>
+                 </text_color>
+             </button>
+         </tab_input_type>
+@@ -97,7 +100,7 @@
+         <templ_item width="460" height="30"/>
+ 
+         <cap_template x="15" y="3" width="108" height="24">
+-            <text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c"/>
++            <text r="255" g="255" b="255" font="letterica16" align="r" vert_align="c"/>
+         </cap_template>
+         <selection_color r="255" g="255" b="255"/>
+         <track_template_float x="147" y="6" width="188" height="16" show_value="1">
+@@ -110,7 +113,7 @@
+         <list_template x="147" y="5" width="188" height="20">
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+ 		    <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+ 		    </text_color>
+         </list_template>
+@@ -126,7 +129,7 @@
+             <text align="c" font="letterica16">Template</text>
+             <texture>ui_inGame2_button</texture>
+ 			<text_color>
+-				<e r="210" g="210" b="210"/>
++				<e r="255" g="255" b="255"/>
+ 			</text_color>
+         </btn_template>
+     </main_dialog>
+@@ -193,7 +196,7 @@
+     <btn_cancel_download x="624" y="732" width="88" height="29" stretch="1">
+         <text align="c" font="letterica16">mm_mp_cancel</text>
+         <text_color>
+-            <e r="170" g="170" b="170"/>
++            <e r="255" g="255" b="255"/>
+         </text_color>
+         <texture>ui_button_ordinary</texture>
+     </btn_cancel_download>
+diff --git a/gamedata/configs/ui/ui_mm_opt_dynamic_news.xml b/gamedata/configs/ui/ui_mm_opt_dynamic_news.xml
+index 855d603ee298c94dc9f37e146222820076b0938c..d4264179291c0e8faa083450e75f1f75d65e4dd8 100644
+--- a/gamedata/configs/ui/ui_mm_opt_dynamic_news.xml
++++ b/gamedata/configs/ui/ui_mm_opt_dynamic_news.xml
+@@ -25,7 +25,7 @@
+             <text font="letterica18" align="c">ui_st_reset</text>
+             <texture>ui_news_trx_opt_button</texture>
+ 				<text_color>
+-					<e r="200" g="200" b="200"/>
++					<e r="255" g="255" b="255"/>
+ 				</text_color>
+ 		</btn_default>
+ 
+@@ -56,7 +56,7 @@
+         <list_axr x="290" y="5" width="110" height="20">
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+ 		    <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+ 		    </text_color>
+         </list_axr>
+diff --git a/gamedata/configs/ui/ui_mm_opt_dynamic_news_16.xml b/gamedata/configs/ui/ui_mm_opt_dynamic_news_16.xml
+index 141ebffb4757bd461eeeeb24c697c2431af10275..333b79d4bc735ad5ca57f16cea6525b0bb9a616d 100644
+--- a/gamedata/configs/ui/ui_mm_opt_dynamic_news_16.xml
++++ b/gamedata/configs/ui/ui_mm_opt_dynamic_news_16.xml
+@@ -32,7 +32,7 @@
+             <text font="letterica18" align="c">ui_mm_default</text>
+             <texture>ui_news_trx_opt_button</texture>
+ 				<text_color>
+-					<e r="200" g="200" b="200"/>
++					<e r="255" g="255" b="255"/>
+ 				</text_color>
+ 		</btn_default>
+ 
+@@ -63,7 +63,7 @@
+         <list_axr x="290" y="5" width="110" height="20">
+             <list_font r="170" g="170" b="170" font="letterica16"/>
+ 		    <text_color>
+-	            <e r="170" g="170" b="170"/>
++	            <e r="255" g="255" b="255"/>
+ 	            <d r="70" g="70" b="70"/>
+ 		    </text_color>
+         </list_axr>
+diff --git a/gamedata/configs/zones/zone_campfire.ltx b/gamedata/configs/zones/zone_campfire.ltx
+index 37e3500673955486c5f616e8cc53dd2fcd4bca87..80d3b5f9fd4367acc2f86bb574e208f8bad77c2e 100644
+--- a/gamedata/configs/zones/zone_campfire.ltx
++++ b/gamedata/configs/zones/zone_campfire.ltx
+@@ -140,7 +140,7 @@ $spawn            		= "campfire\campfire_dynamics"
+ class           			= Z_CFIRE
+ script_binding        	= bind_campfire.bind
+ 
+-disabled_particles		= explosions\campfire_disabled
++; No particle emitter while the campfire is off.
+ enabling_particles		= explosions\campfire_enabled
+ disabled_sound			= $silent
+ 
+diff --git a/gamedata/scripts/animator_callbacks.script b/gamedata/scripts/animator_callbacks.script
+index c41bca28a6110c054053e3545548d656b832813c..9081136ea84c56c3fa67aa3926809793faf0718d 100644
+--- a/gamedata/scripts/animator_callbacks.script
++++ b/gamedata/scripts/animator_callbacks.script
+@@ -51,10 +51,13 @@ function modify_fastgrenade_sect(section)
+ end
+ 
+ function modify_harvest_knife_sect(section)
+-    if db.actor:item_in_slot(1) then
+-        return section.."_"..db.actor:item_in_slot(1):section()
+-    end
+-    return section
++	local knife = db.actor:item_in_slot(1)
++	local variant = knife and (section.."_"..knife:section())
++	if variant and param_ini:section_exist(variant) then
++		return variant
++	end
++	-- The bare selector does not have an anm_show or a mesh.
++	return "harvest_knife_wpn_knife"
+ end
+ 
+ function spawn_trash()
+diff --git a/gamedata/scripts/axr_dynamic_spawn.script b/gamedata/scripts/axr_dynamic_spawn.script
+index 38f982fab0698d3fec755472c2c51f74518a2b35..e78cbd5a1c8017321d868a1be9076364e915989d 100644
+--- a/gamedata/scripts/axr_dynamic_spawn.script
++++ b/gamedata/scripts/axr_dynamic_spawn.script
+@@ -111,7 +111,7 @@ function actor_on_item_take_from_box(box,obj)
+ 		--story_objects.get_story_objects_registry():unregister_by_story_id(sid)
+ 		--alife():release(alife_object(box:id()),true)
+ 		xr_statistic.inc_counter("stashes_found")
+-		news_manager.send_treasure(1)
++		news_manager.send_treasure(1, xr_statistic.actor_statistic.stashes_found)
+ 		secret_stashes[sid] = false
+ 
+ 		local info = ini:r_string_ex(sid,"secret_info")
+@@ -129,7 +129,7 @@ function actor_on_item_take(item)
+ 
+ 	level.map_remove_object_spot(item:id(), "treasure")
+ 	xr_statistic.inc_counter("stashes_found")
+-	news_manager.send_treasure(1)
++	news_manager.send_treasure(1, xr_statistic.actor_statistic.stashes_found)
+ 	secret_stashes[sid] = false
+ 
+ 	local info = ini:r_string_ex(sid,"secret_info")
+@@ -438,7 +438,7 @@ function random_secret()
+ 			--id = story_objects.get_story_objects_registry():get(secret)
+ 			id = dynamic_story_id[secret]
+ 			if (id and level.map_has_object_spot(id,"treasure") == 0) then
+-				news_manager.send_treasure(0)
++				news_manager.send_treasure(0, news_manager.treasure_level(id))
+ 				level.map_add_object_spot_ser(id, "treasure", "")
+ 				last_secret = secret
+ 				return id
+@@ -452,7 +452,7 @@ function random_secret()
+ 			--id = story_objects.get_story_objects_registry():get(secret)
+ 			id = dynamic_story_id[secret]
+ 			if (id and level.map_has_object_spot(id,"treasure") == 0) then
+-				news_manager.send_treasure(0)
++				news_manager.send_treasure(0, news_manager.treasure_level(id))
+ 				level.map_add_object_spot_ser(id, "treasure", "")
+ 				last_secret = secret
+ 				return id
+diff --git a/gamedata/scripts/bind_physic_object.script b/gamedata/scripts/bind_physic_object.script
+index 80242c55485114806b11aa601fbb8b1a73ed2e2f..7058ac591e6b4fff6480d485bc9b66c5f9e272a6 100644
+--- a/gamedata/scripts/bind_physic_object.script
++++ b/gamedata/scripts/bind_physic_object.script
+@@ -2,7 +2,23 @@
+ -- Physic objects binding
+ ----------------------------------------------------------------------------------------------------
+ 
++-- IX-Ray's global electronics counter also disables weapons and the PDA.
++-- The bunker switch only affects ceiling lamps, including late online spawns.
++local bunker_lamps = {}
++function disable_bunker_lamps()
++	for id in pairs(bunker_lamps) do
++		local obj = level.object_by_id(id)
++		if obj and obj:section() == "lights_hanging_lamp" then
++			obj:get_hanging_lamp():turn_off()
++		end
++		bunker_lamps[id] = nil
++	end
++end
++
+ function init(obj)
++	if obj:section() == "lights_hanging_lamp" and level.name() == "l10u_bunker" then
++		bunker_lamps[obj:id()] = true
++	end
+ 	if (IsInvbox(obj)) then
+ 		obj:bind_object(generic_physics_binder(obj))
+ 		return
+diff --git a/gamedata/scripts/bind_stalker_ext.script b/gamedata/scripts/bind_stalker_ext.script
+index 82ceeb4d6245f016b92bb3d99bec5de12ab1a743..a159be1525d8ac217750a7b1761ccedf523b5bcb 100644
+--- a/gamedata/scripts/bind_stalker_ext.script
++++ b/gamedata/scripts/bind_stalker_ext.script
+@@ -94,8 +94,35 @@ local function migrate_weapon_keys()
+ 	SetRegistryValue("coc_core", "iwp_keys_p01f", true)
+ end
+ 
++-- Only swap complete P01g pairs. Never claim a custom primary or secondary.
++local function migrate_2601_keys()
++	if not hotkey_action_at or not bind_to_dik or not dik_to_bind or not action_groups then return end
++	if GetRegistryValue("coc_core", "iwp_keys_2601", false) then return end
++	if main_menu and main_menu.in_controller_mode and main_menu.in_controller_mode() then return end
++	local function original(action, key)
++		if not key or hotkey_action_at(key, "game") ~= action then return false end
++		local id = dik_to_bind(key, action_groups.agDefault)
++		return id and bind_to_dik(id, 0) == key and bind_to_dik(id, 1) == 0
++	end
++	local con = get_console()
++	local function swap(a, ka, la, b, kb, lb)
++		if not original(a, ka) or not original(b, kb) then return end
++		con:execute("bind " .. a .. " " .. lb)
++		con:execute("bind " .. b .. " " .. la)
++		if not original(a, kb) or not original(b, ka) then
++			con:execute("bind " .. a .. " " .. la)
++			con:execute("bind " .. b .. " " .. lb)
++		end
++	end
++	swap("clear_gasmask", DIK_keys.DIK_H, "kH", "quick_grenade", DIK_keys.DIK_T, "kT")
++	swap("accel", DIK_keys.DIK_LSHIFT, "kLSHIFT", "sprint_toggle", DIK_keys.DIK_X, "kX")
++	if original("cam_2", DIK_keys.DIK_F10) then con:execute("unbind cam_2") end
++	SetRegistryValue("coc_core", "iwp_keys_2601", true)
++end
++
+ function actor_on_first_update(binder,delta)
+ 	migrate_weapon_keys()
++	migrate_2601_keys()
+ 	local m_data = alife_storage_manager.get_state()
+ 	-- check if artefacts can respawn for this level
+ 	if (m_data.artefact_respawn_levels and m_data.artefact_respawn_levels[level.name()] == true) then 
+diff --git a/gamedata/scripts/coc_treasure_manager.script b/gamedata/scripts/coc_treasure_manager.script
+index 3d53188c6ec1d58894a06482e7d72ce51f21c630..5bf4f4fc473edad31bbdb5df0aeea1f94b2156f2 100644
+--- a/gamedata/scripts/coc_treasure_manager.script
++++ b/gamedata/scripts/coc_treasure_manager.script
+@@ -74,7 +74,7 @@ local function actor_on_item_take_from_box(box,itm)
+ 		level.map_remove_object_spot(box:id(), "treasure")
+ 		if level.map_has_object_spot(box:id(),"treasure_reward") ~= 0 then level.map_remove_object_spot(box:id(),"treasure_reward") end
+ 		xr_statistic.inc_counter("stashes_found")
+-		news_manager.send_treasure(1)
++		news_manager.send_treasure(1, xr_statistic.actor_statistic.stashes_found)
+ 	end
+ end
+ 
+@@ -282,7 +282,7 @@ function create_random_stash(no_spot,hint,bonus_items,map_spot,other_level,avoid
+ 		-- create map spot
+ 		if (no_spot ~= true and level.map_has_object_spot(id,spot) == 0) then
+ 			level.map_add_object_spot_ser(id, spot, hint or "")
+-			news_manager.send_treasure(0)
++			news_manager.send_treasure(0, news_manager.treasure_level(id))
+ 		end
+ 		caches[id] = table.concat(spawned_item,",")
+ 		return id
+diff --git a/gamedata/scripts/itms_manager.script b/gamedata/scripts/itms_manager.script
+index 175b34f99b3af98592d36c5cec68c30650788e8b..c0b929251f4687013a331f3a80d7492784b5f81c 100644
+--- a/gamedata/scripts/itms_manager.script
++++ b/gamedata/scripts/itms_manager.script
+@@ -47,7 +47,14 @@ ShowMessageInit = nil
+ ShowMessageTime = nil
+ 
+ 
++-- Cosmetic queue only. Damage, rolls and rewards stay in get_pickups_count.
++local harvest_left = 0
++local function clear_harvest()
++	harvest_left = 0
++end
++
+ function on_game_start()
++	RegisterScriptCallback("actor_on_net_destroy", clear_harvest)
+ 	RegisterScriptCallback("monster_on_actor_use_callback",monster_on_actor_use_callback)
+ 	RegisterScriptCallback("on_game_load",on_game_load)
+ 	RegisterScriptCallback("actor_on_update",actor_on_update)
+@@ -62,6 +69,7 @@ function on_game_start()
+ end
+ 
+ function on_game_load()
++	clear_harvest()
+ 	if (ActorBackPackEnable and ActorBackPackForced) then
+ 		local actor_itm_backpack_id= utils.load_var(db.actor,"actor_itm_backpack_id",nil)
+ 		local actor_inv_backpack_id = utils.load_var(db.actor,"actor_inv_backpack_id",nil)
+@@ -619,7 +627,23 @@ function monster_on_actor_use_callback(obj, who)
+ 		utils.save_var(obj, "looted", true)
+ 		return
+ 	end
+-	return get_pickups_count(obj)
++	if db.actor.is_hud_animator_active and db.actor:is_hud_animator_active() then return end
++	local count = get_pickups_count(obj)
++	if count > 0 and db.actor.start_hud_animator then
++		harvest_left = count
++		db.actor:start_hud_animator("harvest_knife")
++	end
++	return count
++end
++
++-- Called after the item animator was stopped, before restoring the weapon.
++function harvest_next()
++	if not db.actor or not db.actor:alive() or harvest_left <= 0 then
++		harvest_left = 0
++		return
++	end
++	harvest_left = harvest_left - 1
++	db.actor:start_hud_animator("harvest_pickup")
+ end
+ 
+ local looted_ids = {}
+diff --git a/gamedata/scripts/news_manager.script b/gamedata/scripts/news_manager.script
+index 3b8b38a0fd601a4abe06a207a815e6f017b7a255..80400b5ca2e34e1d40833eadf7c6daa9b8849489 100644
+--- a/gamedata/scripts/news_manager.script
++++ b/gamedata/scripts/news_manager.script
+@@ -235,7 +235,19 @@ function send_task(actor, type, tsk)
+ 
+ end
+ 
+-function send_treasure(param, haram)
++-- Resolve the marked object's level, including offline stashes on other maps.
++function treasure_level(id)
++	local sim = alife()
++	local stash = sim and id and sim:object(id)
++	local vertex = stash and stash.m_game_vertex_id
++	local graph = vertex and game_graph()
++	if graph and graph:valid_vertex_id(vertex) then
++		local node = graph:vertex(vertex)
++		return node and sim:level_name(node:level_id())
++	end
++end
++
++function send_treasure(param, detail)
+ 	local news_caption = ""
+ 	if(param==0) then
+ 		news_caption = game.translate_string("st_found_new_treasure")
+@@ -248,10 +260,13 @@ function send_treasure(param, haram)
+ 		news_caption = game.translate_string("st_found_old_treasure")
+ 	end
+ 
+-	local dry_casual = game.translate_string("st_found_on_location").." "..game.translate_string(tostring(haram))
+-	
++	local dry_casual
+ 	if param == 1 then
+-		dry_casual = game.translate_string("st_found_all").." "..game.translate_string(tostring(haram))
++		local total = tonumber(detail) or xr_statistic.actor_statistic.stashes_found or 0
++		dry_casual = game.translate_string("st_found_all").." "..tostring(total)
++	else
++		local map = detail and detail ~= "" and detail or "st_dyn_news_unknown"
++		dry_casual = game.translate_string("st_found_on_location").." "..game.translate_string(tostring(map))
+ 	end
+ 		
+ 	if db.actor:is_talking() then
+diff --git a/gamedata/scripts/psi_storm_manager.script b/gamedata/scripts/psi_storm_manager.script
+index 10d58685654bfef0f89f0e6098e98e29c4ef5bb9..3903c695b53d4b614abd6b8318e7b3aa5b0d1583 100644
+--- a/gamedata/scripts/psi_storm_manager.script
++++ b/gamedata/scripts/psi_storm_manager.script
+@@ -22,6 +22,29 @@ local prev_game_sec 		= -1
+ local diff_sec 				= -1
+ local diff_game_sec			= -1
+ 
++-- IX-Ray uses a shared level counter instead of three CryRay channels.
++-- Track only the contribution from this storm, without resetting other effects.
++local function storm_electronics(self, flashlight, flicker, lights)
++	if game.set_electronic_problems then
++		game.set_electronic_problems(flashlight, flicker, lights)
++		return
++	end
++	local target = (flashlight > 0 or lights > 0) and 4 or math.min(3, math.ceil(math.max(0, flicker) / 2.5))
++	local current = self.ixr_electronics or 0
++	while current < target do
++		if not level.electronics_break() then break end
++		current = current + 1
++	end
++	while current > target do
++		if not level.electronics_restore() then
++			current = 0
++			break
++		end
++		current = current - 1
++	end
++	self.ixr_electronics = current
++end
++
+ class "CPsiStormManager"
+ function CPsiStormManager:__init()
+ 	self.humanParticles = {}
+@@ -29,6 +52,7 @@ function CPsiStormManager:__init()
+ end
+ 
+ function CPsiStormManager:initialize()
++	self.ixr_electronics = 0
+ 	self.ini = surge_manager.SurgeManager.ini
+ 	if not (self._state_loaded) then 
+ 		self.game_time_factor=level.get_time_factor()
+@@ -134,6 +158,7 @@ function CPsiStormManager:new_psi_storm_time()
+ end
+ 
+ function CPsiStormManager:skip_psi_storm()
++	storm_electronics(self, 0, 0, 0)
+ 	if not (self.inited_time) then 
+ 		self.inited_time = game.get_game_time()
+ 	end
+@@ -166,12 +191,12 @@ function CPsiStormManager:skip_psi_storm()
+ end
+ 
+ function CPsiStormManager:finish(manual)
++	storm_electronics(self, 0, 0, 0)
+ 	if (self.started) then 
+ 		xr_statistic.inc_counter("storms")
+ 		SendScriptCallback("actor_on_interaction", "anomalies", nil, "psi_storms")
+ 		SendScriptCallback("actor_on_interaction", "anomalies", nil, "psi_storm_end")
+ 		get_hud():HidePdaMenu()
+-		game.set_electronic_problems(0,0,0)
+ 	end
+ 	
+ 	self.started 			= false
+@@ -277,8 +302,9 @@ function CPsiStormManager:update()
+ 		end
+ 		self:start()
+ 		return
+-	elseif (surge_manager.is_started()) then 
++	elseif (surge_manager.is_started()) then
+ 		self:skip_psi_storm()
++		return
+ 	end
+ 
+ 	diff_sec = math.ceil(game.get_game_time():diffSec(self.inited_time)/level.get_time_factor())
+@@ -308,7 +334,7 @@ function CPsiStormManager:update()
+ 		flicker = surge_manager.fade(diff_game_sec, 133*5, self.psi_storm_duration*5, 7.5, 0)
+ 	end
+ 
+-	game.set_electronic_problems(flashlight, flicker, lights)	
++	storm_electronics(self, flashlight, flicker, lights)
+ 	
+ 	local actor_pos=db.actor:position()
+ 	if(prev_sec~=diff_sec) then
+diff --git a/gamedata/scripts/ui_mm_opt_gameplay.script b/gamedata/scripts/ui_mm_opt_gameplay.script
+index 00c3d95e1ffb3cff5ecfa268f120d7712998ef2d..ff167e45972e950e3bab6cadfdb7b682d243cc0e 100644
+--- a/gamedata/scripts/ui_mm_opt_gameplay.script
++++ b/gamedata/scripts/ui_mm_opt_gameplay.script
+@@ -31,9 +31,7 @@ function opt_gameplay:InitControls(x, y, xml, handler)
+ 	handler:addTrack(self, true, "iwp_opt_fov", "fov", 0.5, false, "float", true, system_depends.sdNothing)
+ 	handler:addTrack(self, true, "iwp_opt_hud_fov", "hud_fov", 0.5, false, "float", true, system_depends.sdNothing)
+ 	handler:addTrack(self, true, "iwp_opt_ads_fov", "ads_fov", 0.5, false, "float", true, system_depends.sdNothing)
+-	handler:addTrack(self, true, "iwp_opt_ads_hud_fov", "ads_hud_fov", 0.5, false, "float", true, system_depends.sdNothing)
+ 
+-	handler:addCheck(self, true, "st_3d_scopes", "g_3d_scopes", system_depends.sdNothing)
+ 	handler:addTrack(self, true, "ui_mm_bobbing_factor", "g_bobbing_factor", 0.1, false, "float", true, system_depends.sdNothing, nil, 10)
+ 	handler:addCheck(self, true, "ui_mm_hit_slowmo", "g_hit_slowmo", system_depends.sdNothing)
+ 	handler:addCheck(self, true, "ui_mm_wpn_aim_toggle", "wpn_aim_toggle", system_depends.sdNothing)
+@@ -44,9 +42,17 @@ function opt_gameplay:InitControls(x, y, xml, handler)
+ 	handler:addCheck(self, true, "ui_mm_crouch_toggle", "g_crouch_toggle", system_depends.sdNothing)
+ 	handler:addCheck(self, true, "ui_mm_simplified_pickup", "cl_cod_pickup_mode", system_depends.sdNothing)
+ 
++	handler:addCheck(self, true, "ui_mm_show_tracers", "g_use_tracers", system_depends.sdNothing)
++	handler:addComboBox(self, true, "ui_mm_dead_body_collision", "g_dead_body_collision", 3, false, system_depends.sdNothing)
++	handler:addCheck(self, true, "ui_mm_wallmarks", "xrGame_wallmarks", system_depends.sdNothing)
++	handler:addCheck(self, true, "ui_mm_suppression", "g_suppression_toggle", system_depends.sdNothing)
++	handler:addCheck(self, true, "ui_mm_hold_breath", "g_breath_toggle", system_depends.sdNothing)
++
+ 	handler:lineFrame(self, true, "st_ui_settings")
+ 
+ 	handler:addCheck(self, true, "ui_mm_show_crosshair", "hud_crosshair", system_depends.sdNothing)
++	handler:addComboBox(self, true, "ui_mm_mode_crosshair", "mode_crosshair", 3, false, system_depends.sdNothing)
++	handler:addComboBox(self, true, "ui_mm_type_crosshair", "type_crosshair", 4, false, system_depends.sdNothing)
+ 	handler:addCheck(self, true, "ui_mm_dyn_crosshair", "cl_dynamiccrosshair", system_depends.sdNothing)
+ 	handler:addCheck(self, true, "ui_mm_crosshair_distance", "hud_crosshair_dist", system_depends.sdNothing)
+ 	handler:addCheck(self, true, "ui_mm_tips", "hud_info", system_depends.sdNothing)
+diff --git a/gamedata/scripts/ui_mm_opt_main.script b/gamedata/scripts/ui_mm_opt_main.script
+index 7fe814aa3e36f8b9eba1a457291a7c32afa958ae..42903251c83844e81055167310ec28c11eaf4b25 100644
+--- a/gamedata/scripts/ui_mm_opt_main.script
++++ b/gamedata/scripts/ui_mm_opt_main.script
+@@ -95,6 +95,8 @@ function options_dialog:InitControls()
+ 	self.tab_input				= self.xml:InitTab("main_dialog:tab_input_type", self.dialog)
+ 	self:Register				(self.tab_input, "tab_input")
+ 
++	self.iwp_hint = self.xml:InitTextWnd("iwp_hint", self)
++	self.iwp_hint:Show(false)
+ 	self.message_box			= CUIMessageBoxEx()
+ 	self:Register				(self.message_box, "mb")
+ 
+@@ -433,6 +435,79 @@ function options_dialog:OnGamepadKey(dik, gamepad_action)
+ 	return res
+ end
+ 
++local option_hints = {
++	g_game_difficulty = "ui_hint_difficulty",
++	g_quicksaves_count = "ui_hint_quicksave_cnt",
++	g_important_save = "ui_hint_important_save",
++	hud_weapon = "ui_hint_show_weapon",
++	cl_cod_pickup_mode = "ui_hint_cop_pickup_mode",
++	g_use_tracers = "ui_hint_show_tracers",
++	xrGame_wallmarks = "ui_hint_wallmarks",
++	g_suppression_toggle = "ui_hint_suppression",
++	hud_crosshair = "ui_hint_show_crosshair",
++	cl_dynamiccrosshair = "ui_hint_dyn_crosshair",
++	hud_crosshair_dist = "ui_hint_crosshair_distance",
++	hud_info = "ui_hint_tips",
++	hud_draw = "ui_hint_hud_draw",
++	g_dead_body_collision = "iwp_hint_g_dead_body_collision",
++	g_breath_toggle = "iwp_hint_g_breath_toggle",
++	mode_crosshair = "iwp_hint_mode_crosshair",
++	type_crosshair = "iwp_hint_type_crosshair",
++	language = "iwp_hint_language",
++	fov = "iwp_hint_fov",
++	hud_fov = "iwp_hint_hud_fov",
++	ads_fov = "iwp_hint_ads_fov",
++	g_bobbing_factor = "iwp_hint_g_bobbing_factor",
++	g_hit_slowmo = "iwp_hint_g_hit_slowmo",
++	wpn_aim_toggle = "iwp_hint_wpn_aim_toggle",
++	g_crouch_toggle = "iwp_hint_g_crouch_toggle",
++	rs_fps_show = "iwp_hint_rs_fps_show",
++	hud_minimap = "iwp_hint_hud_minimap",
++	hud_hide_quick_slots = "iwp_hint_hud_hide_quick_slots",
++	g_3d_scopes = "iwp_hint_g_3d_scopes",
++	snd_volume_eff = "iwp_hint_snd_volume_eff",
++	snd_volume_shooting = "iwp_hint_snd_volume_shooting",
++	snd_volume_music = "iwp_hint_snd_volume_music",
++	snd_device = "iwp_hint_snd_device",
++	g_dynamic_music = "iwp_hint_g_dynamic_music",
++	snd_efx = "iwp_hint_snd_efx",
++	renderer = "iwp_hint_renderer",
++	_preset = "iwp_hint__preset",
++	vid_mode = "iwp_hint_vid_mode",
++	rs_v_sync = "iwp_hint_rs_v_sync",
++	rs_c_brightness = "iwp_hint_rs_c_brightness",
++	rs_c_contrast = "iwp_hint_rs_c_contrast",
++	rs_c_gamma = "iwp_hint_rs_c_gamma",
++	rs_fullscreen = "iwp_hint_rs_fullscreen",
++	r__detail_radius = "iwp_hint_r__detail_radius",
++	rs_vis_distance = "iwp_hint_rs_vis_distance",
++	r__geometry_lod = "iwp_hint_r__geometry_lod",
++	r_aa = "iwp_hint_r_aa",
++	r4_hud_shadows = "iwp_hint_r4_hud_shadows",
++	mouse_sens = "iwp_hint_mouse_sens",
++}
++
++function options_dialog:UpdateIwpHint(tab)
++	local key
++	if tab and tab.focusList and not main_menu.in_controller_mode() then
++		for _, row in ipairs(tab.focusList) do
++			local container = row[3]
++			if row[4] and container and container:IsShown() and container:IsCursorOverWindow() then
++				key = option_hints[row[4]]
++				break
++			end
++		end
++	end
++	if key ~= self.iwp_last_hint then
++		self.iwp_last_hint = key
++		local message = key and game.translate_string(key) or ""
++		-- Old IWP strings also list defaults that no longer apply to this profile.
++		local summary = string.match(message, "^[^\n]+") or ""
++		self.iwp_hint:SetText(summary)
++		self.iwp_hint:Show(key ~= nil and message ~= key and summary ~= "")
++	end
++end
++
+ function options_dialog:Update()
+ 	CUIScriptWnd.Update(self)
+ 	
+@@ -445,6 +520,8 @@ function options_dialog:Update()
+ 	self.dlg_video_adv.btn_simply:Show(not main_menu.in_controller_mode())
+ 		
+ 	local curTab = self:GetCurTabWnd()
++	self:UpdateIwpHint(curTab)
++	if not curTab or not curTab.focusList or not curTab.focusList[self.focusIndex] then return end
+ 	local elementCap = curTab.focusList[self.focusIndex][1]
+ 	if main_menu.in_controller_mode() then 
+ 		elementCap:SetTextColor(self.selection_text_color)
+@@ -873,13 +950,13 @@ function options_dialog:OnElementGpadHold(element, right)
+ 	end
+ end
+ 
+-function options_dialog:addControl(wnd, cap, elem, crl)
++function options_dialog:addControl(wnd, cap, elem, crl, command)
+ 	if wnd:WindowName() ~= "dlg_video_adv" then
+ 		wnd.scroll_v:AddWindow(crl, true)
+ 		crl:SetAutoDelete(false)
+ 	end
+ 	if cap ~= nil and elem ~= nil then
+-		table.insert(wnd.focusList, {cap, elem, crl} )
++		table.insert(wnd.focusList, {cap, elem, crl, command} )
+ 	end
+ end
+ 	
+@@ -931,7 +1008,7 @@ function options_dialog:addTrack(wnd, prec, text, command, step, invert, mode, s
+ 	end
+ 	temp:SetStep(step)
+ 	tempText:SetTextST(text)
+-	self:addControl(wnd, tempText, temp, _st)
++	self:addControl(wnd, tempText, temp, _st, command)
+ 	return temp
+ end
+ 
+@@ -948,7 +1025,7 @@ function options_dialog:addCheck(wnd, prec, text, command, depend, reg_name)
+ 		self:Register(temp, reg_name)
+ 	end
+ 	tempText:SetTextST(text)
+-	self:addControl(wnd, tempText, temp, _st)
++	self:addControl(wnd, tempText, temp, _st, command)
+ 	return temp
+ end
+ 
+@@ -967,7 +1044,7 @@ function options_dialog:addComboBox(wnd, prec, text, command, list_length, show_
+ 		self:Register(temp, reg_name)
+ 	end
+ 	tempText:SetTextST(text)
+-	self:addControl(wnd, tempText, temp, _st)
++	self:addControl(wnd, tempText, temp, _st, command)
+ 	return temp
+ end
+ 
+diff --git a/gamedata/scripts/ui_mm_opt_video_adv.script b/gamedata/scripts/ui_mm_opt_video_adv.script
+index f485fa0b8b459fd87b4849eb5671f8b5c591757e..5ba0f00592f1895c861857323f7483bc6aea86c7 100644
+--- a/gamedata/scripts/ui_mm_opt_video_adv.script
++++ b/gamedata/scripts/ui_mm_opt_video_adv.script
+@@ -55,6 +55,7 @@ function opt_video_adv:InitControls(x, y, xml, handler)
+ 	handler:addTrack(self, all_modes, "ui_mm_grass_distance", "r__detail_radius", 1, false, "int", true, system_depends.sdNothing)    
+ 	handler:addTrack(self, all_modes, "ui_mm_vis_distance", "rs_vis_distance", 0.1, false, "float", false, system_depends.sdNothing)
+ 	handler:addTrack(self, all_modes, "ui_mm_geometry_lod", "r__geometry_lod", 0.1, false, "float", false, system_depends.sdNothing)
++	handler:addCheck(self, all_modes, "st_3d_scopes", "g_3d_scopes", system_depends.sdNothing)
+ 
+ 	-----------------------------------------------------------------------------
+ 	-----------------------------------------------------------------------------
+diff --git a/gamedata/scripts/xr_effects.script b/gamedata/scripts/xr_effects.script
+index 5e275fc7bb3161c2a6d087cc1bbdc1e915bc4746..c8bbf18dbbb289086074bcdd29bbd2cc5df96c5c 100644
+--- a/gamedata/scripts/xr_effects.script
++++ b/gamedata/scripts/xr_effects.script
+@@ -4,6 +4,61 @@
+ -- TODO: Remove all unused COP story functions
+ 
+ local DIALOG_LAST_ID = nil
++
++-- IWP story events referenced by the bunker and laboratory X8 logic.
++function disable_lamps(actor, npc, p)
++	if level.name() == "l10u_bunker" then
++		bind_physic_object.disable_bunker_lamps()
++	end
++end
++
++function radar_psy_helmet_anim(actor, npc, p)
++	if db.actor and db.actor:alive() then
++		db.actor:start_hud_animator("psy_helmet_use")
++	end
++end
++
++function radar_sleep_end()
++	if not db.actor then return end
++	for _, section in ipairs({"good_psy_helmet", "bad_psy_helmet"}) do
++		if db.actor:object(section) then
++			remove_item(db.actor, nil, {section})
++		end
++	end
++end
++
++-- IX-Ray counts input locks. Release only the one taken by this door.
++local door_lock_time
++local door_hooked = false
++function unblock_door_action(actor, npc, p)
++	if not door_lock_time then return end
++	door_lock_time = nil
++	if level.is_block_action(key_bindings.kUSE) then
++		level.unblock_action(key_bindings.kUSE)
++	end
++end
++
++local function check_door_lock()
++	if not door_lock_time then return true end
++	if not db.actor or game.get_game_time():diffSec(door_lock_time) >= 90 then
++		unblock_door_action()
++		return true
++	end
++	return false
++end
++
++function block_door_action(actor, npc, p)
++	if door_lock_time then return end
++	if not door_hooked then
++		RegisterScriptCallback("actor_on_net_destroy", unblock_door_action)
++		door_hooked = true
++	end
++	door_lock_time = game.get_game_time()
++	level.block_action(key_bindings.kUSE)
++	-- Matches on_game_timer in lx8_door_lock even if the button goes offline.
++	CreateTimeEvent("iwp_x8", "door_lock", 0, check_door_lock)
++end
++
+ ---------------------------------------------------------------------------------------------------------------
+ -- Initialize a task to find a faction stayed at a smart anywhere on actor current level. ID of smart is tracked in pstor by a given var name
+ -- param 1 - var name
+diff --git a/gamedata/shaders/d3d11/shadow.hlsli b/gamedata/shaders/d3d11/shadow.hlsli
+index 569607bc0760c9076c7aa70741c5caf4e4a22035..c46a4516c2a2fb00c61af389352388670f22b7f0 100644
+--- a/gamedata/shaders/d3d11/shadow.hlsli
++++ b/gamedata/shaders/d3d11/shadow.hlsli
+@@ -81,6 +81,8 @@ float SampleSunShaft(float3 Coord)
+ 	{
+ 		Coord = CorrectSunShadowCoord(Coord, m_shadow_sun[2], 2);
+ 	}
++	// Undo the surface bias after reprojection so volume samples stay behind thin occluders.
++	Coord.z -= SunReceiverWarpBias[2].w;
+ 	return s_smap_sun.SampleCmpLevelZero(smp_smap, float3(Coord.xy, 2), Coord.z);
+ }
+ 
+diff --git a/gamedata/textures/ui/quest_item.svg b/gamedata/textures/ui/quest_item.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..741e6f79479f3b72fa7b0e9bf1bc902f551edf82
+--- /dev/null
++++ b/gamedata/textures/ui/quest_item.svg
+@@ -0,0 +1,5 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
++	<path d="M12 2.5 21.5 12 12 21.5 2.5 12Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
++	<path d="M12 7.5V13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
++	<circle cx="12" cy="16.5" r="1.2" fill="#FFFFFF"/>
++</svg>

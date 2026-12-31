@@ -11,7 +11,7 @@ code=r'''
 #include <cassert>
 #include <cmath>
 #include <cstdio>
-float g_AdsFov=0, g_AdsHudFov=0, g_fov=90, g_base_fov=90, psHUD_FOV_def=65;
+float g_AdsFov=0, g_fov=90, g_base_fov=90, psHUD_FOV_def=65;
 int eacFreeLook=7,cam_active=1;
 struct CHudItem {
     float m_fHudFov=0, m_fHudFovFactor=1.08f;
@@ -45,14 +45,14 @@ code+=r'''
 bool same(float a, float b){return fabs(a-b)<1e-4;}
 int main(){
     CWeapon w;
-    for(float aimHud:{0.f,4.f,50.f,75.f}) for(float aimWorld:{0.f,4.f,60.f,105.f}){
-        g_AdsHudFov=aimHud;g_AdsFov=aimWorld;
+    for(float aimWorld:{0.f,4.f,60.f,105.f}){
+        g_AdsFov=aimWorld;
         for(int i=0;i<=10;++i){
             float u=i*.1f;
             w.m_zoom_params.m_fZoomRotationFactor=u;
             w.zoom=true;
             float expectedWorld=90+((aimWorld>=5?aimWorld:90)-90)*u;
-            float expectedHud=1.08f*(65+((aimHud>=5?aimHud:65)-65)*u);
+            float expectedHud=1.08f*65;
             assert(same(w.GetHudFov(),expectedHud));
             assert(same(aim(&w),expectedWorld));
             w.zoom=false;
@@ -71,9 +71,9 @@ int main(){
     w.ConfigurableAimFov=true;
     cam_active=eacFreeLook;
     assert(aim(&w)==-1);
-    w.m_fHudFov=72;g_AdsHudFov=0;
+    w.m_fHudFov=72;
     assert(same(w.GetHudFov(),72*1.08f));
-    puts("PASS independent FOVs, defaults, 176 aim samples each way, optics, free look and per-weapon override");
+    puts("PASS shared HUD FOV, defaults, 44 aim samples each way, optics, free look and per-weapon override");
 }
 '''
 with tempfile.TemporaryDirectory() as d:

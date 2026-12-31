@@ -17,9 +17,10 @@ for suffix in ("", "_16"):
     buttons = [node.attrib["name"] for node in xml.iter("btn") if node.get("caption") == "ui_mm_newgame"]
     assert buttons == ["btn_iwp_character"] * 3, buttons
 options = script("ui_mm_opt_gameplay")
+assert "ads_hud_fov" not in options
 for lang in ("eng", "rus"):
     xml = ET.parse(configs / "text" / lang / "ui_st_ixray.xml")
-    for key in ("fov", "hud_fov", "ads_fov", "ads_hud_fov"):
+    for key in ("fov", "hud_fov", "ads_fov"):
         entry = xml.findall(f"string[@id='iwp_opt_{key}']/text")
         assert len(entry) == 1 and entry[0].text.strip(), key
         assert options.count(f'"iwp_opt_{key}", "{key}"') == 1
@@ -40,10 +41,25 @@ for aim in ("", "aim_"):
             # Forward row of Fmatrix::setHPB for the movement delta.
             assert x == -cos(p)*sin(h) == b == 0
             assert (y > 0) == (sin(p) > 0) == (event == "jump")
-        for motion in ("", "to_", "from_"):
-            (x,y,z),(h,p,b) = offset(motion + "llookout")
-            assert x != 0 and y == z == h == p == 0
-            assert offset(motion + "rlookout") == ((-x,0,0),(0,0,-b))
+        if aim:
+            for direction in ("llookout", "rlookout"):
+                for motion in ("", "to_", "from_"):
+                    assert offset(motion + direction) == ((0, 0, 0), (0, 0, 0))
+        else:
+            assert offset("llookout") == ((-.05, -.03, 0), (0, 0, -7))
+            assert offset("rlookout") == ((.03, -.01, 0), (0, 0, 8.5))
+            assert offset("left") == ((-.02, -.014, 0), (0, 0, -3.5))
+            assert offset("right") == ((.03, -.007, 0), (0, 0, 5))
+            # Collision uses rotateX in radians, unlike HPB motion in degrees.
+            x, y, z = map(float, fields["collision_hud_offset_pos" + suffix].split(","))
+            pitch, yaw, bank = map(float, fields["collision_hud_offset_rot" + suffix].split(","))
+            assert yaw == bank == 0 and abs(pitch + radians(10)) < 1e-7
+            assert (x, y, z) == (.01, -.035, 0)
+            assert .034 < y - .4 * sin(pitch) < .035
+assert fields["iwp_hud_motion"].strip() == "true"
+assert 0 < float(fields["collision_dist_min"]) < float(fields["collision_dist_max"])
+assert float(fields["collision_damping"]) ** 2 > 4 * float(fields["collision_stifness"])
+assert tuple(float(fields["inertion_pitch_offset_" + key]) for key in "rnd") == (.001, .006, .005)
 print("PASS HIP/ADS axes and 4:3/16:9 menu buttons, both languages and all FOV controls", flush=True)
 
 def method(text, name):

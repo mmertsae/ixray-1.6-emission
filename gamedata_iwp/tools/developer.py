@@ -42,7 +42,7 @@ def configure(root, base, dev, names):
     cmd = cmd.replace(" / DirectX 11.", " Developer / DirectX 11.")
     invocation = r'".\bin_dev\xrEngine.exe" -r4'
     require(cmd.count(invocation) == 1, "Unexpected player launch syntax")
-    cmd = cmd.replace(invocation, "echo After loading: Alt toggles input. Game - Spawn Manager. Ctrl+Alt hides or shows ImGui.\n" +
+    cmd = cmd.replace(invocation, "echo Backspace: free camera. Alt toggles input. Game - Spawn Manager. Ctrl+Alt hides or shows ImGui.\n" +
                       "echo Developer saves and logs are in " + PROFILE + ".\n" +
                       invocation + " -fsltx " + FS)
     # Use developer hashes, even for launchers generated from the player package.
@@ -92,7 +92,7 @@ def build(root, dev, base, dest=None):
 if __name__ == "__main__":
     import argparse
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("root", type=Path, help="P01g player package with finalized Start_IWP.cmd")
+    p.add_argument("root", type=Path, help="2601 player package with finalized Start_IWP.cmd")
     p.add_argument("dev", type=Path, help="Extracted matching Windows RelWithDebInfo artifact")
     p.add_argument("base", type=Path, help="P01 directory with original fsgame.ltx")
     p.add_argument("dest", type=Path, help="New separate folder for optional Developer package")
