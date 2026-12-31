@@ -25,18 +25,22 @@ struct CWeapon : CHudItem {
     bool cast_weapon_binoculars(){return binocular;}
     bool ZoomTexture(){return texture;}
     bool IsScopeAttached(){return scoped;}
-    bool IsLensedScopeInstalled(){return lens;}
-    bool IsGrenadeMode(){return gl;}
+    bool IsLensedScopeInstalled() const{return lens;}
+    bool IsGrenadeMode() const{return gl;}
     bool IsZoomed(){return zoom;}
     bool Allow3DScopes(){return true;}
     float GetAimFactor(){return m_zoom_params.m_fZoomRotationFactor;}
+    bool collimator=false,alt=false;
+    bool IsCollimatorInstalled() const{return scoped&&collimator;}
+    bool IsAltZoomed() const{return alt;}
+    bool UsesUnmagnifiedSight() const;
     bool UsesAimFovSettings();
     float GetHudFov();
 };
 struct {float fFOV=45;} Device;
 '''
 code+=extract('HudItem.cpp','float CHudItem::GetHudFov()', 'void CHudItem::PlaySoundIfExist')
-code+=extract('Weapon.cpp','bool CWeapon::UsesAimFovSettings()', 'const CameraRecoil& CWeapon::getCameraRecoil')
+code+=extract('Weapon.cpp','bool CWeapon::UsesUnmagnifiedSight()', 'const CameraRecoil& CWeapon::getCameraRecoil')
 code+='float aim(CWeapon* pWeapon){\n'
 code+=extract('Actor.cpp','if (eacFreeLook != cam_active && pWeapon && (pWeapon->IsZoomed() || pWeapon->GetAimFactor()', 'if (eacFreeLook != cam_active && pWeapon && pWeapon->IsZoomed() && (!pWeapon->ZoomTexture()')
 code+=r'''
@@ -73,6 +77,32 @@ int main(){
     assert(aim(&w)==-1);
     w.m_fHudFov=72;
     assert(same(w.GetHudFov(),72*1.08f));
+    cam_active=1;
+    w.scoped=w.collimator=true;
+    w.m_fHudFov=0;
+    psHUD_FOV_def=52;
+    w.m_fHudFovFactor=1;
+    g_AdsFov=82;
+    for(float world : {67.5f,78.f,80.f,100.f}){
+        g_fov=world;
+        for(bool zooming : {false,true}){
+            w.zoom=zooming;
+            for(int i=0;i<=100;++i){
+                w.m_zoom_params.m_fZoomRotationFactor=.01f*i;
+                assert(w.UsesUnmagnifiedSight());
+                if(zooming||i)assert(same(aim(&w),world));
+                assert(same(w.GetHudFov(),52.f));
+            }
+        }
+    }
+    for(bool* flag : {&w.gl,&w.alt,&w.lens}){
+        *flag=true;
+        assert(!w.UsesUnmagnifiedSight());
+        *flag=false;
+    }
+    w.ConfigurableAimFov=false;
+    assert(!w.UsesUnmagnifiedSight());
+    puts("PASS 808 collimator transitions at four camera angles, grenade launcher, alternate aim and lens exclusions");
     puts("PASS shared HUD FOV, defaults, 44 aim samples each way, optics, free look and per-weapon override");
 }
 '''

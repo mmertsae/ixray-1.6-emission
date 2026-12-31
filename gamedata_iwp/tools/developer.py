@@ -29,6 +29,12 @@ def inspect_pe(file):
     require(data[at:at+6] == b"PE\0\0\x64\x86" and data[at+24:at+26] == b"\x0b\x02", f"Expected Windows x64 in {file}")
 
 
+def check_input_abi(folder):
+    # The sequencer now imports the input stack lookup from xrEngineCore.
+    for name in ("xrGame.dll", "xrEngineCore.dll"):
+        require(b"ReceiverBelow@CInput" in (folder / name).read_bytes(), f"Missing 2603 input interface in {name}")
+
+
 def configure(root, base, dev, names):
     player = (root / "Start_IWP.cmd").read_text(encoding="ascii")
     require("bin_dev" not in player and "-no_debug_panel" not in player, "Unexpected player command line")
@@ -70,6 +76,8 @@ def build(root, dev, base, dest=None):
     for name in names:
         if name != "alsoft.ini":
             inspect_pe(dev / name)
+    check_input_abi(player)
+    check_input_abi(dev)
     data = (dev / "xrGame.dll").read_bytes()
     require(all(key in data for key in TOOLS) and b"count##IT_InGameSpawnManager" in data, "Use RelWithDebInfo with DEBUG_DRAW")
     require(b"count##IT_InGameSpawnManager" not in (player / "xrGame.dll").read_bytes(), "Player binary contains developer tools")
@@ -92,7 +100,7 @@ def build(root, dev, base, dest=None):
 if __name__ == "__main__":
     import argparse
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("root", type=Path, help="2602 player package with finalized Start_IWP.cmd")
+    p.add_argument("root", type=Path, help="2603 player package with finalized Start_IWP.cmd")
     p.add_argument("dev", type=Path, help="Extracted matching Windows RelWithDebInfo artifact")
     p.add_argument("base", type=Path, help="P01 directory with original fsgame.ltx")
     p.add_argument("dest", type=Path, help="New separate folder for optional Developer package")

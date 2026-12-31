@@ -1,0 +1,134 @@
+diff --git a/gamedata/configs/ui/actor_menu_item.xml b/gamedata/configs/ui/actor_menu_item.xml
+index bf023775abaeba80bf570d24b9bca75497dfa80d..9a47a0188dfc1c6309e35bd8d877a5eaf263cad0 100644
+--- a/gamedata/configs/ui/actor_menu_item.xml
++++ b/gamedata/configs/ui/actor_menu_item.xml
+@@ -44,7 +44,7 @@
+ 		</progress_state>
+ 	</condition_params>
+ -->
+-	<wpn_params x="0" y="0" width="285" height="170">
++	<wpn_params x="0" y="0" width="334" height="170">
+ 		<prop_line x="0" y="0" width="370" height="9" stretch="1">
+ 			<texture>ui_inGame2_hint_wnd_Properties</texture>
+ 		</prop_line>
+@@ -67,15 +67,27 @@
+ 		<cap_accuracy x="22" y="12" width="100" height="8">
+ 			<text font="letterica16" r="170" g="170" b="170" align="l">ui_inv_accuracy</text>
+ 		</cap_accuracy>
++		<cap_accuracy_inc x="264" y="12" width="69" height="14">
++			<text font="letterica16" align="r" r="170" g="170" b="170"/>
++		</cap_accuracy_inc>
+ 		<cap_handling x="22" y="30" width="100" height="8">
+ 			<text font="letterica16" r="170" g="170" b="170" align="l">ui_inv_handling</text>
+ 		</cap_handling>
++		<cap_handling_inc x="264" y="30" width="69" height="14">
++			<text font="letterica16" align="r" r="170" g="170" b="170"/>
++		</cap_handling_inc>
+ 		<cap_damage x="22" y="48" width="100" height="8">
+ 			<text font="letterica16" r="170" g="170" b="170" align="l">ui_inv_damage</text>
+ 		</cap_damage>
++		<cap_damage_inc x="264" y="48" width="69" height="14">
++			<text font="letterica16" align="r" r="170" g="170" b="170"/>
++		</cap_damage_inc>
+ 		<cap_rpm x="22" y="66" width="100" height="8">
+ 			<text font="letterica16" r="170" g="170" b="170" align="l">ui_inv_rate_of_fire</text>
+ 		</cap_rpm>
++		<cap_rpm_inc x="264" y="66" width="69" height="14">
++			<text font="letterica16" align="r" r="170" g="170" b="170"/>
++		</cap_rpm_inc>
+ 
+ 		<progress_accuracy x="130" y="14" width="128" height="9" horz="1">
+ 			<progress>
+diff --git a/gamedata/configs/ui/actor_menu_item_16.xml b/gamedata/configs/ui/actor_menu_item_16.xml
+index 3f247de88fadd46fa5da4a0e02d1ed603b591d5b..6bfbda1764548a7951f8deafb64b5eb8d7cead1d 100644
+--- a/gamedata/configs/ui/actor_menu_item_16.xml
++++ b/gamedata/configs/ui/actor_menu_item_16.xml
+@@ -31,7 +31,7 @@
+ 		<texture >ui\ui_magnifier</texture>
+ 	</cell_item_top_static>
+ 
+-	<wpn_params x="0" y="0" width="212" height="170">
++	<wpn_params x="0" y="0" width="264" height="170">
+ 		<prop_line x="0" y="0" width="260" height="9" stretch="1">
+ 			<texture>ui_inGame2_hint_wnd_Properties</texture>
+ 		</prop_line>
+@@ -53,15 +53,27 @@
+ 		<cap_accuracy x="18" y="12" width="80" height="8">
+ 			<text font="letterica16" r="170" g="170" b="170" align="l">ui_inv_accuracy</text>
+ 		</cap_accuracy>
++		<cap_accuracy_inc x="210" y="12" width="51" height="14">
++			<text font="letterica16" align="r" r="170" g="170" b="170"/>
++		</cap_accuracy_inc>
+ 		<cap_handling x="18" y="30" width="80" height="8">
+ 			<text font="letterica16" r="170" g="170" b="170" align="l">ui_inv_handling</text>
+ 		</cap_handling>
++		<cap_handling_inc x="210" y="30" width="51" height="14">
++			<text font="letterica16" align="r" r="170" g="170" b="170"/>
++		</cap_handling_inc>
+ 		<cap_damage x="18" y="48" width="80" height="8">
+ 			<text font="letterica16" r="170" g="170" b="170" align="l">ui_inv_damage</text>
+ 		</cap_damage>
++		<cap_damage_inc x="210" y="48" width="51" height="14">
++			<text font="letterica16" align="r" r="170" g="170" b="170"/>
++		</cap_damage_inc>
+ 		<cap_rpm x="18" y="66" width="80" height="8">
+ 			<text font="letterica16" r="170" g="170" b="170" align="l">ui_inv_rate_of_fire</text>
+ 		</cap_rpm>
++		<cap_rpm_inc x="210" y="66" width="51" height="14">
++			<text font="letterica16" align="r" r="170" g="170" b="170"/>
++		</cap_rpm_inc>
+ 
+ 		<progress_accuracy x="104" y="14" width="101" height="9" horz="1">
+ 			<progress>
+diff --git a/gamedata/configs/weapons/weapons_scopes.ltx b/gamedata/configs/weapons/weapons_scopes.ltx
+index d62ac82563dd5aee4b66d6648aed11181778de00..81b9d6f6917237fa4811073edf97296658161820 100644
+--- a/gamedata/configs/weapons/weapons_scopes.ltx
++++ b/gamedata/configs/weapons/weapons_scopes.ltx
+@@ -131,6 +131,7 @@ inv_name_short                           = st_addon_scope_ac10632
+ inv_weight                               = 0.132
+ visual                                   = dynamics\weapons\wpn_upgrade\wpn_scope_ac10632.ogf
+ scope_zoom_factor                        = 73.3
++collimator = true
+ holder_fov_modifier                      = 1.0
+ holder_range_modifier                    = 1.0
+ 
+@@ -173,6 +174,7 @@ inv_name_short                           = st_addon_scope_micro_t1
+ inv_weight                               = 0.1
+ visual                                   = dynamics\weapons\wpn_upgrade\wpn_scope_micro-t1.ogf
+ scope_zoom_factor                        = 73.3
++collimator = true
+ holder_fov_modifier                      = 1.0
+ holder_range_modifier                    = 1.0
+ 
+@@ -217,6 +219,7 @@ inv_name_short                           = st_addon_ekp_8_02
+ inv_weight                               = 0.273
+ visual                                   = dynamics\weapons\wpn_upgrade\wpn_scope_ekp.ogf
+ scope_zoom_factor                        = 73.3
++collimator = true
+ holder_fov_modifier                      = 1.0
+ holder_range_modifier                    = 1.0
+ 
+@@ -237,6 +240,7 @@ inv_name_short                           = st_addon_scope_eotech
+ inv_weight                               = 0.255
+ visual                                   = dynamics\weapons\wpn_upgrade\wpn_scope_eotech.ogf
+ scope_zoom_factor                        = 73.3
++collimator = true
+ holder_fov_modifier                      = 1.0
+ holder_range_modifier                    = 1.0
+ 
+@@ -257,6 +261,7 @@ inv_name_short                           = st_addon_scope_okp
+ inv_weight                               = 0.295
+ visual                                   = dynamics\weapons\wpn_upgrade\wpn_scope_okp.ogf
+ scope_zoom_factor                        = 73.3
++collimator = true
+ holder_fov_modifier                      = 1.0
+ holder_range_modifier                    = 1.0
+ 
+@@ -277,6 +282,7 @@ inv_name_short                           = st_addon_scope_rakurs
+ inv_weight                               = 0.55
+ visual                                   = dynamics\weapons\wpn_upgrade\wpn_scope_rakurs.ogf
+ scope_zoom_factor                        = 73.3
++collimator = true
+ holder_fov_modifier                      = 1.0
+ holder_range_modifier                    = 1.0
+ 

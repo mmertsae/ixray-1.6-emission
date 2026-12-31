@@ -107,6 +107,14 @@
     "4895ed27b07db734b1a801d5c2b489cc1ac048f743dfee9d204a7fc9c26ab000",
     "a9aa0fca09cecd698590d351f52b6752ba62788fbd6f3ff70c42fcd666c6c7eb"
   ],
+  "gamedata/configs/ui/actor_menu_item.xml": [
+    "2d7731925b390980c1c491a8eb3b754c377dba0dc176cc9530a405e941d21ec2",
+    "827074e5c880bb4a0f7925b0303e8aacf5995dfa1297b5dcbdd151d913204cf5"
+  ],
+  "gamedata/configs/ui/actor_menu_item_16.xml": [
+    "98cbeba36ee7f8e6d5913a138484ebb0e15c1fa647c0009bc7a30a4923db7d57",
+    "acb744cc576260338c2974e45857f9c71deb08552a10cd49981edf4ee66b52ba"
+  ],
   "gamedata/configs/ui/pda.xml": [
     "3a85f78807c54b7300850932280721f91d43a882d379e313c29239dc8ff5d804",
     "163bfe099d55a2e5a1188fd038a9aba9dd5f5543cc4320c2d33e5726ab1ffd27"
@@ -194,6 +202,10 @@
   "gamedata/configs/weapons/w_toz34.ltx": [
     "5e4818639ee99c9d3627965077fc273cf9529b1ed4460d1cbfb1c3b39dae7cfd",
     "7a012fd34eda87b29d012e777212bf4f1ec0cb3dab8fec381a6ca405c9cea73c"
+  ],
+  "gamedata/configs/weapons/weapons_scopes.ltx": [
+    "c798eb3f7249d3f36dd0cb18193be5f50fa34323f285e434d6152e871eb4d009",
+    "451273afdec50d8ff84f97a3b7f0f55e506ef4b0406d3f30c7fb0864f723831b"
   ],
   "gamedata/configs/weapons/weapons_sounds.ltx": [
     "f2fe3f2eea46160a580fc53b4bc3c008137d95758d8bf8b3c359a9ec60ece1a7",
