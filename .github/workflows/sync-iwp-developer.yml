@@ -1,0 +1,24 @@
+name: Sync IWP developer branch
+on:
+  push:
+    branches: [iwp/port]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-iwp-developer
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/iwp/port'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: iwp/port
+          fetch-depth: 0
+      - name: Fast-forward developer without discarding independent commits
+        run: git push origin HEAD:refs/heads/iwp/developer
