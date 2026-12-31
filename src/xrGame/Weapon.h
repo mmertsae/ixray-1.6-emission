@@ -867,6 +867,7 @@ public:
 	virtual int				GetCurrentElapsed	(bool for_grenade_mode = false)	const { return AmmoElapsed.MagazineElapsed; }
 	int						GetAmmoChamberElapsed()	const		{ return iAmmoChamberElapsed; }
 	bool UsesAimFovSettings();
+	bool UsesUnmagnifiedSight() const;
 	int GetActiveAmmoCount() const
 	{
 		return GetAmmoElapsed() + (IsGrenadeMode() ? 0 : GetAmmoChamberElapsed());

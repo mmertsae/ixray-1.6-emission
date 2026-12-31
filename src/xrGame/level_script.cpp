@@ -1078,8 +1078,6 @@ void start_tutorial(const char* name)
 
 	g_tutorial							= new CUISequencer();
 	g_tutorial->Start					(name);
-	if(g_tutorial2)
-		g_tutorial->m_pStoredInputReceiver = g_tutorial2->m_pStoredInputReceiver;
 
 }
 

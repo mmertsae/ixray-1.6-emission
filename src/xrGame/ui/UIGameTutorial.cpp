@@ -179,7 +179,6 @@ void CUISequencer::Start(const char* tutor_name)
 	CUISequenceItem* pCurrItem	= GetNextItem();
 	R_ASSERT3					(pCurrItem, "no item(s) to start", tutor_name);
 	pCurrItem->Start			();
-	m_pStoredInputReceiver		= pInput->CurrentIR();
 	IR_Capture					();
 
 
@@ -249,7 +248,6 @@ void CUISequencer::Destroy()
 	delete_data					(m_UIWindow);
 	IR_Release					();
 	m_flags.set					(etsActive, false);
-	m_pStoredInputReceiver		= nullptr;
 	
 	if(!m_on_destroy_event.empty())
 		m_on_destroy_event		();
@@ -383,6 +381,16 @@ void CUISequencer::Next		()
 	}
 }
 
+IInputReceiver* CUISequencer::ForwardTarget()
+{
+	if (!pInput || !IsActive() || GrabInput())
+	{
+		return nullptr;
+	}
+	// The previous scripted tutorial is retired on the next frame.
+	return pInput->ReceiverBelow(this, this == g_tutorial ? g_tutorial2 : nullptr);
+}
+
 bool CUISequencer::GrabInput()
 {
 	if(m_sequencer_items.size())
@@ -397,77 +405,99 @@ void CUISequencer::IR_OnMousePress		(int btn)
 	if(m_sequencer_items.size())	
 		m_sequencer_items.front()->OnMousePress	(btn);
 
-	if(!GrabInput() && m_pStoredInputReceiver)
-		m_pStoredInputReceiver->IR_OnMousePress(btn);
+	if (IInputReceiver* Receiver = ForwardTarget())
+	{
+		Receiver->IR_OnMousePress(btn);
+	}
 }
 
 void CUISequencer::IR_OnMouseRelease		(int btn)
 {
-	if(!GrabInput()&&m_pStoredInputReceiver)
-		m_pStoredInputReceiver->IR_OnMouseRelease(btn);
+	if (IInputReceiver* Receiver = ForwardTarget())
+	{
+		Receiver->IR_OnMouseRelease(btn);
+	}
 }
 
 void CUISequencer::IR_OnMouseHold		(int btn)
 {
-	if(!GrabInput()&&m_pStoredInputReceiver)
-		m_pStoredInputReceiver->IR_OnMouseHold(btn);
+	if (IInputReceiver* Receiver = ForwardTarget())
+	{
+		Receiver->IR_OnMouseHold(btn);
+	}
 }
 
 void CUISequencer::IR_OnGyroscopeMove		(Fvector3 value)
 {
-	if (!GrabInput() && m_pStoredInputReceiver)
+	if (IInputReceiver* Receiver = ForwardTarget())
 	{
-		m_pStoredInputReceiver->IR_OnGyroscopeMove(value);
+		Receiver->IR_OnGyroscopeMove(value);
 	}
 }
 
 void CUISequencer::IR_OnMouseMove		(int x, int y)
 {
-	if(!GrabInput()&&m_pStoredInputReceiver)
-		m_pStoredInputReceiver->IR_OnMouseMove(x, y);
+	if (IInputReceiver* Receiver = ForwardTarget())
+	{
+		Receiver->IR_OnMouseMove(x, y);
+	}
 }
 
 void CUISequencer::IR_OnMouseStop		(int x, int y)
 {
-	if(!GrabInput()&&m_pStoredInputReceiver)
-		m_pStoredInputReceiver->IR_OnMouseStop(x, y);
+	if (IInputReceiver* Receiver = ForwardTarget())
+	{
+		Receiver->IR_OnMouseStop(x, y);
+	}
 }
 
 void CUISequencer::IR_OnKeyboardRelease	(int dik)
 {
-	if(!GrabInput()&&m_pStoredInputReceiver)
-		m_pStoredInputReceiver->IR_OnKeyboardRelease(dik);
+	if (IInputReceiver* Receiver = ForwardTarget())
+	{
+		Receiver->IR_OnKeyboardRelease(dik);
+	}
 }
 
 
 void CUISequencer::IR_OnKeyboardHold		(int dik)
 {
-	if(!GrabInput()&&m_pStoredInputReceiver)
-		m_pStoredInputReceiver->IR_OnKeyboardHold(dik);
+	if (IInputReceiver* Receiver = ForwardTarget())
+	{
+		Receiver->IR_OnKeyboardHold(dik);
+	}
 }
 
 void CUISequencer::IR_GamepadUpdateStick(int id, Fvector2 value)
 {
-	if (!GrabInput() && m_pStoredInputReceiver)
-		m_pStoredInputReceiver->IR_GamepadUpdateStick(id, value);
+	if (IInputReceiver* Receiver = ForwardTarget())
+	{
+		Receiver->IR_GamepadUpdateStick(id, value);
+	}
 }
 
 void CUISequencer::IR_GamepadKeyPress(int id)
 {
-	if(ButtonPress(id) && !GrabInput() && m_pStoredInputReceiver)
-		m_pStoredInputReceiver->IR_GamepadKeyPress	(id);
+	if (IInputReceiver* Receiver = ButtonPress(id) ? ForwardTarget() : nullptr)
+	{
+		Receiver->IR_GamepadKeyPress(id);
+	}
 }
 
 void CUISequencer::IR_GamepadKeyHold		(int id)
 {
-	if(!GrabInput()&&m_pStoredInputReceiver)
-		m_pStoredInputReceiver->IR_GamepadKeyHold(id);
+	if (IInputReceiver* Receiver = ForwardTarget())
+	{
+		Receiver->IR_GamepadKeyHold(id);
+	}
 }
 
 void CUISequencer::IR_GamepadKeyRelease(int id)
 {
-	if (!GrabInput() && m_pStoredInputReceiver)
-		m_pStoredInputReceiver->IR_GamepadKeyRelease(id);
+	if (IInputReceiver* Receiver = ForwardTarget())
+	{
+		Receiver->IR_GamepadKeyRelease(id);
+	}
 }
 
 bool CUISequencer::ButtonPress(int id)
@@ -539,14 +569,18 @@ bool CUISequencer::ButtonPress(int id)
 
 void CUISequencer::IR_OnMouseWheel		(int direction)
 {
-	if(!GrabInput()&&m_pStoredInputReceiver)
-		m_pStoredInputReceiver->IR_OnMouseWheel(direction);
+	if (IInputReceiver* Receiver = ForwardTarget())
+	{
+		Receiver->IR_OnMouseWheel(direction);
+	}
 }
 
 void CUISequencer::IR_OnKeyboardPress	(int dik)
 {
-	if (ButtonPress(dik) && !GrabInput() && m_pStoredInputReceiver)
-		m_pStoredInputReceiver->IR_OnKeyboardPress(dik);
+	if (IInputReceiver* Receiver = ButtonPress(dik) ? ForwardTarget() : nullptr)
+	{
+		Receiver->IR_OnKeyboardPress(dik);
+	}
 }
 
 void CUISequencer::IR_OnActivate()

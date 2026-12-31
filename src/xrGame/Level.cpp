@@ -330,13 +330,6 @@ CLevel::~CLevel()
 	// and I didn't find better place to put this code in
 	CTradeParameters::clean		();
 
-	if(g_tutorial && g_tutorial->m_pStoredInputReceiver==this)
-		g_tutorial->m_pStoredInputReceiver = nullptr;
-
-	if(g_tutorial2 && g_tutorial2->m_pStoredInputReceiver==this)
-		g_tutorial2->m_pStoredInputReceiver = nullptr;
-
-	
 	if (IsDemoPlay())
 	{
 		StopPlayDemo();

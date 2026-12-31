@@ -44,7 +44,7 @@
 		</progress_state>
 	</condition_params>
 -->
-	<wpn_params x="0" y="0" width="285" height="170">
+	<wpn_params x="0" y="0" width="334" height="170">
 		<prop_line x="0" y="0" width="370" height="9" stretch="1">
 			<texture>ui_inGame2_hint_wnd_Properties</texture>
 		</prop_line>
@@ -67,15 +67,27 @@
 		<cap_accuracy x="22" y="12" width="100" height="8">
 			<text font="letterica16" r="170" g="170" b="170" align="l">ui_inv_accuracy</text>
 		</cap_accuracy>
+		<cap_accuracy_inc x="264" y="12" width="69" height="14">
+			<text font="letterica16" align="r" r="170" g="170" b="170"/>
+		</cap_accuracy_inc>
 		<cap_handling x="22" y="30" width="100" height="8">
 			<text font="letterica16" r="170" g="170" b="170" align="l">ui_inv_handling</text>
 		</cap_handling>
+		<cap_handling_inc x="264" y="30" width="69" height="14">
+			<text font="letterica16" align="r" r="170" g="170" b="170"/>
+		</cap_handling_inc>
 		<cap_damage x="22" y="48" width="100" height="8">
 			<text font="letterica16" r="170" g="170" b="170" align="l">ui_inv_damage</text>
 		</cap_damage>
+		<cap_damage_inc x="264" y="48" width="69" height="14">
+			<text font="letterica16" align="r" r="170" g="170" b="170"/>
+		</cap_damage_inc>
 		<cap_rpm x="22" y="66" width="100" height="8">
 			<text font="letterica16" r="170" g="170" b="170" align="l">ui_inv_rate_of_fire</text>
 		</cap_rpm>
+		<cap_rpm_inc x="264" y="66" width="69" height="14">
+			<text font="letterica16" align="r" r="170" g="170" b="170"/>
+		</cap_rpm_inc>
 
 		<progress_accuracy x="130" y="14" width="128" height="9" horz="1">
 			<progress>

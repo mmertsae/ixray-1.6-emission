@@ -618,6 +618,24 @@ void CInput::OnFrame()
 	}
 }
 
+// Captures may end out of order, e.g. an intro underneath a new tutorial.
+IInputReceiver* CInput::ReceiverBelow(const IInputReceiver* Owner, const IInputReceiver* Skip) const
+{
+	bool Found = false;
+	for (auto It = cbStack.rbegin(); It != cbStack.rend(); ++It)
+	{
+		if (*It == Owner)
+		{
+			Found = true;
+		}
+		else if (Found && *It && *It != Skip)
+		{
+			return *It;
+		}
+	}
+	return nullptr;
+}
+
 IInputReceiver* CInput::CurrentIR()
 {
 	if(cbStack.size())

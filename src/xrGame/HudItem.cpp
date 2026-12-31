@@ -394,17 +394,8 @@ void CHudItem::OnAnimationEnd(u8 state)
 	}
 	case ePrepareDetector:
 	{
-		// Legacy motions may finish without crossing a Left mark.
-		CActor* actor = m_object && m_object->H_Parent() ? m_object->H_Parent()->cast_actor() : nullptr;
-		if (actor && actor == Actor() && actor->inventory().ActiveItem() == &item())
-		{
-			CCustomDevice* device = actor->GetDevice(true);
-			if (device && device->GetState() == eHidden && device->GetNextState() == eHidden)
-			{
-				device->SwitchState(eShowing);
-				device->TurnDetectorInternal(true);
-			}
-		}
+		// A motion with no Left mark still finishes normally.
+		ShowPreparedDetector();
 		SwitchState(eIdle);
 		break;
 	}
@@ -1108,6 +1099,24 @@ void CHudItem::PlaySoundIfExist(const char* alias, const Fvector& position, bool
 	}
 }
 
+void CHudItem::ShowPreparedDetector()
+{
+	CActor* Owner = m_object && m_object->H_Parent() ? m_object->H_Parent()->cast_actor() : nullptr;
+	if (!Owner || Owner != Actor() || !Owner->g_Alive() || GetState() != ePrepareDetector ||
+		GetNextState() != ePrepareDetector || Owner->inventory().ActiveItem() != &item() ||
+		Owner->inventory().GetActiveSlot() != Owner->inventory().GetNextActiveSlot())
+	{
+		return;
+	}
+
+	CCustomDevice* DeviceItem = Owner->GetDevice(true);
+	if (DeviceItem && DeviceItem->GetState() == eHidden && DeviceItem->GetNextState() == eHidden)
+	{
+		DeviceItem->SwitchState(eShowing);
+		DeviceItem->TurnDetectorInternal(true);
+	}
+}
+
 void CHudItem::OnMotionMark(u8 state, const motion_marks& mark)
 {
 	if (state == eDeviceSwitch)
@@ -1165,15 +1174,7 @@ void CHudItem::OnMotionMark(u8 state, const motion_marks& mark)
 
 	if (state == ePrepareDetector && mark.name == "Left")
 	{
-		if (CActor* pActor = m_object && m_object->H_Parent() ? m_object->H_Parent()->cast_actor() : nullptr)
-		{
-			if (CCustomDevice* dev = pActor->GetDevice(true);
-				dev && dev->GetState() == eHidden && dev->GetNextState() == eHidden)
-			{
-				dev->SwitchState(eShowing);
-				dev->TurnDetectorInternal(true);
-			}
-		}
+		ShowPreparedDetector();
 	}
 
 	if (mark.name == "mm_unpend")

@@ -403,7 +403,12 @@ void CActor::cam_Update(float dt, float fFOV)
 		{
 			CCustomDevice* pDevice = GetDevice(true);
 
-			if (pItem && pItem->HudItemData() && pDevice && pDevice->HudItemData())
+			// Both hands share one projection. A detector must not rescale the right hand.
+			if (pDevice && pDevice->cast_custom_detector() && pDevice->HudItemData())
+			{
+				psHUD_FOV = pItem && pItem->HudItemData() ? pItem->GetHudFov() : psHUD_FOV_def;
+			}
+			else if (pItem && pItem->HudItemData() && pDevice && pDevice->HudItemData())
 			{
 				psHUD_FOV = fminf(pItem->GetHudFov(), pDevice->GetHudFov());
 			}

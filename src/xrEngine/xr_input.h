@@ -145,6 +145,7 @@ public:
 	virtual void				OnAppDeactivate				(void);
 
 	IInputReceiver*				CurrentIR					();
+	IInputReceiver* ReceiverBelow(const IInputReceiver* Owner, const IInputReceiver* Skip) const;
 
 	/// @brief \~english returns total amount by supported devices types that defined in eInputDeviceType enum
 	/// @param  

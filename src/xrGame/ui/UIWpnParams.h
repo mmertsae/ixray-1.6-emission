@@ -30,6 +30,8 @@ protected:
 	CUIDoubleProgressBar	m_progressDamage;
 	CUIDoubleProgressBar	m_progressRPM;
 
+	CUIStatic* m_Comparison[4] = {};
+
 	CUIStatic*				m_icon_acc;
 	CUIStatic*				m_icon_dam;
 	CUIStatic*				m_icon_han;

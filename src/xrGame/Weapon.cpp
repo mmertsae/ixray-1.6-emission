@@ -4752,6 +4752,12 @@ u32 CWeapon::Cost() const
 	return res;
 }
 
+bool CWeapon::UsesUnmagnifiedSight() const
+{
+	return ConfigurableAimFov && !IsGrenadeMode() && !IsAltZoomed() &&
+		!IsLensedScopeInstalled() && IsCollimatorInstalled();
+}
+
 bool CWeapon::UsesAimFovSettings()
 {
 	// Keep optical magnification, overlays and binoculars on the original path.

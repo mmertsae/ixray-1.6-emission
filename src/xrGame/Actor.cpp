@@ -1695,6 +1695,12 @@ float CActor::currentFOV()
 	
 	CWeapon* pWeapon = inventory().ActiveItem() ? inventory().ActiveItem()->cast_weapon() : nullptr;
 
+	if (eacFreeLook != cam_active && pWeapon && (pWeapon->IsZoomed() || pWeapon->GetAimFactor() > 0.f) &&
+		pWeapon->UsesUnmagnifiedSight())
+	{
+		return g_fov;
+	}
+
 	if (eacFreeLook != cam_active && pWeapon && (pWeapon->IsZoomed() || pWeapon->GetAimFactor() > 0.f) && pWeapon->UsesAimFovSettings())
 	{
 		const float Target = g_AdsFov >= 5.f ? g_AdsFov : g_base_fov;

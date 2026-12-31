@@ -139,6 +139,7 @@ public:
 	virtual void				OnStateSwitch		(u8 S);
 
 	virtual void				OnAnimationEnd		(u8 state);
+	void ShowPreparedDetector();
 	virtual void				OnMotionMark		(u8 state, const motion_marks&);
 
 	virtual void				PlayAnimIdle		();

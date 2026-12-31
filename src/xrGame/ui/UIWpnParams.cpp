@@ -52,6 +52,16 @@ void CUIWpnParams::InitFromXml(CUIXml& xml_doc)
 	CUIXmlInit::InitStatic			(xml_doc, "wpn_params:cap_handling",		0, &m_textHandling);
 	CUIXmlInit::InitStatic			(xml_doc, "wpn_params:cap_rpm",				0, &m_textRPM);
 
+	const char* Labels[] = {"wpn_params:cap_accuracy_inc", "wpn_params:cap_handling_inc",
+		"wpn_params:cap_damage_inc", "wpn_params:cap_rpm_inc"};
+	for (int Index = 0; Index < 4; ++Index)
+	{
+		if (xml_doc.NavigateToNode(Labels[Index]))
+		{
+			m_Comparison[Index] = UIHelper::CreateStatic(xml_doc, Labels[Index], this);
+		}
+	}
+
 	m_progressAccuracy.InitFromXml	( xml_doc, "wpn_params:progress_accuracy" );
 	m_progressDamage.InitFromXml	( xml_doc, "wpn_params:progress_damage" );
 	m_progressHandling.InitFromXml	( xml_doc, "wpn_params:progress_handling" );
@@ -110,6 +120,25 @@ void CUIWpnParams::SetInfo(CInventoryItem* slot_wpn, CInventoryItem& cur_wpn)
 	m_progressDamage.SetTwoPos(cur_damage, slot_damage);
 	m_progressHandling.SetTwoPos(cur_hand, slot_hand);
 	m_progressRPM.SetTwoPos(cur_rpm, slot_rpm);
+
+	// Show differences in the same normalized points as the four progress bars.
+	const float Delta[] = {cur_accur - slot_accur, cur_hand - slot_hand, cur_damage - slot_damage, cur_rpm - slot_rpm};
+	for (int Index = 0; Index < 4; ++Index)
+	{
+		if (CUIStatic* Label = m_Comparison[Index])
+		{
+			const float Value = Delta[Index];
+			const bool Visible = slot_weapon && slot_wpn != &cur_wpn && _valid(Value) && std::abs(Value) >= 0.05f;
+			Label->Show(Visible);
+			if (Visible)
+			{
+				string64 Number;
+				xr_sprintf(Number, "%+.1f", Value);
+				Label->SetText(Number);
+				Label->SetTextColor(Value > 0.f ? color_rgba(105, 200, 105, 255) : color_rgba(227, 112, 91, 255));
+			}
+		}
+	}
 
 	if (IsGameTypeSingle())
 	{

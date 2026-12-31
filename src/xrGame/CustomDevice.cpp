@@ -166,6 +166,10 @@ void CCustomDevice::ShowDetector(bool bFastMode)
 
 void CCustomDevice::ToggleDetector(bool bFastMode, bool switching)
 {
+	if (!m_pInventory || GetState() != GetNextState())
+	{
+		return;
+	}
 	m_bNeedActivation = false;
 	m_bFastAnimMode = bFastMode;
 
@@ -179,7 +183,7 @@ void CCustomDevice::ToggleDetector(bool bFastMode, bool switching)
 			return;
 		}
 
-		if (itm && HasQuickDraw && HudAnimationExist("anm_show_fast"))
+		if (itm && HudAnimationExist("anm_show_fast"))
 		{
 			m_bFastAnimMode = true;
 		}
@@ -217,15 +221,11 @@ void CCustomDevice::ToggleDetector(bool bFastMode, bool switching)
 			{
 				if (itm != nullptr && !itm->bDisablePrepareAnimation && itm->m_eAnimationsFlags.test(EAnimationsFlags::af_prepare_detector))
 				{
-					if (itm->GetState() == CHUDState::eIdle || !itm->IsPending())
+					if (!itm->IsPending() && itm->GetNextState() == itm->GetState())
 					{
+						// The right hand releases the left at its Left mark. HudItem also
+						// handles motions without that mark at the end of preparation.
 						itm->SwitchState(CHUDState::ePrepareDetector);
-						// IWP pairs the two hand motions. Do not wait for an optional Left mark.
-						if (HasQuickDraw && m_bFastAnimMode && HudAnimationExist("anm_show_fast"))
-						{
-							SwitchState(eShowing);
-							TurnDetectorInternal(true);
-						}
 					}
 				}
 				else
@@ -736,7 +736,7 @@ void CCustomDevice::UpdateVisibility()
 
 	if (m_bNeedActivation)
 	{
-		CActor* actor = Level().CurrentControlEntity()->cast_actor();
+		CActor* actor = Level().CurrentControlEntity() ? Level().CurrentControlEntity()->cast_actor() : nullptr;
 		if (actor && actor->HudAnimator() != nullptr && actor->HudAnimator()->IsAnyAnimatorActive())
 		{
 			m_bNeedActivation = false;

@@ -23,7 +23,7 @@ protected:
 	shared_str				m_stop_lua_function;
 
 public:
-	IInputReceiver*			m_pStoredInputReceiver;
+	IInputReceiver* ForwardTarget();
 							CUISequencer		();
 	void					Start				(const char* tutor_name);
 	void					Stop				();
