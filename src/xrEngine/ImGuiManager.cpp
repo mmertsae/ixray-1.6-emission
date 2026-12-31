@@ -226,7 +226,7 @@ void CImGuiManager::UpdateCapture()
 {
     static bool keyProcessed = false;
 
-    if (ImGui::IsKeyDown(ImGuiMod_Alt))
+    if (ImGui::IsKeyDown(ImGuiKey_F10))
     {
         if (!keyProcessed)
         {

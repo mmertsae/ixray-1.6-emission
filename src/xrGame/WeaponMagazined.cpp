@@ -1178,14 +1178,23 @@ bool CWeaponMagazined::TryFinishReloadTail(u16 Command)
 
 	if (Command == kNOTBINDED)
 	{
-		const bool Sprint = (Actor->GetMovementState(ACTOR_DEFS::EMovementStates::eWishful) & ACTOR_DEFS::EMoveCommand::mcSprint) != 0;
-		if (!Sprint)
+		// Poll the live bindings after HUD marks, even if sprint intent was
+		// cleared by movement validation while the clip blocked sprint.
+		if (Actor->IsActionKeyPressedInGame(kSPRINT_TOGGLE))
 		{
-			if (IsZoomed() || !Actor->IsActionKeyPressedInGame(kWPN_ZOOM))
-			{
-				return false;
-			}
+			Command = kSPRINT_TOGGLE;
+		}
+		else if (FirePressedDuringReload && Actor->IsActionKeyPressedInGame(kWPN_FIRE))
+		{
+			Command = kWPN_FIRE;
+		}
+		else if (!IsZoomed() && Actor->IsActionKeyPressedInGame(kWPN_ZOOM))
+		{
 			Command = kWPN_ZOOM;
+		}
+		else
+		{
+			return false;
 		}
 	}
 
@@ -1200,22 +1209,34 @@ bool CWeaponMagazined::TryFinishReloadTail(u16 Command)
 void CWeaponMagazined::ResumeAfterReload(u8 State)
 {
 	const u16 Command = std::exchange(ReloadFollowUp, u16(-1));
-	if (State != eIdle || GetNextState() != eIdle || (Command != kWPN_FIRE && Command != kWPN_ZOOM))
+	if (State != eIdle || GetNextState() != eIdle ||
+		(Command != kSPRINT_TOGGLE && Command != kWPN_FIRE && Command != kWPN_ZOOM))
 	{
 		return;
 	}
 
 	// State changes are queued. Never forward a released key or switch weapons.
 	CActor* Actor = ReloadActor();
-	if (Actor && Actor->IsActionKeyPressedInGame(static_cast<EGameActions>(Command)))
+	if (Actor && Actor->g_Alive() && Actor->IsActionKeyPressedInGame(static_cast<EGameActions>(Command)))
 	{
-		Action(Command, CMD_START);
+		if (Command == kSPRINT_TOGGLE)
+		{
+			Actor->SetMovementState(ACTOR_DEFS::EMovementStates::eWishful, ACTOR_DEFS::EMoveCommand::mcSprint, true);
+		}
+		else if (Command != kWPN_ZOOM || !IsZoomed())
+		{
+			Action(Command, CMD_START);
+		}
 	}
 }
 
 void CWeaponMagazined::OnStateSwitch	(u8 S)
 {
 	ReloadTailMs = 0.f;
+	if (S != eReload)
+	{
+		FirePressedDuringReload = false;
+	}
 	inherited::OnStateSwitch(S);
 	switch (S)
 	{
@@ -2737,6 +2758,17 @@ bool CWeaponMagazined::Action(u16 cmd, u32 flags)
 	if ((flags & CMD_STOP) && ReloadFollowUp == cmd)
 	{
 		ReloadFollowUp = u16(-1);
+	}
+	if (cmd == kWPN_FIRE)
+	{
+		FirePressedDuringReload = (flags & CMD_START) && GetState() == eReload && ReloadActor();
+	}
+	if (cmd == kSPRINT_TOGGLE && (flags & CMD_START) && ReloadTailMs > 0.f &&
+		GetState() == eReload && GetNextState() == eReload && ReloadActor())
+	{
+		// Consume the press during reload so a released key cannot toggle sprint later.
+		TryFinishReloadTail(cmd);
+		return true;
 	}
 	if ((flags & CMD_START) && (cmd == kWPN_FIRE || cmd == kWPN_ZOOM) && TryFinishReloadTail(cmd))
 	{

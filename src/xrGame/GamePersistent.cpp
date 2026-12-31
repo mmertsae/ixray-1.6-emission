@@ -41,6 +41,7 @@
 #include "ai_debug.h"
 #include "../../xrUI/ui_base.h"
 #include "../xrCore/discord/discord.h"
+#include "IwpGameplay.h"
 #include "../xrEngine/string_table.h"
 #include "Level_Bullet_Manager.h"
 #include "ParticlesObject.h"
@@ -121,7 +122,7 @@ CGamePersistent::CGamePersistent(void)
 	if(DofValue)
 	SetBaseDof				(*DofValue);
 
-	g_Discord.SetStatus(g_pStringTable->translate(EngineExternal().GetTitle().c_str()).c_str());
+	g_Discord.SetStatus(IwpGameplay::DiscordStatus);
 
 	// Hozar 2002: For some reason 
 	// we need it on scripts runing

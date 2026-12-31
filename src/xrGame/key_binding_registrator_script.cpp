@@ -239,6 +239,7 @@ void key_binding_registrator::script_register(lua_State *L)
 				value("kTACTICALTORCH",	            int(kTACTICALTORCH)),
 				value("kLASER",	                    int(kLASER)),
 				value("kWPN_ZOOM_ALTER",	        int(kWPN_ZOOM_ALTER)),
+				value("kBREATH_HOLD", int(kBREATH_HOLD)),
 				value("kSAFEMODE",				int(kSAFEMODE)),
 				value("kBRIGHTNESS_PLUS",	        int(kBRIGHTNESS_PLUS)),
 				value("kBRIGHTNESS_MINUS",	        int(kBRIGHTNESS_MINUS)),

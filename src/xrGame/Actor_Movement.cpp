@@ -1,6 +1,7 @@
 #include "StdAfx.h"
 
 #include "Actor.h"
+#include "material_manager.h"
 #include "InventoryVolumeSystem.h"
 #include "Inventory.h"
 #include "Weapon.h"
@@ -41,16 +42,48 @@ IC static void generate_orthonormal_basis1(const Fvector& dir,Fvector& updir, Fv
 }
 
 
-void CActor::PlayJumpSound(xr_vector<ref_sound>& Sounds)
+void CActor::PlayJumpSound(SurfaceSounds& Sounds)
 {
 	if (Sounds.empty() || !g_Alive())
 	{
 		return;
 	}
 
-	const bool Hud = !!HUDview();
-	Fvector PositionToPlay = Hud ? zero_vel : Position();
-	Sounds[Random.randI(static_cast<int>(Sounds.size()))].play_no_feedback(this, Hud ? sm_2D : 0, 0, &PositionToPlay);
+	const u16 Index = material().last_material_idx();
+	const SGameMtl* Surface = Index < GMLib.CountMaterial() ? GMLib.GetMaterialByIdx(Index) : nullptr;
+	const char* Name = Surface && Surface->m_Name.size() ? Surface->m_Name.c_str() : "default";
+	if (const char* Separator = strrchr(Name, '\\'))
+	{
+		Name = Separator + 1;
+	}
+
+	// Respect exact material names before trying a related IWP sample.
+	auto Sample = Sounds.find(shared_str(Name));
+	if (Sample == Sounds.end())
+	{
+		const char* Alias = nullptr;
+		if (strstr(Name, "water")) Alias = "water";
+		else if (strstr(Name, "metal_plate") || strstr(Name, "metal_pipe")) Alias = "metal_thin";
+		else if (strstr(Name, "metal")) Alias = "metal";
+		else if (strstr(Name, "wood") || strstr(Name, "tree_trunk")) Alias = "wood";
+		else if (strstr(Name, "tile")) Alias = "tile";
+		else if (strstr(Name, "earth") || strstr(Name, "sand")) Alias = "earth";
+		else if (strstr(Name, "bricks") || strstr(Name, "stucco")) Alias = "concrete";
+		if (Alias)
+		{
+			Sample = Sounds.find(shared_str(Alias));
+		}
+	}
+	if (Sample == Sounds.end())
+	{
+		Sample = Sounds.find(shared_str("default"));
+	}
+	if (Sample != Sounds.end())
+	{
+		const bool Hud = !!HUDview();
+		Fvector PositionToPlay = Hud ? zero_vel : Position();
+		Sample->second.play_no_feedback(this, Hud ? sm_2D : 0, 0, &PositionToPlay);
+	}
 }
 
 void CActor::g_cl_ValidateMState(float dt, u32 mstate_wf)

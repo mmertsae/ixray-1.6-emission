@@ -702,7 +702,7 @@ public		:
 	}
 };
 
-ENGINE_API float psHUD_FOV_def = 33.75f;
+ENGINE_API float psHUD_FOV_def = 52.f;
 ENGINE_API float psHUD_FOV = psHUD_FOV_def;
 ENGINE_API bool g_3d_scopes = true;
 ENGINE_API bool turn_nvg = false;

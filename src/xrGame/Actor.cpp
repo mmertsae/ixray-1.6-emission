@@ -597,15 +597,21 @@ void CActor::Load	(const char* section )
 	if (!g_dedicated_server)
 	{
 		// Only use samples present in the active game's archives or loose files.
-		auto LoadJumpSounds = [](xr_vector<ref_sound>& Sounds, const char* Mask)
+		auto LoadJumpSounds = [](SurfaceSounds& Sounds, const char* Mask)
 		{
 			FS_FileSet Files;
 			FS.file_list(Files, _game_sounds_, FS_ListFiles | FS_ClampExt, Mask);
 			Sounds.clear();
-			Sounds.reserve(Files.size());
 			for (const auto& File : Files)
 			{
-				Sounds.emplace_back().create(File.name.c_str(), st_Effect, sg_SourceType);
+				const char* Path = File.name.c_str();
+				const char* Name = strrchr(Path, '\\');
+				Name = Name ? Name + 1 : Path;
+				const char* Suffix = strchr(Name, '_');
+				if (Suffix && Suffix[1])
+				{
+					Sounds[shared_str(Suffix + 1)].create(Path, st_Effect, sg_SourceType);
+				}
 			}
 		};
 		LoadJumpSounds(m_jumpSounds, R"(actor\jump_sounds\jump_*.ogg)");
@@ -1668,9 +1674,9 @@ void CActor::g_Physics			(Fvector& _accel, float jump, float dt)
 	}
 }
 
-float g_base_fov = 67.5f;
+float g_base_fov = 78.f;
 float g_fov = g_base_fov;
-float g_AdsFov = g_base_fov;
+float g_AdsFov = 82.f;
 
 float CActor::currentFOV()
 {
@@ -2206,11 +2212,17 @@ void CActor::UpdateCL()
 	if (IsFocused())
 	{
 		g_player_hud->UpdateBareSprint();
-		const bool Hold = IwpGameplay::Breath && IsGameTypeSingle() && g_Alive() && IsZoomAimingMode() &&
-			conditions().GetPower() > 0.1f && !Device.Paused() && !IsGameplayInputLocked() &&
-			(IsActionKeyPressedInGame(kBREATH_HOLD) ||
-				(Level().IR_GetKeyState(SDL_SCANCODE_LSHIFT) && !Console->bVisible &&
-				CurrentGameUI() && !CurrentGameUI()->TopInputReceiver()));
+		const bool Requested = IwpGameplay::Breath && IsGameTypeSingle() && g_Alive() && pWeapon && pWeapon->IsZoomed() &&
+			!Device.Paused() && IsActionKeyPressedInGame(kBREATH_HOLD);
+		if (!Requested)
+		{
+			BreathExhausted = false;
+		}
+		else if (conditions().GetPower() <= 0.1f)
+		{
+			BreathExhausted = true;
+		}
+		const bool Hold = Requested && !BreathExhausted;
 		if (Hold)
 		{
 			conditions().ChangePower(-0.08f * Device.fTimeDelta);

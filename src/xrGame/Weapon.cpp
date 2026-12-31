@@ -3877,10 +3877,11 @@ void CWeapon::UpdateHudAdditonal(Fmatrix& trans)
 
 	if (idx == EHudOffsetType::eSafemode || m_fSafeModeRotationFactor > 0.0f)
 	{
-		factor = Device.fTimeDelta / m_fSafeModeRotateTime;
+		factor = Device.fTimeDelta / std::max(m_fSafeModeRotateTime, 0.01f);
 	}
 
-	static constexpr float SPEED_FACTOR = 3.0f;
+	// Avoid extrapolating past the pose on a long frame.
+	const float Blend = std::clamp(factor * 3.f, 0.f, 1.f);
 
 	if (curr_offs.similar(saved_offs, EPS))
 	{
@@ -3888,7 +3889,7 @@ void CWeapon::UpdateHudAdditonal(Fmatrix& trans)
 	}
 	else
 	{
-		saved_offs.add(Fvector().sub(curr_offs, saved_offs).mul(factor * SPEED_FACTOR));
+		saved_offs.add(Fvector().sub(curr_offs, saved_offs).mul(Blend));
 	}
 
 	if (curr_rot.similar(saved_rot, EPS))
@@ -3897,7 +3898,7 @@ void CWeapon::UpdateHudAdditonal(Fmatrix& trans)
 	}
 	else
 	{
-		saved_rot.add(Fvector().sub(curr_rot, saved_rot).mul(factor * SPEED_FACTOR));
+		saved_rot.add(Fvector().sub(curr_rot, saved_rot).mul(Blend));
 	}
 
 	Fmatrix	hud_rotation;
@@ -5991,7 +5992,7 @@ bool CWeapon::NeedMovementBlend() const
 bool CWeapon::AllowSafemode() const
 {
 	const u8 state = GetState();
-	return m_bAllowSafemode && !IsZoomed() && state != eSprintStart && (state == eIdle || !IsPending() || state == eSafemodeSwitch || state == eSwitchMode);
+	return m_bAllowSafemode && WpnCanShoot() && !IsZoomed() && state != eSprintStart && (state == eIdle || !IsPending() || state == eSafemodeSwitch || state == eSwitchMode);
 }
 
 void CWeapon::OnSafemodeOut()

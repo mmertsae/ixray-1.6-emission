@@ -101,6 +101,12 @@ struct weapon_inertion final
 	};
 	bool iwp_motion = false;
 	move_rates strafe, forward;
+	float JumpRate = 7.f;
+	float FallRate = 3.3f;
+	float LandingRate = 5.5f;
+	float HardLandingRate = 5.5f;
+	Fvector AimForward = {};
+	Fvector AimBack = {};
 	base_params turn;
 	float turn_scale = 0.f;
 	float turn_return = 0.f;
@@ -270,6 +276,11 @@ struct attachable_hud_item final
 		float forward = 0.f;
 		float turn = 0.f;
 		float stance = 1.f;
+		float Depth = 0.f;
+		float LandingTime = 0.f;
+		bool Airborne = false;
+		Fvector AirPosition = {};
+		Fvector AirRotation = {};
 	} iwp;
 
 	void UpdateIwpMotion(float dt, CActor* actor, u32 real);

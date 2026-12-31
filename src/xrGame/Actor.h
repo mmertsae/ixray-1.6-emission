@@ -322,9 +322,11 @@ protected:
 	bool IsWaunded = false;
 
 	// media
-	xr_vector<ref_sound>	m_jumpSounds;
-	xr_vector<ref_sound>	m_landSounds;
-	void PlayJumpSound(xr_vector<ref_sound>& Sounds);
+	using SurfaceSounds = xr_map<shared_str, ref_sound>;
+	SurfaceSounds m_jumpSounds;
+	SurfaceSounds m_landSounds;
+	void PlayJumpSound(SurfaceSounds& Sounds);
+	bool BreathExhausted = false;
 	xr_vector<ref_sound>	sndHit[ALife::eHitTypeMax];
 	ref_sound				sndDie[SND_DIE_COUNT];
 

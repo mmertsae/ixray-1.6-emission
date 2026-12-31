@@ -2561,7 +2561,7 @@ public:
 		// reload language
 		g_pStringTable->ReloadLanguage(args);
 
-		g_Discord.SetStatus(g_pStringTable->translate(EngineExternal().GetTitle().c_str()).c_str());
+		g_Discord.SetStatus(IwpGameplay::DiscordStatus);
 
 		execute_console_command_deferred(Console, "ui_reload");
 		

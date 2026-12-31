@@ -530,6 +530,20 @@ void CActor::cam_Update(float dt, float fFOV)
 
 	if (Level().CurrentEntity() == this)
 	{
+		// Add bounded angular noise to the current frame, never to saved yaw or pitch.
+		if (IsGameTypeSingle() && g_Alive() && cam_active == eacFirstEye && !Holder() &&
+			!IsGameplayInputLocked() && !Level().Cameras().GetCamEffector(cefDemo))
+		{
+			const float Time = float(Device.dwTimeGlobal) * 0.001f;
+			auto* Item = inventory().ActiveItem();
+			const CWeapon* Weapon = Item ? Item->cast_weapon() : nullptr;
+			const float Aim = Weapon && Weapon->WpnCanShoot() ? Weapon->GetAimFactor() : 0.f;
+			const float Scale = 1.f - 0.94f * IwpGameplay::BreathWeight;
+			const float Cycle = 1.54f * Time;
+			dangle.y += Scale * (0.00048f * sinf(1.13f * Time) + Aim * 0.00145f * sinf(Cycle));
+			dangle.x += Scale * (0.00026f * sinf(Cycle) + Aim * 0.0011f * sinf(2.f * Cycle + 0.6f));
+		}
+
 		const u32 Last = IwpGameplay::NearMiss.load(std::memory_order_relaxed);
 		const u32 Age = Device.dwTimeGlobal - Last;
 		if (Last && Age < 420 && IwpGameplay::Suppression && IsGameTypeSingle() && g_Alive())

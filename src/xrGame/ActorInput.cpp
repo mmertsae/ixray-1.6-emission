@@ -1,5 +1,4 @@
 #include "StdAfx.h"
-#include "IwpGameplay.h"
 #include "Actor.h"
 #include "PickupManager.h"
 #include "Torch.h"
@@ -174,7 +173,7 @@ void CActor::IR_OnKeyboardPress(int dik)
 		}break;
 	case kSPRINT_TOGGLE:	
 		{
-			if (Holder() == nullptr && !(IwpGameplay::Breath && IsZoomAimingMode() && Level().IR_GetKeyState(SDL_SCANCODE_LSHIFT)))
+			if (Holder() == nullptr)
 			mstate_wishful ^= mcSprint;
 		}break;
 	case kCROUCH:	
@@ -1151,7 +1150,7 @@ void CActor::IR_GamepadKeyPress(int id)
 		}
 		case kSPRINT_TOGGLE:
 		{
-			if (Holder() == nullptr && !(IwpGameplay::Breath && IsZoomAimingMode() && Level().IR_GetKeyState(SDL_SCANCODE_LSHIFT)))
+			if (Holder() == nullptr)
 				mstate_wishful ^= mcSprint;
 			break;
 		}

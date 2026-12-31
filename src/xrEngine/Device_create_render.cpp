@@ -239,7 +239,7 @@ bool CRenderDevice::InitRenderDevice(ERHI_API_LAYER API)
 				ImGui::EndMenu();
 			}
 
-			ImGui::MenuItem("Click `Alt`");
+			ImGui::MenuItem("Press `F10`");
 			ImGui::EndMainMenuBar();
 		}
 

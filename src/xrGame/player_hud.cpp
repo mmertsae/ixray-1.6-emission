@@ -464,7 +464,15 @@ void attachable_hud_item::ApplyIwpMotion(Fmatrix& trans, float hip)
 	const float scale = hip * iwp.stance;
 	AddOffsets(iwp.lean < 0.f ? p.move_llookout_offset : p.move_rlookout_offset, pos, rot, std::abs(iwp.lean) * scale);
 	AddOffsets(iwp.strafe < 0.f ? p.move_left_offset : p.move_right_offset, pos, rot, std::abs(iwp.strafe) * scale);
-	AddOffsets(iwp.forward < 0.f ? p.move_back_offset : p.move_forward_offset, pos, rot, std::abs(iwp.forward) * scale);
+	AddOffsets(iwp.Depth < 0.f ? p.move_back_offset : p.move_forward_offset, pos, rot, std::abs(iwp.Depth) * scale);
+	pos.mad(iwp.Depth < 0.f ? p.AimBack : p.AimForward, std::abs(iwp.Depth) * (1.f - hip) * iwp.stance);
+
+	// CryRay stores the airborne rotation as pitch, yaw, roll in degrees.
+	const float AirScale = 0.3f + 0.7f * hip;
+	pos.mad(iwp.AirPosition, AirScale);
+	rot.x += iwp.AirRotation.y * AirScale;
+	rot.y += iwp.AirRotation.x * AirScale;
+	rot.z += iwp.AirRotation.z * AirScale;
 	pos.mad(p.turn.position, std::abs(iwp.turn) * hip);
 	rot.mad(p.turn.rotation, iwp.turn * hip);
 
@@ -494,8 +502,7 @@ void attachable_hud_item::update_hud_additional(Fmatrix& trans)
 
 	if (iwpMotion)
 	{
-		if (hip > 0.f)
-			ApplyIwpMotion(trans, hip);
+		ApplyIwpMotion(trans, hip);
 		if (hip <= 0.f || !m_parent_hud_item || !m_parent_hud_item->WpnCanShoot())
 		{
 			ResetCollision();
@@ -818,6 +825,12 @@ void weapon_inertion::Load(const shared_str& section, bool is_16x9)
 	iwp_motion = READ_IF_EXISTS(pSettings, r_bool, section, "iwp_hud_motion", false);
 	if (iwp_motion)
 	{
+		JumpRate = READ_IF_EXISTS(pSettings, r_float, section, "hud_move_jump_time", 7.f);
+		FallRate = READ_IF_EXISTS(pSettings, r_float, section, "hud_move_fall_time", 3.3f);
+		LandingRate = READ_IF_EXISTS(pSettings, r_float, section, "hud_move_landing_time", 5.5f);
+		HardLandingRate = READ_IF_EXISTS(pSettings, r_float, section, "hud_move_landing2_time", 5.5f);
+		AimForward = READ_IF_EXISTS(pSettings, r_fvector3, section, "move_forward_aim_hud_offset_pos", zero_vel);
+		AimBack = READ_IF_EXISTS(pSettings, r_fvector3, section, "move_back_aim_hud_offset_pos", zero_vel);
 		strafe.rate = READ_IF_EXISTS(pSettings, r_float, section, "strafe_transition_time", 2.2f);
 		strafe.stop = READ_IF_EXISTS(pSettings, r_float, section, "strafe_stop_speed_factor", 3.3f);
 		strafe.reverse = READ_IF_EXISTS(pSettings, r_float, section, "strafe_change_dir_speed_factor", 1.2f);
@@ -871,10 +884,10 @@ void weapon_inertion::Load(const shared_str& section, bool is_16x9)
 	move_crouch_offset.Load(section, "hud_move_crouch_offset", is_16x9);
 	move_slow_crouch_offset.Load(section, "hud_move_slow_crouch_offset", is_16x9);
 
-	move_jump_offset.Load(section, "hud_move_jump_offset", is_16x9);
-	move_fall_offset.Load(section, "hud_move_fall_offset", is_16x9);
-	move_landing_offset.Load(section, "hud_move_landing_offset", is_16x9);
-	move_landing2_offset.Load(section, "hud_move_landing2_offset", is_16x9);
+	move_jump_offset.Load(section, "hud_move_jump_offset", is_16x9 && !iwp_motion);
+	move_fall_offset.Load(section, "hud_move_fall_offset", is_16x9 && !iwp_motion);
+	move_landing_offset.Load(section, "hud_move_landing_offset", is_16x9 && !iwp_motion);
+	move_landing2_offset.Load(section, "hud_move_landing2_offset", is_16x9 && !iwp_motion);
 
 	move_rlookout_offset_speed_factor = READ_IF_EXISTS(pSettings, r_float, section, "hud_move_rlookout_offset_speed_factor", 1.0f);
 	move_llookout_offset_speed_factor = READ_IF_EXISTS(pSettings, r_float, section, "hud_move_llookout_offset_speed_factor", 1.0f);
@@ -1331,6 +1344,11 @@ void attachable_hud_item::GetCurrentTargetOffset_aim(weapon_inertion& inertion_p
 		}
 	}
 
+	if (inertion_params.iwp_motion)
+	{
+		return;
+	}
+
 	if ((real & mcJump) && !(real & mcFall) && !(real & mcLanding) && !(real & mcLanding2))
 	{
 		AddOffsets(inertion_params.aim_move_jump_offset, pos, rot, koef);
@@ -1477,6 +1495,11 @@ void attachable_hud_item::GetCurrentTargetOffset(weapon_inertion& inertion_param
 		factor = 1.0f;
 	}
 
+	if (inertion_params.iwp_motion)
+	{
+		return;
+	}
+
 	if ((real & mcJump) && !(real & mcFall) && !(real & mcLanding) && !(real & mcLanding2))
 	{
 		AddOffsets(inertion_params.move_jump_offset, pos, rot, koef);
@@ -1522,6 +1545,51 @@ void attachable_hud_item::UpdateIwpMotion(float dt, CActor* actor, u32 real)
 	};
 	advance(iwp.strafe, mcLStrafe, mcRStrafe, p.strafe);
 	advance(iwp.forward, mcBack, mcFwd, p.forward);
+	// Smooth changes in depth separately from the lateral lean.
+	iwp.Depth += (iwp.forward - iwp.Depth) * (1.f - std::exp(-12.f * dt));
+
+	// Light contacts can clear mcFall without setting either landing flag.
+	const bool Airborne = (real & (mcJump | mcFall)) != 0;
+	if (Airborne)
+	{
+		iwp.LandingTime = 0.f;
+	}
+	else if (iwp.Airborne)
+	{
+		iwp.LandingTime = 0.10f;
+	}
+	iwp.Airborne = Airborne;
+
+	const weapon_inertion::base_params* Target = nullptr;
+	float Rate = p.LandingRate;
+	if (real & mcFall)
+	{
+		Target = &p.move_fall_offset;
+		Rate = p.FallRate;
+	}
+	else if (real & mcJump)
+	{
+		Target = &p.move_jump_offset;
+		Rate = p.JumpRate;
+	}
+	else if (real & mcLanding2)
+	{
+		Target = &p.move_landing2_offset;
+		Rate = p.HardLandingRate;
+	}
+	else if ((real & mcLanding) || iwp.LandingTime > 0.f)
+	{
+		Target = &p.move_landing_offset;
+	}
+	iwp.LandingTime = std::max(0.f, iwp.LandingTime - dt);
+	const float Blend = 1.f - std::exp(-std::max(0.f, Rate) * dt);
+	iwp.AirPosition.mul(1.f - Blend);
+	iwp.AirRotation.mul(1.f - Blend);
+	if (Target)
+	{
+		iwp.AirPosition.mad(Target->position, Blend);
+		iwp.AirRotation.mad(Target->rotation, Blend);
+	}
 
 	float target = actor->fFPCamYawMagnitude * p.turn_scale;
 	clamp(target, -1.f, 1.f);
@@ -1624,10 +1692,15 @@ void attachable_hud_item::UpdateInertion(u32 delta, CActor* actor)
 
 	if (current_params.iwp_motion)
 	{
-		if (actor->SuicideNow || actor->PlanningSuicide || itm->GetState() == CHUDState::eHiding)
+		if (actor->SuicideNow || actor->PlanningSuicide)
+		{
 			iwp = {};
+		}
 		else
-			UpdateIwpMotion(delta * 0.001f, actor, real);
+		{
+			// Keep the same motion layer underneath draw, hide and reload.
+			UpdateIwpMotion(std::min(delta * 0.001f, 0.1f), actor, real);
+		}
 	}
 
 	targetpos.add(pos);

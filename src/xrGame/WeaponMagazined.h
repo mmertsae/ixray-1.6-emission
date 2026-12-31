@@ -93,6 +93,7 @@ protected:
 
 	float ReloadTailMs = 0.f;
 	u16 ReloadFollowUp = u16(-1);
+	bool FirePressedDuringReload = false;
 	void InsertReloadCartridge();
 	void BeginReloadTail(bool Closing);
 	bool TryFinishReloadTail(u16 Command);

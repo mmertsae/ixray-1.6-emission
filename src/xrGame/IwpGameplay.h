@@ -4,6 +4,7 @@
 
 namespace IwpGameplay
 {
+	inline constexpr const char* DiscordStatus = "Improved Weapon Pack - EMISSION";
 	inline bool Tracers = true;
 	inline bool BodyMarks = true;
 	inline bool Breath = true;
