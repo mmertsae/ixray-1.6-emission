@@ -222,45 +222,13 @@ jobs:
     strategy:
       matrix:
         system: [windows-2022]
-        variant: [cop, cs, soc, coc]
+        variant: [iwp]
     runs-on: ${{ matrix.system }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-  
-      - name: Setup compressor
-        uses: ixray-team/setup-compressor@v0.3
-        with:
-          codebase: '1.6-stcop'
-  
-      - name: Generate patches
-        run: |
-          ${{ github.workspace }}/util/generate-patch.bat xrCompress.exe
-          type *.log
-  
-      - name: Prepare assets for ${{ matrix.variant }}
-        shell: pwsh
-        run: |
-          # Удаляем старую gamedata если есть
-          if (Test-Path gamedata) { Remove-Item -Recurse -Force gamedata }
-          
-          # Копируем правильную папку патчей
-          $patchFolder = if ("${{ matrix.variant }}" -eq "cop") { "patch" } else { "patch_${{ matrix.variant }}" }
-          Copy-Item -Recurse -Force $patchFolder gamedata
-          
-          # Обрабатываем fsgame.ltx
-          if ("${{ matrix.variant }}" -eq "coc") {
-            if (Test-Path fsgame.ltx) { Remove-Item -Force fsgame.ltx }
-            Copy-Item fsgame_coc.ltx fsgame.ltx
-          } elseif ("${{ matrix.variant }}" -eq "soc") {
-            # Для SoC просто проверяем что fsgame.ltx существует
-            if (-not (Test-Path fsgame.ltx)) {
-              Write-Host "Warning: fsgame.ltx not found for SoC"
-            }
-          }
-          # Для cop и cs ничего не делаем с fsgame.ltx
   
       - name: Upload assets (${{ matrix.variant }})
         uses: actions/upload-artifact@v7
@@ -279,8 +247,8 @@ jobs:
         system: [windows-2022]
         platform: [x64]
         preset: [Engine]
-        config: [RelWithDebInfo]
-        variant: [cop, cs, soc, coc]
+        config: [Release]
+        variant: [iwp]
     runs-on: ${{ matrix.system }}
   
     steps:
