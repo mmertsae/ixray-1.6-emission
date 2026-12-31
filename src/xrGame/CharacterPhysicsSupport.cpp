@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "IwpGameplay.h"
 
 #include "CharacterPhysicsSupport.h"
 #include "alife_space.h"
@@ -988,7 +989,7 @@ void CCharacterPhysicsSupport::CreateShell(CObject* who, Fvector& dp, Fvector& v
 		m_pPhysicsShell->SetPrefereExactIntegration();
 
 		const static bool isDeadBodyRagdoll = EngineExternal()[EEngineExternalPhysical::DeadBodyRagdoll];
-		if (!isDeadBodyRagdoll)
+		if (IwpGameplay::Collision == 1 || (IwpGameplay::Collision == 0 && !isDeadBodyRagdoll))
 		{
 			m_pPhysicsShell->DisableCharacterCollision();
 		}

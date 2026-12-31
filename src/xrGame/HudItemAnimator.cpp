@@ -270,7 +270,27 @@ void CHudItemAnimator::OnAnimationEnd()
 	CallRight2Callback();
 	CallEndCallback();
 
+	// Allow scripted one-shot sequences to reuse the hidden weapon and detector.
+	// Unlike end_lua_callback, this hook can start a new motion on the same item.
+	const char* NextCallback = READ_IF_EXISTS(pSettings, r_string, m_section, "next_lua_callback", nullptr);
 	StopAnimator();
+	if (NextCallback && *NextCallback && m_manager->Parent()->g_Alive())
+	{
+		luabind::functor<void> Next;
+		if (ai().script_engine().functor(NextCallback, Next))
+		{
+			Next();
+			if (m_bNeedActivated)
+			{
+				m_manager->SetTargetAnimator(this);
+				return;
+			}
+		}
+		else
+		{
+			Msg("! Missing HUD animation callback [%s] in [%s]", NextCallback, *m_section);
+		}
+	}
 
 	if (!g_player_hud->m_need_reload)
 	{

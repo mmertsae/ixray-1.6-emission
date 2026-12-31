@@ -183,6 +183,7 @@ ENGINE_API _action  actions[]		= {
 	{ "safemode",			kSAFEMODE				,_both,			agDefault },
 	{ "inv_unload_ruck",	kINV_UNLOAD_RUCK		,_both,			agUIGeneral},
 	{ "quick_bolt",			kQUICK_BOLT				,_both,			agDefault},
+	{ "breath_hold",		kBREATH_HOLD			,_both,			agDefault},
 
 	{ nullptr, 				kLASTACTION				,_both,			agDefault}
 };															

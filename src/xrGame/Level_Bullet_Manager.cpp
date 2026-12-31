@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "StdAfx.h"
+#include "IwpGameplay.h"
 #include "Level.h"
 #include "Level_Bullet_Manager.h"
 #include "game_cl_base.h"
@@ -116,6 +117,10 @@ void CBulletManager::PlayWhineSound(SBullet* bullet, CObject* object, const Fvec
 		return;
 	}
 
+	if (IsGameTypeSingle())
+	{
+		IwpGameplay::NearMiss.store(Device.dwTimeGlobal, std::memory_order_relaxed);
+	}
 	bullet->m_whine_snd = m_WhineSounds[Random.randI(0, (u32)m_WhineSounds.size())];
 	bullet->m_whine_snd.play_at_pos(object, pos);
 }
@@ -1346,7 +1351,7 @@ void CBulletManager::Render()
 	{
 		for (SBullet& bullet : m_Bullets)
 		{
-			if (!bullet.flags.allow_tracer)
+			if (!IwpGameplay::Tracers || !bullet.flags.allow_tracer)
 			{
 				continue;
 			}

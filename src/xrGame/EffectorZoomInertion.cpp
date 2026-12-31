@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "StdAfx.h"
+#include "IwpGameplay.h"
 #include "EffectorZoomInertion.h"
 
 
@@ -123,7 +124,7 @@ bool CEffectorZoomInertion::ProcessCam(SCamEffectorInfo& info)
 	m_vOldCameraDir = info.d;
 
 	if(!camera_moved)
-		info.d.add(m_vCurrentPoint);
+		info.d.mad(m_vCurrentPoint, 1.f - IwpGameplay::BreathWeight * 0.9f);
 
 	m_dwTimePassed += Device.dwTimeDelta;
 

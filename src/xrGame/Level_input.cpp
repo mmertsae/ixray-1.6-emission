@@ -321,7 +321,7 @@ void CLevel::IR_OnKeyboardPress	(int key)
 #ifdef DEBUG_DRAW
 	// Process this only after UI text fields and pause dialogs had first refusal.
 	if (key == SDL_SCANCODE_BACKSPACE && IsGameTypeSingle() && !IsDemoPlay() &&
-		!Console->bVisible && !CurrentGameUI()->TopInputReceiver() && CurrentEntity())
+		!Console->bVisible && CurrentGameUI() && !CurrentGameUI()->TopInputReceiver() && CurrentEntity())
 	{
 		Console->Execute("demo_record 1");
 		return;

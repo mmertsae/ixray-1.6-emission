@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "IwpGameplay.h"
 #include "HUDTarget.h"
 #include "../xrEngine/GameMtlLib.h"
 
@@ -23,6 +24,7 @@
 #include <ai/monsters/poltergeist/poltergeist.h>
 #include "../../xrUI/UIFontDefines.h"
 #include "Actor.h"
+#include "Weapon.h"
 #include "game_cl_single.h"
 #include "Shell.h"
 
@@ -325,6 +327,39 @@ void CHUDTarget::Render()
 	}else{
 		//отрендерить прицел
 		HUDCrosshair.cross_color	= C;
+		HUDCrosshair.AimOffset.set(0.f, 0.f);
+		if (IwpGameplay::AimMode && !Actor->IsZoomAimingMode() && IsGameTypeSingle())
+		{
+			auto* Item = Actor->inventory().ActiveItem();
+			auto* Gun = Item ? Item->cast_weapon() : nullptr;
+			if (Gun && !Gun->cast_weapon_knife() && !Gun->IsGrenadeMode())
+			{
+				Fvector Start = Gun->get_LastFP();
+				Fvector Direction = Gun->get_LastFD();
+				if (Actor->HUDview())
+				{
+					Device.transform_hud2world(Start, Direction);
+				}
+				const float Distance = std::clamp(PP.RQ.range, 1.f, 1000.f);
+				float Range = Distance;
+				if (IwpGameplay::AimMode == 1)
+				{
+					Direction.sub(Fvector().mad(p1, dir, Distance), Start).normalize_safe();
+					collide::rq_result Obstacle;
+					if (Level().ObjectSpace.RayPick(Start, Direction, Range, collide::rqtBoth, Obstacle, Actor))
+					{
+						Range = Obstacle.range;
+					}
+				}
+				const Fvector End = Fvector().mad(Start, Direction, Range);
+				if (Fvector().sub(End, p1).dotproduct(dir) > 0.05f)
+				{
+					Fvector Screen;
+					Device.mFullTransform.transform(Screen, End);
+					HUDCrosshair.AimOffset.set(std::clamp(Screen.x, -0.35f, 0.35f), std::clamp(-Screen.y, -0.35f, 0.35f));
+				}
+			}
+		}
 		HUDCrosshair.OnRender		();
 	}
 }

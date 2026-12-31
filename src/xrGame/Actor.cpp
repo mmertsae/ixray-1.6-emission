@@ -1,4 +1,6 @@
 #include "StdAfx.h"
+#include "IwpGameplay.h"
+#include "../xrEngine/XR_IOConsole.h"
 #include "pch_script.h"
 #include "Actor.h"
 #include "LegacyHitBalance.h"
@@ -594,6 +596,21 @@ void CActor::Load	(const char* section )
 
 	if (!g_dedicated_server)
 	{
+		// Only use samples present in the active game's archives or loose files.
+		auto LoadJumpSounds = [](xr_vector<ref_sound>& Sounds, const char* Mask)
+		{
+			FS_FileSet Files;
+			FS.file_list(Files, _game_sounds_, FS_ListFiles | FS_ClampExt, Mask);
+			Sounds.clear();
+			Sounds.reserve(Files.size());
+			for (const auto& File : Files)
+			{
+				Sounds.emplace_back().create(File.name.c_str(), st_Effect, sg_SourceType);
+			}
+		};
+		LoadJumpSounds(m_jumpSounds, R"(actor\jump_sounds\jump_*.ogg)");
+		LoadJumpSounds(m_landSounds, R"(actor\jump_sounds\land_*.ogg)");
+
 		const char* hit_snd_sect = pSettings->r_string(section, "hit_sounds");
 		for (int hit_type = 0; hit_type < (int)ALife::eHitTypeMax; ++hit_type)
 		{
@@ -1653,8 +1670,7 @@ void CActor::g_Physics			(Fvector& _accel, float jump, float dt)
 
 float g_base_fov = 67.5f;
 float g_fov = g_base_fov;
-float g_AdsFov = 0.f;
-float g_AdsHudFov = 0.f;
+float g_AdsFov = g_base_fov;
 
 float CActor::currentFOV()
 {
@@ -2190,6 +2206,17 @@ void CActor::UpdateCL()
 	if (IsFocused())
 	{
 		g_player_hud->UpdateBareSprint();
+		const bool Hold = IwpGameplay::Breath && IsGameTypeSingle() && g_Alive() && IsZoomAimingMode() &&
+			conditions().GetPower() > 0.1f && !Device.Paused() && !IsGameplayInputLocked() &&
+			(IsActionKeyPressedInGame(kBREATH_HOLD) ||
+				(Level().IR_GetKeyState(SDL_SCANCODE_LSHIFT) && !Console->bVisible &&
+				CurrentGameUI() && !CurrentGameUI()->TopInputReceiver()));
+		if (Hold)
+		{
+			conditions().ChangePower(-0.08f * Device.fTimeDelta);
+		}
+		const float Step = std::min(1.f, Device.fTimeDelta * 9.f);
+		IwpGameplay::BreathWeight += ((Hold ? 1.f : 0.f) - IwpGameplay::BreathWeight) * Step;
 	}
 
 	cam_Update(Device.fTimeDelta, current_fov);

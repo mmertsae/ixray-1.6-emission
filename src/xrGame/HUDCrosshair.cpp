@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "StdAfx.h"
+#include "IwpGameplay.h"
 
 #include "HUDCrosshair.h"
 //.#include "UIStaticItem.h"
@@ -110,40 +111,36 @@ void CHUDCrosshair::OnRender ()
 	Fvector2		center;
 	Fvector2		scr_size;
 	scr_size.set	(float(::Render->getTarget()->get_width()), float(::Render->getTarget()->get_height()));
-	center.set		(scr_size.x/2.0f, scr_size.y/2.0f);
+	center.set((1.f + AimOffset.x) * scr_size.x * 0.5f, (1.f + AimOffset.y) * scr_size.y * 0.5f);
+	const u32 Style = IwpGameplay::Reticle;
+	const float Scale = Style >= 2 ? 0.58f : 1.f;
+	const float Length = cross_length_perc * scr_size.x * Scale;
+	const float MinRadius = min_radius_perc * scr_size.x;
+	const float MaxRadius = max_radius_perc * scr_size.x;
+	clamp(target_radius, MinRadius, MaxRadius);
 
-	UIRender->StartPrimitive		(10, IUIRender::ptLineList, UI().m_currentPointType);
-	
-
-	float cross_length					= cross_length_perc*scr_size.x;
-	float min_radius					= min_radius_perc*scr_size.x;
-	float max_radius					= max_radius_perc*scr_size.x;
-
-	clamp								(target_radius , min_radius, max_radius);
-
-	float x_min							= min_radius + radius;
-	float x_max							= x_min + cross_length;
-
-	float y_min							= x_min;
-	float y_max							= x_max;
-
-	// 0
-	UIRender->PushPoint(center.x,			center.y + y_min,	0, cross_color, 0,0);
-	UIRender->PushPoint(center.x,			center.y + y_max,	0, cross_color, 0,0);
-	// 1
-	UIRender->PushPoint(center.x,			center.y - y_min,	0, cross_color, 0,0);
-	UIRender->PushPoint(center.x,			center.y - y_max,	0, cross_color, 0,0);
-	// 2
-	UIRender->PushPoint(center.x + x_min,	center.y,			0, cross_color, 0,0);
-	UIRender->PushPoint(center.x + x_max,	center.y,			0, cross_color, 0,0);
-	// 3
-	UIRender->PushPoint(center.x - x_min,	center.y,			0, cross_color, 0,0);
-	UIRender->PushPoint(center.x - x_max,	center.y,			0, cross_color, 0,0);
-	
-	// point
-	UIRender->PushPoint(center.x-0.5f,		center.y,			0, cross_color, 0,0);
-	UIRender->PushPoint(center.x+0.5f,		center.y,			0, cross_color, 0,0);
-
+	const float Inner = (MinRadius + radius) * Scale;
+	const float Outer = Inner + Length;
+	const bool Dot = Style == 1;
+	UIRender->StartPrimitive(Dot ? 4 : 10, IUIRender::ptLineList, UI().m_currentPointType);
+	auto Line = [&](float X1, float Y1, float X2, float Y2)
+	{
+		UIRender->PushPoint(center.x + X1, center.y + Y1, 0, cross_color, 0, 0);
+		UIRender->PushPoint(center.x + X2, center.y + Y2, 0, cross_color, 0, 0);
+	};
+	if (Dot)
+	{
+		Line(0.f, -1.f, 0.f, 1.f);
+	}
+	else
+	{
+		Line(0.f, Inner, 0.f, Outer);
+		Line(0.f, -Inner, 0.f, Style == 3 ? -Inner : -Outer);
+		Line(Inner, 0.f, Outer, 0.f);
+		Line(-Inner, 0.f, -Outer, 0.f);
+	}
+	const float Point = Dot ? 1.f : 0.5f;
+	Line(-Point, 0.f, Point, 0.f);
 
 	// render	
 	UIRender->SetShader(*hShader);

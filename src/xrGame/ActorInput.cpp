@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "IwpGameplay.h"
 #include "Actor.h"
 #include "PickupManager.h"
 #include "Torch.h"
@@ -55,9 +56,15 @@
 
 extern u32 hud_adj_mode;
 
+bool CActor::IsGameplayInputLocked() const
+{
+	// Keep release events available to clear held keys when an animation starts.
+	return IsCameraFocusInputLocked() || (m_hud_animator && m_hud_animator->IsInputLocked());
+}
+
 void CActor::IR_OnKeyboardPress(int dik)
 {
-	if (IsCameraFocusInputLocked())
+	if (IsGameplayInputLocked())
 	{
 		return;
 	}
@@ -167,7 +174,7 @@ void CActor::IR_OnKeyboardPress(int dik)
 		}break;
 	case kSPRINT_TOGGLE:	
 		{
-			if (Holder() == nullptr)
+			if (Holder() == nullptr && !(IwpGameplay::Breath && IsZoomAimingMode() && Level().IR_GetKeyState(SDL_SCANCODE_LSHIFT)))
 			mstate_wishful ^= mcSprint;
 		}break;
 	case kCROUCH:	
@@ -339,7 +346,7 @@ void CActor::IR_OnKeyboardPress(int dik)
 
 void CActor::IR_OnMouseWheel(int direction)
 {
-	if (IsCameraFocusInputLocked())
+	if (IsGameplayInputLocked())
 	{
 		return;
 	}
@@ -485,7 +492,7 @@ void CActor::IR_OnKeyboardRelease(int dik)
 
 void CActor::IR_OnKeyboardHold(int dik)
 {
-	if (IsCameraFocusInputLocked())
+	if (IsGameplayInputLocked())
 	{
 		return;
 	}
@@ -714,7 +721,7 @@ void CActor::IR_OnMouseMoveCorrectMouseSense(int& p_dx, int& p_dy, float& sense)
 
 void CActor::IR_OnMouseMove(int dx, int dy)
 {
-	if (IsCameraFocusInputLocked())
+	if (IsGameplayInputLocked())
 	{
 		return;
 	}
@@ -785,7 +792,7 @@ void CActor::IR_OnMouseMove(int dx, int dy)
 
 void CActor::IR_OnGyroscopeMove(Fvector3 value)
 {
-	if (IsCameraFocusInputLocked())
+	if (IsGameplayInputLocked())
 	{
 		return;
 	}
@@ -841,7 +848,7 @@ void CActor::IR_OnGyroscopeMove(Fvector3 value)
 
 void CActor::IR_OnTouchpadMove(Fvector2 value)
 {
-	if (IsCameraFocusInputLocked())
+	if (IsGameplayInputLocked())
 	{
 		return;
 	}
@@ -897,7 +904,7 @@ void CActor::IR_OnTouchpadMove(Fvector2 value)
 
 void CActor::IR_GamepadUpdateStick(int id, Fvector2 value)
 {
-	if (IsCameraFocusInputLocked())
+	if (IsGameplayInputLocked())
 	{
 		return;
 	}
@@ -1032,7 +1039,7 @@ void CActor::IR_GamepadUpdateStick(int id, Fvector2 value)
 u32 gamepad_crouch_time_global = 0;
 void CActor::IR_GamepadKeyPress(int id)
 {
-	if (IsCameraFocusInputLocked())
+	if (IsGameplayInputLocked())
 	{
 		return;
 	}
@@ -1144,7 +1151,7 @@ void CActor::IR_GamepadKeyPress(int id)
 		}
 		case kSPRINT_TOGGLE:
 		{
-			if (Holder() == nullptr)
+			if (Holder() == nullptr && !(IwpGameplay::Breath && IsZoomAimingMode() && Level().IR_GetKeyState(SDL_SCANCODE_LSHIFT)))
 				mstate_wishful ^= mcSprint;
 			break;
 		}
@@ -1335,7 +1342,7 @@ void CActor::IR_GamepadKeyRelease(int id)
 
 void CActor::IR_GamepadKeyHold(int id)
 {
-	if (IsCameraFocusInputLocked())
+	if (IsGameplayInputLocked())
 	{
 		return;
 	}
@@ -1447,7 +1454,7 @@ static bool IsActionKeyPressed(const EGameActions& EGameAction)
 
 bool CActor::IsActionKeyPressedInGame(const EGameActions& EGameAction) const
 {
-	return !IsCameraFocusInputLocked() && IsActionKeyPressed(EGameAction) && !Console->bVisible && CurrentGameUI() != nullptr && !CurrentGameUI()->TopInputReceiver() && g_pGameLevel && g_pGameLevel->Cameras().GetCamEffector(cefDemo) == nullptr && !load_screen_renderer.IsActive() && !CImGuiManager::Instance().IsCapturingInputs();
+	return !IsGameplayInputLocked() && IsActionKeyPressed(EGameAction) && !Console->bVisible && CurrentGameUI() != nullptr && !CurrentGameUI()->TopInputReceiver() && g_pGameLevel && g_pGameLevel->Cameras().GetCamEffector(cefDemo) == nullptr && !load_screen_renderer.IsActive() && !CImGuiManager::Instance().IsCapturingInputs();
 }
 
 void CActor::SetActorKeyRepeatFlag(ACTOR_DEFS::EActorKeyflags mask, bool state, bool ignore_suicide)

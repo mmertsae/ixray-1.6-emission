@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "IwpGameplay.h"
 #include "pch_script.h"
 #include "../xrEngine/xr_ioc_cmd.h"
 #include "../xrEngine/CustomHUD.h"
@@ -121,6 +122,22 @@ xr_token quicksave_count_token[] =
 extern u32 g_HudWeaponBadgeMode;
 extern u32 g_HudWeaponFireModeView;
 extern u32 g_HudWeaponAmmoReserve;
+
+static xr_token BodyCollisionModes[] =
+{
+	{ "iwp_body_default", 0 }, { "iwp_body_none", 1 }, { "iwp_body_all", 2 }, { nullptr, 0 }
+};
+
+static xr_token CrosshairTypes[] =
+{
+	{ "type_crosshair_0", 0 }, { "type_crosshair_1", 1 }, { "type_crosshair_2", 2 },
+	{ "type_crosshair_3", 3 }, { nullptr, 0 }
+};
+
+static xr_token CrosshairModes[] =
+{
+	{ "standart_crosshair", 0 }, { "collide_crosshair", 1 }, { "inertion_crosshair", 2 }, { nullptr, 0 }
+};
 
 xr_token hud_weapon_badge_token[] =
 {
@@ -2653,6 +2670,36 @@ public:
 	void Save(IWriter*) override {}
 };
 
+// Display degrees in the UI. P01g used zero to follow the camera.
+class CCC_IwpFov final : public CCC_Float
+{
+public:
+	using CCC_Float::CCC_Float;
+	void Execute(const char* args) override
+	{
+		const bool Follow = g_AdsFov == g_base_fov;
+		if (value == &g_AdsFov && float(atof(args)) < 5.f)
+		{
+			g_AdsFov = g_base_fov;
+			return;
+		}
+		CCC_Float::Execute(args);
+		if (value == &g_base_fov && Follow)
+		{
+			g_AdsFov = g_base_fov;
+		}
+	}
+};
+
+// Accept the obsolete P01g entry on first load without writing it again.
+class CCC_LegacyAdsHud final : public IConsole_Command
+{
+public:
+	explicit CCC_LegacyAdsHud(const char* Name) : IConsole_Command(Name) {}
+	void Execute(const char*) override {}
+	void Save(IWriter*) override {}
+};
+
 void CCC_RegisterCommands()
 {
 	// options
@@ -2685,6 +2732,13 @@ void CCC_RegisterCommands()
 	CMD1(CCC_ChZLoggerTest, "chZLoggerTest");
 	CMD1(CCC_ConsoleColors, "get_console_colors");
 #endif
+	CMD2(CCC_Boolean, "g_use_tracers", &IwpGameplay::Tracers);
+	CMD2(CCC_Boolean, "xrGame_wallmarks", &IwpGameplay::BodyMarks);
+	CMD2(CCC_Boolean, "g_breath_toggle", &IwpGameplay::Breath);
+	CMD2(CCC_Boolean, "g_suppression_toggle", &IwpGameplay::Suppression);
+	CMD3(CCC_Token, "g_dead_body_collision", &IwpGameplay::Collision, BodyCollisionModes);
+	CMD3(CCC_Token, "mode_crosshair", &IwpGameplay::AimMode, CrosshairModes);
+	CMD3(CCC_Token, "type_crosshair", &IwpGameplay::Reticle, CrosshairTypes);
 	CMD2(CCC_Boolean, "cl_cod_pickup_mode", &g_b_COD_PickUpMode);
 	
 	CMD1(CCC_MemStats, "stat_memory");
@@ -2754,9 +2808,9 @@ void CCC_RegisterCommands()
 	CMD3(CCC_Mask32, "hud_crosshair_dist", &psHUD_Flags, HUD_CROSSHAIR_DIST);
 
 	CMD4(CCC_Float, "hud_fov", &psHUD_FOV_def, 5.0f, 120.0f);
-	CMD4(CCC_Float, "fov", &g_base_fov, 5.0f, MaxActorFov);
-	CMD4(CCC_Float, "ads_fov", &g_AdsFov, 0.f, MaxActorFov);
-	CMD4(CCC_Float, "ads_hud_fov", &g_AdsHudFov, 0.f, 120.f);
+	CMD4(CCC_IwpFov, "fov", &g_base_fov, 5.0f, MaxActorFov);
+	CMD4(CCC_IwpFov, "ads_fov", &g_AdsFov, 5.0f, MaxActorFov);
+	CMD1(CCC_LegacyAdsHud, "ads_hud_fov");
 	CMD2(CCC_Boolean, "g_3d_scopes", &g_3d_scopes);
 	CMD2(CCC_Boolean, "hud_pda_3d", &g_HudPda3D);
 

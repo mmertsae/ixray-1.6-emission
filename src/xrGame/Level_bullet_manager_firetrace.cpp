@@ -4,6 +4,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "StdAfx.h"
+#include "IwpGameplay.h"
 #include "Level_Bullet_Manager.h"
 #include "Entity.h"
 #include "../xrEngine/GameMtlLib.h"
@@ -179,7 +180,7 @@ void CBulletManager::FireShotmark (SBullet* bullet, const Fvector& vDir, const F
 		//на текущем актере отметок не ставим
 		if(Level().CurrentEntity() && Level().CurrentEntity()->ID() == R.O->ID()) return;
 
-		if (!g_dedicated_server && mtl_pair && !mtl_pair->m_pCollideMarks->empty() && ShowMark)
+		if (IwpGameplay::BodyMarks && !g_dedicated_server && mtl_pair && !mtl_pair->m_pCollideMarks->empty() && ShowMark)
 		{
 			// The collision shape can lie beneath the skin and velocity has already been updated.
 			Fvector MarkDirection = vDir;

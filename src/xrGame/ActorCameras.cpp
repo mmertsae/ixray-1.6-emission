@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "IwpGameplay.h"
 
 #include "../xrCore/Collision/cl_intersect.h"
 #include "../xrEngine/CameraBase.h"
@@ -529,6 +530,13 @@ void CActor::cam_Update(float dt, float fFOV)
 
 	if (Level().CurrentEntity() == this)
 	{
+		const u32 Last = IwpGameplay::NearMiss.load(std::memory_order_relaxed);
+		const u32 Age = Device.dwTimeGlobal - Last;
+		if (Last && Age < 420 && IwpGameplay::Suppression && IsGameTypeSingle() && g_Alive())
+		{
+			const float Phase = float(Age) / 420.f;
+			dangle.z += 0.012f * (1.f - Phase) * sinf(Phase * 4.f * PI);
+		}
 		cam_Active()->f_fov = fFOV;
 		cam_Active()->Update(CamPivot, dangle);
 	}

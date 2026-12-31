@@ -26,6 +26,7 @@ private:
 	ui_shader		hShader;
 public:
 	u32				cross_color;
+	Fvector2		AimOffset = { 0.f, 0.f };
 
 					CHUDCrosshair	();
 					~CHUDCrosshair	();
