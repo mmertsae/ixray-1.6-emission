@@ -1,0 +1,32 @@
+--- a/src/xrGame/ai/stalker/ai_stalker_fire.cpp
++++ b/src/xrGame/ai/stalker/ai_stalker_fire.cpp
+@@ -494,7 +494,7 @@
+ 		R_ASSERT2(ai().script_engine().functor(m_onUpdateBestWeaponName, funct), "failed to get OnUpdateBestWeapon functor");
+ 		if (memory().enemy().selected())
+ 		{
+-			CScriptGameObject* GO = funct(this->lua_game_object(), m_best_item_to_kill ? m_best_item_to_kill->cast_game_object()->lua_game_object() : nullptr);
++			CScriptGameObject* GO = funct(this->lua_game_object(), (m_item_actuality && m_best_item_to_kill) ? m_best_item_to_kill->object().lua_game_object() : nullptr);
+ 			if (GO)
+ 			{
+ 				CInventoryItem* bw = GO->object().cast_inventory_item();
+@@ -503,7 +503,8 @@
+ 					m_item_actuality = true;
+ 					m_best_item_to_kill = bw;
+ 					m_best_ammo = bw;
+-					m_best_item_value = ai().ef_storage().m_pfWeaponEffectiveness->ffGetValue();
++					m_best_item_value = flt_max;
++					return;
+ 				}
+ 			}
+ 		}
+--- a/src/xrGame/MainMenu.cpp
++++ b/src/xrGame/MainMenu.cpp
+@@ -480,7 +480,7 @@
+ 	commiter_font->SetColor(color_rgba(245, 245, 220, 255));
+ 	commiter_font->SetOutline(true);
+ 	commiter_font->SetOutlineColor(color_rgba(0, 0, 0, 255 / 2));
+-	commiter_font->Out(Device.TargetWidth - pCGameFont->GetHeight(), (Device.TargetHeight - pCGameFont->GetHeight()), "%s " _VER " Branch[" _BRANCH "] Hash[" _HASH "] Platform [%s]", "IX-Ray", EngineExternal().GetCurrentPlatformFullName());
++	commiter_font->Out(Device.TargetWidth - pCGameFont->GetHeight(), (Device.TargetHeight - pCGameFont->GetHeight()), "Powered by IX-Ray (default branch)");
+ 	
+ 	pCGameFont->OnRender();
+ 	commiter_font->OnRender();

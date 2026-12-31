@@ -1,0 +1,65 @@
+"""Rebuild the complete 2601 player overlay from P01 and flat Release binaries."""
+from pathlib import Path
+import argparse
+import hashlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from developer import inspect_pe, require, HASHLINE
+
+HERE = Path(__file__).resolve().parents[1]
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def package(base, release, output):
+    require(not output.exists(), "Choose a new directory")
+    require(not any(output.is_relative_to(p) for p in (base, release)), "Use a separate output path")
+    require(sha(base / ".xrignore") == "469b16401215f13d834f5758d80aeaad73a07d658371425b658ae3772e6373bd", "Use clean P01")
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = Path(tmp) / "player"
+        subprocess.run([sys.executable, HERE / "apply.py", base, stage], check=True)
+        git = ["git", "-c", "core.autocrlf=false", "-c", "core.whitespace=cr-at-eol"]
+        subprocess.run(git + ["init", "-q"], cwd=stage, check=True)
+        for name, patch in [(".xrignore", "IWP_files"), ("Start_IWP.cmd", "Start_IWP")]:
+            shutil.copyfile(base / name, stage / name)
+            subprocess.run(git + ["apply", "--whitespace=nowarn", str(HERE / "patches" / (patch + ".patch"))], cwd=stage, check=True)
+        require(sha(stage / ".xrignore") == "3df07df9689d646eddaec7f9015539e6dfe3b828103decabac083fce2a5d849d", "Unexpected scan rules")
+        (stage / "bin").mkdir()
+        names = {p.name for p in (base / "bin").iterdir() if p.is_file()}
+        require(len(names) == 38 and "xrGame.dll" in names and "alsoft.ini" in names, "Wrong P01 runtime")
+        for name in names:
+            binary = release / name
+            if name != "alsoft.ini":
+                inspect_pe(binary)
+            shutil.copyfile(binary, stage / "bin" / name)
+        game = (stage / "bin" / "xrGame.dll").read_bytes()
+        require(b"count##IT_InGameSpawnManager" not in game and b"g_breath_toggle" in game, "Expected 2601 Release")
+        cmd = stage / "Start_IWP.cmd"
+        pattern = re.compile(HASHLINE.pattern.replace("bin_dev", "bin"))
+        text, n = pattern.subn(lambda m: m[1] + sha(stage / "bin" / m[2]) + m[4], cmd.read_text(encoding="ascii"))
+        require(n == 6 and text.count("-hashfile ") == n, "Launcher format mismatch")
+        cmd.write_bytes(text.replace("\n", "\r\n").encode("ascii"))
+        for name in ("IWP_PORT.md", "CHANGELOG_2601.md"):
+            shutil.copyfile(HERE.parent / name, stage / name)
+        shutil.copyfile(HERE / "patches" / "P01c_default.patch", stage / "P01c_default.patch")
+        # Keep hashes of unchanged base files for a full post-installation check.
+        sums = {name: value for value, name in (s.split("  ", 1) for s in (base / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines())}
+        for p in stage.rglob("*"):
+            if p.is_file() and ".git" not in p.relative_to(stage).parts:
+                sums[p.relative_to(stage).as_posix()] = sha(p)
+        (stage / "SHA256SUMS.txt").write_bytes("".join(value + "  " + name + "\r\n" for name, value in sorted(sums.items())).encode("utf-8"))
+        shutil.copytree(stage, output, ignore=shutil.ignore_patterns(".git"))
+        print(f"Built {len(names)} runtime files with {len(sums)} installed hashes")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for arg in ("base", "release", "out"):
+        parser.add_argument(arg, type=Path)
+    args = parser.parse_args()
+    package(args.base.resolve(), args.release.resolve(), args.out.resolve())

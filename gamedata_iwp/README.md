@@ -34,6 +34,14 @@ cmake --build --preset Engine-x64-Windows-Release --parallel 4
 
 Use the matching files from build/x64/Engine-Windows/bin/Release together. The engine and data overlay are built separately. On Linux with g++ and sanitizers, run python3 gamedata_iwp/tests/native.py from the repository root for isolated tests of the ranking, knife, bolt and holster code.
 
+## Reproduce the Windows player update
+
+Use a clean P01 and the matching extracted Windows x64 Release artifact. This generates the cumulative player overlay, the launcher with six local hashes, the original P01c reference patch and the .xrignore rules for duplicate scripts. Run from the repository root with a new destination directory. Preserve Git patch bytes when checking out on Windows.
+
+~~~powershell
+python gamedata_iwp/tools/player.py C:/IWP-clean/IWP_IXRay_P01 C:/ci/Release C:/2601/IWP_IXRay_P01
+~~~
+
 ## Optional Developer runtime
 
 Build the Engine-x64-Windows-RelWithDebInfo preset from the same commit for the ImGui tools. Use the full matching Windows runtime. To generate the isolated developer overlay, use the finalized player folder containing the 2601 launcher and Release bin, an extracted RelWithDebInfo binary artifact, a clean P01 directory and a fresh output directory. For example

@@ -1,0 +1,16 @@
+diff --git a/.xrignore b/.xrignore
+index 2ad00d03c9d49e24f925a0e7a900130a5cc20602..32a7ff7dd69845417424ce33fd34d8e4c5ab1bb6 100644
+--- a/.xrignore
++++ b/.xrignore
+@@ -15,4 +15,9 @@ Thumbs.db
+ 
+ .7z
+ .rar
+-.zip
+\ No newline at end of file
++.zip
++
++# P01a - duplicate CoC scripts, keep the first registered path
++gamedata/scripts/ixr_framework/system_components/ixr_callback_binder.script
++gamedata/scripts/ixr_framework/system_components/ixr_npc_info.script
++gamedata/scripts/ixr_framework/ixray_options/ixray_global_options.script
