@@ -94,6 +94,9 @@ protected:
 	float ReloadTailMs = 0.f;
 	u16 ReloadFollowUp = u16(-1);
 	bool FirePressedDuringReload = false;
+	bool ReloadSprintQueued = false;
+	bool WantsReloadSprint(CActor* Owner) const;
+	void PlaySelectorSound();
 	void InsertReloadCartridge();
 	void BeginReloadTail(bool Closing);
 	bool TryFinishReloadTail(u16 Command);

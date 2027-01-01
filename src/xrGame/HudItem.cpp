@@ -992,6 +992,11 @@ void CHudItem::PlayAnimDeviceSwitch()
 
 void CHudItem::OnMovementChanged(ACTOR_DEFS::EMoveCommand cmd)
 {
+	// Let the current entry or exit finish. Idle re-evaluates the latest movement.
+	if (WpnCanShoot() && IsGameTypeSingle() && (GetNextState() == eSprintStart || GetNextState() == eSprintEnd))
+	{
+		return;
+	}
 	if (GetNextState() == eIdle)
 	{
 		if (!m_bStopAtEndAnimIsRunning)
@@ -1030,6 +1035,12 @@ bool CHudItem::TryStartSprint()
 
 	CHudItem* PairedDevice = cast_custom_device() ? this : (Partner && Partner->cast_custom_device() ? Partner : nullptr);
 	CHudItem* Main = PairedDevice == this ? Partner : this;
+
+	if (Main && Main->WpnCanShoot() && IsGameTypeSingle() &&
+		(Main->GetNextState() != eIdle || Main->GetState() != eIdle))
+	{
+		return false;
+	}
 
 	if (!Main && IsPending() || Main && Main->cast_weapon() && Main->GetState() == CWeapon::eFire)
 	{

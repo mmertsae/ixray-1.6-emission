@@ -267,6 +267,7 @@ protected:
 	void LoadReloadShellBindings();
 	bool HasReloadCasingMark(attachable_hud_item& Hud) const;
 	void EjectReloadShells(const motion_marks& Mark);
+	void EjectShotCasing(const shared_str& Section);
 	bool ScheduleShotCasing(const shared_str& Section);
 	void SpawnAnimatedShell(const shared_str& Section, const Fmatrix& Pose, const Fvector& Linear, const Fvector& Angular);
 
@@ -410,6 +411,8 @@ public:
 	float m_fLastRechargeTime = 0.0f;
 	float m_fSafeModeRotationFactor = 0.0f;
 	float m_fSafeModeRotateTime = 0.25f;
+	Fvector PositionVelocity = zero_vel;
+	Fvector RotationVelocity = zero_vel;
 
 
 	bool bUpdateHUDBonesVisibility = false;

@@ -1680,6 +1680,7 @@ void CWeapon::shedule_Update	(u32 dT)
 
 void CWeapon::OnH_B_Independent	(bool just_before_destroy)
 {
+	PositionVelocity = RotationVelocity = zero_vel;
 	RemoveShotEffector			();
 
 	inherited::OnH_B_Independent(just_before_destroy);
@@ -3493,7 +3494,7 @@ void CWeapon::OnZoomIn()
 		PlayBlendAnm(IsGrenadeMode() ? m_sGLAimBlendParams[0].camera_name : m_sAimBlendParams[0].camera_name,
 			IsGrenadeMode() ? m_sGLAimBlendParams[0].speed_power.x : m_sAimBlendParams[0].speed_power.x,
 			IsGrenadeMode() ? m_sGLAimBlendParams[0].speed_power.y : m_sAimBlendParams[0].speed_power.y,
-			IsGrenadeMode() ? m_sGLAimBlendParams[0].blend_params : m_sAimBlendParams[0].blend_params, false, false, true,
+			IsGrenadeMode() ? m_sGLAimBlendParams[0].blend_params : m_sAimBlendParams[0].blend_params, false, WpnCanShoot() && IsGameTypeSingle(), true,
 			g_player_hud->attached_item(1) ? 0 : 2, 0, script_layer::EBlendLayers::eAimStart);
 
 		if (pActor != nullptr && m_aim_cams[0].size() > 0 && m_aim_cams[1].size() > 0)
@@ -3546,7 +3547,7 @@ void CWeapon::OnZoomOut()
 
 	CActor* pActor = H_Parent() != nullptr ? H_Parent()->cast_actor() : nullptr;
 
-	bool Mix = !IsBlendAnmActive(IsGrenadeMode() ? m_sGLAimBlendParams[2].camera_name : m_sAimBlendParams[2].camera_name);
+	bool Mix = (WpnCanShoot() && IsGameTypeSingle()) || !IsBlendAnmActive(IsGrenadeMode() ? m_sGLAimBlendParams[2].camera_name : m_sAimBlendParams[2].camera_name);
 	if (HudItemData() != nullptr && (IsGrenadeMode() ? m_sGLAimBlendParams[2].has_motion : m_sAimBlendParams[2].has_motion))
 	{
 		g_player_hud->UpdateMovementLayers();
@@ -3873,32 +3874,58 @@ void CWeapon::UpdateHudAdditonal(Fmatrix& trans)
 		curr_rot.set(zero_vel);
 	}
 
-	float factor = Device.fTimeDelta / m_zoom_params.m_fZoomRotateTime;
+	float factor = Device.fTimeDelta / std::max(m_zoom_params.m_fZoomRotateTime, 0.01f);
 
 	if (idx == EHudOffsetType::eSafemode || m_fSafeModeRotationFactor > 0.0f)
 	{
 		factor = Device.fTimeDelta / std::max(m_fSafeModeRotateTime, 0.01f);
 	}
 
-	// Avoid extrapolating past the pose on a long frame.
-	const float Blend = std::clamp(factor * 3.f, 0.f, 1.f);
-
-	if (curr_offs.similar(saved_offs, EPS))
+	if (WpnCanShoot() && IsGameTypeSingle())
 	{
-		saved_offs.set(curr_offs);
+		// Exact critically damped step. Reversing ADS keeps the current pose and
+		// velocity, including on a second press inside the same transition.
+		const float Dt = std::max(0.f, Device.fTimeDelta);
+		const float Omega = Dt > 0.f ? 5.8f * factor / Dt : 0.f;
+		const float Decay = std::exp(-Omega * Dt);
+		auto Approach = [Dt, Omega, Decay](Fvector& Value, Fvector& Velocity, const Fvector& Target)
+		{
+			Fvector Offset, Slope;
+			Offset.sub(Value, Target);
+			Slope.mad(Velocity, Offset, Omega);
+			Value.mad(Target, Offset.mad(Slope, Dt), Decay);
+			Velocity.mad(Slope, -Omega * Dt).mul(Decay);
+			if (Value.similar(Target, EPS_S) && Velocity.similar(zero_vel, EPS))
+			{
+				Value.set(Target);
+				Velocity.set(zero_vel);
+			}
+		};
+		Approach(saved_offs, PositionVelocity, curr_offs);
+		Approach(saved_rot, RotationVelocity, curr_rot);
 	}
 	else
 	{
-		saved_offs.add(Fvector().sub(curr_offs, saved_offs).mul(Blend));
-	}
+		// Avoid extrapolating past the pose on a long frame.
+		const float Blend = std::clamp(factor * 3.f, 0.f, 1.f);
 
-	if (curr_rot.similar(saved_rot, EPS))
-	{
-		saved_rot.set(curr_rot);
-	}
-	else
-	{
-		saved_rot.add(Fvector().sub(curr_rot, saved_rot).mul(Blend));
+		if (curr_offs.similar(saved_offs, EPS))
+		{
+			saved_offs.set(curr_offs);
+		}
+		else
+		{
+			saved_offs.add(Fvector().sub(curr_offs, saved_offs).mul(Blend));
+		}
+
+		if (curr_rot.similar(saved_rot, EPS))
+		{
+			saved_rot.set(curr_rot);
+		}
+		else
+		{
+			saved_rot.add(Fvector().sub(curr_rot, saved_rot).mul(Blend));
+		}
 	}
 
 	Fmatrix	hud_rotation;
@@ -4616,6 +4643,16 @@ void CWeapon::SetSilencerY(int value)
 bool CWeapon::NeedBlockSprint() const
 {
 	const u8 State = GetState();
+	if (WpnCanShoot() && IsGameTypeSingle())
+	{
+		// The state event may arrive a frame after Pending changes.
+		const auto Busy = [](u8 Value)
+		{
+			return Value != eIdle && Value != eHidden && Value != eBore &&
+				Value != eSprintStart && Value != eSprintEnd;
+		};
+		return IsZoomed() || m_bIsAimAnimationPlaying || Busy(State) || Busy(GetNextState());
+	}
 	// Reload events are queued. A motion can also clear Pending before it ends.
 	const static bool IsBlockSprintInReload = EngineExternal()[EEngineExternalGame::EnableBlockSprintInReload];
 	const auto IsReload = [](u8 Value)
@@ -5363,6 +5400,18 @@ void CWeapon::SpawnAnimatedShell(const shared_str& Section, const Fmatrix& Pose,
 		.AngularVelocity = Angular});
 }
 
+void CWeapon::EjectShotCasing(const shared_str& Section)
+{
+	auto* Item = GetHUDmode() ? HudItemData() : nullptr;
+	if (Item && Item->m_measures.ShotDirection.square_magnitude() > EPS_S)
+	{
+		StartShellEjection(ParentLinearVelocity(), Section, GetShellEjectionPoint(),
+			Item->m_measures.ShotDirection, m_fShellEjectionSpeed, m_fShellEjectionDispersionAngle);
+		return;
+	}
+	StartShellEjection(ParentLinearVelocity(), Section);
+}
+
 bool CWeapon::ScheduleShotCasing(const shared_str& Section)
 {
 	if (ReloadShellBindings.empty() || !GetHUDmode() || !m_bStopAtEndAnimIsRunning || !m_current_motion_def || !m_current_motion.size() ||
@@ -5404,6 +5453,13 @@ bool CWeapon::ScheduleShotCasing(const shared_str& Section)
 					auto* Item = HudItemData();
 					if (Item && GetHUDmode() && HudSection() == HudName)
 					{
+						// Use the authored release time, but do not inherit forward
+						// bolt velocity from the hand animation on profiled HUDs.
+						if (Item->m_measures.ShotDirection.square_magnitude() > EPS_S)
+						{
+							EjectShotCasing(Section);
+							return;
+						}
 						const u16 Bone = Item->m_model->LL_BoneID(Name);
 						Fmatrix Pose;
 						Fvector Linear = zero_vel, Angular = zero_vel;

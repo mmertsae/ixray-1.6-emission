@@ -424,72 +424,32 @@ void CUIItemInfo::InitItem(CUICellItem* pCellItem, CInventoryItem* pCompareItem,
 		UIDesc->SetWndPos		(pos);
 		UIDesc->Clear			();
 		VERIFY					(0==UIDesc->GetSize());
+		// Rebuild these rows on every hover. The scroll view owns them.
+		auto AddStat = [this](const char* Key, const char* Value, float Gap)
+		{
+			string512 Text;
+			xr_sprintf(Text, "%s  %s", g_pStringTable->translate(Key).c_str(), Value);
+			CUIStatic* Row = new CUIStatic();
+			Row->SetTextColor(color_rgba(200, 194, 180, 255));
+			Row->SetFont(m_desc_info.pDescFont);
+			Row->SetWidth(UIDesc->GetDesiredChildWidth());
+			Row->SetTextComplexMode(true);
+			Row->SetText(Text);
+			Row->AdjustHeightToText();
+			Row->SetHeight(Row->GetHeight() + Gap);
+			UIDesc->AddWindow(Row, true);
+		};
+
 		if (IsGameTypeSingle() && m_desc_info.pDescFont)
 		{
-			// Rebuild these rows on every hover. The scroll view owns them.
-			auto AddStat = [this](const char* Key, const char* Value)
-			{
-				string512 Text;
-				xr_sprintf(Text, "%s  %s", g_pStringTable->translate(Key).c_str(), Value);
-				CUIStatic* Row = new CUIStatic();
-				Row->SetTextColor(color_rgba(200, 194, 180, 255));
-				Row->SetFont(m_desc_info.pDescFont);
-				Row->SetWidth(UIDesc->GetDesiredChildWidth());
-				Row->SetTextComplexMode(true);
-				Row->SetText(Text);
-				Row->AdjustHeightToText();
-				UIDesc->AddWindow(Row, true);
-			};
-
 			string256 Value;
 			if (pInvItem->IsUsingCondition())
 			{
 				const float Condition = pInvItem->GetConditionToShow();
 				if (_valid(Condition))
 				{
-					xr_sprintf(Value, "%.1f%%", 100.f * std::clamp(Condition, 0.f, 1.f));
-					AddStat("st_condition", Value);
-				}
-			}
-
-			if (UIWpnParams && UIWpnParams->Check(*pInvItem))
-			{
-				const float Speed = pInvItem->cast_weapon()->getStartBulletSpeed();
-				if (_valid(Speed) && Speed > 0.f)
-				{
-					xr_sprintf(Value, "%.0f %s", Speed, g_pStringTable->translate("st_bullet_speed").c_str());
-					AddStat("ui_bullet_speed", Value);
-				}
-			}
-
-			if (CCustomOutfit* Outfit = pInvItem->cast_outfit())
-			{
-				xr_sprintf(Value, "%u %s", Outfit->get_artefact_count(), g_pStringTable->translate("st_pcs").c_str());
-				AddStat("st_max_artefact", Value);
-				if (!fis_zero(Outfit->m_additional_weight))
-				{
-					xr_sprintf(Value, "%+.1f %s", Outfit->m_additional_weight, g_pStringTable->translate("st_kg").c_str());
-					AddStat("ui_inv_outfit_additional_weight", Value);
-				}
-			}
-			if (CArmorBase* Armor = pInvItem->cast_armorbase())
-			{
-				const shared_str NightVision = Armor->GetNV_Sect();
-				const char* Generation = nullptr;
-				if (!NightVision.size()) Generation = "st_nightvision_none";
-				else if (NightVision == "effector_nightvision_1") Generation = "st_nightvision_1";
-				else if (NightVision == "effector_nightvision_2") Generation = "st_nightvision_2";
-				else if (NightVision == "effector_nightvision_3") Generation = "st_nightvision_3";
-				if (Generation)
-				{
-					AddStat("st_nightvision", g_pStringTable->translate(Generation).c_str());
-				}
-				const float Health = Armor->m_fHealthRestoreSpeed;
-				if (_valid(Health) && Health != 0.f)
-				{
-					// IWP actor_menu_item uses magnitude 6600 for health restoration.
-					xr_sprintf(Value, "%+.2f%%", Health * 6600.f);
-					AddStat("st_max_restore_health", Value);
+					xr_sprintf(Value, "%%c[orange]%d%%", int(std::round(100.f * std::clamp(Condition, 0.f, 1.f))));
+					AddStat("st_condition", Value, m_desc_info.bShowDescrText ? 8.f : 0.f);
 				}
 			}
 		}
@@ -513,6 +473,19 @@ void CUIItemInfo::InitItem(CUICellItem* pCellItem, CInventoryItem* pCompareItem,
 		TryAddOutfitInfo					(*pInvItem, pCompareItem);
 		TryAddUpgradeInfo					(*pInvItem);
 		TryAddBoosterInfo					(*pInvItem);
+		if (IsGameTypeSingle() && m_desc_info.pDescFont)
+		{
+			string256 Value;
+			if (UIWpnParams && UIWpnParams->Check(*pInvItem))
+			{
+				const float Speed = pInvItem->cast_weapon()->getStartBulletSpeed();
+				if (_valid(Speed) && Speed > 0.f)
+				{
+					xr_sprintf(Value, "%.0f %s", Speed, g_pStringTable->translate("st_bullet_speed").c_str());
+					AddStat("ui_bullet_speed", Value, 0.f);
+				}
+			}
+		}
 
 		if(m_b_FitToHeight)
 		{

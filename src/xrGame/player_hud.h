@@ -239,6 +239,7 @@ struct hud_item_measures final
 	Fvector							m_fire_point2_offset;
 	u16								m_shell_bone = u16(-1);
 	Fvector							m_shell_point_offset;
+	Fvector ShotDirection = zero_vel;
 	xr_map<shared_str, Fvector>		m_additional_shell_points;
 
 	Fvector							m_hands_attach_real[2];//pos,rot
@@ -277,6 +278,7 @@ struct attachable_hud_item final
 		float turn = 0.f;
 		float stance = 1.f;
 		float Depth = 0.f;
+		float Lateral = 0.f;
 		float LandingTime = 0.f;
 		bool Airborne = false;
 		Fvector AirPosition = {};

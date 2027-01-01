@@ -274,10 +274,15 @@ void CWeaponMagazined::LoadSounds(const char* section)
 		m_sounds.LoadSound(section, "snd_aim_end", "sndAimEnd", true, m_eSoundAimOut);
 	}
 
-	if (SoundExist(section, "snd_changefiremode"))
+	const char* Selector = SoundExist(section, "snd_changefiremode") ? "snd_changefiremode" : "snd_firemode";
+	if (SoundExist(section, Selector))
 	{
 		m_eSoundsFlags.set(ESoundsFlags::sf_changefiremode, true);
-		m_sounds.LoadSound(section, "snd_changefiremode", "sndChangeFiremode", true, m_eSoundEmptyClick);
+		m_sounds.LoadSound(section, Selector, "sndChangeFiremode", true, m_eSoundEmptyClick);
+	}
+	if (SoundExist(section, "snd_firemode_w_gl"))
+	{
+		m_sounds.LoadSound(section, "snd_firemode_w_gl", "sndChangeFiremodeGL", true, m_eSoundEmptyClick);
 	}
 
 	if (SoundExist(section, "snd_laser_on") && SoundExist(section, "snd_laser_off"))
@@ -514,9 +519,18 @@ void CWeaponMagazined::LoadSounds(const char* section)
 		m_sounds.LoadSound(section, "snd_mui_on", "sndMuiOn", false, m_eSoundHide);
 	}
 
+	else if (m_bGaussScheme && SoundExist(section, "snd_firemode"))
+	{
+		m_sounds.LoadSound(section, "snd_firemode", "sndMuiOn", false, m_eSoundHide);
+	}
+
 	if (SoundExist(section, "snd_mui_off"))
 	{
 		m_sounds.LoadSound(section, "snd_mui_off", "sndMuiOff", false, m_eSoundHide);
+	}
+	else if (m_bGaussScheme && SoundExist(section, "snd_firemode_2"))
+	{
+		m_sounds.LoadSound(section, "snd_firemode_2", "sndMuiOff", false, m_eSoundHide);
 	}
 
 	if (SoundExist(section, "snd_mag_shot"))
@@ -1141,24 +1155,38 @@ void CWeaponMagazined::BeginReloadTail(bool Closing)
 	const bool Empty = m_bAmmoInChamber ? iAmmoChamberElapsed == 0 : AmmoElapsed.MagazineElapsed == 0;
 	const char* TailKey = Grenade ? "end_gl_reload_time" : bMisfireReload ? "end_misfire_time" : "end_reload_time";
 	const char* TimeKey = Grenade ? "reload_g_time" : Empty ? "reload_empty_time" : "reload_time";
-	const float TailMs = READ_IF_EXISTS(pSettings, r_float, cNameSect(), TailKey, 0.f) * 1000.f;
-	const float MinimumMs = Closing || bMisfireReload ? TailMs : READ_IF_EXISTS(pSettings, r_float, cNameSect(), TimeKey, 0.f) * 1000.f;
 	const float DurationMs = float(m_dwMotionEndTm - m_dwMotionStartTm);
-	if (!_valid(TailMs) || !_valid(MinimumMs) || TailMs <= 0.f || TailMs >= DurationMs || MinimumMs < 0.f || MinimumMs >= DurationMs)
+	const bool HasKey = !Closing && !bMisfireReload && pSettings->line_exist(cNameSect().c_str(), TimeKey);
+	// Weapon-specific values are elapsed seconds. Only a missing key uses the
+	// inherited optional tail, including the closing stage of tube-fed guns.
+	const float Seconds = pSettings->read_if_exists<float>(cNameSect(), HasKey ? TimeKey : TailKey, 0.f);
+	if (!_valid(Seconds) || Seconds <= 0.f || Seconds * 1000.f >= DurationMs)
 	{
 		return;
 	}
-
-	// Only the final end_* seconds are optional. Preserve every gameplay mark.
-	float StartMs = std::max(MinimumMs, DurationMs - TailMs);
+	float StartMs = HasKey ? Seconds * 1000.f : DurationMs - Seconds * 1000.f;
 	for (const auto& Mark : m_current_motion_def->marks)
 	{
-		for (const auto& Interval : Mark.intervals)
+		if (Mark.name == "Right" && !Mark.intervals.empty())
 		{
-			StartMs = std::max(StartMs, Interval.first * 1000.f);
+			StartMs = std::max(StartMs, Mark.intervals.front().first * 1000.f);
 		}
 	}
 	ReloadTailMs = std::ceil(StartMs);
+}
+
+bool CWeaponMagazined::WantsReloadSprint(CActor* Owner) const
+{
+	if (!Owner || !Owner->g_Alive() || Owner->IsGameplayInputLocked() || Device.Paused() ||
+		Owner->inventory().GetActiveSlot() != Owner->inventory().GetNextActiveSlot())
+	{
+		return false;
+	}
+	if (Owner->UseHeldWeaponSprint())
+	{
+		return Owner->IsActionKeyPressedInGame(kSPRINT_TOGGLE);
+	}
+	return ReloadSprintQueued || (Owner->GetMovementState(ACTOR_DEFS::EMovementStates::eWishful) & ACTOR_DEFS::EMoveCommand::mcSprint);
 }
 
 bool CWeaponMagazined::TryFinishReloadTail(u16 Command)
@@ -1178,9 +1206,7 @@ bool CWeaponMagazined::TryFinishReloadTail(u16 Command)
 
 	if (Command == kNOTBINDED)
 	{
-		// Poll the live bindings after HUD marks, even if sprint intent was
-		// cleared by movement validation while the clip blocked sprint.
-		if (Actor->IsActionKeyPressedInGame(kSPRINT_TOGGLE))
+		if (WantsReloadSprint(Actor))
 		{
 			Command = kSPRINT_TOGGLE;
 		}
@@ -1209,24 +1235,25 @@ bool CWeaponMagazined::TryFinishReloadTail(u16 Command)
 void CWeaponMagazined::ResumeAfterReload(u8 State)
 {
 	const u16 Command = std::exchange(ReloadFollowUp, u16(-1));
-	if (State != eIdle || GetNextState() != eIdle ||
-		(Command != kSPRINT_TOGGLE && Command != kWPN_FIRE && Command != kWPN_ZOOM))
+	if (State == eReload)
 	{
 		return;
 	}
-
-	// State changes are queued. Never forward a released key or switch weapons.
-	CActor* Actor = ReloadActor();
-	if (Actor && Actor->g_Alive() && Actor->IsActionKeyPressedInGame(static_cast<EGameActions>(Command)))
+	CActor* Actor = State == eIdle && GetNextState() == eIdle ? ReloadActor() : nullptr;
+	const bool Sprint = (ReloadSprintQueued || Command == kSPRINT_TOGGLE) && WantsReloadSprint(Actor);
+	ReloadSprintQueued = false;
+	if (!Actor || !Actor->g_Alive())
 	{
-		if (Command == kSPRINT_TOGGLE)
-		{
-			Actor->SetMovementState(ACTOR_DEFS::EMovementStates::eWishful, ACTOR_DEFS::EMoveCommand::mcSprint, true);
-		}
-		else if (Command != kWPN_ZOOM || !IsZoomed())
-		{
-			Action(Command, CMD_START);
-		}
+		return;
+	}
+	if (Sprint)
+	{
+		Actor->SetMovementState(ACTOR_DEFS::EMovementStates::eWishful, ACTOR_DEFS::EMoveCommand::mcSprint, true);
+	}
+	else if ((Command == kWPN_FIRE || (Command == kWPN_ZOOM && !IsZoomed())) &&
+		Actor->IsActionKeyPressedInGame(static_cast<EGameActions>(Command)))
+	{
+		Action(Command, CMD_START);
 	}
 }
 
@@ -2006,13 +2033,13 @@ void CWeaponMagazined::OnShot()
 			{
 				if (m_fShellTime == 0.f)
 				{
-					StartShellEjection(ParentLinearVelocity(), Section);
+					EjectShotCasing(Section);
 				}
 				else
 				{
 					g_pGameLevel->schedule_callback(this, u32(m_fShellTime * 1000u), [this, Section]
 					{
-						StartShellEjection(ParentLinearVelocity(), Section);
+						EjectShotCasing(Section);
 					});
 				}
 			}
@@ -2509,6 +2536,22 @@ shared_str CWeaponMagazined::PlayWorldFireMode()
 	return Name;
 }
 
+void CWeaponMagazined::PlaySelectorSound()
+{
+	if (!m_sounds_enabled || !ParentIsActor())
+	{
+		return;
+	}
+	if (IsGrenadeLauncherAttached() && m_sounds.FindSoundItem("sndChangeFiremodeGL", false))
+	{
+		PlaySound("sndChangeFiremodeGL", get_LastFP());
+	}
+	else if (m_eSoundsFlags.test(ESoundsFlags::sf_changefiremode))
+	{
+		PlaySound("sndChangeFiremode", get_LastFP());
+	}
+}
+
 void CWeaponMagazined::switch2_FireMode()
 {
 	SetPending(true);
@@ -2517,21 +2560,18 @@ void CWeaponMagazined::switch2_FireMode()
 	{
 		if (!m_bGaussScreen)
 		{
-			PlaySound("sndMuiOn", get_LastFP());
+			PlaySoundIfExist("sndMuiOn", get_LastFP(), false);
 			PlayHUDMotion(SetCurrentStateAnimation("anm_mui_on"), EHudMixType::eMixAll, eSwitchMode);
 		}
 		else
 		{
-			PlaySound("sndMuiOff", get_LastFP());
+			PlaySoundIfExist("sndMuiOff", get_LastFP(), false);
 			PlayHUDMotion(SetCurrentStateAnimation("anm_mui_off"), EHudMixType::eMixAll, eSwitchMode);
 		}
 		return;
 	}
 
-	if (m_sounds_enabled && m_eSoundsFlags.test(ESoundsFlags::sf_changefiremode))
-	{
-		PlaySound("sndChangeFiremode", get_LastFP());
-	}
+	PlaySelectorSound();
 
 	const shared_str anim_name = PlayWorldFireMode();
 	if (HudAnimationExist(anim_name))
@@ -2755,7 +2795,7 @@ void CWeaponMagazined::switch2_Pump()
 
 bool CWeaponMagazined::Action(u16 cmd, u32 flags) 
 {
-	if ((flags & CMD_STOP) && ReloadFollowUp == cmd)
+	if ((flags & CMD_STOP) && ReloadFollowUp == cmd && cmd != kSPRINT_TOGGLE)
 	{
 		ReloadFollowUp = u16(-1);
 	}
@@ -2763,12 +2803,24 @@ bool CWeaponMagazined::Action(u16 cmd, u32 flags)
 	{
 		FirePressedDuringReload = (flags & CMD_START) && GetState() == eReload && ReloadActor();
 	}
-	if (cmd == kSPRINT_TOGGLE && (flags & CMD_START) && ReloadTailMs > 0.f &&
-		GetState() == eReload && GetNextState() == eReload && ReloadActor())
+	if (cmd == kSPRINT_TOGGLE && (flags & CMD_START) && WpnCanShoot() &&
+		(GetNextState() == eReload || (GetState() == eReload && GetNextState() == eIdle)))
 	{
-		// Consume the press during reload so a released key cannot toggle sprint later.
-		TryFinishReloadTail(cmd);
-		return true;
+		if (CActor* Owner = ReloadActor())
+		{
+			if (!Owner->UseHeldWeaponSprint())
+			{
+				// A second press cancels a queued sprint, also when the reload
+				// started during a sprint. A key-up is not cancellation in toggle mode.
+				ReloadSprintQueued = !WantsReloadSprint(Owner);
+				Owner->SetMovementState(ACTOR_DEFS::EMovementStates::eWishful, ACTOR_DEFS::EMoveCommand::mcSprint, false);
+			}
+			if (WantsReloadSprint(Owner))
+			{
+				TryFinishReloadTail(kSPRINT_TOGGLE);
+			}
+			return true;
+		}
 	}
 	if ((flags & CMD_START) && (cmd == kWPN_FIRE || cmd == kWPN_ZOOM) && TryFinishReloadTail(cmd))
 	{
@@ -3859,6 +3911,7 @@ void CWeaponMagazined::ChangeFireMode(u16 cmd)
 	else
 	{
 		SetQueueSize(GetCurrentFireMode());
+		PlaySelectorSound();
 		if (GetState() == eIdle)
 		{
 			PlayWorldFireMode();

@@ -327,6 +327,9 @@ protected:
 	SurfaceSounds m_landSounds;
 	void PlayJumpSound(SurfaceSounds& Sounds);
 	bool BreathExhausted = false;
+	bool HoldingBreath = false;
+	ref_sound BreathIn = {};
+	ref_sound BreathOut = {};
 	xr_vector<ref_sound>	sndHit[ALife::eHitTypeMax];
 	ref_sound				sndDie[SND_DIE_COUNT];
 
@@ -679,6 +682,7 @@ public:
 	virtual void			IR_OnKeyboardHold		(int dik);
 	virtual void			IR_OnMouseWheel			(int direction);
 	virtual	float			GetLookFactor			();
+	bool UseHeldWeaponSprint();
 	bool					IsActionKeyPressedInGame(const EGameActions& EGameAction) const;
 	void					SetActorKeyRepeatFlag(ACTOR_DEFS::EActorKeyflags mask, bool state, bool ignore_suicide = false);
 	void					ProcessKeys(CHudItem* itm = nullptr);

@@ -614,6 +614,16 @@ void CActor::Load	(const char* section )
 				}
 			}
 		};
+		auto LoadBreath = [](ref_sound& Sound, const char* Name)
+		{
+			string_path Path;
+			if (FS.exist(Path, _game_sounds_, Name, ".ogg"))
+			{
+				Sound.create(Name, st_Effect, sg_SourceType);
+			}
+		};
+		LoadBreath(BreathIn, R"(actor\vdox)");
+		LoadBreath(BreathOut, R"(actor\vydox)");
 		LoadJumpSounds(m_jumpSounds, R"(actor\jump_sounds\jump_*.ogg)");
 		LoadJumpSounds(m_landSounds, R"(actor\jump_sounds\land_*.ogg)");
 
@@ -2229,6 +2239,20 @@ void CActor::UpdateCL()
 			BreathExhausted = true;
 		}
 		const bool Hold = Requested && !BreathExhausted;
+		if (Hold != HoldingBreath)
+		{
+			HoldingBreath = Hold;
+			auto& Previous = Hold ? BreathOut : BreathIn;
+			auto& Next = Hold ? BreathIn : BreathOut;
+			if (Previous._handle() && Previous.is_playing())
+			{
+				Previous.stop();
+			}
+			if (Next._handle() && g_Alive() && !Device.Paused())
+			{
+				Next.play_at_pos(this, Fvector().set(0, ACTOR_HEIGHT, 0), sm_2D);
+			}
+		}
 		if (Hold)
 		{
 			conditions().ChangePower(-0.08f * Device.fTimeDelta);

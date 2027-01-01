@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "player_hud.h"
+#include "IwpGameplay.h"
 #include "HudItem.h"
 #include "HudItemAnimator.h"
 #include "Actor.h"
@@ -463,9 +464,17 @@ void attachable_hud_item::ApplyIwpMotion(Fmatrix& trans, float hip)
 	Fvector rot = zero_vel;
 	const float scale = hip * iwp.stance;
 	AddOffsets(iwp.lean < 0.f ? p.move_llookout_offset : p.move_rlookout_offset, pos, rot, std::abs(iwp.lean) * scale);
-	AddOffsets(iwp.strafe < 0.f ? p.move_left_offset : p.move_right_offset, pos, rot, std::abs(iwp.strafe) * scale);
+	AddOffsets(iwp.Lateral < 0.f ? p.move_left_offset : p.move_right_offset, pos, rot, std::abs(iwp.Lateral) * scale);
 	AddOffsets(iwp.Depth < 0.f ? p.move_back_offset : p.move_forward_offset, pos, rot, std::abs(iwp.Depth) * scale);
 	pos.mad(iwp.Depth < 0.f ? p.AimBack : p.AimForward, std::abs(iwp.Depth) * (1.f - hip) * iwp.stance);
+
+	if (hip < 1.f && m_parent_hud_item && m_parent_hud_item->WpnCanShoot() && IsGameTypeSingle())
+	{
+		const float Time = float(Device.dwTimeGlobal) * 0.001f;
+		const float Aim = (1.f - hip) * (1.f - 0.94f * IwpGameplay::BreathWeight);
+		rot.x += Aim * 0.085f * sinf(1.54f * Time + 0.35f);
+		rot.y += Aim * 0.055f * sinf(3.08f * Time + 0.9f);
+	}
 
 	// CryRay stores the airborne rotation as pitch, yaw, roll in degrees.
 	const float AirScale = 0.3f + 0.7f * hip;
@@ -770,6 +779,11 @@ void hud_item_measures::load(const shared_str& sect_name, IKinematics* K, bool c
 	// St4lker0k765: got to move this param from fire_bone2 because SoC don't have it in configs
 	m_fire_point2_offset = READ_IF_EXISTS(pSettings, r_fvector3, sect_name, "fire_point2", zero_vel);
 
+	ShotDirection = pSettings->read_if_exists<Fvector>(sect_name, "iwp_shot_direction", zero_vel);
+	if (!_valid(ShotDirection))
+	{
+		ShotDirection = zero_vel;
+	}
 	m_prop_flags.set(e_shell_point, pSettings->line_exist(sect_name, "shell_point"));
 	if (m_prop_flags.test(e_shell_point))
 	{
@@ -1545,8 +1559,9 @@ void attachable_hud_item::UpdateIwpMotion(float dt, CActor* actor, u32 real)
 	};
 	advance(iwp.strafe, mcLStrafe, mcRStrafe, p.strafe);
 	advance(iwp.forward, mcBack, mcFwd, p.forward);
-	// Smooth changes in depth separately from the lateral lean.
-	iwp.Depth += (iwp.forward - iwp.Depth) * (1.f - std::exp(-12.f * dt));
+	// Filter the signed values so stopping a short strafe still has a smooth tail.
+	iwp.Lateral += (iwp.strafe - iwp.Lateral) * (1.f - std::exp(-14.f * dt));
+	iwp.Depth += (iwp.forward - iwp.Depth) * (1.f - std::exp(-10.f * dt));
 
 	// Light contacts can clear mcFall without setting either landing flag.
 	const bool Airborne = (real & (mcJump | mcFall)) != 0;

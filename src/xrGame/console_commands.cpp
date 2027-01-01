@@ -2735,6 +2735,7 @@ void CCC_RegisterCommands()
 	CMD2(CCC_Boolean, "g_use_tracers", &IwpGameplay::Tracers);
 	CMD2(CCC_Boolean, "xrGame_wallmarks", &IwpGameplay::BodyMarks);
 	CMD2(CCC_Boolean, "g_breath_toggle", &IwpGameplay::Breath);
+	CMD2(CCC_Boolean, "g_sprint_toggle", &IwpGameplay::HoldSprint);
 	CMD2(CCC_Boolean, "g_suppression_toggle", &IwpGameplay::Suppression);
 	CMD3(CCC_Token, "g_dead_body_collision", &IwpGameplay::Collision, BodyCollisionModes);
 	CMD3(CCC_Token, "mode_crosshair", &IwpGameplay::AimMode, CrosshairModes);

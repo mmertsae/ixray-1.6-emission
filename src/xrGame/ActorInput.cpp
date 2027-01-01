@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "Actor.h"
+#include "IwpGameplay.h"
 #include "PickupManager.h"
 #include "Torch.h"
 #include "trade.h"
@@ -173,8 +174,10 @@ void CActor::IR_OnKeyboardPress(int dik)
 		}break;
 	case kSPRINT_TOGGLE:	
 		{
-			if (Holder() == nullptr)
-			mstate_wishful ^= mcSprint;
+			if (Holder() == nullptr && !UseHeldWeaponSprint())
+			{
+				mstate_wishful ^= mcSprint;
+			}
 		}break;
 	case kCROUCH:	
 		{
@@ -1449,6 +1452,17 @@ static bool IsActionKeyPressed(const EGameActions& EGameAction)
 	int key2 = get_action_dik(EGameAction, 1);
 
 	return ((key1 != 0) && IsKeyPressed(key1)) || ((key2 != 0) && IsKeyPressed(key2));
+}
+
+bool CActor::UseHeldWeaponSprint()
+{
+	if (!IwpGameplay::HoldSprint || !IsGameTypeSingle() || !pInput || pInput->GetControllerMode())
+	{
+		return false;
+	}
+	auto* Item = inventory().ActiveItem();
+	auto* Weapon = Item ? Item->cast_weapon() : nullptr;
+	return Weapon && Weapon->WpnCanShoot();
 }
 
 bool CActor::IsActionKeyPressedInGame(const EGameActions& EGameAction) const

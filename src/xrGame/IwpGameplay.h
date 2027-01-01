@@ -8,6 +8,7 @@ namespace IwpGameplay
 	inline bool Tracers = true;
 	inline bool BodyMarks = true;
 	inline bool Breath = true;
+	inline bool HoldSprint = false;
 	inline bool Suppression = true;
 	inline u32 Collision = 0;
 	inline u32 Reticle = 0;

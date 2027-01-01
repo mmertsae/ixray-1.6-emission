@@ -1,6 +1,7 @@
 #include "StdAfx.h"
 
 #include "Actor.h"
+#include "../xrEngine/xr_level_controller.h"
 #include "material_manager.h"
 #include "InventoryVolumeSystem.h"
 #include "Inventory.h"
@@ -216,6 +217,16 @@ void CActor::g_cl_ValidateMState(float dt, u32 mstate_wf)
 
 void CActor::g_cl_CheckControls(u32 mstate_wf, Fvector &vControlAccel, float &Jump, float dt)
 {
+	// Preserve toggle intent for other items. Sample both bindings for a held weapon sprint.
+	if (UseHeldWeaponSprint())
+	{
+		mstate_wishful &= ~mcSprint;
+		mstate_wf &= ~mcSprint;
+		if (g_Alive() && !Holder() && IsActionKeyPressedInGame(kSPRINT_TOGGLE))
+		{
+			mstate_wf |= mcSprint;
+		}
+	}
 	mstate_old				= mstate_real;
 	vControlAccel.set		(0,0,0);
 
