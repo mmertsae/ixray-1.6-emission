@@ -1247,6 +1247,16 @@ function actor_has_weapon (actor, npc)
 	return false
 end
 
+-- Keep actor_has_weapon literal for story triggers, disarm checks and inventory logic.
+function actor_lowered_at_meet(actor, npc)
+	return actor and npc and actor:IsSafemode() and npc:relation(actor) < game_object.enemy
+		and not npc:best_enemy() and not state_mgr.is_npc_in_combat(npc)
+end
+
+function actor_weapon_raised(actor, npc)
+	return actor_has_weapon(actor, npc) and not actor_lowered_at_meet(actor, npc)
+end
+
 function actor_active_detector(actor, npc, p)
 	local detector_section = p and p[1]
 	if detector_section == nil then printf("Wrong parameters in function 'actor_active_detector'") end

@@ -79,6 +79,7 @@ def build(root, dev, base, dest=None):
     check_input_abi(player)
     check_input_abi(dev)
     data = (dev / "xrGame.dll").read_bytes()
+    require(b"iwp_shot_direction" in data and b"g_sprint_toggle" in data, "Use 2701 engine")
     require(all(key in data for key in TOOLS) and b"count##IT_InGameSpawnManager" in data, "Use RelWithDebInfo with DEBUG_DRAW")
     require(b"count##IT_InGameSpawnManager" not in (player / "xrGame.dll").read_bytes(), "Player binary contains developer tools")
     fs, cmd = configure(root, base, dev, names)
@@ -100,7 +101,7 @@ def build(root, dev, base, dest=None):
 if __name__ == "__main__":
     import argparse
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("root", type=Path, help="2603 player package with finalized Start_IWP.cmd")
+    p.add_argument("root", type=Path, help="2701 player package with finalized Start_IWP.cmd")
     p.add_argument("dev", type=Path, help="Extracted matching Windows RelWithDebInfo artifact")
     p.add_argument("base", type=Path, help="P01 directory with original fsgame.ltx")
     p.add_argument("dest", type=Path, help="New separate folder for optional Developer package")

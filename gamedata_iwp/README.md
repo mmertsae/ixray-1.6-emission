@@ -1,17 +1,17 @@
 # IWP port for IX-Ray - EMISSION mod
 
-This branch follows IX-Ray default. The gamedata folder contains the available loose IWP files. External databases and omitted game resources still require a prepared installation. The 2603 runtime was built from commit 2755a74bf01049aca47103484e4723e749b30f92. Use the complete runtime, including the matching input interface in xrGame and xrEngineCore.
+This branch follows IX-Ray default. The gamedata folder contains the available loose IWP files. External databases and omitted game resources still require a prepared installation. The 2701 runtime was built from commit bbe01e6fd2341e13ee574e172849e576354fd144. Use the complete runtime, including the matching input interface in xrGame and xrEngineCore.
 
-[Russian project guide](../IWP_PORT.md) · [2603 changes](../CHANGELOG_2603.md)
+[Russian project guide](../IWP_PORT.md) · [2701 changes](../CHANGELOG_2701.md)
 
-## Rebuild 2603 game data
+## Rebuild 2701 game data
 
 Use Git, Python 3.10 or later, LuaJIT and a clean, extracted IWP P01 Win64 directory. Run these commands from the repository root. The output directory must be new and outside the base installation.
 
 ~~~powershell
-python gamedata_iwp/apply.py C:/IWP-clean/IWP_IXRay_P01 C:/IWP-2603
+python gamedata_iwp/apply.py C:/IWP-clean/IWP_IXRay_P01 C:/IWP-2701
 $base = "C:/IWP-clean/IWP_IXRay_P01/gamedata"
-$data = "C:/IWP-2603/gamedata"
+$data = "C:/IWP-2701/gamedata"
 luajit gamedata_iwp/tests/transfer.lua $data $base
 luajit gamedata_iwp/tests/mechanics.lua $data
 luajit gamedata_iwp/tests/saves.lua $data
@@ -19,10 +19,12 @@ python gamedata_iwp/tests/menu.py $base $data
 python gamedata_iwp/tests/hud_review.py $data
 luajit gamedata_iwp/tests/controls_2601.lua $data
 luajit gamedata_iwp/tests/controls_2602.lua $data
+luajit gamedata_iwp/tests/controls_2701.lua $data
+luajit gamedata_iwp/tests/meet_2701.lua $data
 luajit gamedata_iwp/tests/story.lua $data
 ~~~
 
-The builder applies P01a through P01g, 2601, 2602 and 2603 in a temporary directory, checks the hashes and writes 111 files to a separate gamedata folder. Keep patch bytes unchanged. Copy that folder over a prepared test installation. Keep a backup of the installation and profile. Start_IWP.patch is a cumulative diff against P01. The builder replaces its six original hashes with the supplied runtime hashes. Use the two matching x64 artifacts from [run 53033633178](https://github.com/mmertsae/ixray-1.6-emission/actions/runs/53033633178). For a local build launch bin/xrEngine.exe -r4 from the installation root with the complete matching runtime.
+The builder applies P01a through P01g, 2601, 2602, 2603 and 2701 in a temporary directory, checks the hashes and writes 116 files to a separate gamedata folder. Keep patch bytes unchanged. Copy that folder over a prepared test installation. Keep a backup of the installation and profile. Start_IWP.patch is a cumulative diff against P01. The builder replaces its six original hashes with the supplied runtime hashes. Use the two matching x64 artifacts from [run 53069107262](https://github.com/mmertsae/ixray-1.6-emission/actions/runs/53069107262). For a local build launch bin/xrEngine.exe -r4 from the installation root with the complete matching runtime.
 
 ## Build the engine on Windows
 
@@ -40,30 +42,30 @@ Use the matching files from build/x64/Engine-Windows/bin/Release together. The e
 Use a clean P01 and the matching extracted Windows x64 Release artifact. This generates the cumulative player overlay, the launcher with six local hashes, the original P01c reference patch and the .xrignore rules for duplicate scripts. Run from the repository root with a new destination directory. Preserve Git patch bytes when checking out on Windows.
 
 ~~~powershell
-python gamedata_iwp/tools/player.py C:/IWP-clean/IWP_IXRay_P01 C:/ci/Release C:/2603/IWP_IXRay_P01
+python gamedata_iwp/tools/player.py C:/IWP-clean/IWP_IXRay_P01 C:/ci/Release C:/2701/IWP_IXRay_P01
 ~~~
 
 ## Optional Developer runtime
 
-Build the Engine-x64-Windows-RelWithDebInfo preset from the same commit for the ImGui tools. Use the full matching Windows runtime. To generate the isolated developer overlay, use the finalized player folder containing the 2603 launcher and Release bin, an extracted RelWithDebInfo binary artifact, a clean P01 directory and a fresh output directory. For example
+Build the Engine-x64-Windows-RelWithDebInfo preset from the same commit for the ImGui tools. Use the full matching Windows runtime. To generate the isolated developer overlay, use the finalized player folder containing the 2701 launcher and Release bin, an extracted RelWithDebInfo binary artifact, a clean P01 directory and a fresh output directory. For example
 
 ~~~powershell
-python gamedata_iwp/tools/developer.py C:/2603/IWP_IXRay_P01 C:/ci/RelWithDebInfo C:/IWP-clean/IWP_IXRay_P01 C:/optional/IWP_IXRay_P01
+python gamedata_iwp/tools/developer.py C:/2701/IWP_IXRay_P01 C:/ci/RelWithDebInfo C:/IWP-clean/IWP_IXRay_P01 C:/optional/IWP_IXRay_P01
 ~~~
 
-Merge the resulting folder with 2603. Start_IWP_Developer.cmd uses bin_dev and fsgame_dev.ltx. The developer profile, logs and saves use _appdata_iwp_dev_. Both builds read the same game data. See tools/Developer_RU.txt for ImGui controls.
+Merge the resulting folder with 2701. Start_IWP_Developer.cmd uses bin_dev and fsgame_dev.ltx. The developer profile, logs and saves use _appdata_iwp_dev_. Both builds read the same game data. See tools/Developer_RU.txt for ImGui controls.
 
 Numpad 0 starts free camera in Developer. Escape ends recording. F10 toggles capture and Ctrl + F10 toggles visibility.
 
-## Create the 2601 to 2603 ZIP updates
+## Create the 2603 to 2701 ZIP updates
 
-Use the untouched 2601 SHA256SUMS.txt in the first folder, both clean staging folders from the steps above and a new output folder. The two archives include complete runtimes, 15 changed game files and the launchers with their documentation and manifests. The script reads only manifest entries, excludes local profiles and checks both ZIPs before publishing them to the output directory.
+Use the untouched 2603 SHA256SUMS.txt in the first folder, both clean staging folders from the steps above and a new output folder. The two archives include complete runtimes, 13 changed game files and the launchers with their documentation and manifests. The script reads only manifest entries, excludes local profiles and checks both ZIPs before publishing them to the output directory.
 
 ~~~powershell
-python gamedata_iwp/tools/update.py C:/2601/IWP_IXRay_P01 C:/2603/IWP_IXRay_P01 C:/optional/IWP_IXRay_P01 C:/2603/updates
+python gamedata_iwp/tools/update.py C:/2603/IWP_IXRay_P01 C:/2701/IWP_IXRay_P01 C:/optional/IWP_IXRay_P01 C:/2701/updates
 ~~~
 
-## 2603 regression checks
+## 2701 regression checks
 
 On Linux with Python and g++ run the isolated tests from the repository root.
 
@@ -74,6 +76,7 @@ for test in native aim ammo_verify actions interrupts interaction; do
   python3 "gamedata_iwp/tests/$test.py" . || exit 1
 done
 python3 gamedata_iwp/tests/item_info.py . "$data"
+python3 gamedata_iwp/tests/weapons_2701.py gamedata
 python3 gamedata_iwp/tests/reticle.py "$data" # Append a DXC executable path to also compile the material variants.
 ~~~
 

@@ -1,0 +1,973 @@
+diff --git a/gamedata/configs/default_controls.ltx b/gamedata/configs/default_controls.ltx
+index d9864ac1a681a35aa888475bc65ea5b80c7975d7..ccbc7cb98d62186ce7640e57ff47edb5a3270e39 100644
+--- a/gamedata/configs/default_controls.ltx
++++ b/gamedata/configs/default_controls.ltx
+@@ -20,7 +20,7 @@ bind llookout kQ
+ bind lstrafe kA
+ bind pause kPAUSE
+ bind quick_grenade kH
+-bind quick_bolt kC
++bind quick_bolt mouse3
+ bind quick_kick kZ
+ bind quick_load kF9
+ bind quick_save kF5
+@@ -68,7 +68,7 @@ bind wpn_next kY
+ bind wpn_reload kR
+ bind inv_unload_ruck kR
+ bind wpn_zoom mouse2
+-bind wpn_zoom_alter mouse3
++bind wpn_zoom_alter kC
+ bind night_vision kN
+ bind use_medkit kLBRACKET
+ bind use_bandage kRBRACKET
+diff --git a/gamedata/configs/ixray_settings/default_controls.ltx b/gamedata/configs/ixray_settings/default_controls.ltx
+index 8fe219ff9855d991527d6a150e8d4024b568c9b2..eec28e3e1c6abdb9b726401a0fc6a97e5d50a1b0 100644
+--- a/gamedata/configs/ixray_settings/default_controls.ltx
++++ b/gamedata/configs/ixray_settings/default_controls.ltx
+@@ -20,7 +20,7 @@ bind llookout kQ
+ bind lstrafe kA
+ bind pause kPAUSE
+ bind quick_grenade kH
+-bind quick_bolt kC
++bind quick_bolt mouse3
+ bind quick_kick kZ
+ bind quick_load kF9
+ bind quick_save kF5
+@@ -68,7 +68,7 @@ bind wpn_next kY
+ bind wpn_reload kR
+ bind inv_unload_ruck kR
+ bind wpn_zoom mouse2
+-bind wpn_zoom_alter mouse3
++bind wpn_zoom_alter kC
+ bind night_vision kN
+ bind use_medkit kLBRACKET
+ bind use_bandage kRBRACKET
+diff --git a/gamedata/configs/mod_system_iwp_weapons.ltx b/gamedata/configs/mod_system_iwp_weapons.ltx
+new file mode 100644
+index 0000000000000000000000000000000000000000..23767ba416d566a6f9f6ebc75a0005ab4b71cfb9
+--- /dev/null
++++ b/gamedata/configs/mod_system_iwp_weapons.ltx
+@@ -0,0 +1,662 @@
++; EMISSION. Weapon offsets are metres in receiver space, directions are HUD-local.
++; Timings are in seconds. Shot marks win over shell_time in the engine.
++; P90, PKM, SKS, FN2000 and MDR retain their distinct ejection paths.
++; Directions use the midpoints of impulse_random_dir_min/max in weapons_ammo.ltx.
++; Inherited optics use the base weapon profile.
++
++![wpn_abakan]
++shell_time = 0.033
++
++![wpn_abakan_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.012, -0.106
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_ak103]
++shell_time = 0.033
++
++![wpn_ak103_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.007, -0.111
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_ak12]
++shell_time = 0.033
++
++![wpn_ak12_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.012, -0.112
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_ak74]
++shell_time = 0.033
++
++![wpn_ak74_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.007, -0.111
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_ak74u]
++shell_time = 0.033
++
++![wpn_ak74u_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.016, 0.084
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_ash12]
++shell_time = 0.033
++
++![wpn_ash12_hud]
++shell_bone = wpn_body
++shell_point = 0.021, 0.012, -0.105
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_aug]
++shell_time = 0.033
++
++![wpn_aug_a3_hud]
++shell_bone = wpn_body
++shell_point = 0.021, 0.017, -0.108
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_aug_hud]
++shell_bone = wpn_body
++shell_point = 0.021, 0.017, -0.108
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_awm_hud]
++shell_bone = wpn_body
++shell_point = 0.016, 0.032, 0.122
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_beretta]
++shell_time = 0.033
++
++![wpn_beretta_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.009, 0.076, 0.139
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_bizon]
++shell_time = 0.033
++
++![wpn_bizon_hud]
++shell_bone = wpn_body
++shell_point = 0.018, 0.016, 0.063
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_colt1911]
++shell_time = 0.033
++
++![wpn_colt1911_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.008, 0.082, 0.144
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_coltm45a1_hud]
++shell_bone = wpn_body
++shell_point = 0.005, 0.086, 0.146
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_desert_eagle]
++shell_time = 0.033
++
++![wpn_desert_eagle_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.014, 0.085, 0.141
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_desert_eagle_nimble_hud]
++shell_bone = wpn_body
++shell_point = 0.014, 0.091, 0.155
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_dvl_10_hud]
++shell_bone = wpn_body
++shell_point = 0.015, 0.034, 0.102
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_fiveseven]
++shell_time = 0.033
++
++![wpn_fiveseven_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.010, 0.076, 0.130
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_fn2000]
++shell_time = 0.033
++
++![wpn_fn2000_hud]
++shell_bone = wpn_body
++shell_point = 0.028, 0.034, 0.190
++iwp_shot_direction = 0.45, 0.1, 1
++
++![wpn_fort]
++shell_time = 0.033
++
++![wpn_fort_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.009, 0.072, 0.132
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_g28]
++shell_time = 0.033
++
++![wpn_g28_hud]
++shell_bone = wpn_body
++shell_point = 0.018, 0.049, -0.010
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_g36]
++shell_time = 0.033
++
++![wpn_g36_hud]
++shell_bone = wpn_body
++shell_point = 0.016, 0.033, -0.020
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_g36_nimble_hud]
++shell_bone = wpn_body
++shell_point = 0.016, 0.033, -0.020
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_galil]
++shell_time = 0.033
++
++![wpn_galil31_hud]
++shell_bone = wpn_body
++shell_point = 0.017, 0.018, 0.093
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_galil_hud]
++shell_bone = wpn_body
++shell_point = 0.017, 0.018, 0.093
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_glock]
++shell_time = 0.033
++
++![wpn_glock18_hud]
++shell_bone = wpn_body
++shell_point = 0.009, 0.075, 0.125
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_glock_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.009, 0.075, 0.125
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_groza]
++shell_time = 0.033
++
++![wpn_groza_hud]
++shell_bone = wpn_body
++shell_point = 0.020, 0.015, -0.101
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_groza_nimble_hud]
++shell_bone = wpn_body
++shell_point = 0.020, 0.015, -0.101
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_hpsa]
++shell_time = 0.033
++
++![wpn_hpsa_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.008, 0.073, 0.137
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_l85]
++shell_time = 0.033
++
++![wpn_l85_hud]
++shell_bone = wpn_body
++shell_point = 0.017, 0.014, -0.073
++iwp_shot_direction = 1, 0.4, 0.6
++
++![wpn_lr300]
++shell_time = 0.033
++
++![wpn_lr300_hud]
++shell_bone = wpn_body
++shell_point = 0.018, 0.048, -0.013
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_m249]
++shell_time = 0.033
++
++![wpn_m249_hud]
++shell_bone = wpn_body
++shell_point = 0.032, 0.033, -0.024
++iwp_shot_direction = 1, 0.15, 0.2
++
++![wpn_m700_hud]
++shell_bone = wpn_body
++shell_point = 0.015, 0.034, 0.104
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_mdr]
++shell_time = 0.033
++
++![wpn_mdr_hud]
++shell_bone = wpn_body
++shell_point = 0.027, 0.025, -0.078
++iwp_shot_direction = 0.45, 0.1, 1
++
++![wpn_mosin_hud]
++shell_bone = wpn_body
++shell_point = 0.012, 0.034, -0.128
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_mp133_hud]
++shell_bone = wpn_body
++shell_point = 0.018, 0.010, -0.044
++iwp_shot_direction = 0.95, 0.4, 0.2
++
++![wpn_mp153]
++shell_time = 0.033
++
++![wpn_mp153_hud]
++shell_bone = wpn_body
++shell_point = 0.018, 0.010, -0.044
++iwp_shot_direction = 0.95, 0.4, 0.2
++
++![wpn_mp5]
++shell_time = 0.033
++
++![wpn_mp5_hud]
++shell_bone = wpn_body
++shell_point = 0.017, 0.020, -0.019
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_mp5_nimble_hud]
++shell_bone = wpn_body
++shell_point = 0.017, 0.018, -0.019
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_mp9]
++shell_time = 0.033
++
++![wpn_mp9_hud]
++shell_bone = wpn_body
++shell_point = 0.016, 0.036, -0.002
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_p90]
++shell_time = 0.033
++
++![wpn_p90_hud]
++shell_bone = wpn_body
++shell_point = 0.000, -0.038, -0.106
++iwp_shot_direction = 0, -0.9, 0.2
++
++![wpn_pb]
++shell_time = 0.033
++
++![wpn_pb_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.010, 0.075, 0.131
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_pkm]
++shell_time = 0.033
++
++![wpn_pkm_hud]
++shell_bone = wpn_body
++shell_point = -0.030, 0.039, -0.079
++iwp_shot_direction = -1, 0.15, 0.2
++
++![wpn_pkm_zulus_hud]
++shell_bone = wpn_body
++shell_point = -0.030, 0.039, -0.079
++iwp_shot_direction = -1, 0.15, 0.2
++
++![wpn_pm]
++shell_time = 0.033
++
++![wpn_pm_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.010, 0.075, 0.131
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_protecta_hud]
++shell_bone = wpn_body
++shell_point = 0.036, 0.018, 0.103
++iwp_shot_direction = 0.95, 0.4, 0.2
++
++![wpn_protecta_nimble_hud]
++shell_bone = bullets
++shell_point = 0.034, 0.030, 0.000
++iwp_shot_direction = 0.95, 0.4, 0.2
++
++![wpn_rpk16_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.016, 0.084
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_rpk74_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.016, 0.084
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_rpk74m]
++shell_time = 0.033
++
++![wpn_rpk74m_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.016, 0.084
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_rpk_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.016, 0.084
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_rsh12_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++
++![wpn_sa58]
++shell_time = 0.033
++
++![wpn_sa58_hud]
++shell_bone = wpn_body
++shell_point = 0.018, 0.051, 0.003
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_saiga12]
++shell_time = 0.033
++
++![wpn_saiga12_hud]
++shell_bone = wpn_body
++shell_point = 0.021, 0.019, 0.082
++iwp_shot_direction = 0.95, 0.4, 0.2
++
++![wpn_saiga12m_hud]
++shell_bone = wpn_body
++shell_point = 0.021, 0.019, 0.082
++iwp_shot_direction = 0.95, 0.4, 0.2
++
++![wpn_scarh]
++shell_time = 0.033
++
++![wpn_scarh_hud]
++shell_bone = wpn_body
++shell_point = 0.017, 0.045, -0.003
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_sig220]
++shell_time = 0.033
++
++![wpn_sig220_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.010, 0.077, 0.138
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_sig220_nimble_hud]
++shell_bone = wpn_body
++shell_point = 0.010, 0.077, 0.138
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_sig550]
++shell_time = 0.033
++
++![wpn_sig550_hud]
++shell_bone = wpn_body
++shell_point = 0.017, 0.050, 0.014
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_sig550_luckygun_hud]
++shell_bone = wpn_body
++shell_point = 0.018, 0.048, -0.013
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_sig550_sniper_hud]
++shell_bone = wpn_body
++shell_point = 0.017, 0.050, 0.014
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_sks]
++shell_time = 0.033
++
++![wpn_sks_hud]
++shell_bone = wpn_body
++shell_point = 0.013, 0.048, 0.151
++iwp_shot_direction = 0.35, 0.95, 0.25
++
++![wpn_spas12]
++shell_time = 0.033
++
++![wpn_spas12_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.012, -0.071
++iwp_shot_direction = 0.95, 0.4, 0.2
++
++![wpn_spas12_nimble_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.012, -0.071
++iwp_shot_direction = 0.95, 0.4, 0.2
++
++![wpn_sr1m]
++shell_time = 0.033
++
++![wpn_sr1m_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.008, 0.075, 0.128
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_sr2m]
++shell_time = 0.033
++
++![wpn_sr2m_hud]
++shell_bone = wpn_body
++shell_point = 0.017, 0.038, -0.014
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_sv98_hud]
++shell_bone = wpn_body
++shell_point = 0.015, 0.042, 0.110
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_sv98m_hud]
++shell_bone = wpn_body
++shell_point = 0.015, 0.042, 0.110
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_svd]
++shell_time = 0.033
++
++![wpn_svd_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.009, -0.008
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_svd_nimble_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.009, -0.008
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_svu]
++shell_time = 0.033
++
++![wpn_svu_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.007, -0.090
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_svu_nimble_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.007, -0.090
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_taurus_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++
++![wpn_tt33]
++shell_time = 0.033
++
++![wpn_tt33_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.005, 0.071, 0.142
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_usas12]
++shell_time = 0.033
++
++![wpn_usas12_hud]
++shell_bone = wpn_body
++shell_point = 0.020, 0.056, 0.076
++iwp_shot_direction = 0.95, 0.4, 0.2
++
++![wpn_usp]
++shell_time = 0.033
++
++![wpn_usp_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.010, 0.079, 0.137
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_usp_nimble_hud]
++shell_bone = wpn_body
++shell_point = 0.010, 0.079, 0.137
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_val]
++shell_time = 0.033
++
++![wpn_val_hud]
++shell_bone = wpn_body
++shell_point = 0.017, 0.005, -0.078
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_val_nimble_hud]
++shell_bone = wpn_body
++shell_point = 0.017, 0.005, -0.078
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_vector]
++shell_time = 0.033
++
++![wpn_vector_hud]
++shell_bone = wpn_body
++shell_point = 0.018, 0.009, 0.097
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_vintorez]
++shell_time = 0.033
++
++![wpn_vintorez_hud]
++shell_bone = wpn_body
++shell_point = 0.017, 0.005, -0.078
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_vintorez_nimble_hud]
++shell_bone = wpn_body
++shell_point = 0.017, 0.005, -0.078
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_vityaz]
++shell_time = 0.033
++
++![wpn_vityaz_hud]
++shell_bone = wpn_body
++shell_point = 0.018, 0.016, 0.063
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_vpo101]
++shell_time = 0.033
++
++![wpn_vpo101_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.009, -0.008
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_wa2000]
++shell_time = 0.033
++
++![wpn_wa2000_hud]
++shell_bone = wpn_body
++shell_point = 0.016, 0.028, -0.097
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_walther]
++shell_time = 0.033
++
++![wpn_walther_hud]
++safemode_hud_offset_pos = 0.050, 0.001, -0.024
++safemode_hud_offset_rot = 0.200, -0.370, 0.120
++safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
++safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
++shell_bone = wpn_body
++shell_point = 0.009, 0.077, 0.133
++iwp_shot_direction = 1, 0.4, 0.2
++
++![wpn_winchester1300_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.010, -0.060
++iwp_shot_direction = 0.95, 0.4, 0.2
++
++![wpn_winchester1300_trapper_hud]
++shell_bone = wpn_body
++shell_point = 0.019, 0.010, -0.060
++iwp_shot_direction = 0.95, 0.4, 0.2
+diff --git a/gamedata/configs/mod_system_ixray.ltx b/gamedata/configs/mod_system_ixray.ltx
+index e585da571960c84cd6760077db269997ad46ac78..fc545e07b753a029f9c1b1e2335a74e4163ee55e 100644
+--- a/gamedata/configs/mod_system_ixray.ltx
++++ b/gamedata/configs/mod_system_ixray.ltx
+@@ -464,10 +464,10 @@ hud_aim_move_from_rlookout_offset_rot_16x9 = 0, 0, 0
+ 
+ iwp_hud_motion = true
+ ; IX-Ray safemode offsets use metres and radians. Do not alter the calibrated aim pose.
+-safemode_hud_offset_pos = 0.012, -0.048, -0.025
+-safemode_hud_offset_rot = 0.31, 0.075, -0.075
+-safemode_hud_offset_pos_16x9 = 0.012, -0.048, -0.025
+-safemode_hud_offset_rot_16x9 = 0.31, 0.075, -0.075
++safemode_hud_offset_pos = 0.117, 0.034, -0.016
++safemode_hud_offset_rot = 0.272, -0.576, 0.152
++safemode_hud_offset_pos_16x9 = 0.117, 0.034, -0.016
++safemode_hud_offset_rot_16x9 = 0.272, -0.576, 0.152
+ iwp_turn_scale = 0.4
+ inertion_pitch_offset_r = 0.001
+ inertion_pitch_offset_n = 0.006
+diff --git a/gamedata/configs/scripts/military/mil_smart_terrain_7_7_smart_logic.ltx b/gamedata/configs/scripts/military/mil_smart_terrain_7_7_smart_logic.ltx
+index b6d161bde09024caea346c8497532543ed0c210b..6c6a2238351507e6553845957038624511b31bc8 100644
+--- a/gamedata/configs/scripts/military/mil_smart_terrain_7_7_smart_logic.ltx
++++ b/gamedata/configs/scripts/military/mil_smart_terrain_7_7_smart_logic.ltx
+@@ -132,7 +132,7 @@ on_actor_not_in_zone = mil_smart_terrain_7_7_freedom_bodyguard_restrictor | walk
+ [meet@threat]
+ close_distance = 5
+ close_victim = actor
+-close_anim = {!actor_has_weapon} guard, threat
++close_anim = {!actor_weapon_raised} guard, threat
+ use = false
+ 
+ ;freedom guard2
+@@ -163,7 +163,7 @@ on_actor_not_in_zone = mil_smart_terrain_7_7_freedom_bodyguard_restrictor | walk
+ [meet@threat_2]
+ close_distance = 5
+ close_victim = actor
+-close_anim = {!actor_has_weapon} guard, threat
++close_anim = {!actor_weapon_raised} guard, threat
+ use = false
+ 
+ ;------------------------------
+diff --git a/gamedata/configs/text/eng/ui_st_ixray.xml b/gamedata/configs/text/eng/ui_st_ixray.xml
+index 200c521f3e2fd23494fee540ad55b32d2b3ce2a9..2dc0897e91b90928cca07c7d8268be1ac46dd7dd 100644
+--- a/gamedata/configs/text/eng/ui_st_ixray.xml
++++ b/gamedata/configs/text/eng/ui_st_ixray.xml
+@@ -1019,6 +1019,7 @@
+ 	<string id="iwp_hint_g_bobbing_factor"><text>Camera bob while moving.</text></string>
+ 	<string id="iwp_hint_g_hit_slowmo"><text>Slows movement when hit.</text></string>
+ 	<string id="iwp_hint_wpn_aim_toggle"><text>Press once to aim, again to stop aiming.</text></string>
++	<string id="iwp_hint_g_sprint_toggle"><text>With a firearm, hold the sprint key to run. Otherwise press once to start and again to cancel.</text></string>
+ 	<string id="iwp_hint_g_crouch_toggle"><text>Press once to crouch, again to stand.</text></string>
+ 	<string id="iwp_hint_rs_fps_show"><text>Show the frame rate.</text></string>
+ 	<string id="iwp_hint_hud_minimap"><text>Show the minimap on the HUD.</text></string>
+diff --git a/gamedata/configs/text/rus/ui_st_ixray.xml b/gamedata/configs/text/rus/ui_st_ixray.xml
+index 939ad103127d949d42cf694433bbdecf90b5b98b..2d9070b5bdf496e9f2fc526a67f816b8612c5147 100644
+--- a/gamedata/configs/text/rus/ui_st_ixray.xml
++++ b/gamedata/configs/text/rus/ui_st_ixray.xml
+@@ -1019,6 +1019,7 @@
+ 	<string id="iwp_hint_g_bobbing_factor"><text>Сила покачивания камеры при движении.</text></string>
+ 	<string id="iwp_hint_g_hit_slowmo"><text>Замедление движения при попадании по персонажу.</text></string>
+ 	<string id="iwp_hint_wpn_aim_toggle"><text>Прицеливание переключается нажатием кнопки вместо удержания.</text></string>
++	<string id="iwp_hint_g_sprint_toggle"><text>С огнестрельным оружием удерживайте клавишу для спринта. Если опция выключена, повторное нажатие отменяет спринт.</text></string>
+ 	<string id="iwp_hint_g_crouch_toggle"><text>Приседание переключается нажатием кнопки вместо удержания.</text></string>
+ 	<string id="iwp_hint_rs_fps_show"><text>Показывает частоту кадров.</text></string>
+ 	<string id="iwp_hint_hud_minimap"><text>Показывает мини-карту в игровом интерфейсе.</text></string>
+diff --git a/gamedata/scripts/bind_stalker_ext.script b/gamedata/scripts/bind_stalker_ext.script
+index 32b1fc64cde92d2986989c8ca8668c04d82e773a..92ddd7210cc331871c91fd35df042408e66d4def 100644
+--- a/gamedata/scripts/bind_stalker_ext.script
++++ b/gamedata/scripts/bind_stalker_ext.script
+@@ -170,10 +170,34 @@ local function migrate_2602_keys()
+ 	SetRegistryValue("coc_core", "iwp_keys_2602", true)
+ end
+ 
++local function migrate_2701_keys()
++	if not hotkey_action_at or not bind_to_dik or not dik_to_bind or not action_groups then return end
++	if GetRegistryValue("coc_core", "iwp_keys_2701", false) then return end
++	if main_menu and main_menu.in_controller_mode and main_menu.in_controller_mode() then return end
++	local function original(key, command)
++		if not key or hotkey_action_at(key,"game") ~= command then return false end
++		local id = dik_to_bind(key, action_groups.agDefault)
++		return id and bind_to_dik(id,0) == key and bind_to_dik(id,1) == 0
++	end
++	local c, wheel = DIK_keys.DIK_C, DIK_keys.MOUSE_3
++	if original(c,"quick_bolt") and original(wheel,"wpn_zoom_alter") then
++		local con = get_console()
++		con:execute("bind wpn_zoom_alter kC")
++		con:execute("bind quick_bolt mouse3")
++		if not original(c,"wpn_zoom_alter") or not original(wheel,"quick_bolt") then
++			con:execute("bind wpn_zoom_alter mouse3")
++			con:execute("bind quick_bolt kC")
++			return
++		end
++	end
++	SetRegistryValue("coc_core", "iwp_keys_2701", true)
++end
++
+ function actor_on_first_update(binder,delta)
+ 	migrate_weapon_keys()
+ 	migrate_2601_keys()
+ 	migrate_2602_keys()
++	migrate_2701_keys()
+ 	local m_data = alife_storage_manager.get_state()
+ 	-- check if artefacts can respawn for this level
+ 	if (m_data.artefact_respawn_levels and m_data.artefact_respawn_levels[level.name()] == true) then 
+diff --git a/gamedata/scripts/gulag_general.script b/gamedata/scripts/gulag_general.script
+index a69907125ccaa92a08060714dda35c396637dc5e..cbadf2713a08ca1d64e438ee6608d6b94ea6d877 100644
+--- a/gamedata/scripts/gulag_general.script
++++ b/gamedata/scripts/gulag_general.script
+@@ -1305,14 +1305,14 @@ function load_job(smart)
+ 	
+ 	ltx = [[
+ [meet@generic_lager]
+-close_distance                 = {=is_wounded} 0, {!is_squad_commander} 0, {!after_first_meet !actor_friend =actor_has_weapon} 3, 3
+-close_anim                     = {=is_wounded} nil, {!is_squad_commander} nil, {=actor_has_weapon} nil, talk_default
+-close_snd_hello                = {=is_wounded} nil, {!is_squad_commander} nil, {=actor_enemy} nil, {!after_first_meet !actor_friend =actor_has_weapon} meet_stop, meet_hello
++close_distance                 = {=is_wounded} 0, {!is_squad_commander} 0, {!after_first_meet !actor_friend =actor_weapon_raised} 3, 3
++close_anim                     = {=is_wounded} nil, {!is_squad_commander} nil, {=actor_weapon_raised} nil, talk_default
++close_snd_hello                = {=is_wounded} nil, {!is_squad_commander} nil, {=actor_enemy} nil, {!after_first_meet !actor_friend =actor_weapon_raised} meet_stop, meet_hello
+ close_snd_bye                  = nil
+ close_victim                   = {=is_wounded} nil, {!is_squad_commander} nil, actor
+-far_distance                   = {=is_wounded} 0, {!is_squad_commander} 0, {!after_first_meet !actor_friend =actor_has_weapon} 10, 5
+-far_anim                       = {=is_wounded} nil, {!is_squad_commander} nil, {!after_first_meet !actor_friend =actor_has_weapon} threat_na, nil
+-far_snd                        = {=is_wounded} nil, {!is_squad_commander} nil, {=actor_enemy} nil, {!after_first_meet !actor_friend =actor_has_weapon} meet_hide_weapon, meet_wait
++far_distance                   = {=is_wounded} 0, {!is_squad_commander} 0, {!after_first_meet !actor_friend =actor_weapon_raised} 10, 5
++far_anim                       = {=is_wounded} nil, {!is_squad_commander} nil, {!after_first_meet !actor_friend =actor_weapon_raised} threat_na, nil
++far_snd                        = {=is_wounded} nil, {!is_squad_commander} nil, {=actor_enemy} nil, {!after_first_meet !actor_friend =actor_weapon_raised} meet_hide_weapon, meet_wait
+ far_victim                     = {=is_wounded} nil, {!is_squad_commander} nil, actor
+ use                            = {=is_wounded} false, {!is_squad_commander} false, {=actor_enemy} false, {=has_enemy} false,  {=dist_to_actor_le(3)} true, false
+ snd_on_use                     = {=is_wounded} nil, {=actor_enemy} nil, {!is_squad_commander} meet_use_no_talk_leader,  {=has_enemy} meet_use_no_fight, {=dist_to_actor_le(3)} meet_use_no_default, nil
+diff --git a/gamedata/scripts/ui_mm_opt_gameplay.script b/gamedata/scripts/ui_mm_opt_gameplay.script
+index ff167e45972e950e3bab6cadfdb7b682d243cc0e..57412697f37d51983b1799e788d573a26c3cdb42 100644
+--- a/gamedata/scripts/ui_mm_opt_gameplay.script
++++ b/gamedata/scripts/ui_mm_opt_gameplay.script
+@@ -39,6 +39,7 @@ function opt_gameplay:InitControls(x, y, xml, handler)
+ 		handler:addCheck(self, true, "ui_mm_important_save", "g_important_save", system_depends.sdNothing)
+ 	end	
+ 	handler:addCheck(self, true, "ui_mm_show_weapon", "hud_weapon", system_depends.sdNothing)
++	handler:addCheck(self, true, "ui_mm_sprint", "g_sprint_toggle", system_depends.sdNothing)
+ 	handler:addCheck(self, true, "ui_mm_crouch_toggle", "g_crouch_toggle", system_depends.sdNothing)
+ 	handler:addCheck(self, true, "ui_mm_simplified_pickup", "cl_cod_pickup_mode", system_depends.sdNothing)
+ 
+diff --git a/gamedata/scripts/ui_mm_opt_main.script b/gamedata/scripts/ui_mm_opt_main.script
+index 42903251c83844e81055167310ec28c11eaf4b25..bf4148f3100f0cc1f17e503becd685c17efafb0b 100644
+--- a/gamedata/scripts/ui_mm_opt_main.script
++++ b/gamedata/scripts/ui_mm_opt_main.script
+@@ -461,6 +461,7 @@ local option_hints = {
+ 	g_hit_slowmo = "iwp_hint_g_hit_slowmo",
+ 	wpn_aim_toggle = "iwp_hint_wpn_aim_toggle",
+ 	g_crouch_toggle = "iwp_hint_g_crouch_toggle",
++	g_sprint_toggle = "iwp_hint_g_sprint_toggle",
+ 	rs_fps_show = "iwp_hint_rs_fps_show",
+ 	hud_minimap = "iwp_hint_hud_minimap",
+ 	hud_hide_quick_slots = "iwp_hint_hud_hide_quick_slots",
+diff --git a/gamedata/scripts/xr_conditions.script b/gamedata/scripts/xr_conditions.script
+index 8923f8d0305e0b40ce95b8b27872c8b0c2c17f0a..e8e86f9ea8dc69d1088fecc2bd4652b74b383243 100644
+--- a/gamedata/scripts/xr_conditions.script
++++ b/gamedata/scripts/xr_conditions.script
+@@ -1247,6 +1247,16 @@ function actor_has_weapon (actor, npc)
+ 	return false
+ end
+ 
++-- Keep actor_has_weapon literal for story triggers, disarm checks and inventory logic.
++function actor_lowered_at_meet(actor, npc)
++	return actor and npc and actor:IsSafemode() and npc:relation(actor) < game_object.enemy
++		and not npc:best_enemy() and not state_mgr.is_npc_in_combat(npc)
++end
++
++function actor_weapon_raised(actor, npc)
++	return actor_has_weapon(actor, npc) and not actor_lowered_at_meet(actor, npc)
++end
++
+ function actor_active_detector(actor, npc, p)
+ 	local detector_section = p and p[1]
+ 	if detector_section == nil then printf("Wrong parameters in function 'actor_active_detector'") end
+diff --git a/gamedata/scripts/xr_meet.script b/gamedata/scripts/xr_meet.script
+index 89bb8c52ba8ca8350e4b9058ca0db1c33986e423..e3ad217b001fea01e462f27553eced5c3341af76 100644
+--- a/gamedata/scripts/xr_meet.script
++++ b/gamedata/scripts/xr_meet.script
+@@ -177,7 +177,8 @@ function action_meet_wait:execute ()
+ 			return
+ 		end
+ 		npc:set_desired_direction()
+-		state_mgr.set_state(self.object, "threat_na", nil, nil, {look_object = db.actor})
++		local reaction = xr_conditions.actor_lowered_at_meet(db.actor, npc) and "idle" or "threat_na"
++		state_mgr.set_state(self.object, reaction, nil, nil, {look_object = db.actor})
+ 		return
+ 	end
+ 	self.a.meet_manager:update_state()
+@@ -185,6 +186,7 @@ end
+ function action_meet_wait:finalize ()
+ 	action_base.finalize(self)
+ 	self.a.stage = 0
++	if self.a.meet_manager then self.a.meet_manager.weapon_threat = nil end
+ 	self.a.gtfo = nil
+ 	if (self.a.vertex_id) then 
+ 		db.used_level_vertex_ids[self.a.vertex_id] = nil
+@@ -218,6 +220,17 @@ function Cmeet_manager:__init(npc, storage)
+ 	self.hello_passed = false 	-- Говорили ли мы привет
+ 	self.bye_passed = false	 	-- Говорили ли мы пока
+ end
++-- Dropping out of the armed distance band may end the meet before update_state.
++-- Clear only a threat previously requested by this manager.
++function Cmeet_manager:relax_if_lowered()
++	if self.weapon_threat and xr_conditions.actor_lowered_at_meet(db.actor, self.npc) then
++		if state_mgr.get_state(self.npc) == "threat_na" then
++			state_mgr.set_state(self.npc, "idle")
++		end
++		self.weapon_threat = nil
++	end
++end
++
+ function Cmeet_manager:update_state()
+ 	local state = nil
+ 	local victim = nil
+@@ -247,6 +260,7 @@ function Cmeet_manager:update_state()
+ 		victim = nil
+ 	end
+ 	if tostring(state) ~= "nil" then
++		self.weapon_threat = state == "threat_na" and xr_conditions.actor_weapon_raised(db.actor, self.npc)
+ 		if victim == nil then
+ 			state_mgr.set_state(self.npc, state, nil, nil, nil)
+ 		else
+@@ -282,6 +296,7 @@ function Cmeet_manager:set_start_distance()
+ 
+ 	local actor_visible = self.npc:see(db.actor)
+ 
++	self:relax_if_lowered()
+ 	local is_object_far = actor_visible and distance <= tonumber(xr_logic.pick_section_from_condlist(db.actor, self.npc, self.a.far_distance))
+ 	local is_object_close = (actor_visible and distance <= tonumber(xr_logic.pick_section_from_condlist(db.actor, self.npc, self.a.close_distance))) or self.npc:is_talking()
+ 
+@@ -365,6 +380,7 @@ function Cmeet_manager:update()
+ 		end
+ 	end
+ 
++	self:relax_if_lowered()
+ 	local is_object_far = actor_visible and distance <= tonumber(xr_logic.pick_section_from_condlist(db.actor, self.npc, self.a.far_distance))
+ 	local is_object_close = (actor_visible and distance <= tonumber(xr_logic.pick_section_from_condlist(db.actor, self.npc, self.a.close_distance))) or (self.npc:is_talking() and self.a.meet_on_talking)
+ 
+@@ -626,16 +642,16 @@ function init_meet(npc, ini, section, st, scheme)
+ 		def.use_text			= "nil"
+ 
+ 	else
+-		def.close_distance 		= "{=is_wounded} 0, {!is_squad_commander} 0, {!after_first_meet !actor_friend =actor_has_weapon} 3, 2"
+-		def.close_anim 			= "{=is_wounded} nil, {!is_squad_commander} nil, {=actor_has_weapon} nil, talk_default"
++		def.close_distance 		= "{=is_wounded} 0, {!is_squad_commander} 0, {!after_first_meet !actor_friend =actor_weapon_raised} 3, 2"
++		def.close_anim 			= "{=is_wounded} nil, {!is_squad_commander} nil, {=actor_weapon_raised} nil, talk_default"
+ 		def.close_snd_distance 	= "{=is_wounded} 0, {!is_squad_commander} 0, 3"
+-		def.close_snd_hello		= "{=is_wounded} nil, {!is_squad_commander} nil, {=actor_enemy} nil, {!after_first_meet !actor_friend =actor_has_weapon} meet_stop, meet_hello"
++		def.close_snd_hello		= "{=is_wounded} nil, {!is_squad_commander} nil, {=actor_enemy} nil, {!after_first_meet !actor_friend =actor_weapon_raised} meet_stop, meet_hello"
+ 		def.close_snd_bye		= "nil"
+ 		def.close_victim		= "{=is_wounded} nil, {!is_squad_commander} nil, actor"
+-		def.far_distance		= "{=is_wounded} 0, {!is_squad_commander} 0, {!after_first_meet !actor_friend =actor_has_weapon} 7, 3"
+-		def.far_anim			= "{=is_wounded} nil, {!is_squad_commander} nil, {!after_first_meet !actor_friend =actor_has_weapon} threat_na, nil"
++		def.far_distance		= "{=is_wounded} 0, {!is_squad_commander} 0, {!after_first_meet !actor_friend =actor_weapon_raised} 7, 3"
++		def.far_anim			= "{=is_wounded} nil, {!is_squad_commander} nil, {!after_first_meet !actor_friend =actor_weapon_raised} threat_na, nil"
+ 		def.far_snd_distance	= "{=is_wounded} 0, {!is_squad_commander} 0, 5"
+-		def.far_snd				= "{=is_wounded} nil, {!is_squad_commander} nil, {=actor_enemy} nil, {!after_first_meet !actor_friend =actor_has_weapon} meet_hide_weapon, meet_wait"
++		def.far_snd				= "{=is_wounded} nil, {!is_squad_commander} nil, {=actor_enemy} nil, {!after_first_meet !actor_friend =actor_weapon_raised} meet_hide_weapon, meet_wait"
+ 		def.far_victim			= "{=is_wounded} nil, {!is_squad_commander} nil, actor"
+ 		def.snd_on_use			= "{=is_wounded} nil, {!is_squad_commander} meet_use_no_talk_leader, {=actor_enemy} nil, {=has_enemy} meet_use_no_fight, {!dist_to_actor_le(3)} nil"
+ 		def.use					= "{=is_wounded} false, {!is_squad_commander} false, {=actor_enemy} false, {=has_enemy} false, {=dist_to_actor_le(3)} true, false"

@@ -1,4 +1,4 @@
-IWP 2603 • Developer x64 • Powered by IX-Ray (default branch)
+IWP 2701 • Developer x64 • Powered by IX-Ray (default branch)
 
 Установка и запуск
 1. Закрой игру. Сначала установи основной патч той же версии и подготовь игровые ресурсы.

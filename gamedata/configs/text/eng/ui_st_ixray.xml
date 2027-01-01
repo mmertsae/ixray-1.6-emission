@@ -1019,6 +1019,7 @@
 	<string id="iwp_hint_g_bobbing_factor"><text>Camera bob while moving.</text></string>
 	<string id="iwp_hint_g_hit_slowmo"><text>Slows movement when hit.</text></string>
 	<string id="iwp_hint_wpn_aim_toggle"><text>Press once to aim, again to stop aiming.</text></string>
+	<string id="iwp_hint_g_sprint_toggle"><text>With a firearm, hold the sprint key to run. Otherwise press once to start and again to cancel.</text></string>
 	<string id="iwp_hint_g_crouch_toggle"><text>Press once to crouch, again to stand.</text></string>
 	<string id="iwp_hint_rs_fps_show"><text>Show the frame rate.</text></string>
 	<string id="iwp_hint_hud_minimap"><text>Show the minimap on the HUD.</text></string>

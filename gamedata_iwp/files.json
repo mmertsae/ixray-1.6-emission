@@ -5,7 +5,7 @@
   ],
   "gamedata/configs/default_controls.ltx": [
     "84cd60cca761a11116c4b0a8345dc6bd128101956dbe8fd74bd5f0c4b36a7e58",
-    "7427e96de830d36132f5f3dab354d88e9f619f03bd163d5aa65d7d9dd706cfdb"
+    "038c8b1fa269bb4de495b992ad8445198f5942da96387456e40df17d94b4abf3"
   ],
   "gamedata/configs/engine_external.ltx": [
     "00c9c8f9841f11534df4c23969f892a96649c246dc1fda069942f5b854737ecc",
@@ -33,7 +33,7 @@
   ],
   "gamedata/configs/ixray_settings/default_controls.ltx": [
     "c25724bb2badaa8d2a061c49c084470daa70e730053b8df7609e20f4e9fbf5a6",
-    "f9c571fae50b8581d96388be47cae896ff6984d8dc97467e7c9655d5104f2e3c"
+    "2dbba65b0a19de2bcde9b7f32a71ac8dd640e3456da8bf96441c3acbd929460c"
   ],
   "gamedata/configs/misc/items/anim_items/anm_harvest.ltx": [
     "58db226b3049b059136ae330402cc2a742bc583c97326b54266b4d6192cb11e8",
@@ -59,13 +59,21 @@
     null,
     "6ca9aa05dcd12ade2aa44cf6ef4fff8c1eb08aca6b83eb7ff6b317f1e74d2946"
   ],
+  "gamedata/configs/mod_system_iwp_weapons.ltx": [
+    null,
+    "784eb2fd3dcc126e0e5014f2b09de6dc81f897872e65f4056c8b95497afdc819"
+  ],
   "gamedata/configs/mod_system_ixray.ltx": [
     "f13c23299018ae724acc3e96bbcdb775d981be775d49d4b8a3d0b4c3c55c8c2a",
-    "d68b9d97b7415acfd63b89cd5240ac7641afc08ceb7d54e3e2ed1dda842a6a7f"
+    "f7f7cf6dbc9e8851ce1589abe4eef25f2daca5616eecd15b20afb82189643cd4"
   ],
   "gamedata/configs/models/objects/light_night.ltx": [
     "d667bd44b73a25e0e99ace0799845d2f182b61f558284bc6bb90889a24b62f0b",
     "44912bc237dbc70012697cf9b6e7e015bacf3da786a8268994a0b3ed07b624c2"
+  ],
+  "gamedata/configs/scripts/military/mil_smart_terrain_7_7_smart_logic.ltx": [
+    "5246432a6052e4937a49aa1ca65838e14cef0611e59911edfd19d4e237dc4e5d",
+    "444b241fa5815be7a1408be5509072a95c9fd162484636c551b90067d262781a"
   ],
   "gamedata/configs/system.ltx": [
     "0c57088caac621a94a0c776d8860722a58c5b2050339ef963589a82995ec1e23",
@@ -73,7 +81,7 @@
   ],
   "gamedata/configs/text/eng/ui_st_ixray.xml": [
     "17738f150e967bb6434bd2c1768f37563242e44a8d993964d223023a263f5cbf",
-    "c098a34ff5c7c00aff0abcae84caa34967cd64f4973cf4d78c0be26f7d5df6ae"
+    "c381f8456d3d4b1572e6e4d30addcef629b959e9d947f66fff4cea06ad31ff31"
   ],
   "gamedata/configs/text/eng/ui_st_keybinding.xml": [
     "a941e7880182f6e48c138a791652e30c2fdaa1cce9b58c1d1e178b29082502a7",
@@ -89,7 +97,7 @@
   ],
   "gamedata/configs/text/rus/ui_st_ixray.xml": [
     "42b0d8816f89ac9bf6f83a543ec5f4d68be9b67c6882fd61e41e1b0218d4b04f",
-    "eac8ea20a416d2765188f108088848da47496902d39bcb782acae0ceb1e61f76"
+    "e2379249cf3146c62c7350efdfcfa4693f55575088227b4d3ddcc6488433756e"
   ],
   "gamedata/configs/text/rus/ui_st_keybinding.xml": [
     "11cac8d4bd0e068489267d420d8a2b9640c61c268366dad6048d27bff37c5f0f",
@@ -269,7 +277,7 @@
   ],
   "gamedata/scripts/bind_stalker_ext.script": [
     "40df942a5371177889fe52ff44b7735cce41f356b0801bb91dc09dc1a9fca8c1",
-    "be829b7174801c81a49ef747aa596b6000d7125f18553ae7bf425ef655cc0bad"
+    "bec829a47f1cc1bee98f2b062159d63d1df57d5f9c51b864f0ae3f6169507181"
   ],
   "gamedata/scripts/bind_trader.script": [
     "afe731d0747d191589a63c50e7cd5a52e940704d6de4ac2ab0d4b49d08fdbfa5",
@@ -290,6 +298,10 @@
   "gamedata/scripts/fast_travel.script": [
     "7108e6ebb325acdab660f2021cf717162bb63da738421a1d61b0f21c7ec063a2",
     "80537cbaaabedc6a8b4575d3d9c09ffa070b6386d49196f41162e894eca99804"
+  ],
+  "gamedata/scripts/gulag_general.script": [
+    "9dd5b6c8cc6fcc42e866e226d435d783f7aa2b2f483ade495b670e0ff8da8828",
+    "e951dc5c049b032b6ac73f949c245461a8f0ba862a8c2aa3b6a4c39e1a0cfc2f"
   ],
   "gamedata/scripts/ironman_manager.script": [
     "2804ed368c6377bb3ed23d6ed6ad8a2bff75082c75d90a6c0f21ed3c3b0fe93a",
@@ -353,11 +365,11 @@
   ],
   "gamedata/scripts/ui_mm_opt_gameplay.script": [
     "32e91e358c983ad808a7227186de848317576028cf086b40330ace8f65388db1",
-    "e911129ccece1bceb22f870db0d2a271c454140e6bda503dfe5953313a192fb6"
+    "e693954d8ddc2e600064b8fddcbfc5dc725e4adb012fdc57ee214f23246d6a09"
   ],
   "gamedata/scripts/ui_mm_opt_main.script": [
     "1c6d7eba9b78833b35fe4fe76b72600e4059a486b77786dcfd146f80530d265c",
-    "afe22e431ddd516acccfb4af901dcd23f3dc5ccff42dd44bcaf04d829fcf6bfa"
+    "5d77fff7f6331403a9a3b997ad85a5b5cf8819cbb42d0f05b20d9b1d12df2600"
   ],
   "gamedata/scripts/ui_mm_opt_video_adv.script": [
     "7c65e293792f6ec55651d76ab34f606f00c5a9bb53ac25b69c5c913f80ae51fc",
@@ -371,6 +383,10 @@
     "21a69d35ae9e688270d3d4d56a712943941bf713cce67de6c2a6a1b2a8d8ee0e",
     "4fd8b541b692e98ef8f20e43c0348596cda3e26a959d1566c049b14b8623881e"
   ],
+  "gamedata/scripts/xr_conditions.script": [
+    "aafc13b23d7701cdf04076bd26d9c953c0bb2858cebfada6b79583de1b9d31fd",
+    "387f924a862e43412ace1864b31d6c6cdf2d3985adfa4f0191048ed27734286d"
+  ],
   "gamedata/scripts/xr_effects.script": [
     "ff8ca0ebde6df3ea3ee3cbd78cc35e02d41afee4c5cad300cd6242159c5b1a0a",
     "531593fc71cf50bf4c2390f8145d39d9df595e68863c1d5fd4fe18b9b9e26e0e"
@@ -378,6 +394,10 @@
   "gamedata/scripts/xr_gather_items.script": [
     "41f5280284a6848ed7c4245e4c6d82417ad32b746fe6b7047162790d113e13d6",
     "3cd012cded51d053d6a247f4925b49ed83cd2281cd0f06ec7e77c60a1c951dc0"
+  ],
+  "gamedata/scripts/xr_meet.script": [
+    "466f6edb82553a1a26ebeae158a122dcb60b1cc16c893dc4612fe2ec3974cd76",
+    "41b79d04a91c6a575c24452aed5328a84be919ca2c981b3296fd912b590129fc"
   ],
   "gamedata/scripts/xr_motivator.script": [
     "90284d2f64924c846324363550799f284d66f882d8d5ef1168ffac5771b6fd1b",

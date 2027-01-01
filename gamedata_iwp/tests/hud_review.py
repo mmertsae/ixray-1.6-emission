@@ -41,7 +41,8 @@ for aim in ("", "aim_"):
                 assert f"hud_{aim}move_{event}_offset_{kind}{suffix}" not in fields
         pitch = float(fields["safemode_hud_offset_rot"+suffix].split(",")[0])
         y = float(fields["safemode_hud_offset_pos"+suffix].split(",")[1])
-        assert y - .4 * sin(pitch) < -.15
+        assert -.10 < y - .4 * sin(pitch) < -.05
+        assert float(fields["safemode_hud_offset_rot"+suffix].split(",")[1]) < 0
         if aim:
             for direction in ("llookout", "rlookout"):
                 for motion in ("", "to_", "from_"):

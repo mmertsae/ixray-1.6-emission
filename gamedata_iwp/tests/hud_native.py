@@ -75,7 +75,9 @@ struct weapon_inertion{
 };
 enum {mcLStrafe=1,mcRStrafe=2,mcBack=4,mcFwd=8,mcCrouch=16,mcAccel=32,mcJump=64,mcFall=128,mcLanding=256,mcLanding2=512};
 struct CActor{float roll=0,fFPCamYawMagnitude=0;auto& Orientation(){return *this;}};
-struct{Fvector vCameraPosition{};float fTimeDelta=0;}Device;
+struct{Fvector vCameraPosition{};float fTimeDelta=0;u32 dwTimeGlobal=0;}Device;
+namespace IwpGameplay {float BreathWeight=0;}
+bool IsGameTypeSingle(){return true;}
 struct{struct{int GetStaticModel(){return 0;}}ObjectSpace;} Dummy;
 auto& Level(){return Dummy;}
 struct SGameMtl{enum{flActorObstacle=1,flPassable=2};struct{int value{};bool is(int k){return value&k;}}Flags;};
@@ -89,7 +91,7 @@ struct attachable_hud_item{
  enum EHudOffsetType{eCollision};
  struct{weapon_inertion m_weapon_inertion;struct{Fvector obb_scale,obb_pos;float dist_max,dist_min,stifness,damping;}m_collision_params;struct{Fvector hands_offsets[2][1];}m_hands_positions;}m_measures;
  struct{Fvector m_halfsize,m_translate;Fmatrix m_rotate;template<class F>void FindContactsClipping(Fvector p,F f,void*d){f(p,d);}}m_collision_box;
- struct{float lean{},strafe{},forward{},turn{},stance=1,Depth{},LandingTime{};bool Airborne=false;Fvector AirPosition{},AirRotation{};}iwp;
+ struct{float lean{},strafe{},forward{},turn{},stance=1,Depth{},Lateral{},LandingTime{};bool Airborne=false;Fvector AirPosition{},AirRotation{};}iwp;
  Fvector m_collision_inertia_pos,m_collision_inertia_pos_vel,m_collision_inertia_rot,m_collision_inertia_rot_vel;
 '''+fn(hdr,'void ResetCollision()')+'\n'+'\n'.join(fn(src,'void attachable_hud_item::'+m+'(').replace('attachable_hud_item::','') for m in ('AddOffsets','ApplyIwpMotion','UpdateIwpMotion','update_hud_additional'))+'''
  void load(){
@@ -125,7 +127,8 @@ int main(){
   assert(flight.iwp.Airborne && flight.iwp.AirRotation.x<0 && flight.iwp.AirRotation.x>-6.5f);
   Fmatrix adsJump,hipJump;flight.ApplyIwpMotion(adsJump,0);flight.ApplyIwpMotion(hipJump,1);
   assert(hipJump.rot.x==0 && hipJump.rot.y<0 && hipJump.rot.z<0);
-  assert(std::abs(adsJump.rot.y-.3f*hipJump.rot.y)<1e-6f);
+  Fmatrix still;attachable_hud_item baseline;baseline.ApplyIwpMotion(still,0);
+  assert(std::abs(adsJump.rot.y-still.rot.y-.3f*hipJump.rot.y)<1e-6f);
   for(int i=0;i<fps;i++)flight.UpdateIwpMotion(dt,&a,mcFall);
   assert(flight.iwp.AirRotation.x>5 && flight.iwp.AirPosition.z>0);
   flight.UpdateIwpMotion(dt,&a,0);
@@ -149,7 +152,10 @@ int main(){
   for(int i=0;i<fps;i++)t.UpdateIwpMotion(dt,&a,mcLStrafe|mcFwd);
   assert(t.iwp.strafe==-1&&t.iwp.forward==1&&std::abs(t.iwp.turn-.9816844f)<.0001f);
   a.fFPCamYawMagnitude=0;
+  t.UpdateIwpMotion(dt,&a,0);
+  assert(t.iwp.Lateral<t.iwp.strafe && t.iwp.Lateral>=-1.f);
   for(int i=0;i<fps*4;i++)t.UpdateIwpMotion(dt,&a,0);
+  assert(std::abs(t.iwp.Lateral)<1.e-6f);
   assert(!t.iwp.strafe&&!t.iwp.forward&&t.iwp.turn<.00001f);
   for(int j:{1,2}){CollisionQuery.v={{{0,0,.1f},j}};Fmatrix m;t.update_hud_additional(m);assert(!t.m_collision_inertia_pos.magnitude());}
   CollisionQuery.v={{{0,0,.1f},0}};float rise=0;
@@ -167,10 +173,13 @@ int main(){
   assert(std::abs(t.m_collision_inertia_rot.x+PI/36)<1e-5f);
   a.roll=-PI_DIV_4;t.UpdateIwpMotion(dt,&a,mcLStrafe);t.item.aim=1;
   Fmatrix ads;t.update_hud_additional(ads);
-  assert(ads.c.magnitude()==0&&ads.rot.magnitude()==0&&!t.m_collision_inertia_rot_vel.magnitude());
+  assert(ads.c.magnitude()<1.e-8f&&ads.rot.magnitude()>0&&!t.m_collision_inertia_rot_vel.magnitude());
+  IwpGameplay::BreathWeight=1;Fmatrix held;t.update_hud_additional(held);
+  assert(held.rot.magnitude()<.07f*ads.rot.magnitude()&&held.c.magnitude()<1.e-8f);
+  IwpGameplay::BreathWeight=0;
   a.roll=0;t.UpdateIwpMotion(dt,&a,0);t.item.aim=0;t.item.shoot=false;
   Fmatrix knife;t.update_hud_additional(knife);assert(!t.m_collision_inertia_rot.magnitude());
-  CollisionQuery.v.clear();std::printf("%d FPS: rise %.3f mm, ADS displacement zero\\n",fps,rise*1000);
+  CollisionQuery.v.clear();std::printf("%d FPS: rise %.3f mm, no ADS translation, breath dampens sway\\n",fps,rise*1000);
  }
 }
 '''

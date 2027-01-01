@@ -170,10 +170,34 @@ local function migrate_2602_keys()
 	SetRegistryValue("coc_core", "iwp_keys_2602", true)
 end
 
+local function migrate_2701_keys()
+	if not hotkey_action_at or not bind_to_dik or not dik_to_bind or not action_groups then return end
+	if GetRegistryValue("coc_core", "iwp_keys_2701", false) then return end
+	if main_menu and main_menu.in_controller_mode and main_menu.in_controller_mode() then return end
+	local function original(key, command)
+		if not key or hotkey_action_at(key,"game") ~= command then return false end
+		local id = dik_to_bind(key, action_groups.agDefault)
+		return id and bind_to_dik(id,0) == key and bind_to_dik(id,1) == 0
+	end
+	local c, wheel = DIK_keys.DIK_C, DIK_keys.MOUSE_3
+	if original(c,"quick_bolt") and original(wheel,"wpn_zoom_alter") then
+		local con = get_console()
+		con:execute("bind wpn_zoom_alter kC")
+		con:execute("bind quick_bolt mouse3")
+		if not original(c,"wpn_zoom_alter") or not original(wheel,"quick_bolt") then
+			con:execute("bind wpn_zoom_alter mouse3")
+			con:execute("bind quick_bolt kC")
+			return
+		end
+	end
+	SetRegistryValue("coc_core", "iwp_keys_2701", true)
+end
+
 function actor_on_first_update(binder,delta)
 	migrate_weapon_keys()
 	migrate_2601_keys()
 	migrate_2602_keys()
+	migrate_2701_keys()
 	local m_data = alife_storage_manager.get_state()
 	-- check if artefacts can respawn for this level
 	if (m_data.artefact_respawn_levels and m_data.artefact_respawn_levels[level.name()] == true) then 

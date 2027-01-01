@@ -39,6 +39,7 @@ function opt_gameplay:InitControls(x, y, xml, handler)
 		handler:addCheck(self, true, "ui_mm_important_save", "g_important_save", system_depends.sdNothing)
 	end	
 	handler:addCheck(self, true, "ui_mm_show_weapon", "hud_weapon", system_depends.sdNothing)
+	handler:addCheck(self, true, "ui_mm_sprint", "g_sprint_toggle", system_depends.sdNothing)
 	handler:addCheck(self, true, "ui_mm_crouch_toggle", "g_crouch_toggle", system_depends.sdNothing)
 	handler:addCheck(self, true, "ui_mm_simplified_pickup", "cl_cod_pickup_mode", system_depends.sdNothing)
 

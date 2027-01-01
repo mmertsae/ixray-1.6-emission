@@ -461,6 +461,7 @@ local option_hints = {
 	g_hit_slowmo = "iwp_hint_g_hit_slowmo",
 	wpn_aim_toggle = "iwp_hint_wpn_aim_toggle",
 	g_crouch_toggle = "iwp_hint_g_crouch_toggle",
+	g_sprint_toggle = "iwp_hint_g_sprint_toggle",
 	rs_fps_show = "iwp_hint_rs_fps_show",
 	hud_minimap = "iwp_hint_hud_minimap",
 	hud_hide_quick_slots = "iwp_hint_hud_hide_quick_slots",

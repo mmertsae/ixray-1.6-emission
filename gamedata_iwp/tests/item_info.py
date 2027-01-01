@@ -28,14 +28,18 @@ marked = {name for name, block in re.findall(r"^\[([^]]+)\]([^\[]+)", data, re.M
 assert marked == {"ac10632", "ekp", "eot", "microt1", "okp", "rakurs"}, marked
 
 item = (ui/"UIItemInfo.cpp").read_text("latin1")
-rows = item[item.index("if (IsGameTypeSingle() && m_desc_info.pDescFont)"):item.index("if(m_desc_info.bShowDescrText)")]
+start = item.index("auto AddStat =")
+desc = item.index("if(m_desc_info.bShowDescrText)", start)
+last = item.index("TryAddBoosterInfo", desc)
+assert start < item.index('AddStat("st_condition"') < desc < item.index("TryAddWpnInfo",desc) < last < item.index('AddStat("ui_bullet_speed"')
+rows = item[start:desc] + item[item.index("if (IsGameTypeSingle() && m_desc_info.pDescFont)", last):item.index("if(m_b_FitToHeight)",last)]
 keys = set(re.findall(r'"((?:st_|ui_)[a-z0-9_]+)"',rows))
-assert len(keys) == 13
+assert keys == {"st_condition", "ui_bullet_speed", "st_bullet_speed"}
 for lang in ("rus", "eng"):
     strings = "".join(p.read_text("latin1") for p in (cfg / "text" / lang).rglob("*.xml"))
     for key in keys:
         assert re.search(r'<string id="'+key+r'">\s*<text>[^<]+</text>', strings), (lang,key)
-print("PASS both XML layouts, four label bounds per layout, 13 localized fields in rus/eng and six 1x sights", flush=True)
+print("PASS both XML layouts, four label bounds per layout, three localized fields in rus/eng and six 1x sights", flush=True)
 
 wpn = (ui/"UIWpnParams.cpp").read_text("latin1")
 delta = wpn[wpn.index("const float Delta[]"):wpn.index("if (IsGameTypeSingle())",wpn.index("const float Delta[]"))]
@@ -62,6 +66,9 @@ struct CUIStatic {
     std::string text;
     bool visible=false;
     int color=0;
+    float h=14;
+    float GetHeight(){return h;}
+    void SetHeight(float value){h=value;}
     void SetTextColor(int value){color=value;}
     void SetText(const char* value){text=value;}
     void Show(bool b){visible=b;}
@@ -99,7 +106,7 @@ struct Scroll {
 };
 struct Params {bool Check(Item& item){return item.weapon!=nullptr;}};
 struct Info {
-    struct {bool pDescFont=true;} m_desc_info;
+    struct {bool pDescFont=true,bShowDescrText=true;} m_desc_info;
     Params params,*UIWpnParams=&params;
     Scroll scroll,*UIDesc=&scroll;
     void hover(Item* pInvItem){
@@ -125,13 +132,14 @@ int main(){
     CCustomOutfit suit;
     item.weapon=&gun;
     ui.hover(&item);
-    assert(rows.size()==2 && rows[0]->text=="st_condition  83.6%" && rows[1]->text=="ui_bullet_speed  711 st_bullet_speed");
+    assert(rows.size()==2 && rows[0]->text=="st_condition  %c[orange]84%" && rows[1]->text=="ui_bullet_speed  711 st_bullet_speed");
+    assert(rows[0]->h==22 && rows[1]->h==14);
     item.condition=1.5f;
     ui.hover(&item);
-    assert(rows[0]->text=="st_condition  100.0%");
+    assert(rows[0]->text=="st_condition  %c[orange]100%");
     item.condition=-.5f;
     ui.hover(&item);
-    assert(rows[0]->text=="st_condition  0.0%");
+    assert(rows[0]->text=="st_condition  %c[orange]0%");
     item.condition=NAN;gun.speed=NAN;
     ui.hover(&item);
     assert(rows.empty());
@@ -152,12 +160,14 @@ int main(){
     suit.m_additional_weight=12.f;
     suit.m_fHealthRestoreSpeed=.001f;
     ui.hover(&item);
-    assert(rows.size()==4 && rows[0]->text=="st_max_artefact  3 st_pcs");
-    assert(rows[1]->text=="ui_inv_outfit_additional_weight  +12.0 st_kg");
-    assert(rows[2]->text=="st_nightvision  st_nightvision_2" && rows[3]->text=="st_max_restore_health  +6.60%");
-    item.outfit=nullptr;suit.nv="";suit.m_fHealthRestoreSpeed=0;
+    assert(rows.empty());
+    item.uses=true; item.condition=.431f;
     ui.hover(&item);
-    assert(rows.size()==1 && rows[0]->text=="st_nightvision  st_nightvision_none");
+    assert(rows.size()==1 && rows[0]->text=="st_condition  %c[orange]43%" && rows[0]->h==22);
+    ui.m_desc_info.bShowDescrText=false;
+    item.outfit=nullptr;
+    ui.hover(&item);
+    assert(rows.size()==1 && rows[0]->h==14);
     single=false;ui.hover(&item);assert(rows.empty());
     puts("PASS condition bounds and exclusion, bullet speed, comparison reset, armor, helmet and invalid values");
 }

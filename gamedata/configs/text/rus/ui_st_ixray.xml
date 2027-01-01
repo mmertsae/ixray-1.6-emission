@@ -1019,6 +1019,7 @@
 	<string id="iwp_hint_g_bobbing_factor"><text>Сила покачивания камеры при движении.</text></string>
 	<string id="iwp_hint_g_hit_slowmo"><text>Замедление движения при попадании по персонажу.</text></string>
 	<string id="iwp_hint_wpn_aim_toggle"><text>Прицеливание переключается нажатием кнопки вместо удержания.</text></string>
+	<string id="iwp_hint_g_sprint_toggle"><text>С огнестрельным оружием удерживайте клавишу для спринта. Если опция выключена, повторное нажатие отменяет спринт.</text></string>
 	<string id="iwp_hint_g_crouch_toggle"><text>Приседание переключается нажатием кнопки вместо удержания.</text></string>
 	<string id="iwp_hint_rs_fps_show"><text>Показывает частоту кадров.</text></string>
 	<string id="iwp_hint_hud_minimap"><text>Показывает мини-карту в игровом интерфейсе.</text></string>
