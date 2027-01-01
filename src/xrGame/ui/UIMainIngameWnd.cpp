@@ -2213,196 +2213,49 @@ void CUIMainIngameWnd::DrawMainIndicatorsForInventory()
 
 void CUIMainIngameWnd::UpdateBoosterIndicators(const CEntityCondition::BOOSTER_MAP& influences)
 {
-	if (m_ind_boost_psy)
-		m_ind_boost_psy->Show(false);
-	if (m_ind_boost_radia)
-		m_ind_boost_radia->Show(false);
-	if (m_ind_boost_chem)
-		m_ind_boost_chem->Show(false);
-	if (m_ind_boost_wound)
-		m_ind_boost_wound->Show(false);
-	if (m_ind_boost_weight)
-		m_ind_boost_weight->Show(false);
-	if (m_ind_boost_health)
-		m_ind_boost_health->Show(false);
-	if (m_ind_boost_power)
-		m_ind_boost_power->Show(false);
-	if (m_ind_boost_rad)
-		m_ind_boost_rad->Show(false);
-
-	const char* str_flag	= "ui_slow_blinking_alpha";
-	u8 flags = 0;
-	flags |= LA_CYCLIC;
-	flags |= LA_ONLYALPHA;
-	flags |= LA_TEXTURECOLOR;
-
-	for (auto& booster : influences)
+	// Immunity and protection can share one icon. Its timer must describe
+	// the last active effect of that group, irrespective of map iteration order.
+	auto UpdateIcon = [&influences](CUIStatic* Icon, auto... Types)
 	{
-		switch(booster.second.m_type)
+		if (!Icon)
 		{
-			case eBoostHpRestore: 
-				{
-				if (m_ind_boost_health && booster.second.fBoostTime > 0.0f)
-				{
-					m_ind_boost_health->Show(true);
-					UpdateBoosterProgress(m_ind_boost_health, booster.second);
-					string16 buf = {};
-					xr_sprintf(buf, "%.0f", booster.second.fBoostTime);
-					m_ind_boost_health->TextItemControl()->SetText(buf);
-					if (booster.second.fBoostTime <= 3.0f)
-					{
-						m_ind_boost_health->SetColorAnimation(str_flag, flags);
-					}
-					else
-					{
-						m_ind_boost_health->ResetColorAnimation();
-					}
-				}
-				}
-				break;
-			case eBoostPowerRestore: 
-				{
-				if (m_ind_boost_power && booster.second.fBoostTime > 0.0f)
-				{
-					m_ind_boost_power->Show(true);
-					UpdateBoosterProgress(m_ind_boost_power, booster.second);
-					string16 buf = {};
-					xr_sprintf(buf, "%.0f", booster.second.fBoostTime);
-					m_ind_boost_power->TextItemControl()->SetText(buf);
-					if (booster.second.fBoostTime <= 3.0f)
-					{
-						m_ind_boost_power->SetColorAnimation(str_flag, flags);
-					}
-					else
-					{
-						m_ind_boost_power->ResetColorAnimation();
-					}
-				}
-				}
-				break;
-			case eBoostRadiationRestore: 
-				{
-				if (m_ind_boost_rad && booster.second.fBoostTime > 0.0f)
-				{
-					m_ind_boost_rad->Show(true);
-					UpdateBoosterProgress(m_ind_boost_rad, booster.second);
-					string16 buf = {};
-					xr_sprintf(buf, "%.0f", booster.second.fBoostTime);
-					m_ind_boost_rad->TextItemControl()->SetText(buf);
-					if (booster.second.fBoostTime <= 3.0f)
-					{
-						m_ind_boost_rad->SetColorAnimation(str_flag, flags);
-					}
-					else
-					{
-						m_ind_boost_rad->ResetColorAnimation();
-					}
-				}
-				}
-				break;
-			case eBoostBleedingRestore: 
-				{
-				if (m_ind_boost_wound && booster.second.fBoostTime > 0.0f)
-				{
-					m_ind_boost_wound->Show(true);
-					UpdateBoosterProgress(m_ind_boost_wound, booster.second);
-					string16 buf = {};
-					xr_sprintf(buf, "%.0f", booster.second.fBoostTime);
-					m_ind_boost_wound->TextItemControl()->SetText(buf);
-					if (booster.second.fBoostTime <= 3.0f)
-					{
-						m_ind_boost_wound->SetColorAnimation(str_flag, flags);
-					}
-					else
-					{
-						m_ind_boost_wound->ResetColorAnimation();
-					}
-				}
-				}
-				break;
-			case eBoostMaxWeight: 
-				{
-				if (m_ind_boost_weight && booster.second.fBoostTime > 0.0f)
-				{
-					m_ind_boost_weight->Show(true);
-					UpdateBoosterProgress(m_ind_boost_weight, booster.second);
-					string16 buf = {};
-					xr_sprintf(buf, "%.0f", booster.second.fBoostTime);
-					m_ind_boost_weight->TextItemControl()->SetText(buf);
-					if (booster.second.fBoostTime <= 3.0f)
-					{
-						m_ind_boost_weight->SetColorAnimation(str_flag, flags);
-					}
-					else
-					{
-						m_ind_boost_weight->ResetColorAnimation();
-					}
-				}
-				}
-				break;
-			case eBoostRadiationImmunity: 
-			case eBoostRadiationProtection: 
-				{
-				if (m_ind_boost_radia && booster.second.fBoostTime > 0.0f)
-				{
-					m_ind_boost_radia->Show(true);
-					UpdateBoosterProgress(m_ind_boost_radia, booster.second);
-					string16 buf = {};
-					xr_sprintf(buf, "%.0f", booster.second.fBoostTime);
-					m_ind_boost_radia->TextItemControl()->SetText(buf);
-					if (booster.second.fBoostTime <= 3.0f)
-					{
-						m_ind_boost_radia->SetColorAnimation(str_flag, flags);
-					}
-					else
-					{
-						m_ind_boost_radia->ResetColorAnimation();
-					}
-				}
-				}
-				break;
-			case eBoostTelepaticImmunity: 
-			case eBoostTelepaticProtection: 
-				{
-				if (m_ind_boost_psy && booster.second.fBoostTime > 0.0f)
-				{
-					m_ind_boost_psy->Show(true);
-					UpdateBoosterProgress(m_ind_boost_psy, booster.second);
-					string16 buf = {};
-					xr_sprintf(buf, "%.0f", booster.second.fBoostTime);
-					m_ind_boost_psy->TextItemControl()->SetText(buf);
-					if (booster.second.fBoostTime <= 3.0f)
-					{
-						m_ind_boost_psy->SetColorAnimation(str_flag, flags);
-					}
-					else
-					{
-						m_ind_boost_psy->ResetColorAnimation();
-					}
-				}
-				}
-				break;
-			case eBoostChemicalBurnImmunity: 
-			case eBoostChemicalBurnProtection: 
-				{
-				if (m_ind_boost_chem && booster.second.fBoostTime > 0.0f)
-				{
-					m_ind_boost_chem->Show(true);
-					UpdateBoosterProgress(m_ind_boost_chem, booster.second);
-					string16 buf = {};
-					xr_sprintf(buf, "%.0f", booster.second.fBoostTime);
-					m_ind_boost_chem->TextItemControl()->SetText(buf);
-					if (booster.second.fBoostTime <= 3.0f)
-					{
-						m_ind_boost_chem->SetColorAnimation(str_flag, flags);
-					}
-					else
-					{
-						m_ind_boost_chem->ResetColorAnimation();
-					}
-				}
-				}
-				break;
+			return;
 		}
-	}
+		const SBooster* Active = nullptr;
+		for (const auto& Entry : influences)
+		{
+			const auto& Boost = Entry.second;
+			if (((Boost.m_type == Types) || ...) && _valid(Boost.fBoostTime) && Boost.fBoostTime > 0.f &&
+				(!Active || Boost.fBoostTime > Active->fBoostTime))
+			{
+				Active = &Boost;
+			}
+		}
+
+		Icon->Show(Active != nullptr);
+		if (!Active)
+		{
+			return;
+		}
+		UpdateBoosterProgress(Icon, *Active);
+		string64 Seconds;
+		xr_sprintf(Seconds, "%.0f", std::ceil(Active->fBoostTime));
+		Icon->TextItemControl()->SetText(Seconds);
+		if (Active->fBoostTime <= 3.f)
+		{
+			Icon->SetColorAnimation("ui_slow_blinking_alpha", LA_CYCLIC | LA_ONLYALPHA | LA_TEXTURECOLOR);
+		}
+		else
+		{
+			Icon->ResetColorAnimation();
+		}
+	};
+	UpdateIcon(m_ind_boost_health, eBoostHpRestore);
+	UpdateIcon(m_ind_boost_power, eBoostPowerRestore);
+	UpdateIcon(m_ind_boost_rad, eBoostRadiationRestore);
+	UpdateIcon(m_ind_boost_wound, eBoostBleedingRestore);
+	UpdateIcon(m_ind_boost_weight, eBoostMaxWeight);
+	UpdateIcon(m_ind_boost_radia, eBoostRadiationImmunity, eBoostRadiationProtection);
+	UpdateIcon(m_ind_boost_psy, eBoostTelepaticImmunity, eBoostTelepaticProtection);
+	UpdateIcon(m_ind_boost_chem, eBoostChemicalBurnImmunity, eBoostChemicalBurnProtection);
 }

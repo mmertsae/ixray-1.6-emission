@@ -13,6 +13,7 @@
 #include "WeaponKnife.h"
 #include "Silencer.h"
 #include "../../xrUI/UIHelper.h"
+#include "../../xrEngine/string_table.h"
 
 using namespace InventoryUtilities;
 
@@ -75,6 +76,11 @@ void CUIWpnParams::InitFromXml(CUIXml& xml_doc)
 			m_textAmmoCount = UIHelper::CreateStatic(xml_doc, "wpn_params:cap_ammo_count", this);
 		if (xml_doc.NavigateToNode("wpn_params:cap_ammo_count2"))
 			m_textAmmoCount2 = UIHelper::CreateStatic(xml_doc, "wpn_params:cap_ammo_count2", this);
+		if (xml_doc.NavigateToNode("wpn_params:cap_speed") && xml_doc.NavigateToNode("wpn_params:val_speed"))
+		{
+			m_speedCaption = UIHelper::CreateStatic(xml_doc, "wpn_params:cap_speed", this);
+			m_speedValue = UIHelper::CreateStatic(xml_doc, "wpn_params:val_speed", this);
+		}
 		if (xml_doc.NavigateToNode("wpn_params:cap_ammo_types"))
 			m_textAmmoTypes = UIHelper::CreateStatic(xml_doc, "wpn_params:cap_ammo_types", this);
 		if (xml_doc.NavigateToNode("wpn_params:cap_ammo_used_type"))
@@ -170,6 +176,20 @@ void CUIWpnParams::SetInfo(CInventoryItem* slot_wpn, CInventoryItem& cur_wpn)
 			m_textAmmoCount2->SetText(str);
 		}
 
+		if (m_speedCaption && m_speedValue)
+		{
+			const float Speed = weapon.getStartBulletSpeed();
+			const bool Visible = _valid(Speed) && Speed > 0.f;
+			m_speedCaption->Show(Visible);
+			m_speedValue->Show(Visible);
+			if (Visible)
+			{
+				string128 Value;
+				xr_sprintf(Value, "%.0f %s", Speed, g_pStringTable->translate("st_bullet_speed").c_str());
+				m_speedValue->SetText(Value);
+			}
+		}
+
 		xr_vector<shared_str>& ammo_types = weapon.m_ammoTypes;
 		if (!ammo_types.empty())
 		{
@@ -180,107 +200,43 @@ void CUIWpnParams::SetInfo(CInventoryItem* slot_wpn, CInventoryItem& cur_wpn)
 				m_textAmmoUsedType->SetTextST(str);
 			}
 
-			if (m_stAmmoType1)
+		}
+
+		CUI3dStatic* Slots[] = {m_stAmmoType1, m_stAmmoType2, m_stAmmoType3};
+		for (size_t Index = 0; Index < 3; ++Index)
+		{
+			auto* Icon = Slots[Index];
+			if (!Icon)
 			{
-				InventoryIconParams icons_struct = GetInventoryIconParams(ammo_types[0].c_str());
-				if (icons_struct._3d_static_visual)
-				{
-					m_stAmmoType1->SetVisual(icons_struct._3d_static_visual);
-					m_stAmmoType1->SetXYZ(icons_struct._3d_static_rotate);
-					m_stAmmoType1->SetScaleFactor(icons_struct._3d_static_scale);
-					m_stAmmoType1->SetIconOffset(icons_struct.IconOffset);
-				}
-				else
-				{
-					m_stAmmoType1->SetVisual(nullptr);
-				}
-
-				m_stAmmoType1->SetShader(GetEquipmentIconsShader(icons_struct.icons_texture));
-				float scaleIcon = icons_struct.scaleIcon;
-				Frect tex_rect = {};
-				tex_rect.x1 = icons_struct.inv_grid_x * INV_GRID_WIDTH(scaleIcon);
-				tex_rect.y1 = icons_struct.inv_grid_y * INV_GRID_HEIGHT(scaleIcon);
-				tex_rect.x2 = icons_struct.inv_grid_width * INV_GRID_WIDTH(scaleIcon);
-				tex_rect.y2 = icons_struct.inv_grid_height * INV_GRID_HEIGHT(scaleIcon);
-				tex_rect.rb.add(tex_rect.lt);
-				m_stAmmoType1->SetTextureRect(tex_rect);
-				m_stAmmoType1->TextureOn();
-				m_stAmmoType1->SetStretchTexture(true);
-				m_stAmmoType1->SetWndSize(Fvector2().set((tex_rect.x2 - tex_rect.x1) * UI().get_current_kx() / scaleIcon, (tex_rect.y2 - tex_rect.y1) / scaleIcon));
-
+				continue;
+			}
+			Icon->Show(Index < ammo_types.size());
+			if (Index >= ammo_types.size())
+			{
+				continue;
 			}
 
-			bool enable_ammo_type_2 = ammo_types.size() > 1;
-			if (m_stAmmoType2)
+			InventoryIconParams Params = GetInventoryIconParams(ammo_types[Index].c_str());
+			Icon->SetVisual(Params._3d_static_visual);
+			if (Params._3d_static_visual)
 			{
-				m_stAmmoType2->Show(enable_ammo_type_2);
+				Icon->SetXYZ(Params._3d_static_rotate);
+				Icon->SetScaleFactor(Params._3d_static_scale);
+				Icon->SetIconOffset(Params.IconOffset);
 			}
-
-			if (enable_ammo_type_2 && m_stAmmoType2)
-			{
-				InventoryIconParams icons_struct = GetInventoryIconParams(ammo_types[1].c_str());
-				if (icons_struct._3d_static_visual)
-				{
-					m_stAmmoType2->SetVisual(icons_struct._3d_static_visual);
-					m_stAmmoType2->SetXYZ(icons_struct._3d_static_rotate);
-					m_stAmmoType2->SetScaleFactor(icons_struct._3d_static_scale);
-					m_stAmmoType2->SetIconOffset(icons_struct.IconOffset);
-				}
-				else
-				{
-					m_stAmmoType2->SetVisual(nullptr);
-				}
-
-				m_stAmmoType2->SetShader(GetEquipmentIconsShader(icons_struct.icons_texture));
-				float scaleIcon = icons_struct.scaleIcon;
-				Frect tex_rect = {};
-				tex_rect.x1 = icons_struct.inv_grid_x * INV_GRID_WIDTH(scaleIcon);
-				tex_rect.y1 = icons_struct.inv_grid_y * INV_GRID_HEIGHT(scaleIcon);
-				tex_rect.x2 = icons_struct.inv_grid_width * INV_GRID_WIDTH(scaleIcon);
-				tex_rect.y2 = icons_struct.inv_grid_height * INV_GRID_HEIGHT(scaleIcon);
-				tex_rect.rb.add(tex_rect.lt);
-				m_stAmmoType2->SetTextureRect(tex_rect);
-				m_stAmmoType2->TextureOn();
-				m_stAmmoType2->SetStretchTexture(true);
-				m_stAmmoType2->SetWndSize(Fvector2().set((tex_rect.x2 - tex_rect.x1) * UI().get_current_kx() / scaleIcon, (tex_rect.y2 - tex_rect.y1) / scaleIcon));
-
-			}
-			
-			bool enable_ammo_type_3 = ammo_types.size() > 2;
-			if (m_stAmmoType3)
-			{
-				m_stAmmoType3->Show(enable_ammo_type_3);
-			}
-
-			if (enable_ammo_type_3 && m_stAmmoType3)
-			{
-				InventoryIconParams icons_struct = GetInventoryIconParams(ammo_types[2].c_str());
-				if (icons_struct._3d_static_visual)
-				{
-					m_stAmmoType3->SetVisual(icons_struct._3d_static_visual);
-					m_stAmmoType3->SetXYZ(icons_struct._3d_static_rotate);
-					m_stAmmoType3->SetScaleFactor(icons_struct._3d_static_scale);
-					m_stAmmoType3->SetIconOffset(icons_struct.IconOffset);
-				}
-				else
-				{
-					m_stAmmoType3->SetVisual(nullptr);
-				}
-
-				m_stAmmoType3->SetShader(GetEquipmentIconsShader(icons_struct.icons_texture));
-				float scaleIcon = icons_struct.scaleIcon;
-				Frect tex_rect = {};
-				tex_rect.x1 = icons_struct.inv_grid_x * INV_GRID_WIDTH(scaleIcon);
-				tex_rect.y1 = icons_struct.inv_grid_y * INV_GRID_HEIGHT(scaleIcon);
-				tex_rect.x2 = icons_struct.inv_grid_width * INV_GRID_WIDTH(scaleIcon);
-				tex_rect.y2 = icons_struct.inv_grid_height * INV_GRID_HEIGHT(scaleIcon);
-				tex_rect.rb.add(tex_rect.lt);
-				m_stAmmoType3->SetTextureRect(tex_rect);
-				m_stAmmoType3->TextureOn();
-				m_stAmmoType3->SetStretchTexture(true);
-
-				m_stAmmoType3->SetWndSize(Fvector2().set((tex_rect.x2 - tex_rect.x1) * UI().get_current_kx() / scaleIcon, (tex_rect.y2 - tex_rect.y1) / scaleIcon));
-			}
+			Icon->SetShader(GetEquipmentIconsShader(Params.icons_texture));
+			const float Scale = Params.scaleIcon > 0.f ? Params.scaleIcon : 1.f;
+			Frect Rect = {};
+			Rect.x1 = Params.inv_grid_x * INV_GRID_WIDTH(Scale);
+			Rect.y1 = Params.inv_grid_y * INV_GRID_HEIGHT(Scale);
+			Rect.x2 = Params.inv_grid_width * INV_GRID_WIDTH(Scale);
+			Rect.y2 = Params.inv_grid_height * INV_GRID_HEIGHT(Scale);
+			const float Size = 0.8f / Scale;
+			Icon->SetWndSize(Fvector2().set(Rect.x2 * UI().get_current_kx() * Size, Rect.y2 * Size));
+			Rect.rb.add(Rect.lt);
+			Icon->SetTextureRect(Rect);
+			Icon->TextureOn();
+			Icon->SetStretchTexture(true);
 		}
 	}
 }

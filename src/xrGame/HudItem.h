@@ -90,6 +90,8 @@ public:
 		u8 m_startedMotionState;
 		u8 m_started_rnd_anim_idx = u8(-1);
 		bool m_bStopAtEndAnimIsRunning = false;
+		float MotionMarkRate = 1.f;
+		float DetectorReleaseTime = 0.f;
 	};
 
 protected:

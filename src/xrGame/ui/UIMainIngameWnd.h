@@ -48,23 +48,23 @@ protected:
 	CUIStatic* m_icon_microphone = nullptr;
 	CUIStatic*			m_voice_distance = nullptr;
 public:
-	CUIStatic* m_ind_boost_psy;
-	CUIStatic* m_ind_boost_radia;
-	CUIStatic* m_ind_boost_chem;
-	CUIStatic* m_ind_boost_wound;
-	CUIStatic* m_ind_boost_weight;
-	CUIStatic* m_ind_boost_health;
-	CUIStatic* m_ind_boost_power;
-	CUIStatic* m_ind_boost_rad;
+	CUIStatic* m_ind_boost_psy = nullptr;
+	CUIStatic* m_ind_boost_radia = nullptr;
+	CUIStatic* m_ind_boost_chem = nullptr;
+	CUIStatic* m_ind_boost_wound = nullptr;
+	CUIStatic* m_ind_boost_weight = nullptr;
+	CUIStatic* m_ind_boost_health = nullptr;
+	CUIStatic* m_ind_boost_power = nullptr;
+	CUIStatic* m_ind_boost_rad = nullptr;
 
-	CUIStatic* m_ind_weapon_broken;
-	CUIStatic* m_ind_helmet_broken;
-	CUIStatic* m_ind_outfit_broken;
-	CUIStatic* m_ind_overweight;
-	CUIStatic* m_ind_overvolume;
+	CUIStatic* m_ind_weapon_broken = nullptr;
+	CUIStatic* m_ind_helmet_broken = nullptr;
+	CUIStatic* m_ind_outfit_broken = nullptr;
+	CUIStatic* m_ind_overweight = nullptr;
+	CUIStatic* m_ind_overvolume = nullptr;
 
-	CUIStatic* m_ind_bleeding;
-	CUIStatic* m_ind_radiation;
+	CUIStatic* m_ind_bleeding = nullptr;
+	CUIStatic* m_ind_radiation = nullptr;
 	CUIStatic* m_ind_starvation = nullptr;
 	CUIStatic* m_ind_psy = nullptr;
 

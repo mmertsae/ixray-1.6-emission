@@ -47,6 +47,11 @@ bool CShell::net_Spawn(CSE_Abstract* e)
 
 	HudEjection = !g_dedicated_server && SourceWeapon && SourceWeapon->H_Parent() == Level().CurrentViewEntity() &&
 		SourceWeapon->GetHUDmode() && SourceWeapon->HudItemData();
+	// Some HUD models already animate the casing and belt link separately.
+	// Keep physical travel and impacts, deferring just the duplicate rendering.
+	AnimatedLeadMs = HudEjection && RefreshPoint
+		? std::min(READ_IF_EXISTS(pSettings, r_u32, SourceWeapon->HudSection(), "iwp_shell_visual_delay_ms", 0u), 250u)
+		: 0u;
 	if (HudEjection)
 	{
 		HudOrigin.sub(ServerShell->o_Position, Device.vCameraPosition);
@@ -90,6 +95,10 @@ void CShell::UpdateCL()
 
 void CShell::renderable_Render()
 {
+	if (HudEjection && Device.dwTimeGlobal - SpawnTime < AnimatedLeadMs)
+	{
+		return;
+	}
 	auto* View = HudEjection ? Level().CurrentViewEntity() : nullptr;
 	if (!View || ::Render->phase != IRender_interface::PHASE_NORMAL || ::Render->get_HUD() ||
 		!psHUD_Flags.is(HUD_WEAPON | HUD_WEAPON_RT | HUD_WEAPON_RT2 | HUD_DRAW_RT2))

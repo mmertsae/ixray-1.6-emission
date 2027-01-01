@@ -473,19 +473,6 @@ void CUIItemInfo::InitItem(CUICellItem* pCellItem, CInventoryItem* pCompareItem,
 		TryAddOutfitInfo					(*pInvItem, pCompareItem);
 		TryAddUpgradeInfo					(*pInvItem);
 		TryAddBoosterInfo					(*pInvItem);
-		if (IsGameTypeSingle() && m_desc_info.pDescFont)
-		{
-			string256 Value;
-			if (UIWpnParams && UIWpnParams->Check(*pInvItem))
-			{
-				const float Speed = pInvItem->cast_weapon()->getStartBulletSpeed();
-				if (_valid(Speed) && Speed > 0.f)
-				{
-					xr_sprintf(Value, "%.0f %s", Speed, g_pStringTable->translate("st_bullet_speed").c_str());
-					AddStat("ui_bullet_speed", Value, 0.f);
-				}
-			}
-		}
 
 		if(m_b_FitToHeight)
 		{

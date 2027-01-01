@@ -18,6 +18,7 @@ class CShell : public CPhysicObject
 	bool RefreshPoint = false;
 	bool NeedEject = false;
 	bool HudEjection = false;
+	u32 AnimatedLeadMs = 0;
 	u32 LastImpactTime = 0;
 	u32 SpawnTime = 0;
 	u8 AudibleImpacts = 0;

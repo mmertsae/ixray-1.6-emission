@@ -1157,20 +1157,39 @@ void CWeaponMagazined::BeginReloadTail(bool Closing)
 	const char* TimeKey = Grenade ? "reload_g_time" : Empty ? "reload_empty_time" : "reload_time";
 	const float DurationMs = float(m_dwMotionEndTm - m_dwMotionStartTm);
 	const bool HasKey = !Closing && !bMisfireReload && pSettings->line_exist(cNameSect().c_str(), TimeKey);
-	// Weapon-specific values are elapsed seconds. Only a missing key uses the
-	// inherited optional tail, including the closing stage of tube-fed guns.
-	const float Seconds = pSettings->read_if_exists<float>(cNameSect(), HasKey ? TimeKey : TailKey, 0.f);
-	if (!_valid(Seconds) || Seconds <= 0.f || Seconds * 1000.f >= DurationMs)
+	// reload_* is an elapsed-time gate. end_* bounds the skippable tail.
+	// Never manufacture an ammo event by ending a clip before its Right mark.
+	const float Tail = pSettings->read_if_exists<float>(cNameSect(), TailKey, 0.f);
+	const float Earliest = HasKey ? pSettings->r_float(cNameSect(), TimeKey) : 0.f;
+	if (!_valid(Tail) || !_valid(Earliest) || (HasKey && Earliest <= 0.f) ||
+		(!HasKey && Tail <= 0.f) || DurationMs <= 0.f)
 	{
 		return;
 	}
-	float StartMs = HasKey ? Seconds * 1000.f : DurationMs - Seconds * 1000.f;
-	for (const auto& Mark : m_current_motion_def->marks)
+	float StartMs = Earliest * 1000.f;
+	if (Tail > 0.f)
 	{
-		if (Mark.name == "Right" && !Mark.intervals.empty())
+		StartMs = std::max(StartMs, DurationMs - Tail * 1000.f);
+	}
+	if (!Closing)
+	{
+		bool HasTransfer = false;
+		for (const auto& Mark : m_current_motion_def->marks)
 		{
-			StartMs = std::max(StartMs, Mark.intervals.front().first * 1000.f);
+			if (Mark.name == "Right" && !Mark.intervals.empty())
+			{
+				StartMs = std::max(StartMs, Mark.intervals.front().first * 1000.f / MotionMarkRate);
+				HasTransfer = true;
+			}
 		}
+		if (!HasTransfer)
+		{
+			return;
+		}
+	}
+	if (StartMs <= 0.f || StartMs >= DurationMs)
+	{
+		return;
 	}
 	ReloadTailMs = std::ceil(StartMs);
 }
@@ -1191,7 +1210,7 @@ bool CWeaponMagazined::WantsReloadSprint(CActor* Owner) const
 
 bool CWeaponMagazined::TryFinishReloadTail(u16 Command)
 {
-	if (ReloadTailMs <= 0.f || GetState() != eReload || GetNextState() != eReload ||
+	if (ReloadTailMs <= 0.f || (!m_bTriStateReload && !m_bIsReloaded) || GetState() != eReload || GetNextState() != eReload ||
 		!m_bStopAtEndAnimIsRunning || m_startedMotionState != eReload ||
 		float(m_dwMotionCurrTm - m_dwMotionStartTm) < ReloadTailMs)
 	{
@@ -1624,12 +1643,12 @@ void CWeaponMagazined::state_Fire(float dt)
 			}
 			else
 			{
-				OnShot();
-
+				// The camera consumes ShotsFired() - 1, just like state_FireChamber.
 				if (!infinite_fire() || m_bIAmWeaponRPG7)
 				{
 					++m_iShotNum;
 				}
+				OnShot();
 
 				if (m_iShotNum > m_iBaseDispersionedBulletsCount)
 				{

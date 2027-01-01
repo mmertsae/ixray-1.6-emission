@@ -18,6 +18,8 @@
 #include "../Include/xrRender/UIRender.h"
 #include "ui/UIScriptWnd.h"
 
+float CalcMotionSpeed(const shared_str& anim_name);
+
 CHudItem::CHudItem()
 {
 	m_eDevicesFlags.zero();
@@ -326,7 +328,20 @@ void CHudItem::OnStateSwitch(u8 S)
 	case ePrepareDetector:
 	{
 		SetPending(true);
-		PlayHUDMotion(SetCurrentStateAnimation("anm_prepare_detector"), EHudMixType::eMixAll, ePrepareDetector);
+		DetectorReleaseTime = 0.f;
+		const u32 Duration = PlayHUDMotion(SetCurrentStateAnimation("anm_prepare_detector"), EHudMixType::eMixAll, ePrepareDetector);
+		if (!Duration || !m_current_motion_def)
+		{
+			ShowPreparedDetector();
+			SwitchState(eIdle);
+			break;
+		}
+		if (std::ranges::none_of(m_current_motion_def->marks, [](const auto& Mark)
+			{ return Mark.name == "Left" && !Mark.intervals.empty(); }))
+		{
+			// The unmarked IWP hand_holster clips free the left hand on frame 9.
+			DetectorReleaseTime = pSettings->read_if_exists<float>(HudSection(), "iwp_detector_release", 0.3f);
+		}
 
 		if (m_eSoundsFlags.test(ESoundsFlags::sf_prepare_detector))
 		{
@@ -517,10 +532,14 @@ void CHudItem::UpdateCL()
 		if (m_bStopAtEndAnimIsRunning)
 		{
 			const xr_vector<motion_marks>& marks = m_current_motion_def->marks;
-			if (GetState() != eHidden && !marks.empty())
+			if (GetState() != eHidden)
 			{
-				float motion_prev_time = ((float)m_dwMotionCurrTm - (float)m_dwMotionStartTm) / 1000.0f;
-				float motion_curr_time = ((float)Device.dwTimeGlobal - (float)m_dwMotionStartTm) / 1000.0f;
+				const float motion_prev_time = float(m_dwMotionCurrTm - m_dwMotionStartTm) * MotionMarkRate / 1000.f;
+				const float motion_curr_time = float(Device.dwTimeGlobal - m_dwMotionStartTm) * MotionMarkRate / 1000.f;
+				if (m_startedMotionState == ePrepareDetector && DetectorReleaseTime > 0.f && motion_curr_time >= DetectorReleaseTime)
+				{
+					ShowPreparedDetector();
+				}
 
 				for (auto& M : marks)
 				{
@@ -724,6 +743,19 @@ u32 CHudItem::PlayHUDMotion(const shared_str& M, EHudMixType bMixIn, u8 state, b
 		m_dwMotionCurrTm			= m_dwMotionStartTm;
 		m_dwMotionEndTm				= m_dwMotionStartTm + anim_time;
 		m_startedMotionState		= state;
+		MotionMarkRate = 1.f;
+		if (m_current_motion_def && HudItemData() && IsGameTypeSingle() &&
+			((state == CWeapon::eReload && item().cast_weapon()) || state == ePrepareDetector))
+		{
+			// Marks are authored in clip seconds. Timers run in real seconds.
+			auto* Alias = HudItemData()->m_hand_motions.find_motion(M);
+			const float Rate = m_current_motion_def->Dequantize(m_current_motion_def->speed) *
+				CalcMotionSpeed(M) * (Alias ? Alias->m_anim_speed : 1.f);
+			if (_valid(Rate) && Rate > EPS_S)
+			{
+				MotionMarkRate = Rate;
+			}
+		}
 	}else
 		m_bStopAtEndAnimIsRunning	= false;
 
@@ -1113,7 +1145,7 @@ void CHudItem::PlaySoundIfExist(const char* alias, const Fvector& position, bool
 void CHudItem::ShowPreparedDetector()
 {
 	CActor* Owner = m_object && m_object->H_Parent() ? m_object->H_Parent()->cast_actor() : nullptr;
-	if (!Owner || Owner != Actor() || !Owner->g_Alive() || GetState() != ePrepareDetector ||
+	if (DetectorReleaseTime < 0.f || !Owner || Owner != Actor() || !Owner->g_Alive() || GetState() != ePrepareDetector ||
 		GetNextState() != ePrepareDetector || Owner->inventory().ActiveItem() != &item() ||
 		Owner->inventory().GetActiveSlot() != Owner->inventory().GetNextActiveSlot())
 	{
@@ -1123,6 +1155,7 @@ void CHudItem::ShowPreparedDetector()
 	CCustomDevice* DeviceItem = Owner->GetDevice(true);
 	if (DeviceItem && DeviceItem->GetState() == eHidden && DeviceItem->GetNextState() == eHidden)
 	{
+		DetectorReleaseTime = -1.f;
 		DeviceItem->SwitchState(eShowing);
 		DeviceItem->TurnDetectorInternal(true);
 	}

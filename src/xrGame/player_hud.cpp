@@ -650,8 +650,16 @@ void hud_item_measures::hud_hands_positions::Load(const shared_str& section, boo
 	LoadAimParams(section, is_16x9, default_is_self);
 
 	xr_strconcat(val_name, "alter_aim_hud_offset_pos", _prefix);
+	if (!pSettings->line_exist(sSection, val_name))
+	{
+		xr_strconcat(val_name, "second_aim_hud_offset_pos", _prefix);
+	}
 	hands_offsets[0][EHudOffsetType::eAimAlt] = READ_IF_EXISTS(pSettings, r_fvector3, sSection, val_name, default_is_self ? hands_offsets[0][EHudOffsetType::eAimAlt] : zero_vel);
 	xr_strconcat(val_name, "alter_aim_hud_offset_rot", _prefix);
+	if (!pSettings->line_exist(sSection, val_name))
+	{
+		xr_strconcat(val_name, "second_aim_hud_offset_rot", _prefix);
+	}
 	hands_offsets[1][EHudOffsetType::eAimAlt] = READ_IF_EXISTS(pSettings, r_fvector3, sSection, val_name, default_is_self ? hands_offsets[1][EHudOffsetType::eAimAlt] : zero_vel);
 
 	xr_strconcat(val_name, "safemode_hud_offset_pos", _prefix);

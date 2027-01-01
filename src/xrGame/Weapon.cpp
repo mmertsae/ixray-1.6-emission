@@ -685,7 +685,8 @@ void CWeapon::Load		(const char* section)
 	pSettings->read_if_exists(m_bAllowSafemode, section, "allow_safemode");
 	pSettings->read_if_exists(m_fSafeModeRotateTime, section, "safemode_rotate_time");
 
-	m_AlterZoomAllowed = READ_IF_EXISTS(pSettings, r_bool, ReachInAllSections("alter_zoom_allowed"), "alter_zoom_allowed", false);
+	m_AlterZoomAllowed = READ_IF_EXISTS(pSettings, r_bool, ReachInAllSections("alter_zoom_allowed"), "alter_zoom_allowed",
+			READ_IF_EXISTS(pSettings, r_bool, m_section_id, "second_aim_enabled", false));
 
 	m_bUseSilHud = READ_IF_EXISTS(pSettings, r_bool, section, "hud_when_silencer_is_attached", false);
 	m_bUseScopeHud = READ_IF_EXISTS(pSettings, r_bool, section, "hud_when_scope_is_attached", false);
@@ -3168,14 +3169,16 @@ void CWeapon::InitAddons()
 
 			m_fHudFovZoomFactor = READ_IF_EXISTS(pSettings, r_float, scope_sect, "hud_fov_zoom_factor", m_fHudFovZoomFactor);
 			m_fHudFovGLZoomFactor = READ_IF_EXISTS(pSettings, r_float, scope_sect, "hud_fov_gl_zoom_factor", m_fHudFovGLZoomFactor);
-			m_AlterZoomAllowed = READ_IF_EXISTS(pSettings, r_bool, scope_sect, "alter_zoom_allowed", m_AlterZoomAllowed);
+			m_AlterZoomAllowed = READ_IF_EXISTS(pSettings, r_bool, scope_sect, "alter_zoom_allowed",
+				READ_IF_EXISTS(pSettings, r_bool, scope_sect, "second_aim_enabled", m_AlterZoomAllowed));
 			m_Allow3DScope = READ_IF_EXISTS(pSettings, r_bool, scope_sect, "allow_3d_scope", m_Allow3DScope);
 		}
 		else
 		{
 			m_fHudFovZoomFactor = READ_IF_EXISTS(pSettings, r_float, ReachInAllSections("hud_fov_zoom_factor"), "hud_fov_zoom_factor", 1.0f);
 			m_fHudFovGLZoomFactor = READ_IF_EXISTS(pSettings, r_float, ReachInAllSections("hud_fov_gl_zoom_factor"), "hud_fov_gl_zoom_factor", 1.0f);
-			m_AlterZoomAllowed = READ_IF_EXISTS(pSettings, r_bool, ReachInAllSections("alter_zoom_allowed"), "alter_zoom_allowed", false);
+			m_AlterZoomAllowed = READ_IF_EXISTS(pSettings, r_bool, ReachInAllSections("alter_zoom_allowed"), "alter_zoom_allowed",
+			READ_IF_EXISTS(pSettings, r_bool, m_section_id, "second_aim_enabled", false));
 			m_Allow3DScope = READ_IF_EXISTS(pSettings, r_bool, ReachInAllSections("allow_3d_scope"), "allow_3d_scope", false);
 		}
 	}
@@ -4649,9 +4652,10 @@ bool CWeapon::NeedBlockSprint() const
 		const auto Busy = [](u8 Value)
 		{
 			return Value != eIdle && Value != eHidden && Value != eBore &&
-				Value != eSprintStart && Value != eSprintEnd;
+				Value != eSprintStart && Value != eSprintEnd && Value != eShowing && Value != eHiding;
 		};
-		return IsZoomed() || m_bIsAimAnimationPlaying || Busy(State) || Busy(GetNextState());
+		const bool Equipping = State == eShowing || State == eHiding || GetNextState() == eShowing || GetNextState() == eHiding;
+		return Busy(State) || Busy(GetNextState()) || (!Equipping && (IsZoomed() || m_bIsAimAnimationPlaying));
 	}
 	// Reload events are queued. A motion can also clear Pending before it ends.
 	const static bool IsBlockSprintInReload = EngineExternal()[EEngineExternalGame::EnableBlockSprintInReload];
@@ -4791,8 +4795,8 @@ u32 CWeapon::Cost() const
 
 bool CWeapon::UsesUnmagnifiedSight() const
 {
-	return ConfigurableAimFov && !IsGrenadeMode() && !IsAltZoomed() &&
-		!IsLensedScopeInstalled() && IsCollimatorInstalled();
+	return ConfigurableAimFov && !IsGrenadeMode() &&
+		(IsAltZoomed() || (!IsLensedScopeInstalled() && IsCollimatorInstalled()));
 }
 
 bool CWeapon::UsesAimFovSettings()
@@ -4964,6 +4968,15 @@ void CWeapon::UpdateAltScope()
 	ReadIconVisualOverride(sectionNeedLoad.c_str());
 
 	shared_str new_hud = pSettings->r_string(sectionNeedLoad, "hud");
+	if (pSettings->line_exist(sectionNeedLoad, "second_aim_enabled") || pSettings->line_exist(hud_sect, "second_aim_hud_offset_pos"))
+	{
+		m_AlterZoomAllowed = READ_IF_EXISTS(pSettings, r_bool, sectionNeedLoad, "second_aim_enabled", false);
+		if (!m_AlterZoomAllowed || new_hud != hud_sect)
+		{
+			m_zoom_params.m_bIsAltZoomModeNow = false;
+			m_zoom_params.m_fZoomRotationFactor2 = 0.f;
+		}
+	}
 	if (new_hud != hud_sect)
 	{
 		hud_sect = new_hud;
