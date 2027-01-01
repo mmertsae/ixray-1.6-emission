@@ -44,34 +44,33 @@
 	    <texture id="ui_inGame2_blood_icon_part_2_mis" x="503" y="218" width="17" height="26" />
 	    <texture id="ui_inGame2_blood_icon_part_3_mis" x="500" y="289" width="23" height="33" />
 
-	    <texture id="ui_inGame2_circle_hunger_green" x="546" y="983" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_hunger_yellow" x="11" y="886" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_hunger_orange" x="11" y="927" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_hunger_red" x="11" y="969" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_bloodloose_green" x="1110" y="96" width="864" height="864" />
-	    <texture id="ui_inGame2_circle_bloodloose_yellow" x="1088" y="64" width="896" height="896" />
-	    <texture id="ui_inGame2_circle_bloodloose_orange" x="1056" y="32" width="960" height="960" />
-	    <texture id="ui_inGame2_circle_bloodloose_red" x="1024" y="0" width="1024" height="1024" />
-	    <texture id="ui_inGame2_circle_Overweight_green" x="641" y="983" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Overweight_yellow" x="106" y="886" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Overweight_orange" x="106" y="927" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Overweight_red" x="106" y="969" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Gunbroken_green" x="688" y="983" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Gunbroken_yellow" x="153" y="886" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Gunbroken_orange" x="153" y="927" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Gunbroken_red" x="153" y="969" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Helmetbroken_green" x="735" y="983" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Helmetbroken_yellow" x="200" y="886" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Helmetbroken_orange" x="200" y="927" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Helmetbroken_red" x="200" y="969" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Armorbroken_green" x="782" y="983" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Armorbroken_yellow" x="247" y="886" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Armorbroken_orange" x="247" y="927" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_Armorbroken_red" x="247" y="969" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_radiation_green" x="826" y="983" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_radiation_yellow" x="291" y="886" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_radiation_orange" x="291" y="927" width="33" height="35" />
-	    <texture id="ui_inGame2_circle_radiation_red" x="291" y="969" width="33" height="35" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	    <texture id="ui_inGame2_mis_triangle_Radiation_yellow" x="419" y="817" width="37" height="33" />
 	    <texture id="ui_inGame2_mis_triangle_Radiation_orange" x="419" y="857" width="37" height="33" />

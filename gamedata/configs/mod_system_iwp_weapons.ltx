@@ -1,8 +1,12 @@
 ; EMISSION. Weapon offsets are metres in receiver space, directions are HUD-local.
 ; Timings are in seconds. Shot marks win over shell_time in the engine.
 ; P90, PKM, SKS, FN2000 and MDR retain their distinct ejection paths.
-; Directions use the midpoints of impulse_random_dir_min/max in weapons_ammo.ltx.
+; MDR uses a lateral vector. Profile delays hide the physical mesh during OMF travel.
 ; Inherited optics use the base weapon profile.
+
+; IWP knife clips use Left for contact and Right for recovery.
+![wpn_knife]
+iwp_knife_chain = true
 
 ![wpn_abakan]
 shell_time = 0.033
@@ -69,6 +73,7 @@ iwp_shot_direction = 1, 0.4, 0.2
 shell_bone = wpn_body
 shell_point = 0.016, 0.032, 0.122
 iwp_shot_direction = 1, 0.4, 0.2
+iwp_shell_visual_delay_ms = 135
 
 ![wpn_beretta]
 shell_time = 0.033
@@ -81,6 +86,7 @@ safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
 shell_bone = wpn_body
 shell_point = 0.009, 0.076, 0.139
 iwp_shot_direction = 1, 0.4, 0.2
+iwp_detector_release = 0.367
 
 ![wpn_bizon]
 shell_time = 0.033
@@ -118,6 +124,7 @@ safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
 shell_bone = wpn_body
 shell_point = 0.014, 0.085, 0.141
 iwp_shot_direction = 1, 0.4, 0.2
+iwp_detector_release = 0.367
 
 ![wpn_desert_eagle_nimble_hud]
 shell_bone = wpn_body
@@ -128,6 +135,7 @@ iwp_shot_direction = 1, 0.4, 0.2
 shell_bone = wpn_body
 shell_point = 0.015, 0.034, 0.102
 iwp_shot_direction = 1, 0.4, 0.2
+iwp_shell_visual_delay_ms = 135
 
 ![wpn_fiveseven]
 shell_time = 0.033
@@ -183,7 +191,7 @@ shell_point = 0.016, 0.033, -0.020
 iwp_shot_direction = 1, 0.4, 0.2
 
 ![wpn_galil]
-shell_time = 0.033
+shell_time = 0.067
 
 ![wpn_galil31_hud]
 shell_bone = wpn_body
@@ -236,6 +244,7 @@ safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
 shell_bone = wpn_body
 shell_point = 0.008, 0.073, 0.137
 iwp_shot_direction = 1, 0.4, 0.2
+iwp_detector_release = 0.367
 
 ![wpn_l85]
 shell_time = 0.033
@@ -258,13 +267,15 @@ shell_time = 0.033
 
 ![wpn_m249_hud]
 shell_bone = wpn_body
-shell_point = 0.032, 0.033, -0.024
+shell_point = 0.031, 0.003, -0.038
 iwp_shot_direction = 1, 0.15, 0.2
+iwp_shell_visual_delay_ms = 165
 
 ![wpn_m700_hud]
 shell_bone = wpn_body
 shell_point = 0.015, 0.034, 0.104
 iwp_shot_direction = 1, 0.4, 0.2
+iwp_shell_visual_delay_ms = 135
 
 ![wpn_mdr]
 shell_time = 0.033
@@ -272,17 +283,19 @@ shell_time = 0.033
 ![wpn_mdr_hud]
 shell_bone = wpn_body
 shell_point = 0.027, 0.025, -0.078
-iwp_shot_direction = 0.45, 0.1, 1
+iwp_shot_direction = 1, 0.15, 0.08
 
 ![wpn_mosin_hud]
 shell_bone = wpn_body
 shell_point = 0.012, 0.034, -0.128
 iwp_shot_direction = 1, 0.4, 0.2
+iwp_shell_visual_delay_ms = 135
 
 ![wpn_mp133_hud]
 shell_bone = wpn_body
-shell_point = 0.018, 0.010, -0.044
+shell_point = 0.019, 0.011, -0.053
 iwp_shot_direction = 0.95, 0.4, 0.2
+iwp_shell_visual_delay_ms = 160
 
 ![wpn_mp153]
 shell_time = 0.033
@@ -334,17 +347,19 @@ shell_point = 0.010, 0.075, 0.131
 iwp_shot_direction = 1, 0.4, 0.2
 
 ![wpn_pkm]
-shell_time = 0.033
+shell_time = 0.017
 
 ![wpn_pkm_hud]
 shell_bone = wpn_body
-shell_point = -0.030, 0.039, -0.079
+shell_point = -0.028, 0.015, -0.091
 iwp_shot_direction = -1, 0.15, 0.2
+iwp_shell_visual_delay_ms = 135
 
 ![wpn_pkm_zulus_hud]
 shell_bone = wpn_body
-shell_point = -0.030, 0.039, -0.079
+shell_point = -0.028, 0.015, -0.091
 iwp_shot_direction = -1, 0.15, 0.2
+iwp_shell_visual_delay_ms = 135
 
 ![wpn_pm]
 shell_time = 0.033
@@ -396,6 +411,7 @@ safemode_hud_offset_pos = 0.050, 0.001, -0.024
 safemode_hud_offset_rot = 0.200, -0.370, 0.120
 safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
 safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
+iwp_detector_release = 0.467
 
 ![wpn_sa58]
 shell_time = 0.033
@@ -462,7 +478,7 @@ shell_point = 0.017, 0.050, 0.014
 iwp_shot_direction = 1, 0.4, 0.2
 
 ![wpn_sks]
-shell_time = 0.033
+shell_time = 0.053
 
 ![wpn_sks_hud]
 shell_bone = wpn_body
@@ -506,11 +522,13 @@ iwp_shot_direction = 1, 0.4, 0.2
 shell_bone = wpn_body
 shell_point = 0.015, 0.042, 0.110
 iwp_shot_direction = 1, 0.4, 0.2
+iwp_shell_visual_delay_ms = 135
 
 ![wpn_sv98m_hud]
 shell_bone = wpn_body
 shell_point = 0.015, 0.042, 0.110
 iwp_shot_direction = 1, 0.4, 0.2
+iwp_shell_visual_delay_ms = 135
 
 ![wpn_svd]
 shell_time = 0.033
@@ -543,6 +561,7 @@ safemode_hud_offset_pos = 0.050, 0.001, -0.024
 safemode_hud_offset_rot = 0.200, -0.370, 0.120
 safemode_hud_offset_pos_16x9 = 0.050, 0.001, -0.024
 safemode_hud_offset_rot_16x9 = 0.200, -0.370, 0.120
+iwp_detector_release = 0.367
 
 ![wpn_tt33]
 shell_time = 0.033
@@ -653,10 +672,27 @@ iwp_shot_direction = 1, 0.4, 0.2
 
 ![wpn_winchester1300_hud]
 shell_bone = wpn_body
-shell_point = 0.019, 0.010, -0.060
+shell_point = 0.019, 0.011, -0.053
 iwp_shot_direction = 0.95, 0.4, 0.2
+iwp_shell_visual_delay_ms = 160
 
 ![wpn_winchester1300_trapper_hud]
 shell_bone = wpn_body
 shell_point = 0.019, 0.010, -0.060
 iwp_shot_direction = 0.95, 0.4, 0.2
+iwp_shell_visual_delay_ms = 0
+
+![wpn_galil31]
+shell_time = 0.067
+
+![wpn_mp133]
+shell_time = 0.444
+
+![wpn_wincheaster1300]
+shell_time = 0.444
+
+![wpn_wincheaster1300_trapper]
+shell_time = 0.444
+
+![shell_7.62x54pkm]
+visual = dynamics\weapons\wpn_shells\7_62x54.ogf

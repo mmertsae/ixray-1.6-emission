@@ -40,7 +40,7 @@ struct Base {void OnMotionMark(u8,const motion_marks&){}};
 struct CWeaponKnife:Base{
     using inherited=Base;
     int hits=0;
-    bool StrikeDelivered=false,oldStrikeMethod=false;
+    bool ChainMarked=false,ChainWindow=false,StrikeDelivered=false,oldStrikeMethod=false;
     int m_eHitType{},m_eHitType_1{},fCurrentHit{},fvHitPower_1[1]{},g_SingleGameDifficulty{},fHitImpulse_cur{},fHitImpulse_1{};
     int m_hit_dist{},m_Hit1Distance{},m_Hit2Distance{},m_splash_dir{},m_Hit1SplashDir{},m_Hit2SplashDir{},m_splash_radius{},m_Hit1SplashRadius{},m_Hit2SplashRadius{},m_Splash1HitsCount{},m_Splash2HitsCount{},m_hits_count{},m_perv_hits_count{},m_Splash1PerVictimsHCount{},fireDistance{};
     int get_LastFP(){return 0;} int get_LastFD(){return 0;}

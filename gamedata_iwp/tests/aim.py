@@ -95,14 +95,18 @@ int main(){
             }
         }
     }
-    for(bool* flag : {&w.gl,&w.alt,&w.lens}){
+    w.alt=true;w.lens=true;
+    assert(w.UsesUnmagnifiedSight());
+    w.gl=true;assert(!w.UsesUnmagnifiedSight());
+    w.gl=w.alt=w.lens=false;
+    for(bool* flag : {&w.gl,&w.lens}){
         *flag=true;
         assert(!w.UsesUnmagnifiedSight());
         *flag=false;
     }
     w.ConfigurableAimFov=false;
     assert(!w.UsesUnmagnifiedSight());
-    puts("PASS 808 collimator transitions at four camera angles, grenade launcher, alternate aim and lens exclusions");
+    puts("PASS 808 collimator transitions at four camera angles, grenade launcher, 1x backup sights and lens exclusions");
     puts("PASS shared HUD FOV, defaults, 44 aim samples each way, optics, free look and per-weapon override");
 }
 '''

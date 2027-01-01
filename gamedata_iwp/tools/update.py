@@ -1,4 +1,4 @@
-"""Write the two 2701 update archives using a verified 2603 manifest and clean staging folders."""
+"""Write the two 2702 update archives using a verified 2701 manifest and clean staging folders."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -7,7 +7,7 @@ import zipfile
 
 from developer import check_input_abi, digest, require
 
-BASE_SUMS = "fa19586fc272942295975b4ae3151e0fcd9fd63bdfe232600ffda917dbba47f3"
+BASE_SUMS = "b353d96d8edaa674a6787eafbf74d70507e7b27b02257eae306828e81d47761e"
 PLAYER_SUMS = "SHA256SUMS.txt"
 DEV_SUMS = "SHA256SUMS_Developer.txt"
 
@@ -42,7 +42,7 @@ def archive(folder, sums, names, output):
 
 def build(old, player, dev, out):
     require(not out.exists(), "Choose a new output directory")
-    require(digest(old / PLAYER_SUMS) == BASE_SUMS, "Use the original 2603 manifest")
+    require(digest(old / PLAYER_SUMS) == BASE_SUMS, "Use the original 2701 manifest")
     base = manifest(old, PLAYER_SUMS)
     release = manifest(player, PLAYER_SUMS)
     developer = manifest(dev, DEV_SUMS)
@@ -50,7 +50,7 @@ def build(old, player, dev, out):
     check_input_abi(player / "bin")
     check_input_abi(dev / "bin_dev")
     changed = {k for k in release if k.startswith("bin/") or base.get(k) != release[k]}
-    roots = {"IWP_PORT.md", "CHANGELOG_2701.md", "Start_IWP.cmd"}
+    roots = {"IWP_PORT.md", "CHANGELOG_2702.md", "Start_IWP.cmd"}
     require(all(k.startswith(("bin/", "gamedata/")) or k in roots for k in changed), "Unexpected player files")
     require(all(k.startswith("bin_dev/") or k in {"fsgame_dev.ltx", "Start_IWP_Developer.cmd", "Developer_RU.txt"}
                 for k in developer), "Unexpected developer files")
@@ -58,13 +58,13 @@ def build(old, player, dev, out):
     changed.add(PLAYER_SUMS)
     developer[DEV_SUMS] = digest(dev / DEV_SUMS)
     require(not release.keys() & developer.keys(), "Overlapping packages")
-    require(len(changed) == 55 and len(developer) == 42, "Unexpected 2701 file count")
+    require(len(changed) == 56 and len(developer) == 42, "Unexpected 2702 file count")
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as work:
         stage = Path(work) / "zips"
         stage.mkdir()
-        archive(player, release, changed, stage / "EMISSION_2701_Player_x64.zip")
-        archive(dev, developer, developer.keys(), stage / "EMISSION_2701_Developer_x64.zip")
+        archive(player, release, changed, stage / "EMISSION_2702_Player_x64.zip")
+        archive(dev, developer, developer.keys(), stage / "EMISSION_2702_Developer_x64.zip")
         stage.rename(out)
 
 

@@ -151,6 +151,7 @@ struct CActor {
 CActor* Actor(){return &player;}
 struct Object {CActor* owner=&player;CActor* H_Parent(){return owner;}} obj;
 struct CHudItem : Projection {
+    float DetectorReleaseTime=0.f;
     Object* m_object=&obj;
     int id=1;
     State current=ePrepareDetector,next=ePrepareDetector;
@@ -187,6 +188,9 @@ void test_detector(){
     right.end(ePrepareDetector);
     assert(left.starts==1 && left.turns==1 && right.next==eIdle);
     left={};right.next=ePrepareDetector;
+    right.end(ePrepareDetector);
+    assert(left.starts==0); // completed release must not reopen a hidden detector
+    right.DetectorReleaseTime=0.f;right.next=ePrepareDetector;
     right.end(ePrepareDetector);
     assert(left.starts==1 && left.turns==1);
     for(int i=0;i<10;++i){

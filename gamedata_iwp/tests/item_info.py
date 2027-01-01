@@ -31,10 +31,11 @@ item = (ui/"UIItemInfo.cpp").read_text("latin1")
 start = item.index("auto AddStat =")
 desc = item.index("if(m_desc_info.bShowDescrText)", start)
 last = item.index("TryAddBoosterInfo", desc)
-assert start < item.index('AddStat("st_condition"') < desc < item.index("TryAddWpnInfo",desc) < last < item.index('AddStat("ui_bullet_speed"')
-rows = item[start:desc] + item[item.index("if (IsGameTypeSingle() && m_desc_info.pDescFont)", last):item.index("if(m_b_FitToHeight)",last)]
-keys = set(re.findall(r'"((?:st_|ui_)[a-z0-9_]+)"',rows))
-assert keys == {"st_condition", "ui_bullet_speed", "st_bullet_speed"}
+assert start < item.index('AddStat("st_condition"') < desc < item.index("TryAddWpnInfo",desc) < last
+assert 'AddStat("ui_bullet_speed"' not in item
+rows = item[start:desc]
+assert 'AddStat("st_condition"' in rows
+keys = {"st_condition", "ui_bullet_speed", "st_bullet_speed"}
 for lang in ("rus", "eng"):
     strings = "".join(p.read_text("latin1") for p in (cfg / "text" / lang).rglob("*.xml"))
     for key in keys:
@@ -43,6 +44,7 @@ print("PASS both XML layouts, four label bounds per layout, three localized fiel
 
 wpn = (ui/"UIWpnParams.cpp").read_text("latin1")
 delta = wpn[wpn.index("const float Delta[]"):wpn.index("if (IsGameTypeSingle())",wpn.index("const float Delta[]"))]
+speed = wpn[wpn.index("if (m_speedCaption && m_speedValue)"):wpn.index("xr_vector<shared_str>& ammo_types")]
 code = r"""
 #include <algorithm>
 #include <cassert>
@@ -115,6 +117,14 @@ struct Info {
 code += rows + r"""
     }
 };
+CUIStatic caption, value;
+void speed_line(Weapon& weapon) {
+    CUIStatic* m_speedCaption=&caption;
+    CUIStatic* m_speedValue=&value;
+    using string128=char[128];
+"""
+code += speed + r"""
+}
 CUIStatic labels[4];
 void compare(Item* slot_wpn,Item& cur_wpn){
     auto slot_weapon=slot_wpn?slot_wpn->weapon:nullptr;
@@ -132,15 +142,17 @@ int main(){
     CCustomOutfit suit;
     item.weapon=&gun;
     ui.hover(&item);
-    assert(rows.size()==2 && rows[0]->text=="st_condition  %c[orange]84%" && rows[1]->text=="ui_bullet_speed  711 st_bullet_speed");
-    assert(rows[0]->h==22 && rows[1]->h==14);
+    assert(rows.size()==1 && rows[0]->text=="st_condition  %c[orange]84%");
+    speed_line(gun);
+    assert(value.visible && caption.visible && value.text=="711 st_bullet_speed");
+    assert(rows[0]->h==22);
     item.condition=1.5f;
     ui.hover(&item);
     assert(rows[0]->text=="st_condition  %c[orange]100%");
     item.condition=-.5f;
     ui.hover(&item);
     assert(rows[0]->text=="st_condition  %c[orange]0%");
-    item.condition=NAN;gun.speed=NAN;
+    item.condition=NAN;gun.speed=NAN;speed_line(gun);assert(!value.visible && !caption.visible);
     ui.hover(&item);
     assert(rows.empty());
     other.weapon=&gun;

@@ -44,7 +44,7 @@
 		</progress_state>
 	</condition_params>
 -->
-	<wpn_params x="0" y="0" width="334" height="170">
+	<wpn_params x="0" y="0" width="334" height="178">
 		<prop_line x="0" y="0" width="370" height="9" stretch="1">
 			<texture>ui_inGame2_hint_wnd_Properties</texture>
 		</prop_line>
@@ -130,22 +130,28 @@
 			<color_more color="pda_green"/>
 		</progress_rpm>
 
-		<cap_ammo_count x="22" y="84" width="100" height="8">
+		<cap_ammo_count x="22" y="84" width="128" height="8">
 			<text font="letterica16" r="170" g="170" b="170" align="l">ui_ammo_count</text>
 		</cap_ammo_count>
-		<cap_ammo_count2 x="130" y="84" width="100" height="8">
+		<cap_ammo_count2 x="151" y="84" width="100" height="8">
 			<text font="letterica16" align="l" r="170" g="170" b="170"/>
 		</cap_ammo_count2>
 
-		<cap_ammo_types x="22" y="100" width="150" height="8">
+		<cap_speed x="22" y="100" width="128" height="12">
+			<text font="letterica16" r="170" g="170" b="170" align="l">ui_bullet_speed</text>
+		</cap_speed>
+		<val_speed x="151" y="100" width="110" height="12">
+			<text font="letterica16" r="238" g="170" b="78" align="l"/>
+		</val_speed>
+		<cap_ammo_types x="22" y="116" width="128" height="8">
 			<text font="letterica16" align="l" r="170" g="170" b="170">ui_ammo_types</text>
 		</cap_ammo_types>
-		<cap_ammo_used_type x="130" y="100" width="50" height="8">
+		<cap_ammo_used_type x="151" y="116" width="50" height="8">
 			<text font="letterica16" align="l" r="170" g="170" b="170"/>
 		</cap_ammo_used_type>
-	    <static_ammo_type1 x="15" y="117" width="80" height="40" />
-	    <static_ammo_type2 x="105" y="117" width="80" height="40" />
-	    <static_ammo_type3 x="195" y="117" width="80" height="40" />
+	    <static_ammo_type1 x="22" y="132" width="80" height="40" />
+	    <static_ammo_type2 x="110" y="132" width="80" height="40" />
+	    <static_ammo_type3 x="198" y="132" width="80" height="40" />
 	</wpn_params>
 
 	<knife_params x="0" y="0" width="285" height="70">

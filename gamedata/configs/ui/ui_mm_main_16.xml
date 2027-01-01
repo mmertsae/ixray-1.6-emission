@@ -9,7 +9,10 @@
 	    <auto_static x="967" y="5" width="52" height="64" stretch="1">
 			<texture>ui\teamEPIC_logo</texture>
 		</auto_static>
-    </background>
+		<auto_static x="5" y="5" width="261" height="174" stretch="1">
+			<texture x="0" y="0" width="1024" height="512">ui\iwp_emission</texture>
+		</auto_static>
+	</background>
 	<gamepad_legend x="0" y="724" width="1024" height="30" spacing="5">
 		<auto_static x="0" y="0" width="22" height="30">
 			<window_name>gp_select</window_name>

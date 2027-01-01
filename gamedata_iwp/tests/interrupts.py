@@ -61,6 +61,7 @@ struct CActor {
 struct Mark{std::vector<std::pair<float,float>> intervals;std::string name="Right";};
 struct {bool Paused(){return false;}} Device;
 struct Settings {
+ float r_float(std::string,const char* key){return data->at(key);}
  bool line_exist(const char*,const char* key){return data->count(key);}
  std::map<std::string,float>* data;
  template <typename T> T read_if_exists(std::string,const char* key,T fallback){return data->count(key)?data->at(key):fallback;}
@@ -69,7 +70,8 @@ struct Motion{std::vector<Mark> marks;};
 struct CWeaponMagazined {
  bool m_bStopAtEndAnimIsRunning=true,m_bTriStateReload=false,m_bAmmoInChamber=false,bMisfireReload=false;
  bool FirePressedDuringReload=false,grenade=false,zoom=false,active=true;
- float ReloadTailMs=0;
+ float ReloadTailMs=0,MotionMarkRate=1;
+ bool m_bIsReloaded=true;
  u16 ReloadFollowUp=u16(-1);
  unsigned m_startedMotionState=eReload,iAmmoChamberElapsed=0,m_dwMotionEndTm=2100,m_dwMotionStartTm=100,m_dwMotionCurrTm=100;
  int state=eReload,next=eReload,ends=0,action=0;
@@ -133,15 +135,28 @@ int main(){
  w.m_bTriStateReload=true;w.BeginReloadTail(false);assert(!w.ReloadTailMs);
  w.BeginReloadTail(true);assert(w.ReloadTailMs==1500);
  w.m_bTriStateReload=false;w.AmmoElapsed.MagazineElapsed=0;
+ w.BeginReloadTail(false);assert(!w.ReloadTailMs);
+ w.motion.marks.push_back({{{.75f,1.98f}},"Right"});
  w.BeginReloadTail(false);assert(w.ReloadTailMs==1800);
  w.bMisfireReload=true;w.BeginReloadTail(false);assert(w.ReloadTailMs==1750);
- w.bMisfireReload=false;w.grenade=true;w.BeginReloadTail(false);assert(w.ReloadTailMs==1000);
+ w.bMisfireReload=false;w.grenade=true;w.BeginReloadTail(false);assert(w.ReloadTailMs==1250);
  w.actor.held[kWPN_FIRE]=true;w.m_dwMotionCurrTm=2000;
  assert(!w.TryFinishReloadTail(kNOTBINDED));
  w.values.erase("reload_g_time");
  w.BeginReloadTail(false);assert(w.ReloadTailMs==1250);
  w.values["end_gl_reload_time"]=NAN;
  w.BeginReloadTail(false);assert(!w.ReloadTailMs);
+ // PKM 339 frames at 1.15x, early config gate 4.3 s, real Right at 7.044 s.
+ CWeaponMagazined pkm;
+ pkm.values["reload_time"]=4.3f;pkm.values["end_reload_time"]=.55f;
+ pkm.MotionMarkRate=1.15f;pkm.m_dwMotionEndTm=9926;
+ pkm.motion.marks.push_back({{{8.1f,11.3f}}});
+ pkm.BeginReloadTail(false);assert(pkm.ReloadTailMs==9276);
+ pkm.values.erase("end_reload_time");
+ pkm.BeginReloadTail(false);assert(pkm.ReloadTailMs==7044);
+ pkm.m_dwMotionCurrTm=7144;pkm.m_bIsReloaded=false;
+ assert(!pkm.TryFinishReloadTail(kSPRINT_TOGGLE) && !pkm.ends);
+ pkm.m_bIsReloaded=true;assert(pkm.TryFinishReloadTail(kSPRINT_TOGGLE));
  for(int test=0;test<7;test++){
   CWeaponMagazined q;
   q.actor.holdMode=false;
@@ -149,8 +164,9 @@ int main(){
   if(test==3)q.values.erase("end_reload_time");
   if(test==4)q.actor.sprint=true;
   q.motion.marks.push_back({{{1.95f,1.98f}},"Left"});
+  q.motion.marks.push_back({{{.75f,1.f}}});
   q.BeginReloadTail(false);
-  assert(q.ReloadTailMs==(test==2?0.f:1000.f));
+  assert(q.ReloadTailMs==(test==2?0.f:test==3?1000.f:1500.f));
   if(test==5)q.m_dwMotionCurrTm=1600;
   assert(q.Input(kSPRINT_TOGGLE,CMD_START));
   q.Input(kSPRINT_TOGGLE,CMD_STOP);
@@ -158,7 +174,7 @@ int main(){
   if(test==6)q.actor.locked=true;
   bool expect=test!=1 && test!=4 && test!=6;
   assert(!q.TryFinishReloadTail(kNOTBINDED));
-  q.m_dwMotionCurrTm=1100;
+  q.m_dwMotionCurrTm=test==3?1100:1600;
   bool cut=q.TryFinishReloadTail(kNOTBINDED);
   assert(cut==(expect&&test!=2&&test!=5));
   assert(q.ends==(expect&&test!=2));
