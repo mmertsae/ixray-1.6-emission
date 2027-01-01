@@ -3,6 +3,7 @@
 #include "WeaponKnife.h"
 #include "Entity.h"
 #include "Actor.h"
+#include "Inventory.h"
 #include "Level.h"
 #include "../xrEngine/xr_level_controller.h"
 #include "game_cl_base.h"
@@ -57,6 +58,7 @@ void CWeaponKnife::Load(const char* section)
 	inherited::Load(section);
 
 	fWallmarkSize = pSettings->r_float(section, "wm_size");
+	ChainEnabled = READ_IF_EXISTS(pSettings, r_bool, section, "iwp_knife_chain", false);
 
     int successCount = 0;
     string1024 missingFields;
@@ -198,6 +200,13 @@ void CWeaponKnife::OnStateSwitch	(u8 S)
 {
 	inherited::OnStateSwitch(S);
 	WorldAttackPending = false;
+	ChainMarked = false;
+	ChainWindow = false;
+	QueuedStrike = eIdle;
+	if (S != eFire && S != eFire2)
+	{
+		BlendNextStrike = false;
+	}
 	switch (S)
 	{
 	case eIdle:
@@ -350,6 +359,20 @@ void CWeaponKnife::OnMotionMark(u8 state, const motion_marks& M)
 {
 	inherited::OnMotionMark(state, M);
 
+	// IWP separates contact from recovery. Neither mark should deal a second hit.
+	if (ChainMarked && (state == eFire || state == eFire2))
+	{
+		if (M.name == "Left")
+		{
+			OnKnifeStrike(state);
+		}
+		else if (M.name == "Right")
+		{
+			ChainWindow = true;
+		}
+		return;
+	}
+
 	if (M.name == "mm_unpend")
 	{
 		return;
@@ -408,6 +431,11 @@ void CWeaponKnife::OnAnimationEnd(u8 state)
 				}
 			}
 
+			// A long frame can cross both Right and the end of the motion.
+			if (TryChainStrike())
+			{
+				return;
+			}
 			u32 time = 0;
 			if (attackStarted)
 			{
@@ -474,6 +502,7 @@ void CWeaponKnife::switch2_Attacking(u8 state)
 {
 	StrikeDelivered = false;
 	CActor* pActor = H_Parent() != nullptr ? H_Parent()->cast_actor() : nullptr;
+	const auto Mix = std::exchange(BlendNextStrike, false) ? EHudMixType::eMixAll : EHudMixType::eNoMix;
 	if (pActor && pActor->PlanningSuicide && pActor->CheckActorVisibilityForController())
 	{
 		pActor->DeathActionStarted = true;
@@ -499,7 +528,7 @@ void CWeaponKnife::switch2_Attacking(u8 state)
 			}
 		}
 
-		PlayHUDMotion(UseAlt ? "anm_attack_alt" : "anm_attack", "anm_shoot1_start", EHudMixType::eNoMix, state);
+		PlayHUDMotion(UseAlt ? "anm_attack_alt" : "anm_attack", "anm_shoot1_start", Mix, state);
 
 		if (m_eSoundsFlags.test(ESoundsFlags::sf_kick))
 		{
@@ -519,7 +548,7 @@ void CWeaponKnife::switch2_Attacking(u8 state)
 			}
 		}
 
-		PlayHUDMotion(UseAlt ? "anm_attack2_alt" : "anm_attack2", "anm_shoot2_start", EHudMixType::eNoMix, state);
+		PlayHUDMotion(UseAlt ? "anm_attack2_alt" : "anm_attack2", "anm_shoot2_start", Mix, state);
 
 		if (m_eSoundsFlags.test(ESoundsFlags::sf_kick))
 		{
@@ -528,6 +557,22 @@ void CWeaponKnife::switch2_Attacking(u8 state)
 	}
 
 	attackMotionMarksAvailable = m_current_motion_def ? !m_current_motion_def->marks.empty() : false;
+	if (ChainEnabled && IsGameTypeSingle() && ParentIsActor() && attackMotionMarksAvailable)
+	{
+		float Contact = -1.f;
+		float Recovery = -1.f;
+		for (const auto& Mark : m_current_motion_def->marks)
+		{
+			if (!Mark.intervals.empty())
+			{
+				if (Mark.name == "Left")
+					Contact = Mark.intervals.front().first;
+				else if (Mark.name == "Right")
+					Recovery = Mark.intervals.front().first;
+			}
+		}
+		ChainMarked = Contact >= 0.f && Recovery > Contact;
+	}
 	WorldAttackPending = true;
 	attackStarted = true;
 	SetPending(true);
@@ -595,9 +640,60 @@ void CWeaponKnife::switch2_SuicideStop()
 	}
 }
 
+bool CWeaponKnife::CanChainStrike()
+{
+	if (!ChainMarked || !attackStarted || GetState() != m_startedMotionState || GetState() != GetNextState() ||
+		!H_Parent() || H_Parent() != Level().CurrentControlEntity() || Device.Paused())
+	{
+		return false;
+	}
+
+	CActor* Actor = H_Parent()->cast_actor();
+	return Actor && Actor->g_Alive() && !Actor->IsGameplayInputLocked() && !Actor->PlanningSuicide &&
+		!Actor->DeathActionStarted && Actor->ControlledTimeRemains <= 0 && Actor->inventory().ActiveItem() == this &&
+		Actor->inventory().GetActiveSlot() == Actor->inventory().GetNextActiveSlot();
+}
+
+bool CWeaponKnife::TryChainStrike()
+{
+	if (QueuedStrike == eIdle)
+	{
+		return false;
+	}
+	if (!CanChainStrike())
+	{
+		QueuedStrike = eIdle;
+		return false;
+	}
+	if (!ChainWindow || !StrikeDelivered)
+	{
+		return false;
+	}
+
+	// Dispatch outside the mark loop. Keep Pending until the new state arrives,
+	// including a repeated eFire -> eFire transition.
+	const u8 NextStrike = std::exchange(QueuedStrike, u8(eIdle));
+	ChainMarked = false;
+	attackStarted = false;
+	BlendNextStrike = true;
+	StopCurrentAnimWithoutCallback();
+	SetPending(true);
+	inherited::FireStart();
+	SwitchState(NextStrike);
+	return true;
+}
+
 void CWeaponKnife::UpdateCL()
 {
 	inherited::UpdateCL();
+	if (m_bStopAtEndAnimIsRunning)
+	{
+		TryChainStrike();
+	}
+	else
+	{
+		QueuedStrike = eIdle;
+	}
 
 	if (Device.dwFrame == dwUpdateSounds_Frame)
 		return;
@@ -663,6 +759,14 @@ void CWeaponKnife::Fire2Start()
 
 bool CWeaponKnife::Action(u16 cmd, u32 flags)
 {
+	if ((cmd == kWPN_FIRE || cmd == kWPN_ZOOM) && (flags & CMD_START) &&
+		m_bStopAtEndAnimIsRunning && CanChainStrike())
+	{
+		// One explicit press per follow-up. A later press can change its type.
+		QueuedStrike = cmd == kWPN_FIRE ? eFire : eFire2;
+		return true;
+	}
+
 	switch (cmd)
 	{
 		case kWPN_ZOOM:

@@ -32,7 +32,15 @@ protected:
 protected:
 	bool WorldAttackPending = false;
 	bool StrikeDelivered = false;
-    bool				attackStarted;
+	bool ChainEnabled = false;
+	bool ChainMarked = false;
+	bool ChainWindow = false;
+	bool BlendNextStrike = false;
+	u8 QueuedStrike = eIdle;
+
+	bool CanChainStrike();
+	bool TryChainStrike();
+    bool				attackStarted = false;
     bool				attackMotionMarksAvailable;
     bool				oldStrikeMethod;
 
