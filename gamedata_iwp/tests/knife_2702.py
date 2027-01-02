@@ -68,7 +68,7 @@ struct CWeaponKnife:Base {
     bool ChainEnabled=true, ChainMarked=false, ChainWindow=false, BlendNextStrike=false;
     bool m_bStopAtEndAnimIsRunning=true, attackStarted=false, attackMotionMarksAvailable=false;
     bool StrikeDelivered=false, WorldAttackPending=false, UseAlt=false;
-    u8 state=eFire, next=eFire, m_startedMotionState=eFire, QueuedStrike=eIdle;
+    u8 state=eFire, next=eFire, m_startedMotionState=eFire;
     int hits=0, events=0, unexpected=0;
     Motion clip;
     const Motion* m_current_motion_def=&clip;
@@ -91,7 +91,7 @@ struct CWeaponKnife:Base {
     void OnMotionMark(u8,const motion_marks&);
     void OnAnimationEnd(u8);
     bool CanChainStrike();
-    bool TryChainStrike();
+    void ChainStrike(u8);
     bool Action(u16,u32);
     void receive(u8 S,float left,float right){
         state=next=m_startedMotionState=S;
@@ -117,7 +117,7 @@ void advance(CWeaponKnife& k, float prev, float now, bool end=false){
     if(end){
         k.StopCurrentAnimWithoutCallback();
         k.OnAnimationEnd(k.state);
-    } else k.TryChainStrike();
+    }
 }
 int main(){
     for(u8 swing:{eFire,eFire2})for(u8 wanted:{eFire,eFire2}){
@@ -125,23 +125,22 @@ int main(){
         int cmd=wanted==eFire?kWPN_FIRE:kWPN_ZOOM;
         for(int fps:{15,30,60,120,144,240})for(int when:{0,1,2}){
             CWeaponKnife k;k.receive(swing,left,right);
-            bool requested=false;
-            for(int i=0;i<3*fps && !k.events;++i){
+            for(int i=0;i<3*fps && !k.ChainWindow;++i){
                 float prev=float(i)/fps,now=float(i+1)/fps;
-                if(!requested && (when==0 || (when==1 && k.StrikeDelivered) || (when==2 && k.ChainWindow))){
-                    k.Action(cmd==kWPN_FIRE?kWPN_ZOOM:kWPN_FIRE,CMD_START);
-                    for(int n=0;n<10;n++)k.Action(cmd,CMD_START);
+                if(when==0 || (when==1 && k.StrikeDelivered)){
+                    k.Action(cmd,CMD_START);
                     k.Action(cmd,CMD_STOP);
-                    requested=true;
                 }
                 advance(k,prev,now);
-                assert(k.hits==int(now*1.1f>=left));
-                assert(k.events==int(requested && now*1.1f>=right));
+                assert(k.hits==int(now*1.1f>=left) && !k.events);
             }
-            assert(k.events==1 && k.next==wanted && k.pending && !k.unexpected);
-            assert(!k.TryChainStrike() && k.BlendNextStrike && !k.m_bStopAtEndAnimIsRunning);
+            assert(k.ChainWindow && k.StrikeDelivered && !k.events);
             k.Action(cmd,CMD_START);
-            assert(k.QueuedStrike==eIdle && k.events==1);
+            k.Action(cmd,CMD_STOP);
+            assert(k.events==1 && k.next==wanted && k.pending && !k.unexpected);
+            assert(k.BlendNextStrike && !k.m_bStopAtEndAnimIsRunning);
+            k.Action(cmd,CMD_START);
+            assert(k.events==1);
             k.receive(wanted,left,right);
             advance(k,0,3,true);
             assert(k.hits==2 && k.events==2 && k.next==eIdle && !k.bWorking);
@@ -149,15 +148,15 @@ int main(){
         CWeaponKnife stalled;stalled.receive(swing,left,right);
         stalled.Action(cmd,CMD_START);
         advance(stalled,0,2,true);
-        assert(stalled.hits==1 && stalled.events==1 && stalled.next==wanted);
+        assert(stalled.hits==1 && stalled.events==1 && stalled.next==eIdle);
         CWeaponKnife single;single.receive(swing,left,right);
         advance(single,0,2,true);
         assert(single.hits==1 && single.next==eIdle && single.events==1);
     }
     for(int fail=0;fail<11;fail++){
         CWeaponKnife k;k.receive(eFire,.26f,.55f);
-        k.Action(kWPN_ZOOM,CMD_START);
-        assert(k.QueuedStrike==eFire2);
+        advance(k,0,.61f);
+        assert(k.ChainWindow && k.StrikeDelivered);
         switch(fail){
             case 0:k.actor.alive=false;break;
             case 1:k.actor.locked=true;break;
@@ -171,7 +170,7 @@ int main(){
             case 9:k.actor.PlanningSuicide=true;break;
             case 10:k.actor.DeathActionStarted=true;break;
         }
-        assert(!k.TryChainStrike() && k.QueuedStrike==eIdle && !k.events);
+        k.Action(kWPN_ZOOM,CMD_START);assert(!k.events);
         Device.paused=false;
     }
     for(int legacy=0;legacy<5;legacy++){
@@ -180,7 +179,7 @@ int main(){
         k.receive(eFire,.26f,legacy==3?-.1f:legacy==4?.1f:.55f);
         assert(!k.ChainMarked);
         k.Action(kWPN_FIRE,CMD_START);
-        assert(k.QueuedStrike==eIdle);
+        assert(!k.events);
     }
 }
 """

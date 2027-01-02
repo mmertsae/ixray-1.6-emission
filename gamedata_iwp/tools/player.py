@@ -1,4 +1,4 @@
-"""Rebuild the complete 2702 player overlay from P01 and flat Release binaries."""
+"""Rebuild the complete 2703 player overlay from P01 and flat Release binaries."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -39,10 +39,10 @@ def package(base, release, output):
             shutil.copyfile(binary, stage / "bin" / name)
         check_input_abi(stage / "bin")
         game = (stage / "bin" / "xrGame.dll").read_bytes()
-        require(b"count##IT_InGameSpawnManager" not in game and b"iwp_knife_chain" in game and b"iwp_detector_release" in game and b"g_breath_toggle" in game and b"g_sprint_toggle" in game and b"iwp_shot_direction" in game and b"Improved Weapon Pack - EMISSION" in game, "Expected 2702 Release")
+        require(b"count##IT_InGameSpawnManager" not in game and b"anm_bolt_end" in game and b"iwp_knife_chain" in game and b"iwp_detector_release" in game and b"g_breath_toggle" in game and b"g_sprint_toggle" in game and b"iwp_shot_direction" in game and b"Improved Weapon Pack - EMISSION" in game, "Expected 2703 Release")
         cmd = stage / "Start_IWP.cmd"
         pattern = re.compile(HASHLINE.pattern.replace("bin_dev", "bin"))
-        text, n = pattern.subn(lambda m: m[1] + sha(stage / "bin" / m[2]) + m[4], cmd.read_text(encoding="ascii").replace("migrate_2601_keys", "migrate_2602_keys").replace("2601", "2702"))
+        text, n = pattern.subn(lambda m: m[1] + sha(stage / "bin" / m[2]) + m[4], cmd.read_text(encoding="ascii").replace("migrate_2601_keys", "migrate_2602_keys").replace("2601", "2703"))
         require(n == 6 and text.count("-hashfile ") == n, "Launcher format mismatch")
         checks = [
             ("iwp_knife_chain", r"configs\mod_system_iwp_weapons.ltx"),

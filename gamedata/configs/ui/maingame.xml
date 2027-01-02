@@ -8,62 +8,62 @@
 		<text align="c" font="graffiti22" r="225" g="225" b="250" a="255" />
 	</quick_info>
 
-	<icons_scroll_view x="978" y="302" width="33" height="265" right_ident="2" always_show_scroll="0" vert_interval="5" inverse_dir="1" flip_vert="0"/>
+	<icons_scroll_view x="973.4" y="302" width="38.6" height="265" right_ident="2" always_show_scroll="0" vert_interval="5" inverse_dir="1" flip_vert="0"/>
 
-	<weapon_jammed_static x="0" y="0" width="28" height="28" stretch="1">
+	<weapon_jammed_static x="0" y="0" width="22.4" height="22.4" stretch="1">
 		<texture>ui_hud_icon_weapon</texture>
 	</weapon_jammed_static>
 
-    <indicator_burning x="600" y="627" width="28" height="28" stretch="1"/>
-    <indicator_intoxication x="632" y="627" width="28" height="28" stretch="1"/>
-    <indicator_psy x="664" y="627" width="28" height="28" stretch="1"/>
-    <indicator_thirst x="696" y="627" width="28" height="28" stretch="1"/>
-    <indicator_sleepiness x="728" y="627" width="28" height="28" stretch="1"/>
-    <indicator_starvation x="760" y="627" width="28" height="28" stretch="1"/>
-    <indicator_bleeding x="792" y="627" width="28" height="28" stretch="1"/>
-    <indicator_radiation x="824" y="627" width="28" height="28" stretch="1"/>
-    <indicator_overvolume x="856" y="627" width="28" height="28" stretch="1"/>
-    <indicator_overweight x="888" y="627" width="28" height="28" stretch="1"/>
-    <indicator_weapon_broken x="920" y="627" width="28" height="28" stretch="1"/>
-    <indicator_outfit_broken x="952" y="627" width="28" height="28" stretch="1"/>
-    <indicator_helmet_broken x="984" y="627" width="28" height="28" stretch="1"/>
+    <indicator_burning x="338.8" y="666" width="22.4" height="22.4" stretch="1"/>
+    <indicator_intoxication x="365.8" y="666" width="22.4" height="22.4" stretch="1"/>
+    <indicator_psy x="392.8" y="666" width="22.4" height="22.4" stretch="1"/>
+    <indicator_thirst x="419.8" y="666" width="22.4" height="22.4" stretch="1"/>
+    <indicator_sleepiness x="446.8" y="666" width="22.4" height="22.4" stretch="1"/>
+    <indicator_starvation x="473.8" y="666" width="22.4" height="22.4" stretch="1"/>
+    <indicator_bleeding x="500.8" y="666" width="22.4" height="22.4" stretch="1"/>
+    <indicator_radiation x="527.8" y="666" width="22.4" height="22.4" stretch="1"/>
+    <indicator_overvolume x="554.8" y="666" width="22.4" height="22.4" stretch="1"/>
+    <indicator_overweight x="581.8" y="666" width="22.4" height="22.4" stretch="1"/>
+    <indicator_weapon_broken x="608.8" y="666" width="22.4" height="22.4" stretch="1"/>
+    <indicator_outfit_broken x="635.8" y="666" width="22.4" height="22.4" stretch="1"/>
+    <indicator_helmet_broken x="662.8" y="666" width="22.4" height="22.4" stretch="1"/>
 
-    <indicator_booster_psy x="324" y="719" width="26" height="33" stretch="1">
+    <indicator_booster_psy x="347.6" y="716" width="20.8" height="26.4" stretch="1">
         <texture>ui_inGame2_shield_Psy_iwp</texture>
         <text x="0" y="-17" align="c" vert_align="t" font="letterica16" r="238" g="224" b="198" />
     </indicator_booster_psy>
 
-    <indicator_booster_radia x="374" y="719" width="26" height="33" stretch="1">
+    <indicator_booster_radia x="391.6" y="716" width="20.8" height="26.4" stretch="1">
         <texture>ui_inGame2_shield_Radiation_iwp</texture>
         <text x="0" y="-17" align="c" vert_align="t" font="letterica16" r="238" g="224" b="198" />
     </indicator_booster_radia>
 
-    <indicator_booster_chem x="424" y="719" width="26" height="33" stretch="1">
+    <indicator_booster_chem x="435.6" y="716" width="20.8" height="26.4" stretch="1">
         <texture>ui_inGame2_shield_biological_iwp</texture>
         <text x="0" y="-17" align="c" vert_align="t" font="letterica16" r="238" g="224" b="198" />
     </indicator_booster_chem>
 
-    <indicator_booster_wound x="474" y="719" width="26" height="33" stretch="1">
+    <indicator_booster_wound x="479.6" y="716" width="20.8" height="26.4" stretch="1">
         <texture>ui_inGame2_shield_blood_iwp</texture>
         <text x="0" y="-17" align="c" vert_align="t" font="letterica16" r="238" g="224" b="198" />
     </indicator_booster_wound>
 
-    <indicator_booster_weight x="524" y="719" width="26" height="33" stretch="1">
+    <indicator_booster_weight x="523.6" y="716" width="20.8" height="26.4" stretch="1">
         <texture>ui_inGame2_shield_force_iwp</texture>
         <text x="0" y="-17" align="c" vert_align="t" font="letterica16" r="238" g="224" b="198" />
     </indicator_booster_weight>
 
-    <indicator_booster_health x="574" y="719" width="26" height="33" stretch="1">
+    <indicator_booster_health x="567.6" y="716" width="20.8" height="26.4" stretch="1">
         <texture>ui_inGame2_shield_health_iwp</texture>
         <text x="0" y="-17" align="c" vert_align="t" font="letterica16" r="238" g="224" b="198" />
     </indicator_booster_health>
 
-    <indicator_booster_power x="624" y="719" width="26" height="33" stretch="1">
+    <indicator_booster_power x="611.6" y="716" width="20.8" height="26.4" stretch="1">
         <texture>ui_inGame2_shield_stamina_iwp</texture>
         <text x="0" y="-17" align="c" vert_align="t" font="letterica16" r="238" g="224" b="198" />
     </indicator_booster_power>
 
-    <indicator_booster_rad x="674" y="719" width="26" height="33" stretch="1">
+    <indicator_booster_rad x="655.6" y="716" width="20.8" height="26.4" stretch="1">
         <texture>ui_inGame2_shield_radiation_cleanup_iwp</texture>
         <text x="0" y="-17" align="c" vert_align="t" font="letterica16" r="238" g="224" b="198" />
     </indicator_booster_rad>
@@ -92,11 +92,11 @@
 	</can_sleep_static>
 
 -->
-	<invincible_static x="0" y="0" width="28" height="28" stretch="1">
+	<invincible_static x="0" y="0" width="33.6" height="33.6" stretch="1">
 		<texture>ui_hud_icon_goodmode</texture>
 	</invincible_static>
 
-	<artefact_static x="0" y="0" width="28" height="28" stretch="1">
+	<artefact_static x="0" y="0" width="22.4" height="22.4" stretch="1">
 		<texture>ui_hud_icon_artefact</texture>
 	</artefact_static>
 

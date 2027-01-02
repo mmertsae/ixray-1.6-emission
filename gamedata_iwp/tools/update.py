@@ -1,4 +1,4 @@
-"""Write the two 2702 update archives using a verified 2701 manifest and clean staging folders."""
+"""Write the two 2703 update archives using a verified 2702 manifest and clean staging folders."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -7,7 +7,10 @@ import zipfile
 
 from developer import check_input_abi, digest, require
 
-BASE_SUMS = "b353d96d8edaa674a6787eafbf74d70507e7b27b02257eae306828e81d47761e"
+BASE_SUMS = {
+    "0c0f43588c482bf8637a0ff2fc8fd81b80fe5c52d6461d6c3ea321999a48161f",  # shipped 2702
+    "09f2d78c5edc4bf102d2d614ede157812d58f7186b9e94159fcdba3781fb2724",  # unified guide
+}
 PLAYER_SUMS = "SHA256SUMS.txt"
 DEV_SUMS = "SHA256SUMS_Developer.txt"
 
@@ -42,20 +45,17 @@ def archive(folder, sums, names, output):
 
 def build(old, player, dev, out):
     require(not out.exists(), "Choose a new output directory")
-    require(digest(old / PLAYER_SUMS) == BASE_SUMS, "Use the original 2701 manifest")
+    require(digest(old / PLAYER_SUMS) in BASE_SUMS, "Use a verified 2702 manifest")
     base = manifest(old, PLAYER_SUMS)
     release = manifest(player, PLAYER_SUMS)
     developer = manifest(dev, DEV_SUMS)
     # Existing installations can keep their historical notes. Never omit game files.
-    retired = {f"CHANGELOG_{version}.md" for version in ("2601", "2602", "2603", "2701")}
-    legacy = "CHANGELOG_2702.md" in release
-    require(base.keys() - release.keys() == (set() if legacy else retired), "Unexpected removed files")
+    retired = {f"CHANGELOG_{version}.md" for version in ("2601", "2602", "2603", "2701", "2702")}
+    require(base.keys() - release.keys() == retired.intersection(base), "Unexpected removed files")
     check_input_abi(player / "bin")
     check_input_abi(dev / "bin_dev")
     changed = {k for k in release if k.startswith("bin/") or base.get(k) != release[k]}
     roots = {"IWP_PORT.md", "Start_IWP.cmd"}
-    if legacy:
-        roots.add("CHANGELOG_2702.md")
     require(roots <= changed, "Missing launcher or port documentation")
     require(all(k.startswith(("bin/", "gamedata/")) or k in roots for k in changed), "Unexpected player files")
     require(all(k.startswith("bin_dev/") or k in {"fsgame_dev.ltx", "Start_IWP_Developer.cmd", "Developer_RU.txt"}
@@ -64,13 +64,13 @@ def build(old, player, dev, out):
     changed.add(PLAYER_SUMS)
     developer[DEV_SUMS] = digest(dev / DEV_SUMS)
     require(not release.keys() & developer.keys(), "Overlapping packages")
-    require(len(changed) == (56 if legacy else 55) and len(developer) == 42, "Unexpected 2702 file count")
+    require(len(changed) == 43 and len(developer) == 42, "Unexpected 2703 file count")
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as work:
         stage = Path(work) / "zips"
         stage.mkdir()
-        archive(player, release, changed, stage / "EMISSION_2702_Player_x64.zip")
-        archive(dev, developer, developer.keys(), stage / "EMISSION_2702_Developer_x64.zip")
+        archive(player, release, changed, stage / "EMISSION_2703_Player_x64.zip")
+        archive(dev, developer, developer.keys(), stage / "EMISSION_2703_Developer_x64.zip")
         stage.rename(out)
 
 
