@@ -91,12 +91,10 @@ Set-Location ixray-1.6-emission
 git rev-parse HEAD
 ~~~
 
-**Для воспроизведения 2703** используй исходные бинарники из [запуска 53246901235](https://github.com/mmertsae/ixray-1.6-emission/actions/runs/53246901235). Ревизия `a33983c8` содержит данные и упаковщик. Для сборки с журналом 2703 возьми следующую ревизию с записью этого билда. Повторная компиляция либо более поздняя версия журнала может изменить хеши архивов.
+**Для воспроизведения 2703** используй исходные бинарники из [запуска 53246901235](https://github.com/mmertsae/ixray-1.6-emission/actions/runs/53246901235). Упаковщик, данные и точная версия журнала внутри Player находятся в ревизии [832b65a7](https://github.com/mmertsae/ixray-1.6-emission/commit/832b65a7662817249b34d689ffc61a71d0e7f5ab). Новая компиляция или более поздняя версия журнала изменит контрольные суммы.
 
 ~~~powershell
-$package = git log -1 --format=%H --fixed-strings --grep="Document IWP 2703 gameplay changes and test plan" -- IWP_PORT.md
-if (-not $package) { throw "Fetch full iwp/port history" }
-git worktree add --detach ../emission-2703 $package
+git worktree add --detach ../emission-2703 832b65a7662817249b34d689ffc61a71d0e7f5ab
 Set-Location ../emission-2703
 ~~~
 
@@ -190,7 +188,7 @@ Get-FileHash C:/build-iwp/updates/*.zip -Algorithm SHA256
 
 | Билд | Дата | База обновления | Движок | Комплект | GitHub Actions | Основные изменения |
 | --- | --- | --- | --- | --- | --- | --- |
-| [2703](#build-2703) · [тест](#check-2703) | 02.01.2027 | 2702 | [f33b680f](https://github.com/mmertsae/ixray-1.6-emission/commit/f33b680f1c2d716492d0f53e653d951a20a225b7) | [a33983c8](https://github.com/mmertsae/ixray-1.6-emission/commit/a33983c83e00073671a86f84861011f9f4480f68) | [53246901235](https://github.com/mmertsae/ixray-1.6-emission/actions/runs/53246901235) | Детекторы, нож, спринт, расклины, действия рук и HUD |
+| [2703](#build-2703) · [тест](#check-2703) | 02.01.2027 | 2702 | [f33b680f](https://github.com/mmertsae/ixray-1.6-emission/commit/f33b680f1c2d716492d0f53e653d951a20a225b7) | [832b65a7](https://github.com/mmertsae/ixray-1.6-emission/commit/832b65a7662817249b34d689ffc61a71d0e7f5ab) | [53246901235](https://github.com/mmertsae/ixray-1.6-emission/actions/runs/53246901235) | Детекторы, нож, спринт, расклины, действия рук и HUD |
 | [2702](#build-2702) · [тест](#check-2702) | 01.01.2027 | 2701 | [827423eb](https://github.com/mmertsae/ixray-1.6-emission/commit/827423ebe31900e8422ac1226d83b950b4d86587) | [b8429415](https://github.com/mmertsae/ixray-1.6-emission/commit/b84294153cff327a808c400d10d23cb785360f71) | [53190879740](https://github.com/mmertsae/ixray-1.6-emission/actions/runs/53190879740) | Оружие, нож и интерфейс |
 | [2701](#build-2701) · [тест](#check-2701) | 01.01.2027 | 2603 | [bbe01e6f](https://github.com/mmertsae/ixray-1.6-emission/commit/bbe01e6fd2341e13ee574e172849e576354fd144) | [39706220](https://github.com/mmertsae/ixray-1.6-emission/commit/39706220d19ea9d49d30292654d385b5352c37bc) | [53069107262](https://github.com/mmertsae/ixray-1.6-emission/actions/runs/53069107262) | Перезарядка, движения оружия и реакция НПС |
 | [2603](#build-2603) · [тест](#check-2603) | 31.12.2026 | 2601 или 2602 | [2755a74b](https://github.com/mmertsae/ixray-1.6-emission/commit/2755a74bf01049aca47103484e4723e749b30f92) | [178422ec](https://github.com/mmertsae/ixray-1.6-emission/commit/178422eced05c1a9f867ca7a4b4831660adefa02) | [53033633178](https://github.com/mmertsae/ixray-1.6-emission/actions/runs/53033633178) | Вылет в Баре, детектор, прицелы и подсказки |
@@ -228,6 +226,19 @@ Get-FileHash C:/build-iwp/updates/*.zip -Algorithm SHA256
 - В указанном запуске GitHub Actions прошли Release, RelWithDebInfo и Debug для Windows x64 и Linux, упаковка ресурсов и публикация. Для архивов взяты только два комплекта `engine-binaries` Windows из одного коммита. Данные интерфейса применяются отдельно из `2703.patch`.
 - Применение цепочки патчей к P01 проверяет 124 итоговых файла. Тесты скомпилированных фрагментов C++ охватывают 72 комбинации ударов ножом при 15–240 FPS, пропуски кадров, отмены, 64 комбинации условий броска и 24 повтора парных действий. Проверены ожидание правой руки, закрытие меню, диагонали в обе стороны, размеры HUD и 24 записи алиасов броска.
 - В исходных архивах проверены 93 модели OGF, 124 файла OMF, 3 358 клипов и 18 движений подготовки детектора. На 65 из 66 отобранных локальных дорожек расклина найдены подходящие участки. На дорожке Protecta выявлен одиночный скачок. Физическая гильза при таком скачке не создаётся. Это число дорожек, а не число проверенных в игре стволов.
+
+#### Контрольная установка и архивы
+
+Сборка с обоими вариантами манифеста 2702 дала побайтно одинаковые комплекты. Установлены и проверены 5 483 записи манифеста Player и 41 запись Developer. Все 5 439 файлов `gamedata` сверены с деревом Git. В каждом комплекте проверены 37 исполняемых файлов Windows x64. Разрешены 5 794 локальных импорта в Player и 7 407 в Developer. У каждого сценария запуска сверены шесть контрольных сумм и 74 проверки содержимого.
+
+Повторный прогон на распакованной копии прошёл 40 основных проверок и отдельные проверки 2703. Компилятор шейдеров DXC сообщил об устаревшем ключе `/Gec`. Игровой запуск на Windows и прохождение уровня с полной базой ресурсов остаются на проверку.
+
+| Архив | Байт | SHA-256 |
+| --- | ---: | --- |
+| `EMISSION_2703_Player_x64.zip` | 57 874 679 | `3524b0784d15e4bafbc27516f037bbd18bc3393d17adaa69c067dd520878d244` |
+| `EMISSION_2703_Developer_x64.zip` | 66 017 327 | `4cdb2f830f1162b8d70dfce7ef536ca723817172c8da0fcf9659559986e44832` |
+
+В архив Player входит журнал на момент упаковки. Контрольные суммы добавлены в репозиторий после создания архивов.
 
 <a id="check-2703"></a>
 
