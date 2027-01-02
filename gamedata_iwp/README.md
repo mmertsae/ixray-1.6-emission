@@ -2,7 +2,7 @@
 
 This branch follows IX-Ray default. The gamedata folder contains the available loose IWP files. External databases and omitted game resources still require a prepared installation. The 2702 runtime was built from commit 827423ebe31900e8422ac1226d83b950b4d86587. Use the complete runtime, including the matching input interface in xrGame and xrEngineCore.
 
-[Russian project guide](../IWP_PORT.md) · [2702 changes](../CHANGELOG_2702.md)
+[Russian project guide](../IWP_PORT.md) · [2702 changes](../IWP_PORT.md#build-2702)
 
 ## Rebuild 2702 game data
 
@@ -65,6 +65,8 @@ Use the untouched 2701 SHA256SUMS.txt in the first folder, both clean staging fo
 python gamedata_iwp/tools/update.py C:/2701/IWP_IXRay_P01 C:/2702/IWP_IXRay_P01 C:/optional/IWP_IXRay_P01 C:/2702/updates
 ~~~
 
+Player now includes one port guide. The new ZIP has 55 entries. To reproduce the original 56-entry Player archive, use [the original packager](https://github.com/mmertsae/ixray-1.6-emission/tree/b84294153cff327a808c400d10d23cb785360f71) with the original binaries. Developer keeps 42 entries. See [archive checksums and test scope](../IWP_PORT.md#build-2702).
+
 [Weapon setup, timing and casing profiles](WEAPONS_RU.md)
 
 ## 2702 regression checks
@@ -92,17 +94,4 @@ To check the separate original IWP archives, extract only the supplied HUD anima
 python3 gamedata_iwp/tests/omf_2702.py /path/to/animations /path/to/models
 ~~~
 
-- Compare live registry entries by Lua table identity. Two game_object wrappers can be distinct even for a single object and their equality operator is unavailable.
-- Direct new game opens the IWP character creator. The selected difficulty is applied on confirmation.
-- New profiles start with HUD 52, camera 78 and iron sights 82. Six mounted 1x sights keep the current camera and hands projection. Optics and binoculars keep their zoom logic.
-- Enable a chamber for 304 IWP weapon sections. Both AI planners count the loaded round as part of their reload target. Verify old saves in launcher mode and empty weapons after a caliber upgrade.
-- Adapt the hide-event fix from upstream develop 3179fb62. A pending hide succeeds without emitting a duplicate event. A rejected hide leaves the next slot unchanged.
-- Test cases cover sprint exit, closing the inventory during item use, recovery of slot 16, and casing impacts with material fallbacks. In-game audio and animation timing still need a real play session.
-
-## Port notes
-
-- The initial actor position is consumed once, following develop 3adb1855. Check return travel after starting a game on a different map.
-- The PDA resolves live ranking entries before sorting, following f84ed46a. Object state checks and corpse cleanup follow 0230eac8 and 2d6d5304. Failed client spawns no longer subscribe stale binders to save events.
-- The IWP menu uses IX-Ray startup coordinates. Death accounting adapts develop coc_ironman to the default registry. Saves stay on disk. Manual save restrictions use OnSaveStatus. The cooldown restarts on load.
-- Keep the original IWP save version and the on-screen credit Powered by IX-Ray (default branch).
-- LuaJIT tests simulate widgets, game objects and network packets. Check real controls, weapon animations, the Rankings tab, character creation, repeated Azazel saves, map round trips and story progression in a separate installation before distribution.
+[In-game checks](../IWP_PORT.md#check-2702) · [Port history and upstream references](../IWP_PORT.md#history) · [Open issues](../IWP_PORT.md#open)

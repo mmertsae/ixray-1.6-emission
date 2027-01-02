@@ -1,3 +1,11 @@
+# IWP · EMISSION
+
+[Единый журнал порта](../IWP_PORT.md) · [История билдов](../IWP_PORT.md#history) · [Как собрать](../IWP_PORT.md#build) · [Открытые вопросы](../IWP_PORT.md#open)
+
+В этой ветке находится порт Improved Weapon Pack на IX-Ray. Ниже сохранено описание исходного движка.
+
+---
+
 <div align="center">
   <h1>IX-Ray Engine 1.6</h1>
 

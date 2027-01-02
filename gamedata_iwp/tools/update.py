@@ -46,11 +46,17 @@ def build(old, player, dev, out):
     base = manifest(old, PLAYER_SUMS)
     release = manifest(player, PLAYER_SUMS)
     developer = manifest(dev, DEV_SUMS)
-    require(base.keys() <= release.keys(), "Uninstall required for removed files")
+    # Existing installations can keep their historical notes. Never omit game files.
+    retired = {f"CHANGELOG_{version}.md" for version in ("2601", "2602", "2603", "2701")}
+    legacy = "CHANGELOG_2702.md" in release
+    require(base.keys() - release.keys() == (set() if legacy else retired), "Unexpected removed files")
     check_input_abi(player / "bin")
     check_input_abi(dev / "bin_dev")
     changed = {k for k in release if k.startswith("bin/") or base.get(k) != release[k]}
-    roots = {"IWP_PORT.md", "CHANGELOG_2702.md", "Start_IWP.cmd"}
+    roots = {"IWP_PORT.md", "Start_IWP.cmd"}
+    if legacy:
+        roots.add("CHANGELOG_2702.md")
+    require(roots <= changed, "Missing launcher or port documentation")
     require(all(k.startswith(("bin/", "gamedata/")) or k in roots for k in changed), "Unexpected player files")
     require(all(k.startswith("bin_dev/") or k in {"fsgame_dev.ltx", "Start_IWP_Developer.cmd", "Developer_RU.txt"}
                 for k in developer), "Unexpected developer files")
@@ -58,7 +64,7 @@ def build(old, player, dev, out):
     changed.add(PLAYER_SUMS)
     developer[DEV_SUMS] = digest(dev / DEV_SUMS)
     require(not release.keys() & developer.keys(), "Overlapping packages")
-    require(len(changed) == 56 and len(developer) == 42, "Unexpected 2702 file count")
+    require(len(changed) == (56 if legacy else 55) and len(developer) == 42, "Unexpected 2702 file count")
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as work:
         stage = Path(work) / "zips"

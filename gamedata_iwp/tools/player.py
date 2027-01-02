@@ -74,11 +74,12 @@ def package(base, release, output):
         require(text.count(anchor) == 1, "Missing control migration check")
         text = text.replace(anchor, extra + anchor)
         cmd.write_bytes(text.replace("\n", "\r\n").encode("ascii"))
-        for name in ("IWP_PORT.md", "CHANGELOG_2602.md", "CHANGELOG_2603.md", "CHANGELOG_2701.md", "CHANGELOG_2702.md"):
-            shutil.copyfile(HERE.parent / name, stage / name)
+        shutil.copyfile(HERE.parent / "IWP_PORT.md", stage / "IWP_PORT.md")
         shutil.copyfile(HERE / "patches" / "P01c_default.patch", stage / "P01c_default.patch")
         # Keep hashes of unchanged base files for a full post-installation check.
         sums = {name: value for value, name in (s.split("  ", 1) for s in (base / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines())}
+        # Some P01 staging manifests already list the 2601 notes.
+        sums.pop("CHANGELOG_2601.md", None)
         for p in stage.rglob("*"):
             if p.is_file() and ".git" not in p.relative_to(stage).parts:
                 sums[p.relative_to(stage).as_posix()] = sha(p)
