@@ -267,6 +267,7 @@ protected:
 	void LoadReloadShellBindings();
 	bool HasReloadCasingMark(attachable_hud_item& Hud) const;
 	void EjectReloadShells(const motion_marks& Mark);
+	void UpdateJamCasing(attachable_hud_item& Hud);
 	void EjectShotCasing(const shared_str& Section);
 	bool ScheduleShotCasing(const shared_str& Section);
 	void SpawnAnimatedShell(const shared_str& Section, const Fmatrix& Pose, const Fvector& Linear, const Fvector& Angular);

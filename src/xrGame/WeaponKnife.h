@@ -36,10 +36,9 @@ protected:
 	bool ChainMarked = false;
 	bool ChainWindow = false;
 	bool BlendNextStrike = false;
-	u8 QueuedStrike = eIdle;
 
 	bool CanChainStrike();
-	bool TryChainStrike();
+	void ChainStrike(u8 NextStrike);
     bool				attackStarted = false;
     bool				attackMotionMarksAvailable;
     bool				oldStrikeMethod;

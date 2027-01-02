@@ -372,7 +372,8 @@ void CMissile::State(u8 state)
 		{
 			SetPending(true);
 
-			PlayHUDMotion("anm_show", EHudMixType::eNoMix, GetState(), m_disable_random_animations);
+			PlayHUDMotion("anm_show", IsGameTypeSingle() && (m_throw || cast_grenade()) ?
+				EHudMixType::eMixAll : EHudMixType::eNoMix, GetState(), m_disable_random_animations);
 
 			if (m_eSoundsFlags.test(ESoundsFlags::sf_draw))
 			{
@@ -882,10 +883,28 @@ bool CMissile::ThrowAction(u16 cmd, u32 flags)
 		return false;
 	}
 
-	const bool IsConst = (cmd & kWPN_FIRE) != 0;
+	const bool IsConst = cmd == kWPN_FIRE;
 
 	if (flags & CMD_START)
 	{
+		if (IsGameTypeSingle() && IsPending() && NextState != eIdle)
+		{
+			// Never clear the release latch during a live throw. Only bolts
+			// have another projectile attached to the same inventory object.
+			if (cast_bolt() && m_throw && m_fake_missile && !SuicideThrow &&
+				(NextState == eThrow || NextState == eShowing) && GetState() == NextState &&
+				Actor() && H_Parent() == Actor() && Actor()->g_Alive() &&
+				Actor()->inventory().ActiveItem() == this && !Actor()->inventory().BlocksHandsInMenu() &&
+				Actor()->inventory().GetActiveSlot() == Actor()->inventory().GetNextActiveSlot())
+			{
+				StopCurrentAnimWithoutCallback();
+				m_constpower = IsConst;
+				m_throw = IsConst && !m_bUseAltThrow;
+				SwitchState(eThrowStart);
+				return true;
+			}
+			return false;
+		}
 		if (IsConst && !m_bUseAltThrow)
 		{
 			if (!IsPending() || NextState == eIdle)

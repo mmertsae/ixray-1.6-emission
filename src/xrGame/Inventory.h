@@ -116,6 +116,7 @@ public:
 	bool ClientEat(PIItem pIItem);
 
 	IC u16 GetActiveSlot() const { return m_iActiveSlot; }
+	bool BlocksHandsInMenu() const { return MenuBlocksHands; }
 
 	void SetPrevActiveSlot(u16 ActiveSlot) { m_iPrevActiveSlot = ActiveSlot; }
 	u16	GetPrevActiveSlot() const { return m_iPrevActiveSlot; }

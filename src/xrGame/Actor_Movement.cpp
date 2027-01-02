@@ -352,7 +352,7 @@ void CActor::g_cl_CheckControls(u32 mstate_wf, Fvector &vControlAccel, float &Ju
 			mstate_real &= ~mcSprint;
 		}
 
-		if (!(mstate_real & (mcFwd | mcLStrafe | mcRStrafe)) || (mstate_real & mcFwd && mstate_real & mcBack) || (mstate_real & mcLStrafe && mstate_real & mcRStrafe) || mstate_real & (mcCrouch | mcClimb) || !isActorAccelerated(mstate_wf, IsZoomAimingMode()))
+		if ((IsGameTypeSingle() && (mstate_real & mcBack)) || !(mstate_real & (mcFwd | mcLStrafe | mcRStrafe)) || (mstate_real & mcFwd && mstate_real & mcBack) || (mstate_real & mcLStrafe && mstate_real & mcRStrafe) || mstate_real & (mcCrouch | mcClimb) || !isActorAccelerated(mstate_wf, IsZoomAimingMode()))
 		{
 			mstate_real &= ~mcSprint;
 			mstate_wishful &= ~mcSprint;
@@ -401,7 +401,11 @@ void CActor::g_cl_CheckControls(u32 mstate_wf, Fvector &vControlAccel, float &Ju
 
 				if (mstate_real&(mcLStrafe|mcRStrafe) && !(mstate_real&mcCrouch))
 				{
-					if (bAccelerated)
+					// Diagonal Sprint 2.1 changes total speed, not the lateral axis.
+					// The normalized keyboard vector (+/-1, 1) is already at 45 degrees.
+					if (IsGameTypeSingle() && (mstate_real & mcSprint) && (mstate_real & mcFwd))
+						scale *= 0.9f;
+					else if (bAccelerated)
 						scale *= m_fRun_StrafeFactor;
 					else
 						scale *= m_fWalk_StrafeFactor;
@@ -786,7 +790,7 @@ bool CActor::CanRun()
 bool CActor::CanSprint()
 {
 	bool is_animator = (HudAnimator() != nullptr && (HudAnimator()->IsAnyAnimatorActive() && HudAnimator()->CanSprint() || !HudAnimator()->IsAnyAnimatorActive()) || HudAnimator() == nullptr);
-	bool can_Sprint = CanAccelerate() && !conditions().IsCantSprint() && Game().PlayerCanSprint(this) && (abs(leftStickThreshold.x) <= 0.5f) && leftStickThreshold.y >= 0.f && CanRun() && InventoryAllowSprint() && !bBlockSprint && is_animator;
+	bool can_Sprint = CanAccelerate() && !conditions().IsCantSprint() && Game().PlayerCanSprint(this) && (abs(leftStickThreshold.x) <= 0.5f || (IsGameTypeSingle() && leftStickThreshold.y > EPS)) && leftStickThreshold.y >= 0.f && CanRun() && InventoryAllowSprint() && !bBlockSprint && is_animator;
 
 	return can_Sprint && (m_block_sprint_counter<=0);
 }

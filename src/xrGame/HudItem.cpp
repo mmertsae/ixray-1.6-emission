@@ -339,8 +339,22 @@ void CHudItem::OnStateSwitch(u8 S)
 		if (std::ranges::none_of(m_current_motion_def->marks, [](const auto& Mark)
 			{ return Mark.name == "Left" && !Mark.intervals.empty(); }))
 		{
-			// The unmarked IWP hand_holster clips free the left hand on frame 9.
+			// hand_holster has no Left mark. Keep the authored hand-off as a
+			// lower bound, then align the two ends using the actual quick draw.
 			DetectorReleaseTime = pSettings->read_if_exists<float>(HudSection(), "iwp_detector_release", 0.3f);
+			if (CActor* Owner = Actor(); Owner && object().H_Parent() == Owner)
+			{
+				if (CCustomDevice* Detector = Owner->GetDevice(true); Detector && Detector->HudSection().size())
+				{
+					const CMotionDef* Draw = nullptr;
+					const u32 LeftMs = g_player_hud->motion_length("anm_show_fast", Detector->HudSection(), Draw);
+					if (Draw && LeftMs > 0 && LeftMs < Duration)
+					{
+						const float Together = float(Duration - LeftMs) * MotionMarkRate / 1000.f;
+						DetectorReleaseTime = std::max(DetectorReleaseTime, Together);
+					}
+				}
+			}
 		}
 
 		if (m_eSoundsFlags.test(ESoundsFlags::sf_prepare_detector))
@@ -641,9 +655,9 @@ void CHudItem::on_a_hud_attach()
 	m_eAnimationsFlags.set(EAnimationsFlags::af_finish_detector, HudAnimationExist("anm_finish_detector"));
 	m_eAnimationsFlags.set(EAnimationsFlags::af_det_hand_draw, HudAnimationExist("anm_hand_draw"));
 	m_eAnimationsFlags.set(EAnimationsFlags::af_det_hand_hide, HudAnimationExist("anm_hand_hide"));
-	m_eAnimationsFlags.set(EAnimationsFlags::af_det_hand_throw_start, HudAnimationExist("anm_hand_throw_start"));
-	m_eAnimationsFlags.set(EAnimationsFlags::af_det_hand_throw_idle, HudAnimationExist("anm_hand_throw_idle"));
-	m_eAnimationsFlags.set(EAnimationsFlags::af_det_hand_throw_end, HudAnimationExist("anm_hand_throw_end"));
+	m_eAnimationsFlags.set(EAnimationsFlags::af_det_hand_throw_start, HudAnimationExist("anm_hand_throw_start") || HudAnimationExist("anm_bolt_start"));
+	m_eAnimationsFlags.set(EAnimationsFlags::af_det_hand_throw_idle, HudAnimationExist("anm_hand_throw_idle") || HudAnimationExist("anm_bolt_idle"));
+	m_eAnimationsFlags.set(EAnimationsFlags::af_det_hand_throw_end, HudAnimationExist("anm_hand_throw_end") || HudAnimationExist("anm_bolt_end"));
 	m_eAnimationsFlags.set(EAnimationsFlags::af_det_hand_kick, HudAnimationExist("anm_kick") && HudAnimationExist("anm_kick2"));
 	m_eAnimationsFlags.set(EAnimationsFlags::af_det_hand_lam, HudAnimationExist("anm_lam"));
 	m_eAnimationsFlags.set(EAnimationsFlags::af_bore, HudAnimationExist("anm_bore") || HudAnimationExist("anm_playing"));
@@ -739,13 +753,15 @@ u32 CHudItem::PlayHUDMotion(const shared_str& M, EHudMixType bMixIn, u8 state, b
 	if (anim_time>0)
 	{
 		m_bStopAtEndAnimIsRunning	= true;
-		m_dwMotionStartTm			= Device.dwTimeGlobal;
+		const u32 Skip = std::min(u32(ActionStartOffset * 1000.f), anim_time - 1);
+		m_dwMotionStartTm			= Device.dwTimeGlobal - Skip;
 		m_dwMotionCurrTm			= m_dwMotionStartTm;
 		m_dwMotionEndTm				= m_dwMotionStartTm + anim_time;
 		m_startedMotionState		= state;
 		MotionMarkRate = 1.f;
 		if (m_current_motion_def && HudItemData() && IsGameTypeSingle() &&
-			((state == CWeapon::eReload && item().cast_weapon()) || state == ePrepareDetector))
+			((state == CWeapon::eReload && item().cast_weapon()) || state == ePrepareDetector || state == eDeviceSwitch ||
+				(state == CMissile::eThrow && cast_missile())))
 		{
 			// Marks are authored in clip seconds. Timers run in real seconds.
 			auto* Alias = HudItemData()->m_hand_motions.find_motion(M);
@@ -964,8 +980,49 @@ void CHudItem::PlayAnimIdleSprint()
 	PlayHUDMotion(SetCurrentStateAnimation("anm_idle_sprint"), EHudMixType::eMixAll, GetState(), m_disable_random_animations);
 }
 
+bool CHudItem::RepeatDeviceAction(u32 Action, CHudItem* Other)
+{
+	if (GetState() != eDeviceSwitch || !IsGameTypeSingle())
+		return false;
+
+	// The previous effect must have been applied by its Left mark. Do not
+	// re-arm a pending switch, re-enter NVG, or steal a different action.
+	const auto Ready = [Action](CHudItem* Hand)
+	{
+		return Hand->GetState() == eDeviceSwitch && Hand->GetNextState() == eDeviceSwitch &&
+			Hand->DeviceAction == Action && !Hand->m_eDevicesFlags.test(Action) && Hand->HudItemData() &&
+			Hand->m_bStopAtEndAnimIsRunning && Hand->m_current_motion_def;
+	};
+	if (!Ready(this) || (Other && !Ready(Other)))
+		return true;
+
+	const auto Replay = [Action](CHudItem* Hand)
+	{
+		// Match the return phase to the approach. Leave at least 100 ms
+		// before contact so a blend cannot skip the next gameplay event.
+		const float Elapsed = float(Device.dwTimeGlobal - Hand->m_dwMotionStartTm) * 0.001f;
+		for (const auto& Mark : Hand->m_current_motion_def->marks)
+		{
+			if (Mark.name == "Left" && !Mark.intervals.empty())
+			{
+				const float Contact = Mark.intervals.front().first / Hand->MotionMarkRate;
+				Hand->ActionStartOffset = std::max(0.f, std::min(Contact - 0.1f, 2.f * Contact - Elapsed));
+				break;
+			}
+		}
+		Hand->m_eDevicesFlags.set(Action, true);
+		Hand->PlayAnimDeviceSwitch();
+		Hand->ActionStartOffset = 0.f;
+	};
+	Replay(this);
+	if (Other)
+		Replay(Other);
+	return true;
+}
+
 void CHudItem::PlayAnimDeviceSwitch()
 {
+	DeviceAction = m_eDevicesFlags.test(df_torch) ? df_torch : (m_eDevicesFlags.test(df_clear_mask) ? df_clear_mask : 0);
 	SetPending(true);
 	shared_str anim_name;
 	shared_str sound_name;

@@ -153,6 +153,37 @@ void CHudItemAnimator::StartAnimator(const shared_str& section)
 	BlockMenus(EMenuBlock::HudItem);
 }
 
+bool CHudItemAnimator::RepeatHandAction(const shared_str& Section)
+{
+	// Only the two bare-hand actions requested by ActorInput may re-enter.
+	// Preserve the animator's lifetime, menu lock and end callback.
+	if (!IsGameTypeSingle() || m_section != Section || !m_bIsPlaying || !m_bStopAtEndAnimIsRunning ||
+		!m_current_motion_def || m_left_callback || m_manager->CurrentAnimator() != this ||
+		!g_player_hud || !g_player_hud->GetAnimator())
+		return false;
+
+	const float Elapsed = float(Device.dwTimeGlobal - m_dwMotionStartTm) * 0.001f;
+	for (const auto& Mark : m_current_motion_def->marks)
+	{
+		if (Mark.name != "Left" || Mark.intervals.empty())
+			continue;
+		const float Contact = Mark.intervals.front().first;
+		if (Elapsed < Contact)
+			return false;
+		const float Offset = std::max(0.f, std::min(Contact - 0.1f, 2.f * Contact - Elapsed));
+		const u32 Duration = g_player_hud->GetAnimator()->anim_play("anm_show", true, m_current_motion_def, Offset);
+		if (!Duration)
+			return false;
+		m_dwMotionStartTm = Device.dwTimeGlobal - std::min(u32(Offset * 1000.f), Duration - 1);
+		m_dwMotionCurrTm = Device.dwTimeGlobal;
+		m_dwMotionEndTm = m_dwMotionStartTm + Duration;
+		if (m_sounds.FindSoundItem("sndSnd", false))
+			m_sounds.PlaySound("sndSnd", m_manager->Parent()->Position(), m_manager->Parent(), !!m_manager->Parent()->HUDview(), false);
+		return true;
+	}
+	return false;
+}
+
 void CHudItemAnimator::PlayMotion()
 {
 	g_player_hud->create_animator_item(this, m_section);
@@ -220,7 +251,8 @@ void CHudItemAnimator::UpdateAnimation()
 
 					auto Iprev = M.pick_mark(motion_prev_time);
 					auto Icurr = M.pick_mark(motion_curr_time);
-					if (Iprev == nullptr && Icurr != nullptr)
+					if (Iprev == nullptr && (Icurr != nullptr || (M.name == "Left" && m_left_callback &&
+						!M.intervals.empty() && motion_prev_time < M.intervals.front().first && motion_curr_time >= M.intervals.front().first)))
 					{
 						OnMotionMark(M);
 					}

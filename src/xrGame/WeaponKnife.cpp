@@ -202,7 +202,6 @@ void CWeaponKnife::OnStateSwitch	(u8 S)
 	WorldAttackPending = false;
 	ChainMarked = false;
 	ChainWindow = false;
-	QueuedStrike = eIdle;
 	if (S != eFire && S != eFire2)
 	{
 		BlendNextStrike = false;
@@ -431,11 +430,6 @@ void CWeaponKnife::OnAnimationEnd(u8 state)
 				}
 			}
 
-			// A long frame can cross both Right and the end of the motion.
-			if (TryChainStrike())
-			{
-				return;
-			}
 			u32 time = 0;
 			if (attackStarted)
 			{
@@ -654,25 +648,10 @@ bool CWeaponKnife::CanChainStrike()
 		Actor->inventory().GetActiveSlot() == Actor->inventory().GetNextActiveSlot();
 }
 
-bool CWeaponKnife::TryChainStrike()
+void CWeaponKnife::ChainStrike(u8 NextStrike)
 {
-	if (QueuedStrike == eIdle)
-	{
-		return false;
-	}
-	if (!CanChainStrike())
-	{
-		QueuedStrike = eIdle;
-		return false;
-	}
-	if (!ChainWindow || !StrikeDelivered)
-	{
-		return false;
-	}
-
-	// Dispatch outside the mark loop. Keep Pending until the new state arrives,
-	// including a repeated eFire -> eFire transition.
-	const u8 NextStrike = std::exchange(QueuedStrike, u8(eIdle));
+	// Only an actual press after recovery can reach this point. Do not queue
+	// input while the blade is travelling or replay it from the mark callback.
 	ChainMarked = false;
 	attackStarted = false;
 	BlendNextStrike = true;
@@ -680,21 +659,11 @@ bool CWeaponKnife::TryChainStrike()
 	SetPending(true);
 	inherited::FireStart();
 	SwitchState(NextStrike);
-	return true;
 }
 
 void CWeaponKnife::UpdateCL()
 {
 	inherited::UpdateCL();
-	if (m_bStopAtEndAnimIsRunning)
-	{
-		TryChainStrike();
-	}
-	else
-	{
-		QueuedStrike = eIdle;
-	}
-
 	if (Device.dwFrame == dwUpdateSounds_Frame)
 		return;
 
@@ -762,8 +731,10 @@ bool CWeaponKnife::Action(u16 cmd, u32 flags)
 	if ((cmd == kWPN_FIRE || cmd == kWPN_ZOOM) && (flags & CMD_START) &&
 		m_bStopAtEndAnimIsRunning && CanChainStrike())
 	{
-		// One explicit press per follow-up. A later press can change its type.
-		QueuedStrike = cmd == kWPN_FIRE ? eFire : eFire2;
+		if (ChainWindow && StrikeDelivered)
+		{
+			ChainStrike(cmd == kWPN_FIRE ? eFire : eFire2);
+		}
 		return true;
 	}
 

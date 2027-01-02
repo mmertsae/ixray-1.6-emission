@@ -33,6 +33,9 @@ protected:
 	bool HasQuickDraw = false;
 	bool HasQuickHide = false;
 	bool m_bNeedActivation = false;
+	bool HideAfterDraw = false;
+	bool RestoreAfterMenu = false;
+	bool WaitForRightHand = false;
 	bool m_bWorking = false;
 	bool m_bIsZoomed = false;
 

@@ -264,6 +264,15 @@ struct attachable_hud_item final
 	shared_str						m_visual_name;
 	bool							m_model_combined = false;
 
+	// Only the bone hidden by the physics hand-off belongs to us. A pooled
+	// HUD model must not retain visibility changes across animations.
+	u16 ReleasedCasing = BI_NONE;
+	bool JamChecked = false;
+	u16 JamBone = BI_NONE;
+	float JamTime = 0.f;
+	void ResetJamMotion();
+	void FindJamRelease(const shared_str& Alias, u8 Variant);
+
 	//runtime positioning
 	Fmatrix							m_attach_offset;
 	Fmatrix							m_item_transform;
@@ -379,7 +388,7 @@ struct animator_item
 	void update_hud_additional(Fmatrix& trans);
 
 	void anim_play(const shared_str& item_anm_name, bool bMixIn, float speed);
-	u32 anim_play(const shared_str& anim_name, bool bMixIn, const CMotionDef*& md);
+	u32 anim_play(const shared_str& anim_name, bool bMixIn, const CMotionDef*& md, float StartOffset = 0.f);
 	bool setup_firedeps(firedeps& fd);
 };
 
@@ -693,7 +702,7 @@ public:
 	void			render_item_ui		();
 	bool			render_item_ui_query();
 
-	u32				anim_play			(u16 part, const MotionID& M, bool bMixIn, const CMotionDef*& md, float speed, IKinematicsAnimated* model);
+	u32				anim_play			(u16 part, const MotionID& M, bool bMixIn, const CMotionDef*& md, float speed, IKinematicsAnimated* model, float StartOffset = 0.f);
 	bool			check_anim			(const shared_str& anim_name, u16 place_idx);
 
 	bool			animator_play			(const shared_str& anim_name, u16 place_idx = u16(-1), u16 part_id = u16(-1), bool bMixIn = false, float speed = 1.0f, u8 anm_idx = u8(0), bool impact_on_item = false, bool similar_check = false, PlayCallback Callback = PlayCallback(0), LPVOID CallbackParam = nullptr, bool UpdateCallbackType = 0);

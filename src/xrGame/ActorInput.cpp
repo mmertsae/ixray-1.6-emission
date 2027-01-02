@@ -1521,6 +1521,15 @@ void CActor::ProcessKeys(CHudItem* itm)
 		return;
 	}
 	
+	// A held aim key may re-enter zoom on a gun, but must never synthesize
+	// a secondary knife strike. The knife consumes real press edges only.
+	if (wpn->cast_weapon_knife())
+	{
+		SetActorKeyRepeatFlag(kfFIRE, false);
+		SetActorKeyRepeatFlag(kfUNZOOM, false);
+		return;
+	}
+
 	if (IsActionKeyPressedInGame(kWPN_ZOOM) && (wpn->GetState() == CWeapon::eIdle || wpn->GetState() == CWeapon::eFire))
 	{
 		SetActorKeyRepeatFlag(kfUNZOOM, false);
@@ -2128,6 +2137,9 @@ void CActor::SwitchTorch()
 		CHudItem* itm = active_item != nullptr ? active_item->cast_hud_item() : nullptr;
 		CWeapon* wpn = itm != nullptr ? itm->cast_weapon() : nullptr;
 		CCustomDevice* dev = GetDevice();
+		if (CHudItem* Main = itm ? itm : dev; Main && Main->RepeatDeviceAction(CHudItem::df_torch, itm ? dev : nullptr))
+			return;
+
 
 		if (itm != nullptr && dev != nullptr)
 		{
@@ -2203,6 +2215,10 @@ void CActor::SwitchTorch()
 				StartAnimator(m_sHeadlampAnimator);
 				HudAnimator()->ItemAnimator()->SetLeftCallback({ torch, &CTorch::Switch });
 			}
+			else if (HudAnimator() && HudAnimator()->ItemAnimator()->RepeatHandAction(m_sHeadlampAnimator))
+			{
+				HudAnimator()->ItemAnimator()->SetLeftCallback({ torch, &CTorch::Switch });
+			}
 		}
 		else
 		{
@@ -2244,6 +2260,9 @@ void CActor::ClearMask()
 	CHudItem* itm = active_item != nullptr ? active_item->cast_hud_item() : nullptr;
 	CWeapon* wpn = itm != nullptr ? itm->cast_weapon() : nullptr;
 	CCustomDevice* dev = GetDevice();
+	if (CHudItem* Main = itm ? itm : dev; Main && Main->RepeatDeviceAction(CHudItem::df_clear_mask, itm ? dev : nullptr))
+		return;
+
 
 	if (itm != nullptr && dev != nullptr)
 	{
@@ -2317,6 +2336,10 @@ void CActor::ClearMask()
 		if (HudAnimator() && !HudAnimator()->ItemAnimator()->IsActive())
 		{
 			StartAnimator(m_sClearMaskAnimator);
+			HudAnimator()->ItemAnimator()->SetLeftCallback({ this, &CActor::ClearMaskCB });
+		}
+		else if (HudAnimator() && HudAnimator()->ItemAnimator()->RepeatHandAction(m_sClearMaskAnimator))
+		{
 			HudAnimator()->ItemAnimator()->SetLeftCallback({ this, &CActor::ClearMaskCB });
 		}
 	}

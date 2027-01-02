@@ -37,6 +37,7 @@ void CCustomDevice::LoadSounds(const char* section)
 
 bool CCustomDevice::net_Spawn(CSE_Abstract* DC)
 {
+	HideAfterDraw = RestoreAfterMenu = WaitForRightHand = false;
 	TurnDetectorInternal(false);
 	return inherited::net_Spawn(DC);
 }
@@ -183,6 +184,14 @@ void CCustomDevice::ToggleDetector(bool bFastMode, bool switching)
 			return;
 		}
 
+		if (IsGameTypeSingle() && Actor() && H_Parent() == Actor() && Actor()->HUDview() &&
+			(m_pInventory->GetActiveSlot() != m_pInventory->GetNextActiveSlot() ||
+			(itm && (itm->GetState() == eShowing || itm->GetNextState() == eShowing || !itm->HudItemData()))))
+		{
+			// A restored slot can exist before its first-person model is attached.
+			WaitForRightHand = true;
+			return;
+		}
 		if (itm && HudAnimationExist("anm_show_fast"))
 		{
 			m_bFastAnimMode = true;
@@ -305,7 +314,27 @@ void CCustomDevice::switch_device()
 		return;
 	}
 
+	if (!m_pInventory || m_pInventory->BlocksHandsInMenu())
+		return;
+
 	const u8 NextState = GetNextState();
+	if (IsGameTypeSingle())
+	{
+		if (WaitForRightHand)
+		{
+			WaitForRightHand = false;
+			return;
+		}
+		PIItem Main = m_pInventory->ActiveItem();
+		CHudItem* Right = Main ? Main->cast_hud_item() : nullptr;
+		if (NextState == eShowing || GetState() == eShowing ||
+			(Right && (Right->GetNextState() == ePrepareDetector || Right->GetState() == ePrepareDetector)))
+		{
+			// Toggle intent, not animation states. A third tap cancels the hide.
+			HideAfterDraw = !HideAfterDraw;
+			return;
+		}
+	}
 
 	if (NextState >= eHandThrowStart && NextState <= eHandThrowEnd)
 	{
@@ -367,7 +396,8 @@ void CCustomDevice::OnStateSwitch(u8 S)
 		g_player_hud->attach_item(this);
 		const bool Fast = m_bFastAnimMode && HudAnimationExist("anm_show_fast");
 		m_sounds.PlaySound(Fast && HasQuickDraw ? "sndShowFast" : "sndShow", Fvector().set(0, 0, 0), this, true, false);
-		PlayHUDMotion(Fast ? "anm_show_fast" : "anm_show", EHudMixType::eNoMix, S);
+		const bool Paired = IsGameTypeSingle() && g_player_hud->attached_item(0);
+		PlayHUDMotion(Fast ? "anm_show_fast" : "anm_show", Paired ? EHudMixType::eMixAll : EHudMixType::eNoMix, S);
 		SetPending(true);
 	}break;
 	case eHiding:
@@ -376,6 +406,7 @@ void CCustomDevice::OnStateSwitch(u8 S)
 		m_sounds.PlaySound(Fast && HasQuickHide ? "sndHideFast" : "sndHide", Fvector().set(0, 0, 0), this, true, false);
 		PlayHUDMotion(Fast ? "anm_hide_fast" : "anm_hide", EHudMixType::eMixAll, S);
 		SetPending(true);
+		HideAfterDraw = false;
 		PlayWpnFinishDetector();
 	}break;
 	case eIdle:
@@ -399,19 +430,19 @@ void CCustomDevice::OnStateSwitch(u8 S)
 	case eHandThrowStart:
 	{
 		SetPending(true);
-		PlayHUDMotion("anm_hand_throw_start", EHudMixType::eMixAll, eHandThrowStart);
+		PlayHUDMotion(HudAnimationExist("anm_hand_throw_start") ? "anm_hand_throw_start" : "anm_bolt_start", EHudMixType::eMixAll, eHandThrowStart);
 		break;
 	}
 	case eHandThrowIdle:
 	{
 		SetPending(true);
-		PlayHUDMotion("anm_hand_throw_idle", EHudMixType::eMixAll, eHandThrowIdle);
+		PlayHUDMotion(HudAnimationExist("anm_hand_throw_idle") ? "anm_hand_throw_idle" : "anm_bolt_idle", EHudMixType::eMixAll, eHandThrowIdle);
 		break;
 	}
 	case eHandThrowEnd:
 	{
 		SetPending(true);
-		PlayHUDMotion("anm_hand_throw_end", EHudMixType::eMixAll, eHandThrowEnd);
+		PlayHUDMotion(HudAnimationExist("anm_hand_throw_end") ? "anm_hand_throw_end" : "anm_bolt_end", EHudMixType::eMixAll, eHandThrowEnd);
 		break;
 	}
 	case eHandKick1:
@@ -734,6 +765,45 @@ void CCustomDevice::UpdateVisibility()
 		return;
 	}
 
+	if (IsGameTypeSingle() && H_Parent() == Actor() && Actor()->GetDevice(true) == this)
+	{
+		const bool Stable = GetState() == GetNextState();
+		const bool Menu = m_pInventory->BlocksHandsInMenu();
+		if (Menu)
+		{
+			// Keep intent on this device, never on a raw pointer to an item
+			// that can be moved, sold or dropped while the menu is open.
+			if (GetNextState() != eHiding && (GetNextState() != eHidden || WaitForRightHand || m_bNeedActivation))
+				RestoreAfterMenu = !HideAfterDraw;
+			WaitForRightHand = m_bNeedActivation = HideAfterDraw = false;
+			if (Stable && GetState() != eHidden && GetState() != eHiding && HudItemData())
+				HideDetector(true, true);
+			return;
+		}
+
+		PIItem Main = m_pInventory->ActiveItem();
+		CHudItem* Right = Main ? Main->cast_hud_item() : nullptr;
+		const bool Ready = m_pInventory->GetActiveSlot() == m_pInventory->GetNextActiveSlot() &&
+			(!Right || ((!Actor()->HUDview() || Right->HudItemData()) && !Right->IsPending() && Right->GetState() == Right->GetNextState()));
+		if (HideAfterDraw && Ready && Stable && GetState() == eIdle)
+		{
+			HideAfterDraw = false;
+			HideDetector(true);
+			return;
+		}
+		if (RestoreAfterMenu || WaitForRightHand)
+		{
+			if (!Stable || GetState() == eHiding || !Ready || Actor()->IsTalking() ||
+				(Actor()->GetMovementState(eReal) & mcClimb) || (Actor()->HudAnimator() && Actor()->HudAnimator()->IsAnyAnimatorActive()))
+				return;
+
+			RestoreAfterMenu = WaitForRightHand = false;
+			if (GetState() == eHidden && CheckCompatibilityInt(Right, nullptr))
+				ShowDetector(Right != nullptr);
+			return;
+		}
+	}
+
 	if (m_bNeedActivation)
 	{
 		CActor* actor = Level().CurrentControlEntity() ? Level().CurrentControlEntity()->cast_actor() : nullptr;
@@ -856,6 +926,7 @@ void CCustomDevice::OnH_B_Independent(bool just_before_destroy)
 void CCustomDevice::OnMoveToRuck(const SInvItemPlace& prev)
 {
 	inherited::OnMoveToRuck(prev);
+	HideAfterDraw = RestoreAfterMenu = WaitForRightHand = false;
 
 	if (prev.type == eItemPlaceSlot)
 	{

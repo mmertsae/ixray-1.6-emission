@@ -92,6 +92,8 @@ public:
 		bool m_bStopAtEndAnimIsRunning = false;
 		float MotionMarkRate = 1.f;
 		float DetectorReleaseTime = 0.f;
+		float ActionStartOffset = 0.f;
+		u32 DeviceAction = 0;
 	};
 
 protected:
@@ -142,6 +144,7 @@ public:
 
 	virtual void				OnAnimationEnd		(u8 state);
 	void ShowPreparedDetector();
+	bool RepeatDeviceAction(u32 Action, CHudItem* Other);
 	virtual void				OnMotionMark		(u8 state, const motion_marks&);
 
 	virtual void				PlayAnimIdle		();

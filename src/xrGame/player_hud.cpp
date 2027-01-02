@@ -57,6 +57,10 @@ void LogInvalid(IKinematicsAnimated* Model, const MotionID& Motion, const char* 
 
 float CalcMotionSpeed(const shared_str& anim_name)
 {
+	if (IsGameTypeSingle() && (anim_name == "anm_throw" || anim_name == "anm_throw_low" ||
+		anim_name == "anm_throw_act" || anim_name == "anm_hand_throw_end" || anim_name == "anm_bolt_end"))
+		return 1.08f;
+
 	if (!IsGameTypeSingle() && (anim_name == "anm_show" || anim_name == "anm_hide"))
 	{
 		return 2.0f;
@@ -1045,6 +1049,8 @@ void attachable_hud_item::anim_play(const shared_str& item_anm_name, EHudMixType
 			CBlend* B = ka->PlayCycle(pid, M2, bMixIn > EHudMixType::eMixHands);
 			R_ASSERT(B);
 			B->speed *= speed;
+			if (m_parent_hud_item && m_parent_hud_item->ActionStartOffset > 0.f)
+				B->timeCurrent = std::min(B->timeTotal, m_parent_hud_item->ActionStartOffset * B->speed);
 		}
 
 		m_model->CalculateBones_Invalidate();
@@ -1109,6 +1115,7 @@ void attachable_hud_item::anim_play_bonepart(const shared_str& anim, bool bMixIn
 
 u32 attachable_hud_item::anim_play(const shared_str& anm_name_b, EHudMixType bMixIn, const CMotionDef*& md, u8& rnd_idx, bool disable_random)
 {
+	ResetJamMotion();
 	R_ASSERT				(strstr(anm_name_b.c_str(),"anm_")==anm_name_b.c_str());
 
 	player_hud_motion* anm	= m_hand_motions.find_motion(anm_name_b);
@@ -1132,7 +1139,8 @@ u32 attachable_hud_item::anim_play(const shared_str& anm_name_b, EHudMixType bMi
 	u32 ret = 0;
 	if (IsValid(HandsModel, M.mid))
 	{
-		ret = g_player_hud->anim_play(m_attach_place_idx, M.mid, need_mix_hands, md, speed, kaModel);
+		ret = g_player_hud->anim_play(m_attach_place_idx, M.mid, need_mix_hands, md, speed, kaModel,
+			m_parent_hud_item ? m_parent_hud_item->ActionStartOffset : 0.f);
 	}
 	else
 	{
@@ -1181,6 +1189,74 @@ u32 attachable_hud_item::anim_play(const shared_str& anm_name_b, EHudMixType bMi
 		}
 	}
 	return ret;
+}
+
+void attachable_hud_item::ResetJamMotion()
+{
+	if (ReleasedCasing != BI_NONE)
+	{
+		m_model->LL_SetBoneVisible(ReleasedCasing, true, false);
+		ReleasedCasing = BI_NONE;
+	}
+	JamBone = BI_NONE;
+	JamChecked = false;
+	JamTime = 0.f;
+}
+
+void attachable_hud_item::FindJamRelease(const shared_str& Alias, u8 Variant)
+{
+	JamChecked = true;
+	auto* Model = m_model->dcast_PKinematicsAnimated();
+	const auto* Motion = m_hand_motions.find_motion(Alias);
+	const u8 Index = Motion && Motion->m_animations.size() == 1 ? 0 : Variant;
+	if (!Motion || Index >= Motion->m_animations.size() || !Model || m_model_combined)
+		return;
+
+	const auto& Clip = Motion->m_animations[Index];
+	const MotionID Id = Model->ID_Cycle_Safe(Motion->m_base_name != Motion->m_additional_name ? Motion->m_additional_name : Clip.name);
+	if (!IsValid(Model, Id))
+		return;
+	auto* Def = Model->LL_GetMotionDef(Id);
+	auto* Root = Model->LL_GetRootMotion(Id);
+	const float Rate = Def ? Def->Speed() * Motion->m_anim_speed : 0.f;
+	if (!Root || !_valid(Rate) || Rate <= EPS_S)
+		return;
+
+	// IWP jam clips contain the actual case trajectory but often no shell
+	// mark. Ignore the setup frame, axial extraction and single-frame resets.
+	// Keep the first two lateral steps in the artist's animation.
+	const int Frames = std::min(180, iFloor(Root->GetLength() / SAMPLE_SPF + 0.5f));
+	for (const char* Name : {"shell", "gilza", "patron"})
+	{
+		const u16 Bone = m_model->LL_BoneID(Name);
+		if (Bone == BI_NONE || !m_model->LL_GetBoneVisible(Bone))
+			continue;
+		Fmatrix Prev;
+		if (!Model->LL_GetMotionBoneTransform(Id, SAMPLE_SPF, Bone, Prev))
+			continue;
+		Fvector Last = zero_vel;
+		for (int Frame = 2; Frame < Frames; ++Frame)
+		{
+			Fmatrix Next;
+			if (!Model->LL_GetMotionBoneTransform(Id, Frame * SAMPLE_SPF, Bone, Next))
+				break;
+			Fvector Step;
+			Step.sub(Next.c, Prev.c);
+			Prev = Next;
+			if (Step.x * Step.x + Step.y * Step.y < 0.012f * 0.012f || Step.square_magnitude() > 0.14f * 0.14f)
+			{
+				Last = zero_vel;
+				continue;
+			}
+			if (Last.x * Step.x + Last.y * Step.y > 0.f)
+			{
+				JamBone = Bone;
+				JamTime = Frame * SAMPLE_SPF / Rate;
+				return;
+			}
+			Last = Step;
+		}
+	}
 }
 
 bool player_hud::ShellMotion(attachable_hud_item& Item, const shared_str& Alias, u8 Variant, u16 Bone, float Time, Fvector& Linear, Fvector& Angular, Fmatrix* Pose) const
@@ -2553,7 +2629,7 @@ void player_hud::update(const Fmatrix& cam_trans)
 	}
 }
 
-u32 player_hud::anim_play(u16 part, const MotionID& M, bool bMixIn, const CMotionDef*& md, float speed, IKinematicsAnimated* model)
+u32 player_hud::anim_play(u16 part, const MotionID& M, bool bMixIn, const CMotionDef*& md, float speed, IKinematicsAnimated* model, float StartOffset)
 {
 	///partitions info
 	// 0==default (root_bone)
@@ -2601,6 +2677,8 @@ u32 player_hud::anim_play(u16 part, const MotionID& M, bool bMixIn, const CMotio
 				if (CBlend* B = m_model->PlayCycle(pid, M, part == 0 && pid == 0 && attached_item(1) ? true : bMixIn))
 				{
 					B->speed *= speed;
+					if (StartOffset > 0.f)
+						B->timeCurrent = std::min(B->timeTotal, StartOffset * B->speed);
 				}
 			}
 		}
@@ -2844,6 +2922,7 @@ void player_hud::detach_item_idx(u16 idx)
 		return;
 	}
 
+	m_attached_items[idx]->ResetJamMotion();
 	m_attached_items[idx]->m_parent_hud_item->on_b_hud_detach();
 	StopAllBlendAnms(true);
 
@@ -3587,7 +3666,7 @@ void animator_item::anim_play(const shared_str& item_anm_name, bool bMixIn, floa
 	}
 }
 
-u32 animator_item::anim_play(const shared_str& anm_name_b, bool bMixIn, const CMotionDef*& md)
+u32 animator_item::anim_play(const shared_str& anm_name_b, bool bMixIn, const CMotionDef*& md, float StartOffset)
 {
 	player_hud_motion* anm = m_hand_motions.find_motion(anm_name_b);
 
@@ -3595,7 +3674,7 @@ u32 animator_item::anim_play(const shared_str& anm_name_b, bool bMixIn, const CM
 	const motion_descr& M = anm->m_animations[rnd_idx];
 	float speed = anm->m_anim_speed;
 
-	u32 ret = m_parent->anim_play(0, M.mid, bMixIn, md, speed, nullptr);
+	u32 ret = m_parent->anim_play(0, M.mid, bMixIn, md, speed, nullptr, StartOffset);
 	
 	if (m_item)
 	{

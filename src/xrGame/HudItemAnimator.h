@@ -13,6 +13,7 @@ public:
 	virtual void Load() override;
 	void Update();
 	void StartAnimator(const shared_str& section);
+	bool RepeatHandAction(const shared_str& Section);
 	float WorldPhase() const
 	{
 		if (!m_bIsPlaying || !m_bStopAtEndAnimIsRunning || m_dwMotionEndTm == m_dwMotionStartTm)

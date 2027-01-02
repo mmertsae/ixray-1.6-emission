@@ -960,7 +960,8 @@ namespace
 {
 	constexpr bool IsJamReload(xr_string_view Animation)
 	{
-		return Animation.starts_with("anm_reload_jammed") || Animation.starts_with("anm_reload_misfire");
+		return Animation.starts_with("anm_reload") && (Animation.find("_jammed") != xr_string_view::npos ||
+			Animation.find("_misfire") != xr_string_view::npos);
 	}
 
 	constexpr bool IsShotCasing(xr_string_view Animation)
@@ -976,6 +977,7 @@ namespace
 	static_assert(!IsShotCasing("anm_reload_2"));
 	static_assert(IsJamReload("anm_reload_jammed_last_detector"));
 	static_assert(IsJamReload("anm_reload_misfire"));
+	static_assert(IsJamReload("anm_reload_w_gl_misfire"));
 	static_assert(!IsJamReload("anm_reload_2"));
 
 	bool ReadShellDirection(const char* Section, Fvector& Direction)
@@ -1800,6 +1802,11 @@ void CWeapon::UpdateCL()
 	bool need_update_hud = false;
 	bool isHudItemData = GetHUDmode() && HudItemData() != nullptr;
 	
+	if (isHudItemData && IsGameTypeSingle() && GetState() == eReload && GetNextState() == eReload &&
+		m_bStopAtEndAnimIsRunning && m_startedMotionState == eReload && m_current_motion.size() &&
+		IsJamReload(m_current_motion.c_str()) && !m_ShellMeshes.empty() && !IsGrenadeMode())
+		UpdateJamCasing(*HudItemData());
+
 	if (isHudItemData && !bUpdateHUDBonesVisibility)
 	{
 		bUpdateHUDBonesVisibility = true;
@@ -5488,6 +5495,43 @@ bool CWeapon::ScheduleShotCasing(const shared_str& Section)
 		}
 	}
 	return false;
+}
+
+void CWeapon::UpdateJamCasing(attachable_hud_item& Hud)
+{
+	if (!Hud.JamChecked)
+	{
+		// Explicit IX-Ray mark bindings always take precedence.
+		if (std::ranges::any_of(ReloadShellBindings, [this](const auto& Binding)
+			{ return Binding.Animation == m_current_motion; }))
+		{
+			Hud.JamChecked = true;
+			return;
+		}
+		Hud.FindJamRelease(m_current_motion, m_started_rnd_anim_idx);
+	}
+
+	if (Hud.JamBone == BI_NONE || float(Device.dwTimeGlobal - m_dwMotionStartTm) * 0.001f < Hud.JamTime)
+		return;
+
+	const u16 Bone = Hud.JamBone;
+	Hud.JamBone = BI_NONE;
+	Fvector Linear = zero_vel, Angular = zero_vel;
+	Fmatrix Pose;
+	if (!Hud.m_model->LL_GetBoneVisible(Bone) ||
+		!g_player_hud->ShellMotion(Hud, m_current_motion, m_started_rnd_anim_idx, Bone, Hud.JamTime, Linear, Angular, &Pose) ||
+		!_valid(Linear) || !_valid(Angular) || !_valid(Pose.c) || Linear.square_magnitude() < 0.01f ||
+		Linear.square_magnitude() > 100.f || Angular.square_magnitude() > 40000.f)
+		return;
+
+	const auto It = m_ShellMeshes.find(GetAmmoType());
+	const shared_str& Section = It == m_ShellMeshes.end() ? m_ShellMeshes.begin()->second : It->second;
+	if (!Section.size() || !pSettings->section_exist(Section))
+		return;
+
+	Hud.ReleasedCasing = Bone;
+	Hud.m_model->LL_SetBoneVisible(Bone, false, false);
+	SpawnAnimatedShell(Section, Pose, Linear, Angular);
 }
 
 void CWeapon::EjectReloadShells(const motion_marks& Mark)
